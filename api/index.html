@@ -140,6 +140,15 @@
   </div>
 
   <div class="card">
+    <span class="tag">Built, unverified</span>
+    <h2>Is the IRS's micro-captive crackdown still accelerating?</h2>
+    <p>Same engine as the MDL Docket Tracker above, pointed at a different real CourtListener court entirely: the U.S. Tax Court, where IRC 831(b) micro-captive insurance abuse -- on the IRS's own published "Dirty Dozen" list every year since 2014, under a dedicated compliance campaign since 2020 -- actually gets litigated. Same unverified status and for the same reason (no free token set in this environment); what's additionally confirmed live here specifically is that CourtListener's own court record for <code>tax</code> exists and reports <code>"has_opinion_scraper": true</code>, so this is a real, working court filter, not a guess. Honest scope: search a taxpayer or promoter name, not a legal theory -- Tax Court captions are almost always just "&lt;Taxpayer&gt; v. Commissioner" with no topical text in them at all, so a keyword like "831(b)" won't match anything a name-search would.</p>
+    <pre>curl -X POST https://&lt;your-deployment&gt;/v1/captive-tax-court-tracker \
+  -H "Content-Type: application/json" \
+  -d '{"keyword": "Avrahami", "window_days": 365}'</pre>
+  </div>
+
+  <div class="card">
     <span class="tag">Honest status</span>
     <h2>What's real today, and what isn't yet</h2>
     <p>All of the above is working, tested code today &mdash; not a roadmap slide. What it is NOT yet: deployed to a public production URL, or wired into email/Slack notifications (no mail or webhook credential exists in this environment yet). There is also no audit-trail export into a specific underwriting workbench (Charles Taylor InsureTech, Whitespace, DXC, etc.) &mdash; every response here is already structured JSON with a real source URL per finding, which is the real precondition for that integration, but the integration itself needs a real platform and credentials we don't have in this environment. The batch, subscription, and point-in-time logic itself is real and already running against live government data; standing it up as a hosted, authenticated production API with a workbench connector is the real next step, not a claim this page is making ahead of it.</p>
