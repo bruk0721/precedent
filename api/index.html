@@ -156,6 +156,15 @@
   </div>
 
   <div class="card">
+    <span class="tag">Built, unverified</span>
+    <h2>Is a tort-reform bill topic heating up in the states?</h2>
+    <p>Same recent-vs-prior-window shape as the Captive Tax Court Tracker above, built against a real LegiScan integration instead of CourtListener -- the same one that already produced the legislative data behind the Underwriter Console. Unverified for a different reason than the two CourtListener-backed tools: it's not that LegiScan has no free tier (this project's own working code proves it does), it's that no key is set in this environment, and LegiScan's own API manual PDF returned a real HTTP 403/connection failure on every attempt to re-confirm its schema before shipping. The request/response shape is reused directly from this project's own already-working LegiScan code, not guessed. Honest scope: this tracks legislative ACTIVITY (any dated action), not enactment -- search a narrow, specific phrase, since this project's own earlier experience found a broad query returns mostly unrelated bills.</p>
+    <pre>curl -X POST https://&lt;your-deployment&gt;/v1/tort-reform-tracker \
+  -H "Content-Type: application/json" \
+  -d '{"keyword": "noneconomic damages cap", "window_days": 365}'</pre>
+  </div>
+
+  <div class="card">
     <span class="tag">Honest status</span>
     <h2>What's real today, and what isn't yet</h2>
     <p>All of the above is working, tested code today &mdash; not a roadmap slide. What it is NOT yet: deployed to a public production URL, or wired into email/Slack notifications (no mail or webhook credential exists in this environment yet). There is also no audit-trail export into a specific underwriting workbench (Charles Taylor InsureTech, Whitespace, DXC, etc.) &mdash; every response here is already structured JSON with a real source URL per finding, which is the real precondition for that integration, but the integration itself needs a real platform and credentials we don't have in this environment. The batch, subscription, and point-in-time logic itself is real and already running against live government data; standing it up as a hosted, authenticated production API with a workbench connector is the real next step, not a claim this page is making ahead of it.</p>
