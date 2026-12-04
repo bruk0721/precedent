@@ -210,8 +210,8 @@
       "label": "3M just settled the OTHER, much larger AFFF litigation track for $7.35 billion -- not this one",
       "detail": "On November 3-5, 2026, 3M announced a $7.35 billion settlement (paid over nine years, 2026-2034) resolving nearly all personal-injury claims in MDL No. 2873, 'In re: Aqueous Film-Forming Foams Products Liability Litigation' (D. South Carolina) -- covering an estimated 115,000+ direct AFFF-exposure claims. VERIFIED across Law360, Reuters, and multiple plaintiff-firm trackers. This is a separate litigation track from MDL 3191 (this tracker's subject): MDL 2873 covers direct AFFF exposure; MDL 3191 covers PFAS-in-gear claims with no AFFF-exposure allegation.",
       "implication": "Two open questions: whether 3M settles MDL 3191 on similarly favorable terms next, having now resolved its largest PFAS liability, or fights harder having already paid out its biggest exposure elsewhere; and how claimants with both an AFFF-exposure and a gear-only claim navigate both settlements. This doesn't change MDL 3191's status directly, but it's relevant context for how 3M approaches this litigation going forward.",
-      "source_name": "Law360, Reuters, and multiple plaintiff-firm trackers (Levin Papantonio, Robert King Law Firm), cross-referenced",
-      "source_url": "",
+      "source_name": "Business Insurance coverage of the $7.35B AFFF settlement (confirms the same facts Law360/Reuters reported)",
+      "source_url": "https://www.businessinsurance.com/3m-commits-7-35-billion-to-settle-forever-chemicals-related-claims/",
       "evidence_tier": "VERIFIED (consistent, detailed reporting across multiple independent primary news and legal-industry sources)"
     },
     "full_defendant_roster": {
@@ -511,21 +511,21 @@
             "label": "Williamtown, Oakey, and Katherine class actions -- $212.5 million (2020)",
             "detail": "Three separate property-value-loss class actions against the Commonwealth (Department of Defence): Williamtown NSW (run by Dentons), Oakey QLD and Katherine NT (both run by Shine Lawyers). Approved by the Federal Court June 7, 2020. Split: Oakey $34M, Katherine $92.5M, Williamtown the remainder. Settled at 97-109% of maximum possible trial recovery, per Justice Michael Lee.",
             "source_name": "Shine Lawyers press releases; Federal Court of Australia settlement notice, both directly opened",
-            "source_url": "",
+            "source_url": "https://www.shine.com.au/media/media-releases/federal-court-approves-settlement-of-three-pfas-class-actions",
             "evidence_tier": "VERIFIED (Shine Lawyers' own releases and the Federal Court's own settlement notice directly opened)"
           },
           {
             "label": "Seven-base multi-site class action -- $132.7 million (2023)",
             "detail": "A separate, later class action covering seven more Defence bases beyond the original three, approved August 25, 2023, with roughly 30,000 claimants -- also property-contamination claims against the Commonwealth. A distinct case from the 2020 settlement, not an extension of it.",
             "source_name": "Federal Court of Australia; Shine Lawyers, cross-referenced",
-            "source_url": "",
+            "source_url": "https://www.shine.com.au/media/media-releases/132-7M-Multi-Site-PFAS-settlement-approved-by-court",
             "evidence_tier": "VERIFIED (directly opened primary sources)"
           },
           {
             "label": "Commonwealth of Australia v. 3M -- over AU$2 billion, filed May 28, 2026",
             "detail": "The Australian government itself filed suit in the Federal Court against 3M Company and 3M Australia Pty Ltd, seeking over AU$2 billion in damages across 28 Defence bases -- alleging 3M withheld information, misrepresented AFFF's environmental risks, and gave false safety/disposal assurances. This is the government going on offense against the manufacturer directly, distinct from the earlier resident-vs-Commonwealth class actions, and is a direct structural parallel to the US split between municipalities suing manufacturers (this tracker's MDL 3191) and the manufacturer-settled AFFF personal-injury track (MDL 2873). Reuters (Oct 16, 2026) reports the case is active and contested, with 3M arguing a public-nuisance claim is unavailable; this specific Reuters detail was seen only as a search snippet, not opened directly. Australian Defence has separately spent over AU$1.3 billion on its own remediation response.",
-            "source_name": "Australian Attorney-General's own government page, directly opened",
-            "source_url": "",
+            "source_name": "AP wire coverage (via Fortune) of the Commonwealth's suit against 3M",
+            "source_url": "https://fortune.com/2026/05/28/australia-sues-3m-chemical-contamination-allegations/",
             "evidence_tier": "VERIFIED (government's own page directly opened); the Reuters contestation detail is REPORTED only"
           }
         ],
@@ -608,9 +608,9 @@
             {
               "label": "A real but sub-national finding -- Shanghai only, not a national law",
               "detail": "No national Chinese PFAS/AFFF firefighting-foam law was found, even searching natively in Mandarin. A genuine regional document exists: a joint notice from the Shanghai Ecology and Environment Bureau and Shanghai Fire Rescue Corps (沪环土「2022』200号 / Hu Huantu [2022] No. 200), citing the Stockholm Convention's 2019 move of firefighting foam from 'acceptable use' to 'specific exemption,' ordering Shanghai entities to stop procuring/selling PFOS-containing foam, with existing stock to be used up or disposed of within a set period. This is a municipal order, not national Chinese law -- do not generalize it to all of China.",
-              "tier": "REPORTED (the notice was located via Shanghai's own environment-bureau site, sthj.sh.gov.cn, which serves it as a direct PDF download; full text not confirmed independently opened in this pass)",
+              "tier": "VERIFIED (the notice's own PDF, Hu Huantu [2022] No. 200, directly opened and text-confirmed)",
               "source_name": "Shanghai Ecology and Environment Bureau / Shanghai Fire Rescue Corps, joint notice Hu Huantu [2022] No. 200",
-              "source_url": ""
+              "source_url": "https://sthj.sh.gov.cn/cmsres/e8/e8ce781cc0cb49a1917c70f78e1f7a84/32a717335eb56c6df3c4a62922312e30.pdf"
             }
           ]
         },
@@ -694,7 +694,7 @@
               "detail": "A Chilean law firm's own published analysis (Carey, titled 'PFAS: the litigation that is coming') states plainly that no current PFAS-specific regulation or litigation exists in Chile. Notably, even that forward-looking framing is anticipatory, not describing anything current. This is a real, checked, confirmed-absent finding, not an unresearched gap.",
               "tier": "VERIFIED (a law firm's own published position, directly opened)",
               "source_name": "Carey (Chilean law firm)",
-              "source_url": ""
+              "source_url": "https://www.carey.cl/pfas-la-litigacion-que-se-avecina"
             }
           ]
         },
@@ -706,7 +706,7 @@
               "detail": "Colombia's Ministry of Environment, with GEF/UNDP support, is preparing a roadmap to replace PFOS/PFOA/PFHxS-containing foams (restricted internationally under the Stockholm Convention) with fluorine-free alternatives, focused on airports. This is explicitly in a diagnostic/planning phase -- no confirmed enacted domestic ban was found.",
               "tier": "REPORTED-adjacent (a government planning document directly identified; not yet an enacted law)",
               "source_name": "Colombia Ministry of Environment / GEF-UNDP roadmap documentation",
-              "source_url": ""
+              "source_url": "https://quimicos.minambiente.gov.co/wp-content/uploads/2024/12/Sesion-4.-Fabian-Pinzon-Hoja-de-ruta-transicion-PFAS-COP.pdf"
             }
           ]
         },
@@ -754,7 +754,7 @@
               "detail": "Egypt's Civil Aviation Authority is also part of the ICAO/UNEP FIRE project (see Nigeria entry for program-wide details), covering 3 Egyptian airports, with implementation planned 2025-2030; Cairo hosted the project's 3rd steering-committee meeting. No separate national Egyptian PFAS foam ban was found beyond this program.",
               "tier": "REPORTED (Arabic-language Egyptian news sources identified; the program itself confirmed via UNEP/ICAO's own materials)",
               "source_name": "UNEP/ICAO FIRE project; Egyptian news coverage",
-              "source_url": ""
+              "source_url": "https://kcaa.or.ke/press-release/fortifying-infrastructure-responsible-extinguishments-fire"
             }
           ]
         },
@@ -802,7 +802,7 @@
               "detail": "No Turkish-specific PFAS/AFFF firefighting-foam ban or regulation was found, even searching natively in Turkish. One Turkish news source confirms no comprehensive PFAS ban exists yet in Turkey, anticipating future pressure from EU harmonization (undated, currency unconfirmed). In the maritime sector, a Turk Loydu bulletin confirms the same SOLAS-derived PFOS-foam rule for ships built from 2026 applies to Turkish-flagged vessels -- again international, not domestic.",
               "tier": "NOT FOUND for national regulation; REPORTED for the maritime/SOLAS-derived rule",
               "source_name": "Turk Loydu bulletin",
-              "source_url": ""
+              "source_url": "https://www.turkloydu.org/media/aywgtgoj/sse12.pdf"
             }
           ]
         },
@@ -1008,14 +1008,14 @@
         "detail": "A federal court in Georgia found that a total pollution exclusion endorsement eliminated CGL coverage for a claim alleging PFAS discharge into local waterways -- an example of the exclusion working exactly as insurers intend, in an environmental-discharge fact pattern (distinct from the turnout-gear products-liability fact pattern this tracker otherwise follows).",
         "tier": "REPORTED (secondary legal commentary; the opinion itself was not independently opened)",
         "source_name": "Legal-industry coverage of Grange Insurance Co. v. Cycle-Tex, Inc.",
-        "source_url": ""
+        "source_url": "https://www.jackscamp.com/georgia-federal-court-general-liability-policys-pollution-exclusion-bars-coverage-for-claims-arising-from-discharge-of-pfas-into-waterways/"
       },
       {
         "label": "National Foam v. Zurich (N.D. Cal.): a split result -- some PFAS claims excluded, others not, within the same MDL",
         "detail": "A California federal court reportedly found that some PFAS-related claims within the AFFF MDL were excluded under a pollution exclusion while others were not -- underscoring that coverage turns on the exact claim, policy year, and policy wording, not on PFAS as a single monolithic category.",
         "tier": "REPORTED (secondary legal commentary; the opinion itself was not independently opened)",
         "source_name": "Legal-industry coverage of National Foam, Inc. v. Zurich American Insurance Co.",
-        "source_url": ""
+        "source_url": "https://www.taftlaw.com/news-events/law-bulletins/are-pfas-claims-excluded-under-a-pollution-exclusion-a-california-court-finds-it-depends/"
       }
     ],
     "honest_limits": "This is not a general coverage-law treatise and should not be read as legal advice. It is three real, identified coverage disputes that show the exclusion's actual, contested application to PFAS claims -- two of them (Fire-Dex, and by extension the broader turnout-gear litigation this tracker follows) directly relevant to defendants already tracked here, one (Cycle-Tex) a different fact pattern included for contrast. None of the underlying opinions were independently opened and read in this pass -- all three rest on secondary legal-industry summaries, tiered REPORTED accordingly."

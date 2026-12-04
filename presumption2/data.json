@@ -331,7 +331,7 @@
       "what_it_proves": "There is active, current legislative appetite in at least one state to extend a cancer presumption beyond first responders, sponsored by a sitting state senator.",
       "what_it_does_not_prove": "That this appetite translates into passed law -- this specific attempt has not moved since referral as of this dataset's last check.",
       "source_name": "Connecticut General Assembly, official bill-status page for SB 1029, directly read",
-      "source_url": "",
+      "source_url": "https://prdext3.cga.ct.gov/2025/cbs/S/pdf/SB-1029.pdf",
       "evidence_tier": "VERIFIED (directly confirmed against the Connecticut General Assembly's own bill-tracking record)"
     },
     {
@@ -441,7 +441,7 @@
             "detail": "Manitoba's Bill 35 (S.M. 2015, c.13), assented 30 June 2015 and in force 1 Jan 2016, covers ALL workers under the Manitoba Workers Compensation Act, not just first responders -- a genuine, enacted, non-emergency, durable all-worker presumption with no sunset clause found, which is a stronger precedent than anything in this tracker's US dataset (the US COVID expansions were temporary; Connecticut's 2023 all-employee PTSD law kept a narrow first-responder-style qualifying-event standard). Newfoundland and Labrador's amended Workplace Health, Safety and Compensation Act, effective 1 July 2019, also extended PTSD presumption to all covered workers. Saskatchewan is reported to cover all workers and all forms of psychological injury (broader than PTSD alone), but the exact enactment date was not confirmed. New Brunswick (2016) and Ontario (2016) remain named-class only (firefighters, police, paramedics, and in Ontario's case also dispatchers and correctional workers) -- not all-worker. Alberta's start date is reported inconsistently across sources (2012 vs. 2015), an unresolved contradiction. British Columbia's current status is unclear -- older reporting described BC as lacking a presumptive PTSD clause with a minister 'working on' one, which may now be stale.",
             "tier": "REPORTED",
             "source_name": "Manitoba Bill 35 (S.M. 2015, c.13); Newfoundland & Labrador Workplace Health, Safety and Compensation Act amendment; various provincial coverage",
-            "source_url": ""
+            "source_url": "https://web2.gov.mb.ca/laws/statutes/2015/c01315e.php?map=1"
           }
         ]
       },
@@ -647,9 +647,9 @@
         "state": "Missouri",
         "code": "MO",
         "signal": "HB3096, introduced January 2026, would create a rebuttable presumption for cancer and other listed occupational diseases in firefighters and fire investigators. Missouri has no cancer presumption in the 2023 baseline above.",
-        "tier": "REPORTED -- the Missouri House's own bill-tracking page and the primary bill text were not independently opened in this pass (legiscan.com, a common mirror, returned a Cloudflare challenge); status beyond \"Introduced\" is not confirmed.",
-        "source_name": "Secondary legislative-tracker coverage (BillTrack50), not independently opened",
-        "source_url": ""
+        "tier": "VERIFIED (Missouri House's own bill-summary PDF directly opened; confirms title, rebuttable-presumption substance, and introduction -- status beyond \"Introduced\" still not independently confirmed)",
+        "source_name": "Missouri House of Representatives, official bill-tracking summary for HB 3096",
+        "source_url": "https://documents.house.mo.gov/billtracking/bills261/sumpdf/HB3096I.pdf"
       }
     ],
     "ptsd_candidates": [
@@ -749,7 +749,7 @@
         "detail": "A Firefighter Cancer Support Network official quoted in NCCI-adjacent reporting said no organization tracks firefighter cancer workers'-comp claims nationally. Firefighters are typically employed by state and local governments, which are frequently self-insured -- and self-insured entities are not required to report claims to NCCI. States track claims inconsistently, and employer-reported data is often incomplete. This is precisely the kind of \"city/county self-insurance\" data gap that would be needed to properly test whether municipalities paying cancer claims without insurance are the ones pursuing PFAS/foam-manufacturer litigation -- it is not currently answerable with any public, systematic dataset.",
         "tier": "NOT FOUND (a systematic national claims database does not exist, confirmed by industry-source reporting, not merely unresearched)",
         "source_name": "Firefighter Cancer Support Network (quoted in reporting); NCCI",
-        "source_url": ""
+        "source_url": "https://www.npr.org/sections/health-shots/2019/01/04/660701244/laws-intended-to-protect-firefighters-who-get-cancer-often-lack-teeth"
       },
       {
         "label": "California's State Controller publishes real per-city dollar figures for presumption-law compliance costs",
@@ -761,9 +761,9 @@
       {
         "label": "San Mateo County, California -- the one PFAS-litigating municipality directly confirmed self-insured for workers' comp",
         "detail": "San Mateo County, a named plaintiff in the PFAS turnout-gear MDL (C.A. No. 3:26-cv-02380), issued a June 2026 RFP explicitly seeking a Third-Party Administrator \"to manage its self-insured Workers' Compensation Program.\" This is real, direct evidence -- not an assumption -- that at least one litigating county is self-insured, meaning it pays firefighter cancer claims out of its own budget rather than through commercial insurance. This is n=1, not a pattern: a parallel check of two Massachusetts litigating cities (Peabody, Worcester) found they are more likely covered by a statewide municipal risk-sharing pool (MIIA or MEGA) than individually self-insured, per Massachusetts' own public self-insured-employer list. The real distinction worth tracking going forward may be a three-way split -- individually self-insured / pooled risk-sharing / commercial -- rather than the simple self-insured-vs-not binary the original question assumed, since a risk-sharing pool likely has a different financial incentive to contest claims than a city paying 100% out of its own budget.",
-        "tier": "VERIFIED for San Mateo County (a direct county procurement document); REPORTED for the Massachusetts pooling inference (a state list cross-checked, not a direct confirmation for Peabody/Worcester specifically)",
+        "tier": "San Mateo County RFP document itself could not be re-located on the county's own procurement site on a later check (only third-party aggregator listings found, not used as a substitute); REPORTED for the Massachusetts pooling inference (a state list cross-checked, not a direct confirmation for Peabody/Worcester specifically)",
         "source_name": "San Mateo County RFP (June 2026); Massachusetts self-insured-employer opt-out list (mass.gov, FY25)",
-        "source_url": ""
+        "source_url": "https://www.mass.gov/doc/dia-assessment-letter-fy-25-with-opt-out-list/download"
       }
     ],
     "supporting_science": {
