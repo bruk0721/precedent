@@ -149,6 +149,13 @@
   </div>
 
   <div class="card">
+    <span class="tag">Live, no key needed</span>
+    <h2>Is rebuild material cost still rising?</h2>
+    <p>The one endpoint on this site that needed no free API token to confirm live, because FRED's graph-export CSV endpoint is a genuinely public, keyless download -- confirmed before building anything, not assumed. Reads the real, current U.S. Bureau of Labor Statistics Producer Price Index (via FRED) for the specific materials that drive a property rebuild estimate: the construction-materials composite, softwood lumber, steel mill products, and gypsum products, each with a real computed 1-year and 5-year percent change. Honest scope: national, not regional, and materials-only -- this is one real, directional input into reserve adequacy, not a finished replacement-cost estimate (that needs a real regional cost-estimating service).</p>
+    <pre>curl https://&lt;your-deployment&gt;/v1/reconstruction-cost-index</pre>
+  </div>
+
+  <div class="card">
     <span class="tag">Honest status</span>
     <h2>What's real today, and what isn't yet</h2>
     <p>All of the above is working, tested code today &mdash; not a roadmap slide. What it is NOT yet: deployed to a public production URL, or wired into email/Slack notifications (no mail or webhook credential exists in this environment yet). There is also no audit-trail export into a specific underwriting workbench (Charles Taylor InsureTech, Whitespace, DXC, etc.) &mdash; every response here is already structured JSON with a real source URL per finding, which is the real precondition for that integration, but the integration itself needs a real platform and credentials we don't have in this environment. The batch, subscription, and point-in-time logic itself is real and already running against live government data; standing it up as a hosted, authenticated production API with a workbench connector is the real next step, not a claim this page is making ahead of it.</p>
