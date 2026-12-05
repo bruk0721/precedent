@@ -178,6 +178,35 @@
   </div>
   <p class="footer-note">Every generated action requires human sign-off before it ever reaches a claim file, same as the medical-claims version above.</p>
 
+  <div class="section-label">Bring your own data</div>
+  <h2 class="section-title">Upload a real claims export</h2>
+  <p class="section-sub">Not a hardcoded format: this matches your column headers (by name, not fixed position) against the fields the engine compares, so a real TPA or managing-agent export works without a custom integration first. <strong>Nothing you upload here leaves your browser</strong> &mdash; same promise as the PFAS Exposure X-Ray.</p>
+  <div class="card" style="background:var(--card-bg);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:24px 26px;margin-bottom:16px;">
+    <p class="card-sub" style="margin:0 0 14px;">One row per claim per assessment date &mdash; at least 2 rows per claim. Expected columns (by name, in any order; a few common aliases work too): <code>claim id</code>, <code>claimant name</code> (optional), <code>report date</code>, <code>diagnosis</code>, <code>treatment plan</code>, <code>surgery recommended</code> (yes/no), <code>prognosis</code>, <code>recovery estimate (weeks)</code>, <code>permanent impairment</code> (yes/no), <code>work capacity</code> (free text, e.g. "modified duty", "unable to return to previous job").</p>
+    <div class="btn-row">
+      <button class="run-btn" id="upload-claims-btn">Upload claims export (.xlsx/.csv)</button>
+      <input type="file" id="upload-claims-file" accept=".xlsx,.xls,.csv" style="display:none;">
+      <button class="run-btn secondary" id="try-sample-export-btn">Try a sample export</button>
+    </div>
+    <p class="format-note" id="upload-claims-status"></p>
+  </div>
+  <div class="stat-row" id="own-summary-stats"></div>
+  <div class="demo-shell" id="own-demo-shell" style="display:none;">
+    <div class="claim-picker" id="own-claim-picker"></div>
+    <div class="detail-pane" id="own-claim-detail"></div>
+  </div>
+  <details class="methodology" id="own-warnings-card" style="display:none;">
+    <summary>Rows it had to guess on &mdash; check these</summary>
+    <div class="body"><ul class="caveat-list" id="own-warnings-list"></ul></div>
+  </details>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="../shared/bordereau_upload.js"></script>
+<script src="../shared/change_signal_core.js"></script>
+<script src="../shared/claims_ingest.js"></script>
+
+<div class="wrap" style="padding-top:0;">
   <details class="methodology">
     <summary>What this actually is, and its real limits</summary>
     <div class="body">
@@ -187,6 +216,7 @@
         <li><strong>Competitive check, done live before building</strong>: Wisedocs documents real within-record inconsistency detection; EvolutionIQ's MedHub (a real $730M CCC Intelligent Solutions acquisition) documents real point-in-time medical synthesis and "next best action" guidance. Neither vendor's own public material documents comparing <em>successive</em> assessments over time and tying a specific detected change to a specific generated action -- the best available public evidence, not proof they don't do this privately.</li>
         <li><strong>Real next step</strong>: 7 real cases is an early, directional read, not a statistically powered validation sample. Scaling further by hand hit a real, measured ceiling -- read the validation summary below. Reaching 25-50 needs a real LLM-extraction layer over the full WCAB corpus, not more manual reading. Real managing-agent claim files, specifically, are only available once accepted into Lloyd's Accelerator (checked live -- no pre-application path exists).</li>
         <li><strong>The construction-defect section above is a mechanism demo, not a second validated product.</strong> It reuses the exact same compare &rarr; flag &rarr; memo engine and memo generator as the medical-claims version (see <code>construction_defect_engine.py</code>, which imports <code>generate_reserve_review_memo</code> from the same module rather than forking it), over a different structured field schema. It answers "is this one trick or a platform," not "is this validated for construction defect" -- that needs real successive expert/inspection reports, which (checked, not assumed) aren't publicly available the way WCAB panel decisions are.</li>
+        <li><strong>The real-claims upload's work-capacity matching is keyword-based, not a controlled vocabulary.</strong> It maps free text like "modified duty" or "unable to return to previous job" onto the engine's 4 severity buckets; anything it doesn't recognize defaults to the lowest-severity bucket ("Full duty") rather than guessing upward, and is listed in a visible warning so it's never a silent miscategorization. Same honesty rule for ambiguous yes/no fields.</li>
         <li>Every generated action requires human approval. This never independently changes a reserve or makes a medical/legal determination.</li>
         <li><strong>The memo is a draft, not a dollar recommendation.</strong> It names the direction of reserve pressure (escalated/worsened) with its cited evidence; it never invents a reserve figure, which would be a real actuarial/legal claim Nubuye has no basis for. A human still reviews and signs it before it goes in the file.</li>
       </ul>
@@ -339,7 +369,106 @@ async function init() {
   );
   renderCDDetail(cdData.results[cdFirstFlagged] || cdData.results[0]);
   document.querySelectorAll("#cd-claim-picker button").forEach((b, i) => b.classList.toggle("active", i === cdFirstFlagged));
+
+  setupOwnDataUpload();
 }
 init();
+
+// --- Bring your own data: real claims export, compared entirely client-side ---
+
+const SAMPLE_CLAIMS_EXPORT_CSV = [
+  "Claim No.,Claimant,Exam Date,Diagnosis,Treatment,Surgery?,Prognosis,Recovery Weeks,Permanent Disability,Work Status",
+  "CLM-7001,Maria Alvarez,2026-01-10,Lumbar strain,Physical therapy,No,Full recovery expected,8,No,Modified duty",
+  "CLM-7001,Maria Alvarez,2026-04-02,Herniated disc L4-L5 (MRI-confirmed),Surgical repair recommended,Yes,Extended recovery likely,30,No,Unable to return to previous job",
+  "CLM-7002,James Carter,2026-02-01,Rotator cuff strain,Physical therapy,No,Full recovery expected,6,No,Full duty",
+  "CLM-7002,James Carter,2026-03-15,Rotator cuff strain,Physical therapy tapering,No,Recovering as expected,6,No,Full duty",
+  "CLM-7003,Pat Nguyen,2026-01-05,Wrist sprain,Bracing,No,Full recovery expected,4,Unknown,Pending evaluation",
+  "CLM-7003,Pat Nguyen,2026-02-20,Wrist fracture (confirmed),Casting,No,Extended recovery,10,No,Light duty with restrictions",
+].join("\n");
+
+function renderOwnDetail(r) {
+  const el = document.getElementById("own-claim-detail");
+  el.innerHTML = `
+    <div class="detail-head">
+      <b>${esc(r.claim_id)}: ${esc(r.claim_label)}</b>
+      ${r.any_material_change_detected ? `<span class="tag red">${esc(r.total_actions_generated)} action(s)</span>` : '<span class="tag gray">No material change</span>'}
+    </div>
+    <div style="margin-top:14px;">
+      ${r.transitions.map(renderTransition).join("")}
+      ${renderMemo(r.reserve_review_memo)}
+    </div>`;
+}
+
+function runOwnClaims(rows, sourceLabel) {
+  const status = document.getElementById("upload-claims-status");
+  const { claims, warnings } = ClaimsIngest.ingest(rows);
+  if (!claims.length) {
+    status.textContent = `No usable claims found in ${sourceLabel} -- every claim needs at least 2 dated assessment rows with a recognizable claim id and diagnosis column.`;
+    document.getElementById("own-demo-shell").style.display = "none";
+    document.getElementById("own-warnings-card").style.display = warnings.length ? "" : "none";
+    if (warnings.length) document.getElementById("own-warnings-list").innerHTML = warnings.map(w => `<li>${esc(w)}</li>`).join("");
+    return;
+  }
+  const out = ChangeSignalCore.runAll(claims);
+  status.textContent = `Loaded ${out.claims_processed} claim(s) from ${sourceLabel}, compared entirely in your browser.`;
+  document.getElementById("own-summary-stats").innerHTML = `
+    <div class="stat"><div class="num">${esc(out.claims_processed)}</div><div class="label">claims processed</div></div>
+    <div class="stat"><div class="num">${esc(out.claims_with_material_change)}</div><div class="label">flagged with material change</div></div>
+    <div class="stat"><div class="num">${esc(out.total_actions_generated)}</div><div class="label">action(s) generated</div></div>`;
+  document.getElementById("own-demo-shell").style.display = "";
+  const firstFlagged = Math.max(0, out.results.findIndex(r => r.any_material_change_detected));
+  setupPicker(
+    document.getElementById("own-claim-picker"), out.results,
+    r => `${r.claim_id}: ${r.claim_label}`, r => r.any_material_change_detected,
+    renderOwnDetail
+  );
+  renderOwnDetail(out.results[firstFlagged] || out.results[0]);
+  document.querySelectorAll("#own-claim-picker button").forEach((b, i) => b.classList.toggle("active", i === firstFlagged));
+
+  const warnCard = document.getElementById("own-warnings-card");
+  if (warnings.length) {
+    warnCard.style.display = "";
+    document.getElementById("own-warnings-list").innerHTML = warnings.map(w => `<li>${esc(w)}</li>`).join("");
+  } else {
+    warnCard.style.display = "none";
+  }
+}
+
+function parseDelimitedRows(text) {
+  return text.split("\n").map(l => l.trim()).filter(Boolean).map(l => l.split(",").map(c => c.trim()));
+}
+
+function setupOwnDataUpload() {
+  const fileInput = document.getElementById("upload-claims-file");
+  const status = document.getElementById("upload-claims-status");
+
+  document.getElementById("upload-claims-btn").addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        let rows;
+        if (file.name.toLowerCase().endsWith(".csv") || file.name.toLowerCase().endsWith(".txt")) {
+          rows = parseDelimitedRows(ev.target.result);
+        } else {
+          const wb = XLSX.read(ev.target.result, { type: "array" });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          rows = XLSX.utils.sheet_to_json(sheet, { header: 1, blankrows: false });
+        }
+        runOwnClaims(rows, file.name);
+      } catch (err) {
+        status.textContent = `Could not parse ${file.name}: ${err.message}`;
+      }
+    };
+    if (file.name.toLowerCase().endsWith(".csv") || file.name.toLowerCase().endsWith(".txt")) reader.readAsText(file);
+    else reader.readAsArrayBuffer(file);
+  });
+
+  document.getElementById("try-sample-export-btn").addEventListener("click", () => {
+    runOwnClaims(parseDelimitedRows(SAMPLE_CLAIMS_EXPORT_CSV), "sample export (illustrative, not real claims data)");
+  });
+}
 </script>
 </html>
