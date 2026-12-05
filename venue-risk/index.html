@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nubuye — Judicial Hellholes Venue Tracker</title>
+<meta name="description" content="ATRA's own published Judicial Hellholes ranking, cross-referenced against what Nubuye already tracks -- the first real building block toward portfolio-level verdict-risk scoring, not the finished feature.">
+<meta property="og:title" content="Judicial Hellholes Venue Tracker — Nubuye">
+<meta property="og:description" content="Real, published venue rankings crossed with Nubuye's own tracked litigation categories. One real match found; the rest honestly unmatched.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-amber: #b8601f; --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9;
+    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --nav-bg: rgba(247, 248, 250, 0.78);
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 16px rgba(14, 17, 22, 0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-amber: #e2974f; --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e;
+    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --nav-bg: rgba(11, 13, 16, 0.78);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 100px; }
+
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 900px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
+  .brand-mark {
+    height: 26px; padding: 0 9px; border-radius: 8px; flex-shrink: 0;
+    background: var(--accent-blue); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "Noto Sans Ethiopic", sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  :root[data-theme="dark"] .brand-mark { background: var(--accent-blue); color: #0b0d10; }
+  .nav-links { display: flex; gap: 20px; align-items: center; }
+  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); }
+  .theme-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(14, 17, 22, 0.08); }
+  .theme-toggle:hover { background: var(--chip-bg); }
+
+  @media (max-width: 640px) {
+    nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
+    .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; order: 3; }
+  }
+
+  .hero { padding: 44px 24px 30px; text-align: center; }
+  .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 20px; }
+  .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-red); }
+  h1 { font-weight: 500; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 28ch; }
+  .hero p.dek { font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 64ch; margin: 0 auto; }
+  .hero p.dek strong { color: var(--ink); font-weight: 600; }
+  details.lloyds-note { max-width: 64ch; margin: 18px auto 0; text-align: left; font-size: 13px; color: var(--ink-muted); }
+  details.lloyds-note summary { cursor: pointer; font-weight: 600; color: var(--accent-blue); }
+  details.lloyds-note .body { padding: 10px 2px 0; line-height: 1.6; }
+
+  .banner { background: var(--accent-amber-bg); color: var(--accent-amber); border-radius: var(--radius-card); padding: 16px 20px; margin-bottom: 16px; font-size: 13.5px; line-height: 1.6; }
+  .banner strong { font-weight: 700; }
+
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
+
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
+  .tag.green { background: var(--accent-green-bg); color: var(--accent-green); }
+  .tag.gray { background: var(--accent-gray-bg); color: var(--accent-gray); }
+  .tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+
+  .hellhole-row { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--chip-bg); align-items: flex-start; }
+  .hellhole-row:first-child { border-top: none; }
+  .hellhole-rank { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--chip-bg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+  .hellhole-row.matched .hellhole-rank { background: var(--accent-red); color: #fff; }
+  .hellhole-body { flex: 1; min-width: 0; }
+  .hellhole-name { font-weight: 600; font-size: 14.5px; }
+  .hellhole-meta { font-size: 13px; color: var(--ink-muted); line-height: 1.6; margin-top: 2px; }
+  .hellhole-match { font-size: 12.5px; color: var(--ink-faint); line-height: 1.6; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--chip-bg); }
+
+  .src-link { color: var(--accent-blue); font-weight: 600; font-size: 12.5px; }
+  .caveat-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
+</style>
+</head>
+<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+<nav class="top">
+  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="nav-links">
+    <a href="../">&larr; Back to overview</a>
+    <a href="../explore/">All tools</a>
+    <a href="../tort-reform-tracker/">Tort Reform Tracker</a>
+    <a href="../captive-tax-court-tracker/">Captive Tax Court Tracker</a>
+    <a href="../console/">Underwriter Console</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="eyebrow-pill"><span class="dot"></span>Casualty &middot; verdict &amp; venue risk</span>
+  <h1>Which venues just produced the next nuclear verdict?</h1>
+  <p class="dek">The American Tort Reform Foundation's own 2025&ndash;2026 <strong>Judicial Hellholes</strong> ranking, crossed against the litigation categories Nubuye already tracks live. <strong>One real match found</strong> &mdash; the rest stated honestly as not yet covered.</p>
+  <details class="lloyds-note">
+    <summary>Why this exists, and what it isn't yet</summary>
+    <div class="body">This is the first real step toward portfolio-level verdict-risk scoring, not the finished feature. The finished version needs county-level subsidiary or facility address data for these specific venues, which this project doesn't have yet. What's real today: the #1 nationally-ranked jurisdiction this year was driven by talc litigation &mdash; a category Nubuye already tracks with 12 real severity_anchors rows and its own JPML MDL entry.</div>
+  </details>
+</div>
+
+<div class="wrap">
+  <div class="banner">
+    <strong>Source tier: REPORTED, not VERIFIED.</strong> ATRA's own primary report page (judicialhellholes.org) was, at the time this was built, a countdown page for next year's report; the original press release pages (GlobeNewswire, atra.org) both failed to load live. This list comes from a secondary reprint of the ATRF press release (Legal Reader, dated 2025-12-22) &mdash; real and checkable, but not the primary document itself.
+  </div>
+
+  <div class="card">
+    <h2 id="hellhole-heading">Loading real data&hellip;</h2>
+    <p class="card-sub">Ranked jurisdictions (hellholes) plus the Watch List, for report period <span id="report-period"></span>.</p>
+    <div id="hellhole-list"></div>
+  </div>
+
+  <div class="card">
+    <h2>What this actually is, and its real limits</h2>
+    <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
+    <ul class="caveat-list">
+      <li><strong>One real match, not a full crosswalk.</strong> Only Los Angeles/California (talc) matches a category Nubuye already tracks. Illinois's only tracked facility (3M's Cordova plant) was checked and rejected as a match for the Cook/Madison/St. Clair asbestos hellhole &mdash; it sits in Rock Island County, nowhere near those three. Same-state proximity alone is not treated as a match anywhere on this page.</li>
+      <li><strong>Not a subsidiary-footprint crosswalk.</strong> The roadmap version of this feature flags which insureds' actual subsidiaries or facilities sit inside a given venue. That needs real county-level address data for Los Angeles, NYC, South Carolina, Louisiana, Philadelphia, St. Louis, Cook/Madison/St. Clair, and King County specifically &mdash; not yet built.</li>
+      <li><strong>A ranking, not a severity model.</strong> ATRA's list reflects editorial judgment about litigation climate, not a statistical verdict-frequency or -severity score. It's a real, named signal worth tracking, not a substitute for actuarial modeling.</li>
+      <li><strong>Annual, not continuous.</strong> The report is published once a year (next edition due 2026-12-08, per judicialhellholes.org's own countdown). This page reflects one point-in-time snapshot, not a live feed.</li>
+    </ul>
+  </div>
+</div>
+
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. See also the <a href="../console/" style="color:var(--accent-blue);">Underwriter Console</a> and the <a href="../model-risk/" style="color:var(--accent-blue);">Model Risk</a> page.</p>
+
+<script>
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+function renderRow(row) {
+  const matched = !!row.nubuye_tracked_category;
+  const listTag = row.list_type === "watch_list"
+    ? `<span class="tag amber">Watch list</span>`
+    : `<span class="tag red">Hellhole #${esc(row.rank)}</span>`;
+  const matchTag = matched ? ` <span class="tag green">Matched: ${esc(row.nubuye_tracked_category)}</span>` : ` <span class="tag gray">Not yet matched</span>`;
+  return `<div class="hellhole-row${matched ? " matched" : ""}">
+    <div class="hellhole-rank">${esc(row.rank)}</div>
+    <div class="hellhole-body">
+      <div class="hellhole-name">${esc(row.jurisdiction)} <span style="font-weight:400;color:var(--ink-faint)">(${esc(row.states)})</span></div>
+      <div class="hellhole-meta">${listTag}${matchTag} &mdash; ${esc(row.litigation_type_cited || "litigation type not specified in source")}</div>
+      <div class="hellhole-match">${esc(row.match_basis)} <a href="${esc(row.source_url)}" target="_blank" rel="noopener" class="src-link">Source &rarr;</a></div>
+    </div>
+  </div>`;
+}
+
+async function load() {
+  const heading = document.getElementById("hellhole-heading");
+  const list = document.getElementById("hellhole-list");
+  try {
+    const resp = await fetch("../shared/moat_export.json");
+    const db = await resp.json();
+    const rows = (db.judicial_hellholes || []).slice().sort((a, b) => a.rank - b.rank);
+    if (!rows.length) {
+      heading.textContent = "No data found";
+      list.innerHTML = `<p class="card-sub">judicial_hellholes was empty in moat_export.json.</p>`;
+      return;
+    }
+    document.getElementById("report-period").textContent = rows[0].report_period;
+    const matchedCount = rows.filter(r => r.nubuye_tracked_category).length;
+    heading.innerHTML = `${esc(rows.length)} tracked jurisdictions &mdash; <span style="color:var(--accent-red)">${esc(matchedCount)} matched</span> to a category Nubuye already tracks`;
+    list.innerHTML = rows.map(renderRow).join("");
+  } catch (e) {
+    heading.textContent = "Could not load data";
+    list.innerHTML = `<p class="card-sub">${esc(e.message)}</p>`;
+  }
+}
+
+function setupThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const apply = (dark) => {
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;";
+  };
+  let isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  apply(isDark);
+  btn.addEventListener("click", () => {
+    isDark = !isDark;
+    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    apply(isDark);
+  });
+}
+
+setupThemeToggle();
+load();
+</script>
+</html>
