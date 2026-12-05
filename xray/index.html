@@ -58,24 +58,34 @@
     table.results { font-size: 12px; }
   }
 
-  .hero { padding: 44px 24px 30px; text-align: center; }
+  .hero { padding: 48px 24px 34px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+    width: 640px; height: 320px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 16%, transparent) 0%, transparent 70%);
+  }
+  :root[data-theme="dark"] .hero::before { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 26%, transparent) 0%, transparent 70%); }
+  .hero > * { position: relative; }
   .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 20px; }
   .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
   h1 { font-weight: 500; font-size: clamp(28px, 6vw, 42px); line-height: 1.1; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 20ch; }
   .hero p.dek { font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 60ch; margin: 0 auto; }
   .hero p.dek strong { color: var(--ink); font-weight: 600; }
 
-  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); border: 1px solid transparent; transition: border-color 0.15s ease; }
+  h2 { font-weight: 600; font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13px; color: var(--ink-faint); margin: 0 0 14px; line-height: 1.6; }
 
-  textarea#book-input { width: 100%; min-height: 160px; font-family: var(--font-mono); font-size: 13px; padding: 14px; border-radius: 12px; border: 1px solid rgba(16, 17, 20, 0.12); background: var(--page-bg); color: var(--ink); outline: none; resize: vertical; }
-  textarea#book-input:focus { border-color: var(--accent-blue); }
+  textarea#book-input { width: 100%; min-height: 160px; font-family: var(--font-mono); font-size: 13px; padding: 14px; border-radius: 12px; border: 1px solid rgba(16, 17, 20, 0.12); background: var(--page-bg); color: var(--ink); outline: none; resize: vertical; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  textarea#book-input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px var(--accent-blue-bg); }
   .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-  .run-btn { font-family: var(--font); font-size: 13.5px; font-weight: 600; padding: 11px 22px; border-radius: 10px; border: none; background: var(--ink); color: var(--page-bg); cursor: pointer; }
-  .run-btn:hover { opacity: 0.85; }
-  .run-btn.secondary { background: var(--chip-bg); color: var(--ink); }
-  .run-btn.secondary:hover { background: var(--accent-blue-bg); color: var(--accent-blue); }
+  .run-btn { font-family: var(--font); font-size: 13.5px; font-weight: 600; padding: 11px 22px; border-radius: 10px; border: none; background: var(--ink); color: var(--page-bg); cursor: pointer; box-shadow: 0 1px 2px rgba(14,17,22,0.08), 0 4px 10px rgba(14,17,22,0.08); transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease; }
+  .run-btn:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(14,17,22,0.1), 0 8px 18px rgba(14,17,22,0.14); }
+  .run-btn:active { transform: translateY(0); }
+  .run-btn.secondary { background: var(--chip-bg); color: var(--ink); box-shadow: none; }
+  .run-btn.secondary:hover { background: var(--accent-blue-bg); color: var(--accent-blue); box-shadow: 0 2px 4px rgba(14,17,22,0.06), 0 6px 14px rgba(14,17,22,0.08); }
   .format-note { font-size: 12px; color: var(--ink-faint); margin-top: 10px; line-height: 1.6; }
 
   .accum-total { display: flex; gap: 32px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--chip-bg); }
@@ -100,6 +110,8 @@
   table.results th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-faint); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--chip-bg); }
   table.results td { padding: 10px 10px; border-bottom: 1px solid var(--chip-bg); vertical-align: top; }
   table.results tr:last-child td { border-bottom: none; }
+  table.results tbody tr { transition: background 0.1s ease; }
+  table.results tbody tr:hover { background: var(--chip-bg); }
   .row-tag { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding: 3px 9px; border-radius: var(--radius-pill); white-space: nowrap; }
   .row-tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
   .row-tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
@@ -151,7 +163,7 @@
 
 <div class="wrap">
   <div class="card">
-    <h2>Your book of business</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Your book of business</h2>
     <p class="card-sub">One account per line: <code>account name, state code, NAICS code, policy limit (optional), MGA/program name (optional)</code> (e.g. <code>Acme Specialty Chemical, OH, 325998, 5000000, Riverside Binding Authority</code>). The policy limit unlocks the policy-limit accumulation view; the MGA/program name unlocks the delegated-authority aggregation view &mdash; both optional, you still get the ranked, flagged-account list without either.</p>
     <textarea id="book-input" placeholder="Acme Specialty Chemical, OH, 325998, 5000000, Riverside Binding Authority&#10;Riverside Carpet Mills, GA, 314110, 2000000, Coastal MGA Program&#10;Midwest Refining Co, IL, 324110"></textarea>
     <div class="btn-row">
@@ -166,7 +178,7 @@
   </div>
 
   <details class="card accordion" id="decision-log-card">
-    <summary><h2>Decision audit trail</h2><span class="hint" id="decision-log-hint"></span><span class="chevron">&#9656;</span></summary>
+    <summary><h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Decision audit trail</h2><span class="hint" id="decision-log-hint"></span><span class="chevron">&#9656;</span></summary>
     <div class="disclosure-body">
       <p class="card-sub">Every underwriting action you set below is timestamped here, with the real evidence and threat verdict on file at the moment you set it &mdash; so a decision stays reviewable later, instead of disappearing the moment you close the tab. This never binds, prices, or executes anything on its own; it only records the human decision. Saved locally in <strong>this browser only</strong> &mdash; nothing here leaves your browser or syncs between devices, same as the rest of this tool.</p>
       <div class="btn-row" style="margin-bottom:12px">
@@ -184,7 +196,7 @@
     </div>
 
     <details class="card accordion" id="accumulation-card" style="display:none;">
-      <summary><h2>Policy-limit accumulation</h2><span class="hint" id="accumulation-hint"></span><span class="chevron">&#9656;</span></summary>
+      <summary><h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Policy-limit accumulation</h2><span class="hint" id="accumulation-hint"></span><span class="chevron">&#9656;</span></summary>
       <div class="disclosure-body">
         <p class="card-sub">The real pattern behind large unexpected reserve charges isn't usually one bad account &mdash; it's PFAS exposure scattered invisibly across many accounts in the same book, concentrated by state or NAICS without anyone seeing the total until it's already a loss. This rolls up policy limits across every RED/AMBER account, so that total is visible now. (For the cross-category version of this question &mdash; which of your insureds share exposure to any tracked risk, not just PFAS, and by name rather than policy limit &mdash; see <a href="../portfolio-accumulation/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Portfolio Accumulation</a>. For one insured's own corporate family rather than a whole book, see the <a href="../pfas-exposure-monitor/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">PFAS Exposure Monitor</a>, which checks real subsidiaries against live TRI/TSCA data.)</p>
         <div id="accumulation-body"></div>
@@ -192,7 +204,7 @@
     </details>
 
     <details class="card accordion" id="mga-card" style="display:none;">
-      <summary><h2>Delegated-authority aggregation</h2><span class="hint" id="mga-hint"></span><span class="chevron">&#9656;</span></summary>
+      <summary><h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M5 8.5V12a3 3 0 0 0 3 3h1M19 8.5V12a3 3 0 0 0-3 3h-1"/></svg></span>Delegated-authority aggregation</h2><span class="hint" id="mga-hint"></span><span class="chevron">&#9656;</span></summary>
       <div class="disclosure-body">
         <p class="card-sub">The market has reported weak oversight of parts of its delegated book contributing to real loss-ratio deterioration &mdash; MGA/program growth outpacing the data to track aggregate exposure across the chain. This rolls up concentrated (RED/AMBER) limits by the MGA/program name in column 5, so an aggregation nobody's underwriting a single account can see is visible at the delegated-authority level instead.</p>
         <div id="mga-body"></div>
