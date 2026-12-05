@@ -70,7 +70,9 @@
   .hero p.dek strong { color: var(--ink); font-weight: 600; }
 
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13px; color: var(--ink-faint); margin: 0 0 14px; line-height: 1.6; }
   .empty-note { font-size: 12.5px; color: var(--ink-faint); line-height: 1.6; }
   footer { margin-top: 40px; padding: 24px 0 0; font-size: 12.5px; color: var(--ink-faint); line-height: 1.6; text-align: center; }
@@ -168,7 +170,7 @@
 
 <div class="wrap">
   <div class="card rail-card">
-    <h2>Filter &amp; overview</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Filter &amp; overview</h2>
     <p class="card-sub">Toggle a category to narrow the timeline below. The highlighted dot tracks what you're scrolled to.</p>
     <div class="filter-row" id="filter-row"></div>
     <div class="rail-wrap" id="rail-wrap">

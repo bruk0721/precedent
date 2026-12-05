@@ -59,7 +59,9 @@
   .hero p.dek { font-size: 15.5px; line-height: 1.6; color: var(--ink-muted); max-width: 66ch; margin: 0 auto; }
   .hero p.dek strong { color: var(--ink); font-weight: 600; }
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
   .check-row { display: flex; gap: 10px; flex-wrap: wrap; }
   input[type=text] { flex: 1; min-width: 140px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font); font-size: 14.5px; }
@@ -110,7 +112,7 @@
 
 <div class="wrap">
   <div class="card">
-    <h2>Score a department</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Score a department</h2>
     <p class="card-sub">Enter a state (and optionally a department name or FDID) to see its real computed exposure score.</p>
     <div class="check-row">
       <input type="text" id="state-input" placeholder="State, e.g. CO" maxlength="2">
@@ -128,7 +130,7 @@
   </div>
 
   <div class="card">
-    <h2>The real mechanism</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>The real mechanism</h2>
     <p class="card-sub">Not an entity-lookup tool like our other three products &mdash; a biological dose-reconstruction pricing model.</p>
     <ol style="font-size:13.5px;color:var(--ink-muted);line-height:1.8;padding-left:20px;">
       <li><strong>Toxic Fire-Hours</strong>: for every real fire incident (NFIRS INC_TYPE 1xx) in 2020-2024, duration &times; suppression personnel &times; a toxicity weight (2.5&times; for industrial/manufacturing structures, 1.5&times; for commercial, 3&times; for a hazmat release, 0.3&times; for outdoor/wildland).</li>
@@ -138,7 +140,7 @@
   </div>
 
   <div class="card">
-    <h2>What this actually is, and its real limits</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <ul class="caveat-list">
       <li><strong>Scope</strong>: 2012-2024 (13 real years), not the full 20-year cumulative-dose window the biological-latency argument ideally wants, and missing 2006-2011 after finding those years use a genuinely different file format (raw CSV/DBF, not the caret-delimited .txt layout 2012-2024 share) -- a real, disclosed scope boundary, not a silent one.</li>
       <li><strong>Data source</strong>: basicincident.txt only, not fireincident.txt's combustion-material detail &mdash; the toxicity weighting is a documented, defensible simplification (property-use category + hazmat flag), not a full chemistry model.</li>

@@ -73,7 +73,9 @@
   .hero p.dek strong { color: var(--ink); font-weight: 600; }
 
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
 
   .check-row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -136,7 +138,7 @@
 
 <div class="wrap">
   <div class="card">
-    <h2>Run this locally first</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></span>Run this locally first</h2>
     <p class="card-sub">Unlike every other tool on this site, this one does a LIVE external lookup per company at request time -- it is not pre-computed into the static site export. Run the API locally to try it:</p>
     <pre><code>cd precedent-prototypes/api-backend
 pip install -r requirements.txt
@@ -144,7 +146,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 
   <div class="card">
-    <h2>Audit an M&amp;A target</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Audit an M&amp;A target</h2>
     <p class="card-sub">Enter the exact facility/entity name as it would appear in the target's own Subsidiary/Facility Schedule -- not just the parent holding-company name (see the real "Parent vs. Plant DBA" limitation below).</p>
     <div class="api-url-row">
       <label for="api-url" style="font-size:12.5px;color:var(--ink-faint);white-space:nowrap;">API base:</label>
@@ -172,7 +174,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 
   <div class="card">
-    <h2>What this actually is, and its real limits</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
     <ul class="caveat-list">
       <li><strong>EPA ECHO</strong>: real, free, keyless live search. Covers Clean Air/Water/RCRA/SDWA facility compliance.</li>

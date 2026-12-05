@@ -55,7 +55,9 @@
   h1 { font-weight: 500; font-size: clamp(26px, 5.5vw, 36px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 26ch; }
   .hero p.dek { font-size: 15.5px; line-height: 1.6; color: var(--ink-muted); max-width: 66ch; margin: 0 auto; }
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
   .stat-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
   .stat { flex: 1; min-width: 120px; }
@@ -91,26 +93,26 @@
 
 <div class="wrap">
   <div class="card">
-    <h2>Outcomes Ledger</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Outcomes Ledger</h2>
     <p class="card-sub">Real signals Nubuye's own pipelines have flagged, with a first-flagged date that never moves backward, and a live check against CPSC's real recall feed for every CPSC-sourced signal.</p>
     <div id="ledger-stats"></div>
     <p class="empty-note" id="ledger-note" style="font-size:13px;color:var(--ink-faint);margin-top:10px;"></p>
   </div>
 
   <div class="card">
-    <h2>Historical Validation</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Historical Validation</h2>
     <p class="card-sub">A real backtest of the Claim Watchlist mechanism against CPSC's own historical recall feed &mdash; every checkable case, not a cherry-picked win. One real hit, two real misses, two with no matching recall, one still open, and one medical-device case (Philips DreamStation CPAP) where the signal showed nothing useful at all before the real recall.</p>
     <div id="backtest-table"></div>
   </div>
 
   <div class="card">
-    <h2>Entity Resolution</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Entity Resolution</h2>
     <p class="card-sub">Matching a parent company to its real facilities across messy government records is genuinely hard &mdash; a real bug was found and fixed here live: a loose government search for "DuPont de Nemours Inc" returned 192 rows, including completely unrelated real companies. Fixed with a real name-overlap check, shown below with real before/after counts.</p>
     <div id="entity-table"></div>
   </div>
 
   <div class="card">
-    <h2>Data Coverage Registry</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Data Coverage Registry</h2>
     <p class="card-sub">Every real data source Nubuye uses or has ruled out, and the real quirk found in each one before it was trusted. No single row here is hard to replicate alone -- maintaining all of them correctly, continuously, is the actual moat.</p>
     <div id="coverage-table"></div>
   </div>

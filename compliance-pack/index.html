@@ -73,7 +73,9 @@
   .hero p.dek strong { color: var(--ink); font-weight: 600; }
 
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
   .callout { border-left: 3px solid var(--accent-amber); background: var(--accent-amber-bg); border-radius: 0 12px 12px 0; padding: 14px 16px; font-size: 13.5px; line-height: 1.6; color: var(--ink); margin-bottom: 16px; }
 
@@ -125,7 +127,7 @@
 
 <div class="wrap">
   <div class="card">
-    <h2>RDS Liability scenario support</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>RDS Liability scenario support</h2>
     <p class="card-sub">The market's own real Realistic Disaster Scenario specification (fetched and read directly, not summarized secondhand) requires two internally-modelled liability scenarios per syndicate — it gives example categories, not numbers. The real example that matches Nubuye's own data almost exactly, quoted directly: <i>"An agent managing a syndicate with multiple peak exposures... would capture the cumulative effect of a number of vertical spikes"</i> (non-professional lines, s.22.2.2, "Multiple Public/Products Losses"). This generates that scenario from real, sourced severity data already on file.</p>
     <div class="row">
       <label for="rds-category">Category</label>
@@ -141,7 +143,7 @@
   </div>
 
   <div class="card">
-    <h2>Third-party litigation funding (TPLF) disclosure monitor</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Third-party litigation funding (TPLF) disclosure monitor</h2>
     <p class="card-sub">A 2026 CLM industry survey found 83.3% of respondents have no established process for identifying which of their own files involve third-party litigation funding. Real state laws (Georgia, Mississippi, Tennessee) requiring disclosure have all been enacted since the start of 2025. A targeted search for competing vendors in this exact space found none.</p>
     <div id="tplf-result"></div>
   </div>

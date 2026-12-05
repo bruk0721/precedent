@@ -73,7 +73,9 @@
   .hero p.dek strong { color: var(--ink); font-weight: 600; }
 
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
 
   textarea { width: 100%; min-height: 150px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font-mono); font-size: 13px; line-height: 1.6; resize: vertical; }
@@ -143,7 +145,7 @@
 
 <div class="wrap">
   <div class="card">
-    <h2>Upload a book of insureds</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Upload a book of insureds</h2>
     <p class="card-sub">One insured per line, comma-separated: <code>insured_name,policy_ref</code>. The first line can be a header row (auto-detected) or omitted. Each name is checked against the same real sources <a href="../submission-check/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Submission Auto-Check</a> uses &mdash; see the caveats below for exactly how matching works and where it can miss.</p>
     <textarea id="csv-input" placeholder="insured_name,policy_ref&#10;3M Co,POL-1001&#10;Acme Bakery Co,POL-1002&#10;..."></textarea>
     <div class="upload-row">
@@ -165,7 +167,7 @@
   </div>
 
   <div class="card">
-    <h2>What this actually changes, and what it doesn't</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually changes, and what it doesn't</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
     <ul class="caveat-list">
       <li>This is <code>checkSubmission</code> &mdash; the same engine <a href="../submission-check/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Submission Auto-Check</a> already runs one account at a time &mdash; looped over a whole book, client-side, then grouped by risk category across accounts. No new data source, no new matching logic; the new thing is looking ACROSS accounts for where the same category hits more than one of them, which no single-account tool, including Nubuye's own, ever surfaces.</li>

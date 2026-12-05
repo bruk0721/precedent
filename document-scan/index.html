@@ -73,7 +73,9 @@
   .hero p.dek strong { color: var(--ink); font-weight: 600; }
 
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
 
   textarea { width: 100%; min-height: 160px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font-mono); font-size: 13px; line-height: 1.6; resize: vertical; }
@@ -119,7 +121,7 @@
 
 <div class="wrap">
   <div class="card">
-    <h2>Paste a submission document</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Paste a submission document</h2>
     <p class="card-sub">Rule-based sentence-level keyword matching — the same extraction discipline every pipeline in Nubuye uses, not an unverified LLM call. A differently-worded clause may not match; this flags what it finds, honestly, not everything that could theoretically be there.</p>
     <textarea id="doc-input" placeholder="Paste the real text of a submission, SOV, or contract here..."></textarea>
     <div class="row">

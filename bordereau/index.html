@@ -55,7 +55,9 @@
   h1 { font-weight: 500; font-size: clamp(26px, 5.5vw, 36px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 26ch; }
   .hero p.dek { font-size: 15.5px; line-height: 1.6; color: var(--ink-muted); max-width: 66ch; margin: 0 auto; }
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
   .api-url-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
   .api-url-row input[type=text] { font-family: var(--font-mono); font-size: 12.5px; flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); }
@@ -103,7 +105,7 @@
 
 <div class="wrap">
   <div class="card">
-    <h2>Run this locally first</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></span>Run this locally first</h2>
     <p class="card-sub">Same real local API as the Disclosure Auditor and every other live-lookup tool here:</p>
     <pre style="background:var(--chip-bg);border-radius:12px;padding:16px;font-family:var(--font-mono);font-size:12.5px;line-height:1.6;overflow-x:auto;"><code>cd precedent-prototypes/api-backend
 pip install -r requirements.txt
@@ -111,7 +113,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 
   <div class="card">
-    <h2>Upload a bordereau CSV</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Upload a bordereau CSV</h2>
     <p class="card-sub">One column of company names -- a header row named <code>company_name</code> (or <code>name</code>) is used if present, otherwise the first column. This reads <code>/v1/submission-check-batch</code>, which checks AI-agent-liability dockets, SEC 10-K risk factors, SEC 8-K cyber filings, curated settlement amounts, plaintiff-firm dockets, and material-event filings -- the same real sources the <a href="../submission-check/" style="color:var(--accent-blue);font-weight:600;">Submission Auto-Check</a> tool uses for a single name. It does NOT run the Disclosure Auditor's live EPA/OSHA/USAspending/GLEIF checks per row -- see the real limits below for why.</p>
     <div class="api-url-row">
       <label for="api-url" style="font-size:12.5px;color:var(--ink-faint);white-space:nowrap;">API base:</label>
@@ -127,13 +129,13 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 
   <div class="card" id="result-card" style="display:none;">
-    <h2>Results</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Results</h2>
     <div class="stat-row" id="summary-stats"></div>
     <div class="scroll-x"><div id="results-table"></div></div>
   </div>
 
   <div class="card">
-    <h2>What this actually is, and its real limits</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <ul class="caveat-list">
       <li><strong>Not "nothing leaves your browser"</strong>: unlike a page that only renders a pre-computed export, this one POSTs your uploaded names to whatever API base URL is set above (your own local API by default). Said plainly, not hidden behind the phrasing used elsewhere on this site.</li>
       <li><strong>Batching</strong>: <code>/v1/submission-check-batch</code> is capped at 500 names per call (it's reading a fast, pre-computed snapshot, not a live external call) -- a 5,000-row bordereau is automatically split into 10 sequential requests, shown in the progress bar.</li>

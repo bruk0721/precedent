@@ -73,7 +73,9 @@
   .hero p.dek strong { color: var(--ink); font-weight: 600; }
 
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
 
   .check-row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -132,7 +134,7 @@
 
 <div class="wrap">
   <div class="card">
-    <h2>Run this locally first</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></span>Run this locally first</h2>
     <p class="card-sub">Same live-lookup architecture as the Accumulation Screen and the PFAS Exposure Monitor -- this is not pre-computed into the static site export.</p>
     <pre><code>cd precedent-prototypes/api-backend
 pip install -r requirements.txt
@@ -140,7 +142,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 
   <div class="card">
-    <h2>Check a category</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Check a category</h2>
     <p class="card-sub">Enter a product category or keyword. Matched against real CPSC recall titles and descriptions over two adjacent windows.</p>
     <div class="api-url-row">
       <label for="api-url" style="font-size:12.5px;color:var(--ink-faint);white-space:nowrap;">API base:</label>
@@ -162,7 +164,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 
   <div class="card">
-    <h2>What this actually is, and its real limits</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
     <ul class="caveat-list">
       <li><strong>This is recall-level velocity, not pre-recall complaint-level signal.</strong> By the time something is a CPSC recall, a manufacturer or CPSC has already acted. SaferProducts.gov's real complaint-level OData API returned a confirmed HTTP 401 without a free CPSC-issued application key while building this -- that's the real pre-recall signal this feed is eventually named for, and it isn't wired in yet.</li>

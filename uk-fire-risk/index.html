@@ -55,7 +55,9 @@
   h1 { font-weight: 500; font-size: clamp(26px, 5.5vw, 36px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 28ch; }
   .hero p.dek { font-size: 15.5px; line-height: 1.6; color: var(--ink-muted); max-width: 68ch; margin: 0 auto; }
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
   .stat-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
   .stat { flex: 1; min-width: 120px; }
@@ -96,14 +98,14 @@
   <div class="caveat-box" id="caveat-box"></div>
 
   <div class="card">
-    <h2>Fire &amp; Rescue Authority injury-rate benchmark</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Fire &amp; Rescue Authority injury-rate benchmark</h2>
     <p class="card-sub" id="table-sub"></p>
     <div class="stat-row" id="summary-stats"></div>
     <div class="scroll-x"><div id="profile-table"></div></div>
   </div>
 
   <div class="card">
-    <h2>Why this isn't a presumption-pricing engine</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Why this isn't a presumption-pricing engine</h2>
     <p class="card-sub" style="margin-bottom:0;">The US product works because 20+ US states have passed laws that legally presume certain cancers are job-caused for firefighters, which is a real, date-stamped pricing trigger. The UK's Industrial Injuries Advisory Council has explicitly declined to add cancer (other than mesothelioma) to the prescribed-disease list for firefighters, and the Fire Brigades Union is still actively campaigning for one. Until that changes, there's no statutory exposure to price in the UK the way the US engine does &mdash; so this tool measures something real and different (reported injury rate vs. benchmark) rather than quietly reusing a US framing that wouldn't survive a basic coverage-counsel question.</p>
   </div>
   <p class="footer-note" id="snapshot-date"></p>

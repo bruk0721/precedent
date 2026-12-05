@@ -73,7 +73,9 @@
   .hero p.dek strong { color: var(--ink); font-weight: 600; }
 
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
-  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
 
   .check-row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -134,7 +136,7 @@
 
 <div class="wrap">
   <div class="card">
-    <h2>Check an open claim</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Check an open claim</h2>
     <p class="card-sub">Enter the manufacturer and model/identifier exactly as they'd appear on a routine FNOL for a product-liability claim. This checks the real <code>defect_velocity_clusters</code> table built from CPSC, openFDA MAUDE, and NHTSA ODI.</p>
     <div class="check-row">
       <input type="text" id="mfr-input" placeholder="Manufacturer, e.g. Zuru Inc.">
@@ -152,7 +154,7 @@
   </div>
 
   <div class="card">
-    <h2>What this actually is, and its real limits</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
     <ul class="caveat-list">
       <li><strong>CPSC</strong> (SaferProducts.gov): a real 2023 investigation found this database can undercount real complaint volume heavily -- a useful leading indicator, not a complete one.</li>
@@ -164,7 +166,7 @@
   </div>
 
   <div class="card">
-    <h2>Also available as an API</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Also available as an API</h2>
     <p class="card-sub">The exact same logic, callable from a claims system or bordereau pipeline. Batch mode checks up to 500 open claims in one call. <strong>Honest status: a working, tested local API, not yet deployed to a public URL.</strong></p>
     <pre><code>curl -X POST https://&lt;your-deployment&gt;/v1/claim-watchlist-check \
   -H "Content-Type: application/json" \
