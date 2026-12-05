@@ -12,6 +12,8 @@
   :root {
     --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
     --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9; --accent-amber: #b8601f; --accent-amber-bg: #f5e8da;
+    --accent-purple: #5b4b8a; --accent-purple-bg: #ece8f7;
     --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
     --radius-card: 16px; --shadow-card: 0 1px 2px rgba(14,17,22,0.04), 0 4px 16px rgba(14,17,22,0.06);
     color-scheme: light;
@@ -19,26 +21,42 @@
   :root[data-theme="dark"] {
     --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
     --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e; --accent-amber: #e2974f; --accent-amber-bg: #2b2114;
+    --accent-purple: #a79bd1; --accent-purple-bg: #211e35;
     --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 4px 16px rgba(0,0,0,0.3);
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
-  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; max-width: 900px; margin: 0 auto; }
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; max-width: 980px; margin: 0 auto; position: sticky; top: 0; background: color-mix(in srgb, var(--page-bg) 85%, transparent); backdrop-filter: blur(10px); z-index: 10; }
   .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
   .brand-mark { height: 26px; padding: 0 9px; border-radius: 8px; background: var(--accent-blue); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-family: "Noto Sans Ethiopic", sans-serif; font-weight: 700; font-size: 14.5px; }
   .theme-toggle { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(14,17,22,0.14); background: var(--card-bg); color: var(--ink); font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 20px 24px 80px; }
-  h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
-  .lede { font-size: 15px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 36px; max-width: 60ch; }
-  h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); margin: 36px 0 14px; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-  .item { background: var(--card-bg); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow-card); display: block; }
-  .item:hover { opacity: 0.85; }
-  .item .name { font-weight: 600; font-size: 14.5px; margin-bottom: 3px; }
-  .item .desc { font-size: 12.5px; color: var(--ink-faint); line-height: 1.5; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 24px 80px; }
+  h1 { font-size: 34px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 10px; }
+  .lede { font-size: 15.5px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 44px; max-width: 60ch; }
+  .cat-head { display: flex; align-items: center; gap: 10px; margin: 44px 0 16px; }
+  .cat-head:first-of-type { margin-top: 0; }
+  .cat-icon { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cat-icon svg { width: 16px; height: 16px; }
+  h2 { font-size: 16px; font-weight: 650; letter-spacing: -0.005em; margin: 0; }
+  .cat-sub { font-size: 12.5px; color: var(--ink-faint); margin: 2px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .wrap { padding: 20px 16px 60px; } }
+  .item {
+    background: var(--card-bg); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; gap: 8px; border: 1px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .item:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(14,17,22,0.06), 0 12px 28px rgba(14,17,22,0.1); border-color: var(--item-accent, var(--accent-blue-bg)); }
+  .item .top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .item .name { font-weight: 600; font-size: 14.5px; letter-spacing: -0.005em; }
+  .item .desc { font-size: 12.5px; color: var(--ink-faint); line-height: 1.55; }
+  .badge { flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .badge.live { background: var(--accent-green-bg, #e4f0e9); color: var(--accent-green, #2f6f4f); }
+  .badge.key { background: var(--accent-amber-bg, #f5e8da); color: var(--accent-amber, #b8601f); }
+  .badge.free { background: var(--accent-blue-bg); color: var(--accent-blue); }
 </style>
 </head>
 <script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
@@ -50,48 +68,60 @@
   <h1>Everything we've built</h1>
   <p class="lede">The homepage only leads with our six newest tools. Everything else we've built is still here, including the earlier maps and trackers.</p>
 
-  <h2>Core tools</h2>
-  <div class="grid">
-    <a class="item" href="../portfolio-accumulation/"><div class="name">Portfolio Accumulation</div><div class="desc">Find which of your insureds are quietly exposed to the same thing at once.</div></a>
-    <a class="item" href="../change-signal/"><div class="name">ChangeSignal</div><div class="desc">Catch material clinical change between successive claim reports.</div></a>
-    <a class="item" href="../claim-watchlist/"><div class="name">Claim Watchlist</div><div class="desc">Catch a product-defect pattern before it becomes a lawsuit.</div></a>
-    <a class="item" href="../book-monitor/"><div class="name">Book Monitor</div><div class="desc">Upload a whole open-claims book, not one claim at a time.</div></a>
-    <a class="item" href="../disclosure-audit/"><div class="name">Disclosure Auditor</div><div class="desc">Check a company's real compliance record before you sign.</div></a>
-    <a class="item" href="../hai-radar/"><div class="name">Hospital Infection Radar</div><div class="desc">A facility's real, current safety record.</div></a>
-    <a class="item" href="../firefighter-pricing/"><div class="name">Firefighter Pricing</div><div class="desc">Real exposure data for firefighter cancer risk.</div></a>
-    <a class="item" href="../pfas-exposure-monitor/"><div class="name">PFAS Exposure Monitor</div><div class="desc">A corporate family's real PFAS manufacture, import, and release exposure, by subsidiary.</div></a>
-    <a class="item" href="../cpsc-recall-velocity/"><div class="name">CPSC Recall Velocity</div><div class="desc">Is a real product category's CPSC recall rate accelerating?</div></a>
-    <a class="item" href="../mdl-docket-tracker/"><div class="name">MDL Docket Tracker</div><div class="desc">Real federal MDL filing velocity by keyword. Built, but unverified pending a free CourtListener token.</div></a>
-    <a class="item" href="../captive-tax-court-tracker/"><div class="name">Captive Tax Court Tracker</div><div class="desc">Real U.S. Tax Court filing velocity for IRS micro-captive (831(b)) enforcement. Built, but unverified pending a free CourtListener token.</div></a>
-    <a class="item" href="../reconstruction-cost-index/"><div class="name">Reconstruction Cost Index</div><div class="desc">Real, live material-cost inflation (lumber, steel, gypsum) for property rebuild estimates. No API key needed at all.</div></a>
-    <a class="item" href="../tort-reform-tracker/"><div class="name">Tort Reform Tracker</div><div class="desc">Real state legislative activity on a tort/legal-reform bill topic, via LegiScan. Built, but unverified pending a free LegiScan key.</div></a>
-    <a class="item" href="../venue-risk/"><div class="name">Judicial Hellholes Venue Tracker</div><div class="desc">ATRA's real published venue ranking, crossed against what Nubuye already tracks. One real match found so far, the rest stated honestly.</div></a>
-    <a class="item" href="../uk-fire-risk/"><div class="name">UK Fire Authority Risk Profile</div><div class="desc">Real MHCLG injury-rate benchmark by Fire &amp; Rescue Authority.</div></a>
+  <div class="cat-head">
+    <div class="cat-icon" style="background:var(--accent-blue-bg);color:var(--accent-blue);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></div>
+    <div><h2>Core tools</h2><p class="cat-sub">Per-account and per-claim checks &mdash; the ones most teams open first.</p></div>
+  </div>
+  <div class="grid" style="--item-accent: var(--accent-blue-bg);">
+    <a class="item" href="../portfolio-accumulation/"><div class="top-row"><div class="name">Portfolio Accumulation</div></div><div class="desc">Find which of your insureds are quietly exposed to the same thing at once.</div></a>
+    <a class="item" href="../change-signal/"><div class="top-row"><div class="name">ChangeSignal</div></div><div class="desc">Catch material clinical change between successive claim reports.</div></a>
+    <a class="item" href="../claim-watchlist/"><div class="top-row"><div class="name">Claim Watchlist</div></div><div class="desc">Catch a product-defect pattern before it becomes a lawsuit.</div></a>
+    <a class="item" href="../book-monitor/"><div class="top-row"><div class="name">Book Monitor</div></div><div class="desc">Upload a whole open-claims book, not one claim at a time.</div></a>
+    <a class="item" href="../disclosure-audit/"><div class="top-row"><div class="name">Disclosure Auditor</div></div><div class="desc">Check a company's real compliance record before you sign.</div></a>
+    <a class="item" href="../hai-radar/"><div class="top-row"><div class="name">Hospital Infection Radar</div></div><div class="desc">A facility's real, current safety record.</div></a>
+    <a class="item" href="../firefighter-pricing/"><div class="top-row"><div class="name">Firefighter Pricing</div></div><div class="desc">Real exposure data for firefighter cancer risk.</div></a>
+    <a class="item" href="../pfas-exposure-monitor/"><div class="top-row"><div class="name">PFAS Exposure Monitor</div></div><div class="desc">A corporate family's real PFAS manufacture, import, and release exposure, by subsidiary.</div></a>
+    <a class="item" href="../cpsc-recall-velocity/"><div class="top-row"><div class="name">CPSC Recall Velocity</div></div><div class="desc">Is a real product category's CPSC recall rate accelerating?</div></a>
+    <a class="item" href="../mdl-docket-tracker/"><div class="top-row"><div class="name">MDL Docket Tracker</div><span class="badge key">Needs free API key</span></div><div class="desc">Real federal MDL filing velocity by keyword.</div></a>
+    <a class="item" href="../captive-tax-court-tracker/"><div class="top-row"><div class="name">Captive Tax Court Tracker</div><span class="badge key">Needs free API key</span></div><div class="desc">Real U.S. Tax Court filing velocity for IRS micro-captive (831(b)) enforcement.</div></a>
+    <a class="item" href="../reconstruction-cost-index/"><div class="top-row"><div class="name">Reconstruction Cost Index</div><span class="badge free">No key needed</span></div><div class="desc">Real, live material-cost inflation (lumber, steel, gypsum) for property rebuild estimates.</div></a>
+    <a class="item" href="../tort-reform-tracker/"><div class="top-row"><div class="name">Tort Reform Tracker</div><span class="badge key">Needs free API key</span></div><div class="desc">Real state legislative activity on a tort/legal-reform bill topic, via LegiScan.</div></a>
+    <a class="item" href="../venue-risk/"><div class="top-row"><div class="name">Judicial Hellholes Venue Tracker</div></div><div class="desc">ATRA's real published venue ranking, crossed against what Nubuye already tracks.</div></a>
+    <a class="item" href="../uk-fire-risk/"><div class="top-row"><div class="name">UK Fire Authority Risk Profile</div></div><div class="desc">Real MHCLG injury-rate benchmark by Fire &amp; Rescue Authority.</div></a>
   </div>
 
-  <h2>Maps &amp; trackers</h2>
-  <div class="grid">
-    <a class="item" href="../console/"><div class="name">Underwriter Console</div><div class="desc">Interactive map and account-level exposure lookup.</div></a>
-    <a class="item" href="../pfas2/"><div class="name">PFAS Litigation Tracker</div><div class="desc">Real, dated PFAS litigation and regulatory map.</div></a>
-    <a class="item" href="../presumption2/"><div class="name">Presumption Expansion Tracker</div><div class="desc">State-by-state firefighter presumption law map.</div></a>
-    <a class="item" href="../xray/"><div class="name">PFAS Exposure X-Ray</div><div class="desc">PFAS-only: rank accounts by exposure and roll up policy limits across a book.</div></a>
-    <a class="item" href="../timeline/"><div class="name">Litigation Timeline</div><div class="desc">Dated history of PFAS, talc, and turnout-gear litigation.</div></a>
-    <a class="item" href="../leakage/"><div class="name">Statutory-to-Tort Leakage</div><div class="desc">Do presumption laws change the real PFAS signal?</div></a>
+  <div class="cat-head">
+    <div class="cat-icon" style="background:var(--accent-green-bg);color:var(--accent-green);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5-2V4l5 2 6-2 5 2v14l-5-2-6 2z"/><path d="M9 6v14M15 4v14"/></svg></div>
+    <div><h2>Maps &amp; trackers</h2><p class="cat-sub">Book-wide and market-wide views &mdash; the earlier maps this project started with.</p></div>
+  </div>
+  <div class="grid" style="--item-accent: var(--accent-green-bg);">
+    <a class="item" href="../console/"><div class="top-row"><div class="name">Underwriter Console</div></div><div class="desc">Interactive map and account-level exposure lookup.</div></a>
+    <a class="item" href="../pfas2/"><div class="top-row"><div class="name">PFAS Litigation Tracker</div></div><div class="desc">Real, dated PFAS litigation and regulatory map.</div></a>
+    <a class="item" href="../presumption2/"><div class="top-row"><div class="name">Presumption Expansion Tracker</div></div><div class="desc">State-by-state firefighter presumption law map.</div></a>
+    <a class="item" href="../xray/"><div class="top-row"><div class="name">PFAS Exposure X-Ray</div></div><div class="desc">PFAS-only: rank accounts by exposure and roll up policy limits across a book.</div></a>
+    <a class="item" href="../timeline/"><div class="top-row"><div class="name">Litigation Timeline</div></div><div class="desc">Dated history of PFAS, talc, and turnout-gear litigation.</div></a>
+    <a class="item" href="../leakage/"><div class="top-row"><div class="name">Statutory-to-Tort Leakage</div></div><div class="desc">Do presumption laws change the real PFAS signal?</div></a>
   </div>
 
-  <h2>More checks</h2>
-  <div class="grid">
-    <a class="item" href="../submission-check/"><div class="name">Submission Auto-Check</div><div class="desc">Check a new company name against real litigation data.</div></a>
-    <a class="item" href="../document-scan/"><div class="name">Document Scanner</div><div class="desc">Paste a contract, flag risky clauses.</div></a>
-    <a class="item" href="../compliance-pack/"><div class="name">Compliance Pack</div><div class="desc">Catastrophe scenario support + litigation funding tracking.</div></a>
-    <a class="item" href="../bordereau/"><div class="name">Bordereau Batch Check</div><div class="desc">Upload a CSV of company names, get every row checked at once.</div></a>
+  <div class="cat-head">
+    <div class="cat-icon" style="background:var(--accent-amber-bg);color:var(--accent-amber);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>
+    <div><h2>More checks</h2><p class="cat-sub">Narrower, one-off checks for a specific submission or document.</p></div>
+  </div>
+  <div class="grid" style="--item-accent: var(--accent-amber-bg);">
+    <a class="item" href="../submission-check/"><div class="top-row"><div class="name">Submission Auto-Check</div></div><div class="desc">Check a new company name against real litigation data.</div></a>
+    <a class="item" href="../document-scan/"><div class="top-row"><div class="name">Document Scanner</div></div><div class="desc">Paste a contract, flag risky clauses.</div></a>
+    <a class="item" href="../compliance-pack/"><div class="top-row"><div class="name">Compliance Pack</div></div><div class="desc">Catastrophe scenario support + litigation funding tracking.</div></a>
+    <a class="item" href="../bordereau/"><div class="top-row"><div class="name">Bordereau Batch Check</div></div><div class="desc">Upload a CSV of company names, get every row checked at once.</div></a>
   </div>
 
-  <h2>How we validate our own work</h2>
-  <div class="grid">
-    <a class="item" href="../validation/"><div class="name">Methodology Validation</div><div class="desc">The real Q&amp;A behind our reserving signal.</div></a>
-    <a class="item" href="../model-risk/"><div class="name">Model Risk &amp; Limitations</div><div class="desc">Where our own models could be wrong.</div></a>
-    <a class="item" href="../track-record/"><div class="name">Track Record</div><div class="desc">Every flagged signal, logged and checked over time.</div></a>
+  <div class="cat-head">
+    <div class="cat-icon" style="background:var(--accent-purple-bg);color:var(--accent-purple);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg></div>
+    <div><h2>How we validate our own work</h2><p class="cat-sub">Where this project checks and corrects itself, in the open.</p></div>
+  </div>
+  <div class="grid" style="--item-accent: var(--accent-purple-bg);">
+    <a class="item" href="../validation/"><div class="top-row"><div class="name">Methodology Validation</div></div><div class="desc">The real Q&amp;A behind our reserving signal.</div></a>
+    <a class="item" href="../model-risk/"><div class="top-row"><div class="name">Model Risk &amp; Limitations</div></div><div class="desc">Where our own models could be wrong.</div></a>
+    <a class="item" href="../track-record/"><div class="top-row"><div class="name">Track Record</div></div><div class="desc">Every flagged signal, logged and checked over time.</div></a>
   </div>
 </div>
 <script>
