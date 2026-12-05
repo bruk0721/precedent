@@ -168,7 +168,7 @@
 
 <div class="hero">
   <h1>Catch the moment a minor claim stops being minor.</h1>
-  <p class="dek">Lloyd's has published this exact gap twice &mdash; Cohort 16 asked for "intelligent summarisation of loss adjuster reports identifying changes between versions," Cohort 17 for predictive analytics that "flag seemingly innocuous third-party casualty claims" before they escalate. ChangeSignal is built against that gap, and drafts the finished reserve-review memo itself.</p>
+  <p class="dek">Most claims that blow past reserve don't look dangerous on day one &mdash; the diagnosis shifts, the treatment plan escalates, the file just keeps moving, and nobody flags the moment it stopped being routine. ChangeSignal compares successive claim reports, catches the exact field that changed, and drafts the finished reserve-review memo itself. It's a real, named gap in the market &mdash; Lloyd's own accelerator program has twice asked publicly for exactly this capability &mdash; not a problem we invented to fit a pitch.</p>
   <div class="hero-ctas">
     <a class="btn primary" href="./change-signal/">See ChangeSignal &rarr;</a>
     <a class="btn primary" href="./venue-risk/" style="background:var(--accent-red)">See the Venue Tracker &rarr;</a>
@@ -182,7 +182,7 @@
     <div class="section-head">
       <span class="eyebrow">Watch it in 20 seconds</span>
       <h2>The whole mechanism, as a video</h2>
-      <p>No sound needed &mdash; it's a 20-second motion walkthrough of the same four steps, if you'd rather watch than click.</p>
+      <p>No sound needed &mdash; it's a 20-second motion walkthrough of the same eight steps, if you'd rather watch than click.</p>
     </div>
     <div class="video-card">
       <video src="./assets/nubuye-explainer.mp4" controls muted autoplay loop playsinline></video>
@@ -194,7 +194,7 @@
     <div class="section-head">
       <span class="eyebrow">How a miss becomes a catch</span>
       <h2>Or step through it yourself</h2>
-      <p>Same four steps, at your own pace. Not six separate tools &mdash; one mechanism, checking real records the whole way through.</p>
+      <p>Same eight steps, at your own pace. Not seven separate tools &mdash; one mechanism, checking real records the whole way through, shown here for both flagship products.</p>
     </div>
     <div class="story-card">
       <div class="story-visual"><div class="story-icon" id="story-icon"></div></div>
@@ -224,7 +224,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
         </div>
         <h3>ChangeSignal <span style="font-size:10.5px;font-weight:700;letter-spacing:0.02em;padding:2px 8px;border-radius:999px;background:var(--accent-blue-bg);color:var(--accent-blue);vertical-align:1px;">Flagship</span></h3>
-        <p>Catch material clinical change between successive claim reports, and draft the finished reserve-review memo itself. Built directly against the gap Lloyd's has published twice (Cohort 16 and 17), validated against 7 real cases.</p>
+        <p>Catch material clinical change between successive claim reports, and draft the finished reserve-review memo itself. Validated against 7 real, public panel decisions &mdash; not synthetic data dressed up.</p>
         <span class="go">See the mechanism &rarr;</span>
       </a>
       <a class="product-card" href="./venue-risk/" style="border:1.5px solid var(--accent-red)">
@@ -461,7 +461,7 @@ function renderFirefighter(result) {
 
 const STORY_STEPS = [
   {
-    label: "Step 1 of 4",
+    label: "Step 1 of 8 · ChangeSignal",
     title: "A claim or account comes in that looks routine",
     body: "Nothing in the file itself stands out. On paper it reads like any other claim or any other insured on the books.",
     icon: `<svg viewBox="0 0 64 64">
@@ -475,7 +475,7 @@ const STORY_STEPS = [
     </svg>`
   },
   {
-    label: "Step 2 of 4",
+    label: "Step 2 of 8 · ChangeSignal",
     title: "Nubuye checks it against real records, live",
     body: "The same manufacturer, company, facility, or location is checked at that moment against real government data — CPSC, openFDA, EPA, OSHA, CMS, NFIRS, or USAspending, depending on the check.",
     icon: `<svg viewBox="0 0 64 64">
@@ -491,7 +491,7 @@ const STORY_STEPS = [
     </svg>`
   },
   {
-    label: "Step 3 of 4",
+    label: "Step 3 of 8 · ChangeSignal",
     title: "A pattern shows up that the file alone never would",
     body: "Not one report, but a real cluster forming — or a momentum shift, or a compliance history — the kind of signal that only appears once you look past the single file in front of you.",
     icon: `<svg viewBox="0 0 64 64">
@@ -505,7 +505,7 @@ const STORY_STEPS = [
     </svg>`
   },
   {
-    label: "Step 4 of 4",
+    label: "Step 4 of 8 · ChangeSignal",
     title: "You get a clear answer, before the reserve moves",
     body: "Flagged or not, with the real source linked and a memo ready to go — caught while it's still a minor claim, not after it's already become a mass tort or a bad renewal.",
     icon: `<svg viewBox="0 0 64 64">
@@ -514,6 +514,56 @@ const STORY_STEPS = [
       <circle class="ic-pulse-ring" style="animation-delay:.9s" cx="47" cy="19" r="10" fill="none" stroke="var(--accent-green)" stroke-width="2"/>
       <circle class="ic-pop" style="animation-delay:.5s" cx="47" cy="19" r="10" fill="var(--accent-green-bg)"/>
       <path class="ic-pop" style="animation-delay:.65s" d="M42.5 19l3 3 6-6" stroke="var(--accent-green)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>`
+  },
+  {
+    label: "Step 5 of 8 · Venue Tracker",
+    title: "A venue just produced a nuclear verdict",
+    body: "A jury hands down a real, outsized award -- Los Angeles, St. Louis, Cook County -- and the American Tort Reform Foundation's own published ranking moves. Nobody at the syndicate sees it as a portfolio signal yet.",
+    icon: `<svg viewBox="0 0 64 64">
+      <path class="ic-draw" d="M10 54h44" stroke="var(--accent-red)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="48"/>
+      <path class="ic-draw" style="animation-delay:.15s" d="M14 54V26l18-11 18 11v28" stroke="var(--accent-red)" stroke-width="2.2" stroke-dasharray="72" fill="none"/>
+      <path class="ic-pop" style="animation-delay:.4s" d="M24 32v10M32 32v10M40 32v10" stroke="var(--accent-red)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle class="ic-pulse-ring" style="animation-delay:.7s" cx="47" cy="20" r="9" fill="none" stroke="var(--accent-red)" stroke-width="2"/>
+      <circle class="ic-pop" style="animation-delay:.55s" cx="47" cy="20" r="9" fill="var(--accent-red-bg)"/>
+      <path class="ic-pop" style="animation-delay:.68s" d="M47 15v6l4 2.5" stroke="var(--accent-red)" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>`
+  },
+  {
+    label: "Step 6 of 8 · Venue Tracker",
+    title: "Nubuye checks it against ATRA's own ranking, live",
+    body: "The real, published Judicial Hellholes list -- 8 venues plus a Watch List -- cross-referenced against the litigation categories Nubuye already tracks for your book.",
+    icon: `<svg viewBox="0 0 64 64">
+      <rect x="10" y="12" width="28" height="7" rx="2.5" fill="var(--accent-red-bg)" stroke="var(--accent-red)" stroke-width="1.6"/>
+      <rect x="10" y="23" width="22" height="7" rx="2.5" fill="var(--accent-red-bg)" stroke="var(--accent-red)" stroke-width="1.6"/>
+      <rect x="10" y="34" width="16" height="7" rx="2.5" fill="var(--accent-red-bg)" stroke="var(--accent-red)" stroke-width="1.6"/>
+      <circle class="ic-dot-pulse" cx="42" cy="15.5" r="1.6" fill="var(--accent-red)"/>
+      <circle class="ic-dot-pulse" style="animation-delay:.3s" cx="36" cy="26.5" r="1.6" fill="var(--accent-red)"/>
+      <circle class="ic-dot-pulse" style="animation-delay:.6s" cx="30" cy="37.5" r="1.6" fill="var(--accent-red)"/>
+      <circle class="ic-pulse-ring" cx="47" cy="47" r="9" fill="none" stroke="var(--accent-red)" stroke-width="2"/>
+      <circle cx="47" cy="47" r="9" fill="var(--card-bg)" stroke="var(--accent-red)" stroke-width="2.4"/>
+      <line x1="53.4" y1="53.4" x2="58" y2="58" stroke="var(--accent-red)" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    label: "Step 7 of 8 · Venue Tracker",
+    title: "Matched to a tracked category -- or honestly not",
+    body: "Los Angeles's #1 ranking was driven by talc litigation -- a category already tracked with real severity data. A tempting same-state match (3M's only Illinois facility) was checked and rejected: wrong county entirely.",
+    icon: `<svg viewBox="0 0 64 64">
+      <circle class="ic-pop" cx="22" cy="32" r="13" fill="var(--accent-green-bg)" stroke="var(--accent-green)" stroke-width="2"/>
+      <path class="ic-pop" style="animation-delay:.2s" d="M16.5 32l4 4 7-8" stroke="var(--accent-green)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle class="ic-pop" style="animation-delay:.35s" cx="46" cy="32" r="13" fill="var(--accent-gray-bg)" stroke="var(--accent-gray)" stroke-width="2"/>
+      <path class="ic-pop" style="animation-delay:.5s" d="M41.5 27.5l9 9M50.5 27.5l-9 9" stroke="var(--accent-gray)" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    label: "Step 8 of 8 · Venue Tracker",
+    title: "A real signal, not a guess",
+    body: "One honest match today is still a real, checkable signal -- and the first real step toward portfolio-level verdict-risk scoring, not the finished feature oversold as one.",
+    icon: `<svg viewBox="0 0 64 64">
+      <path class="ic-draw" d="M32 8l16 7v11c0 10-6.8 17.6-16 20.4-9.2-2.8-16-10.4-16-20.4V15l16-7z" stroke="var(--accent-red)" stroke-width="2.2" fill="var(--accent-red-bg)"/>
+      <circle class="ic-pulse-ring" style="animation-delay:.6s" cx="32" cy="26" r="7" fill="none" stroke="var(--accent-red)" stroke-width="2"/>
+      <path class="ic-pop" style="animation-delay:.45s" d="M28 26l3 3 5-6" stroke="var(--accent-red)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </svg>`
   }
 ];
