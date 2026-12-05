@@ -146,9 +146,11 @@
     <p class="card-sub">One claim per line, comma-separated: <code>claim_id,manufacturer,model_or_identifier</code>. The first line can be a header row (auto-detected) or omitted. This checks every row against the same real <code>defect_velocity_clusters</code> table as Claim Watchlist &mdash; CPSC, openFDA MAUDE, and NHTSA ODI.</p>
     <textarea id="csv-input" placeholder="claim_id,manufacturer,model_or_identifier&#10;CLM-1001,Zuru Inc.,Size 4&#10;CLM-1002,Acme Bakery Co,&#10;..."></textarea>
     <div class="upload-row">
-      <input type="file" id="csv-file" accept=".csv,.txt">
+      <input type="file" id="csv-file" accept=".csv,.txt,.xlsx,.xls">
       <button class="primary" id="run-btn">Run book check</button>
     </div>
+    <p class="card-sub" id="book-upload-status" style="margin:6px 0 0;"></p>
+    <p class="card-sub" style="margin:4px 0 0;">Real loss-run/claims exports rarely use these exact column names or order &mdash; the upload above now matches by column header (<code>claim id</code>, <code>claim number</code>, <code>mfr</code>, <code>product model</code>, and other common variants all work), not just this fixed position, and accepts a real <code>.xlsx</code> export directly, not just plain CSV.</p>
     <div class="try-examples">
       <button id="sample-btn">Try: a sample 14-claim book</button>
     </div>
@@ -179,7 +181,9 @@
   <p class="footer-note" id="snapshot-date"></p>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="../shared/moat-engine.js"></script>
+<script src="../shared/bordereau_upload.js"></script>
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
@@ -382,12 +386,20 @@ async function init() {
     document.getElementById("csv-input").value = SAMPLE_BOOK;
     runBookCheck(parseBookCsv(SAMPLE_BOOK));
   });
-  document.getElementById("csv-file").addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => { document.getElementById("csv-input").value = reader.result; };
-    reader.readAsText(file);
+  BordereauUpload.wireFileInput({
+    fileInputId: "csv-file", statusId: "book-upload-status",
+    schema: {
+      claimId: ["claim id", "claim_id", "claim number", "claim no", "claim no.", "claimid"],
+      manufacturer: ["manufacturer", "mfr", "manufacturer name", "company", "company name"],
+      modelOrIdentifier: ["model", "model or identifier", "model_or_identifier", "product model", "identifier", "model number"],
+    },
+    fieldOrder: ["claimId", "manufacturer", "modelOrIdentifier"],
+    requiredFields: ["manufacturer"],
+    formatHint: "Expected claim_id/manufacturer/model_or_identifier columns (by name or position), or the same plain-text format as the textarea above.",
+    onParsed: (rows, file) => {
+      document.getElementById("csv-input").value = rows.map(r => `${r.claimId || ""},${r.manufacturer},${r.modelOrIdentifier || ""}`).join("\n");
+      if (rows.length) runBookCheck(rows);
+    },
   });
 
   loadSubscribedBook();
