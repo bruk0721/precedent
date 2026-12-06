@@ -456230,6 +456230,152 @@
       "extracted_at": "2026-12-06T02:26:05.143788+00:00"
     }
   ],
+  "clinical_trial_momentum": [
+    {
+      "id": 1,
+      "risk_category": "talc",
+      "year": 2003,
+      "trial_count": 1,
+      "query_term": "talc AND (ovarian OR mesothelioma)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:03.880167+00:00"
+    },
+    {
+      "id": 2,
+      "risk_category": "talc",
+      "year": 2014,
+      "trial_count": 2,
+      "query_term": "talc AND (ovarian OR mesothelioma)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+    },
+    {
+      "id": 3,
+      "risk_category": "talc",
+      "year": 2015,
+      "trial_count": 1,
+      "query_term": "talc AND (ovarian OR mesothelioma)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+    },
+    {
+      "id": 4,
+      "risk_category": "talc",
+      "year": 2016,
+      "trial_count": 1,
+      "query_term": "talc AND (ovarian OR mesothelioma)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+    },
+    {
+      "id": 5,
+      "risk_category": "talc",
+      "year": 2018,
+      "trial_count": 1,
+      "query_term": "talc AND (ovarian OR mesothelioma)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+    },
+    {
+      "id": 6,
+      "risk_category": "talc",
+      "year": 2022,
+      "trial_count": 2,
+      "query_term": "talc AND (ovarian OR mesothelioma)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+    },
+    {
+      "id": 7,
+      "risk_category": "talc",
+      "year": 2025,
+      "trial_count": 1,
+      "query_term": "talc AND (ovarian OR mesothelioma)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+    },
+    {
+      "id": 8,
+      "risk_category": "talc",
+      "year": 2026,
+      "trial_count": 1,
+      "query_term": "talc AND (ovarian OR mesothelioma)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+    },
+    {
+      "id": 9,
+      "risk_category": "pfas",
+      "year": 1997,
+      "trial_count": 1,
+      "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:05.807561+00:00"
+    },
+    {
+      "id": 10,
+      "risk_category": "pfas",
+      "year": 2020,
+      "trial_count": 1,
+      "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+    },
+    {
+      "id": 11,
+      "risk_category": "pfas",
+      "year": 2021,
+      "trial_count": 1,
+      "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+    },
+    {
+      "id": 12,
+      "risk_category": "pfas",
+      "year": 2022,
+      "trial_count": 3,
+      "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+    },
+    {
+      "id": 13,
+      "risk_category": "pfas",
+      "year": 2023,
+      "trial_count": 2,
+      "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+    },
+    {
+      "id": 14,
+      "risk_category": "pfas",
+      "year": 2024,
+      "trial_count": 3,
+      "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+    },
+    {
+      "id": 15,
+      "risk_category": "pfas",
+      "year": 2025,
+      "trial_count": 2,
+      "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+    },
+    {
+      "id": 16,
+      "risk_category": "pfas",
+      "year": 2026,
+      "trial_count": 3,
+      "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+    }
+  ],
   "emergence_signal_history": [
     {
       "risk_category": "pfas",
@@ -457029,7 +457175,7 @@
     }
   ],
   "leakage_model": {
-    "generated_at": "2026-12-06T02:26:21.029233+00:00",
+    "generated_at": "2026-12-06T02:57:20.831817+00:00",
     "scope_note": "This tests whether presumption-law states and PFAS regulatory/exposure signal correlate -- it does NOT test Bob's sharpest question (litigation substitution: does an easy WC claim path reduce PFAS lawsuits against manufacturers), because this project's own AFFF litigation data has no plaintiff-occupation or plaintiff-home-state field. That real test needs AFFF MDL plaintiff fact sheets, which sit behind PACER's per-page fee -- a real, named, one-time cost, not pulled here.",
     "thin_data_caveat": "Only 16 real pfas_regulation legislative rows exist project-wide -- read the regulation-bill averages as a weak, small-N signal, not a confident finding. The exposure-site comparison (480 real sites) is a larger, more defensible sample.",
     "rows": [
@@ -458800,9 +458946,9 @@
     "resolved_cases": [],
     "oldest_open_signal": "2026-11-15T01:13:18.019909+00:00",
     "by_source": {
+      "maude": 230,
       "nhtsa_odi": 21,
-      "cpsc": 3,
-      "maude": 230
+      "cpsc": 3
     }
   },
   "reserve_development_benchmark": {
@@ -458835,5 +458981,5 @@
       }
     }
   },
-  "generated_at": "2026-12-06T02:27:07.709475+00:00"
+  "generated_at": "2026-12-06T02:58:03.097595+00:00"
 }

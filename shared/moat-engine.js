@@ -629,6 +629,19 @@ const MoatEngine = (() => {
       .sort((a, b) => a.year - b.year);
   }
 
+  // Clinical trial momentum -- real registered-trial COUNT by start
+  // year, per risk category (ClinicalTrials.gov v2, same scoped queries
+  // as clinical_trials_pipeline.py's safety-signal pipeline). This is a
+  // volume/activity signal (is the treatment/research side of this
+  // category still active), not a safety signal -- that's what
+  // clinical_trials_pipeline.py's TERMINATED/WITHDRAWN tracking is for.
+  // Study-level registry metadata only, never patient-level data.
+  function getClinicalTrialMomentum(riskCategory) {
+    return (DB.clinical_trial_momentum || [])
+      .filter(r => r.risk_category === riskCategory)
+      .sort((a, b) => a.year - b.year);
+  }
+
   // Real state contamination-site geodata (Michigan EGLE) -- the
   // contamination-OUTCOME counterpart to TRI (what was released) and ECHO
   // (was the facility cited). Global, not NAICS/state scoped, and
@@ -1151,6 +1164,62 @@ const MoatEngine = (() => {
     return stateCode ? (rows.find(r => r.state_code === stateCode) || null) : rows;
   }
 
+  // Composition-skew flag -- an honest, computed-from-real-data substitute
+  // for a proper race-adjusted rate. We tried to pull CDC WONDER's own
+  // age-adjusted rate measure (D205.M30) to do real indirect
+  // standardization, live, four separate ways (including finding and
+  // fixing a real bug: this dataset's valid O_stdpop codes are only
+  // 141/171/201/006, not 200) -- every attempt returned the same
+  // server-side "Invalid length parameter passed to the LEFT or
+  // SUBSTRING function" error, so CDC WONDER does not support a
+  // race-stratified rate at this state x year x race granularity via
+  // this API, full stop. Rather than fabricate an "adjusted score" from
+  // data we don't have (population denominators by state x race are not
+  // published here either), this computes something real and much more
+  // modest: how far a state's own racial composition of cancer CASES
+  // deviates from the national average composition, as a total-
+  // variation-distance style number in [0, 1]. It is a caution flag for
+  // reading the raw correlation, not a corrected score, and is labeled
+  // as such everywhere it's shown.
+  function getCompositionSkewByState() {
+    const raceRows = DB.cancer_incidence_by_race || [];
+    if (!raceRows.length) return {};
+    const byState = {};
+    raceRows.forEach(r => {
+      if (!r.state_code) return;
+      (byState[r.state_code] = byState[r.state_code] || []).push(r);
+    });
+    const latestRowsByState = {};
+    Object.entries(byState).forEach(([state, rows]) => {
+      const latestYear = Math.max(...rows.map(r => r.year));
+      latestRowsByState[state] = rows.filter(r => r.year === latestYear);
+    });
+    // National baseline: sum every state's latest-year race counts together.
+    const nationalByRace = {};
+    let nationalTotal = 0;
+    Object.values(latestRowsByState).forEach(rows => rows.forEach(r => {
+      nationalByRace[r.race_label] = (nationalByRace[r.race_label] || 0) + r.case_count;
+      nationalTotal += r.case_count;
+    }));
+    if (!nationalTotal) return {};
+    const nationalShare = {};
+    Object.entries(nationalByRace).forEach(([race, count]) => { nationalShare[race] = count / nationalTotal; });
+
+    const result = {};
+    Object.entries(latestRowsByState).forEach(([state, rows]) => {
+      const stateTotal = rows.reduce((sum, r) => sum + r.case_count, 0);
+      if (!stateTotal) return;
+      const races = new Set([...rows.map(r => r.race_label), ...Object.keys(nationalShare)]);
+      let totalVariation = 0;
+      races.forEach(race => {
+        const stateShare = (rows.find(r => r.race_label === race)?.case_count || 0) / stateTotal;
+        totalVariation += Math.abs(stateShare - (nationalShare[race] || 0));
+      });
+      result[state] = totalVariation / 2; // 0 = identical to national composition, 1 = fully disjoint
+    });
+    return result;
+  }
+
   function getContaminationCancerCorrelation() {
     const incidence = DB.cancer_incidence || [];
     // Two real, independent site sources, combined: Michigan's own EGLE
@@ -1176,6 +1245,8 @@ const MoatEngine = (() => {
       (byState[r.state_code] = byState[r.state_code] || []).push(r);
     });
 
+    const skewByState = getCompositionSkewByState();
+
     return Object.entries(siteCountByState).map(([state, siteCount]) => {
       const rows = (byState[state] || []).slice().sort((a, b) => b.year - a.year);
       const latest = rows[0] || null;
@@ -1183,6 +1254,7 @@ const MoatEngine = (() => {
         state, siteCount,
         latestYear: latest ? latest.year : null,
         latestCount: latest ? latest.case_count : null,
+        compositionSkew: skewByState[state] != null ? skewByState[state] : null,
       };
     }).sort((a, b) => b.siteCount - a.siteCount);
   }
@@ -1266,7 +1338,7 @@ const MoatEngine = (() => {
     getMaterialEvents, getAdverseEvents, getJpmlStats, getFederalRemediationContracts, getCyberIncidentFilings,
     getSettlementStage, getHistoricalScaleComparison, getEmergenceSignal,
     getMomentumBacktest, getSeverityMomentumComparison, getDiscoveryCandidates, getAggregationMap,
-    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCoverageMatrix,
+    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getCoverageMatrix,
     getSamhsaTreatmentFacilities, getOshaInspections, getEpaTscaNotices, getSec10kRiskFactorMatches,
     get db() { return DB; },
   };

@@ -165,8 +165,15 @@
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Do tracked contamination sites and cancer incidence line up geographically?</h2>
     <p class="card-sub">Two real, independent datasets, joined only by state: Nubuye's own tracked PFAS contamination sites (Michigan's own EGLE data, plus EPA's own national PFAS Analytic Tools Superfund-sites-with-detections layer &mdash; 45 states/territories, 480 real sites) and CDC WONDER's own United States Cancer Statistics Incidence database (D205, 1999-2022, all invasive sites combined). <b>This is a correlation table, not a causation claim</b> &mdash; a state with more tracked contamination sites and a high cancer-case count did not necessarily get that case count FROM those sites; larger, more populous states will show more contamination sites AND more cancer cases simply by being larger. Raw case counts are shown, not age-adjusted rates, specifically so this isn't dressed up as more rigorous than it is.</p>
     <table class="compare-table" id="correlation-table"></table>
-    <p class="card-sub" style="margin-top:16px"><b>A real confound worth controlling for:</b> population groups have well-documented, publicly reported differences in baseline cancer incidence for reasons that have nothing to do with any tracked contamination site &mdash; age structure, screening access, and real population-level cancer-incidence variance by ancestry group (the same reason CDC/NCI publish this breakdown officially). This is population-level epidemiology, never individual genetic or health data, and never a risk score for any person. Michigan below, since it anchors this project's own state-reported contamination-site data (EGLE):</p>
+    <p class="card-sub" style="margin-top:16px">*<b>Composition-skew caution, explained honestly:</b> population groups have well-documented, publicly reported differences in baseline cancer incidence for reasons that have nothing to do with any tracked contamination site &mdash; age structure, screening access, and real population-level cancer-incidence variance by ancestry group (the same reason CDC/NCI publish this breakdown officially). We tried to build a real race-adjusted rate (pulling CDC WONDER's own age-adjusted rate measure) and it isn't supported at this granularity by CDC's own API &mdash; confirmed live, not assumed. So instead of fabricating an adjusted score, this column shows how far each state's own racial composition of cancer cases deviates from the national average composition (0% = matches the national average exactly; higher = more skewed) &mdash; a real, computed caution flag, not a corrected number. Read it as: the higher this is, the more care you should take before reading that state's raw correlation as exposure-driven. This is population-level epidemiology throughout, never individual genetic or health data, and never a risk score for any person. Michigan's own real breakdown, since it anchors this project's state-reported contamination-site data (EGLE):</p>
     <table class="compare-table" id="race-confound-table"></table>
+  </div>
+
+  <div class="section-label">Treatment-side research activity &mdash; a real, population-level momentum signal</div>
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Is the medical/research community still actively studying this condition?</h2>
+    <p class="card-sub">Real registered-trial counts by start year from ClinicalTrials.gov's own public registry (API v2), using the same scoped queries as this project's clinical-trial safety pipeline (e.g. talc scoped to its actual litigation causation theory &mdash; ovarian cancer and mesothelioma &mdash; not the bare word "talc"). This counts EVERY real trial of any status, not just terminated/withdrawn ones: a volume/momentum signal (is research activity rising or falling), not a safety signal. Study-level registry metadata only &mdash; never patient-level data, never an individual outcome.</p>
+    <table class="compare-table" id="trial-momentum-table"></table>
   </div>
 
   <div class="section-label">Behavioral-health infrastructure &mdash; context, not a signal</div>
@@ -332,11 +339,12 @@ function renderCorrelationTable() {
   const el = document.getElementById("correlation-table");
   if (!rows.length) { el.innerHTML = `<tr><td class="empty-note">No correlation data on record yet.</td></tr>`; return; }
   el.innerHTML = `
-    <tr><th>State</th><th>Tracked contamination sites</th><th>Real cancer cases, most recent year on file</th></tr>
+    <tr><th>State</th><th>Tracked contamination sites</th><th>Real cancer cases, most recent year on file</th><th>Composition-skew caution*</th></tr>
     ${rows.slice(0, 15).map(r => `<tr>
       <td>${esc(STATE_NAMES_FULL[r.state] || r.state)}</td>
       <td>${r.siteCount}</td>
       <td>${r.latestCount != null ? `${r.latestCount.toLocaleString()} (${r.latestYear})` : "no CDC WONDER data for this state"}</td>
+      <td>${r.compositionSkew != null ? `${(r.compositionSkew * 100).toFixed(1)}%` : "&mdash;"}</td>
     </tr>`).join("")}
   `;
 }
@@ -351,6 +359,32 @@ function renderRaceConfoundTable() {
       <td>${esc(r.raceLabel)}</td>
       <td>${r.caseCount.toLocaleString()}</td>
       <td>${r.share != null ? (r.share * 100).toFixed(1) + "%" : "&mdash;"}</td>
+    </tr>`).join("")}
+  `;
+}
+
+function renderTrialMomentumTable() {
+  const categories = [
+    { key: "talc", label: "Talc" },
+    { key: "pfas", label: "PFAS/AFFF" },
+    { key: "glyphosate", label: "Glyphosate/Roundup" },
+    { key: "hair_relaxer_chemicals", label: "Hair Relaxer" },
+  ];
+  const el = document.getElementById("trial-momentum-table");
+  const allYears = new Set();
+  const dataByCategory = {};
+  categories.forEach(c => {
+    const rows = MoatEngine.getClinicalTrialMomentum(c.key);
+    dataByCategory[c.key] = Object.fromEntries(rows.map(r => [r.year, r.trial_count]));
+    rows.forEach(r => allYears.add(r.year));
+  });
+  const years = [...allYears].sort((a, b) => a - b);
+  if (!years.length) { el.innerHTML = `<tr><td class="empty-note">No clinical-trial momentum data on record yet.</td></tr>`; return; }
+  el.innerHTML = `
+    <tr><th>Year</th>${categories.map(c => `<th>${esc(c.label)}</th>`).join("")}</tr>
+    ${years.map(y => `<tr>
+      <td>${y}</td>
+      ${categories.map(c => `<td>${dataByCategory[c.key][y] != null ? dataByCategory[c.key][y] : "&mdash;"}</td>`).join("")}
     </tr>`).join("")}
   `;
 }
@@ -567,6 +601,7 @@ async function init() {
   renderSeverityMomentum("severity-momentum-talc", "talc", "Talc", "var(--accent-amber)");
   renderCorrelationTable();
   renderRaceConfoundTable();
+  renderTrialMomentumTable();
   renderSamhsaTable();
   renderTscaTable();
   renderDiscoveryScan();
