@@ -369,22 +369,38 @@ function renderTrialMomentumTable() {
     { key: "pfas", label: "PFAS/AFFF" },
     { key: "glyphosate", label: "Glyphosate/Roundup" },
     { key: "hair_relaxer_chemicals", label: "Hair Relaxer" },
+    { key: "turnout_gear", label: "Turnout Gear" },
+    { key: "social_media_mental_health", label: "Social Media/Mental Health" },
+    { key: "glp1_weight_loss", label: "GLP-1 Weight-Loss" },
+    { key: "paraquat", label: "Paraquat" },
+    { key: "cpap", label: "Philips CPAP" },
+    { key: "earplugs", label: "3M Earplugs" },
+    { key: "opioid", label: "Opioid" },
   ];
   const el = document.getElementById("trial-momentum-table");
-  const allYears = new Set();
-  const dataByCategory = {};
-  categories.forEach(c => {
+
+  const summaries = categories.map(c => {
     const rows = MoatEngine.getClinicalTrialMomentum(c.key);
-    dataByCategory[c.key] = Object.fromEntries(rows.map(r => [r.year, r.trial_count]));
-    rows.forEach(r => allYears.add(r.year));
+    if (!rows.length) return { ...c, total: 0, years: null, recentAvg: null, priorAvg: null };
+    const total = rows.reduce((sum, r) => sum + r.trial_count, 0);
+    const sorted = rows.slice().sort((a, b) => a.year - b.year);
+    const minYear = sorted[0].year, maxYear = sorted[sorted.length - 1].year;
+    const recent = sorted.filter(r => r.year > maxYear - 3);
+    const prior = sorted.filter(r => r.year <= maxYear - 3 && r.year > maxYear - 6);
+    const recentAvg = recent.length ? recent.reduce((s, r) => s + r.trial_count, 0) / 3 : null;
+    const priorAvg = prior.length ? prior.reduce((s, r) => s + r.trial_count, 0) / 3 : null;
+    return { ...c, total, years: `${minYear}-${maxYear}`, recentAvg, priorAvg };
   });
-  const years = [...allYears].sort((a, b) => a - b);
-  if (!years.length) { el.innerHTML = `<tr><td class="empty-note">No clinical-trial momentum data on record yet.</td></tr>`; return; }
+
   el.innerHTML = `
-    <tr><th>Year</th>${categories.map(c => `<th>${esc(c.label)}</th>`).join("")}</tr>
-    ${years.map(y => `<tr>
-      <td>${y}</td>
-      ${categories.map(c => `<td>${dataByCategory[c.key][y] != null ? dataByCategory[c.key][y] : "&mdash;"}</td>`).join("")}
+    <tr><th>Category</th><th>Real trials on file (any status)</th><th>Start-years covered</th><th>Last 3yr avg/yr vs prior 3yr avg/yr</th></tr>
+    ${summaries.map(s => `<tr>
+      <td>${esc(s.label)}</td>
+      <td>${s.total}</td>
+      <td>${s.years || "&mdash;"}</td>
+      <td>${s.recentAvg != null
+        ? `${s.recentAvg.toFixed(1)}/yr${s.priorAvg != null ? ` vs ${s.priorAvg.toFixed(1)}/yr` : " (insufficient history before this window)"}`
+        : (s.total ? "insufficient recent history" : "0 real trials matched this scoped query")}</td>
     </tr>`).join("")}
   `;
 }

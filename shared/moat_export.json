@@ -456232,148 +456232,1048 @@
   ],
   "clinical_trial_momentum": [
     {
-      "id": 1,
+      "id": 17,
       "risk_category": "talc",
       "year": 2003,
       "trial_count": 1,
       "query_term": "talc AND (ovarian OR mesothelioma)",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:03.880167+00:00"
+      "extracted_at": "2026-12-06T03:12:10.153432+00:00"
     },
     {
-      "id": 2,
+      "id": 18,
       "risk_category": "talc",
       "year": 2014,
       "trial_count": 2,
       "query_term": "talc AND (ovarian OR mesothelioma)",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+      "extracted_at": "2026-12-06T03:12:10.163346+00:00"
     },
     {
-      "id": 3,
+      "id": 19,
       "risk_category": "talc",
       "year": 2015,
       "trial_count": 1,
       "query_term": "talc AND (ovarian OR mesothelioma)",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+      "extracted_at": "2026-12-06T03:12:10.163346+00:00"
     },
     {
-      "id": 4,
+      "id": 20,
       "risk_category": "talc",
       "year": 2016,
       "trial_count": 1,
       "query_term": "talc AND (ovarian OR mesothelioma)",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+      "extracted_at": "2026-12-06T03:12:10.163346+00:00"
     },
     {
-      "id": 5,
+      "id": 21,
       "risk_category": "talc",
       "year": 2018,
       "trial_count": 1,
       "query_term": "talc AND (ovarian OR mesothelioma)",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+      "extracted_at": "2026-12-06T03:12:10.163346+00:00"
     },
     {
-      "id": 6,
+      "id": 22,
       "risk_category": "talc",
       "year": 2022,
       "trial_count": 2,
       "query_term": "talc AND (ovarian OR mesothelioma)",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+      "extracted_at": "2026-12-06T03:12:10.163346+00:00"
     },
     {
-      "id": 7,
+      "id": 23,
       "risk_category": "talc",
       "year": 2025,
       "trial_count": 1,
       "query_term": "talc AND (ovarian OR mesothelioma)",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+      "extracted_at": "2026-12-06T03:12:10.163346+00:00"
     },
     {
-      "id": 8,
+      "id": 24,
       "risk_category": "talc",
       "year": 2026,
       "trial_count": 1,
       "query_term": "talc AND (ovarian OR mesothelioma)",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:03.895326+00:00"
+      "extracted_at": "2026-12-06T03:12:10.163346+00:00"
     },
     {
-      "id": 9,
+      "id": 25,
       "risk_category": "pfas",
       "year": 1997,
       "trial_count": 1,
       "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:05.807561+00:00"
+      "extracted_at": "2026-12-06T03:12:12.061725+00:00"
     },
     {
-      "id": 10,
+      "id": 26,
       "risk_category": "pfas",
       "year": 2020,
       "trial_count": 1,
       "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+      "extracted_at": "2026-12-06T03:12:12.065423+00:00"
     },
     {
-      "id": 11,
+      "id": 27,
       "risk_category": "pfas",
       "year": 2021,
       "trial_count": 1,
       "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+      "extracted_at": "2026-12-06T03:12:12.065423+00:00"
     },
     {
-      "id": 12,
+      "id": 28,
       "risk_category": "pfas",
       "year": 2022,
       "trial_count": 3,
       "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+      "extracted_at": "2026-12-06T03:12:12.065423+00:00"
     },
     {
-      "id": 13,
+      "id": 29,
       "risk_category": "pfas",
       "year": 2023,
       "trial_count": 2,
       "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+      "extracted_at": "2026-12-06T03:12:12.065423+00:00"
     },
     {
-      "id": 14,
+      "id": 30,
       "risk_category": "pfas",
       "year": 2024,
       "trial_count": 3,
       "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+      "extracted_at": "2026-12-06T03:12:12.070132+00:00"
     },
     {
-      "id": 15,
+      "id": 31,
       "risk_category": "pfas",
       "year": 2025,
       "trial_count": 2,
       "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+      "extracted_at": "2026-12-06T03:12:12.070132+00:00"
     },
     {
-      "id": 16,
+      "id": 32,
       "risk_category": "pfas",
       "year": 2026,
       "trial_count": 3,
       "query_term": "PFAS AND (cancer OR kidney OR testicular OR \"ulcerative colitis\")",
       "source_url": "https://clinicaltrials.gov/api/v2/studies",
-      "extracted_at": "2026-12-06T02:56:05.821295+00:00"
+      "extracted_at": "2026-12-06T03:12:12.070132+00:00"
+    },
+    {
+      "id": 33,
+      "risk_category": "turnout_gear",
+      "year": 2023,
+      "trial_count": 2,
+      "query_term": "firefighter AND (PFAS OR \"per- and polyfluoroalkyl\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:17.654578+00:00"
+    },
+    {
+      "id": 34,
+      "risk_category": "turnout_gear",
+      "year": 2026,
+      "trial_count": 2,
+      "query_term": "firefighter AND (PFAS OR \"per- and polyfluoroalkyl\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:17.657306+00:00"
+    },
+    {
+      "id": 35,
+      "risk_category": "social_media_mental_health",
+      "year": 2006,
+      "trial_count": 1,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.953311+00:00"
+    },
+    {
+      "id": 36,
+      "risk_category": "social_media_mental_health",
+      "year": 2009,
+      "trial_count": 1,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.958660+00:00"
+    },
+    {
+      "id": 37,
+      "risk_category": "social_media_mental_health",
+      "year": 2011,
+      "trial_count": 1,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.958660+00:00"
+    },
+    {
+      "id": 38,
+      "risk_category": "social_media_mental_health",
+      "year": 2012,
+      "trial_count": 3,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.958660+00:00"
+    },
+    {
+      "id": 39,
+      "risk_category": "social_media_mental_health",
+      "year": 2013,
+      "trial_count": 4,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.958660+00:00"
+    },
+    {
+      "id": 40,
+      "risk_category": "social_media_mental_health",
+      "year": 2014,
+      "trial_count": 1,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.959502+00:00"
+    },
+    {
+      "id": 41,
+      "risk_category": "social_media_mental_health",
+      "year": 2016,
+      "trial_count": 4,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.959502+00:00"
+    },
+    {
+      "id": 42,
+      "risk_category": "social_media_mental_health",
+      "year": 2017,
+      "trial_count": 9,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.959502+00:00"
+    },
+    {
+      "id": 43,
+      "risk_category": "social_media_mental_health",
+      "year": 2018,
+      "trial_count": 9,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.959502+00:00"
+    },
+    {
+      "id": 44,
+      "risk_category": "social_media_mental_health",
+      "year": 2019,
+      "trial_count": 16,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.960023+00:00"
+    },
+    {
+      "id": 45,
+      "risk_category": "social_media_mental_health",
+      "year": 2020,
+      "trial_count": 19,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.960023+00:00"
+    },
+    {
+      "id": 46,
+      "risk_category": "social_media_mental_health",
+      "year": 2021,
+      "trial_count": 15,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.960023+00:00"
+    },
+    {
+      "id": 47,
+      "risk_category": "social_media_mental_health",
+      "year": 2022,
+      "trial_count": 15,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.960023+00:00"
+    },
+    {
+      "id": 48,
+      "risk_category": "social_media_mental_health",
+      "year": 2023,
+      "trial_count": 18,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.960023+00:00"
+    },
+    {
+      "id": 49,
+      "risk_category": "social_media_mental_health",
+      "year": 2024,
+      "trial_count": 27,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.960787+00:00"
+    },
+    {
+      "id": 50,
+      "risk_category": "social_media_mental_health",
+      "year": 2025,
+      "trial_count": 27,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.960787+00:00"
+    },
+    {
+      "id": 51,
+      "risk_category": "social_media_mental_health",
+      "year": 2026,
+      "trial_count": 38,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.960787+00:00"
+    },
+    {
+      "id": 52,
+      "risk_category": "social_media_mental_health",
+      "year": 2027,
+      "trial_count": 2,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.960787+00:00"
+    },
+    {
+      "id": 53,
+      "risk_category": "social_media_mental_health",
+      "year": 2028,
+      "trial_count": 2,
+      "query_term": "social media AND adolescent AND (depression OR anxiety OR self-harm)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:23.960787+00:00"
+    },
+    {
+      "id": 54,
+      "risk_category": "glp1_weight_loss",
+      "year": 2007,
+      "trial_count": 2,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.905124+00:00"
+    },
+    {
+      "id": 55,
+      "risk_category": "glp1_weight_loss",
+      "year": 2009,
+      "trial_count": 1,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.913516+00:00"
+    },
+    {
+      "id": 56,
+      "risk_category": "glp1_weight_loss",
+      "year": 2013,
+      "trial_count": 1,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.913516+00:00"
+    },
+    {
+      "id": 57,
+      "risk_category": "glp1_weight_loss",
+      "year": 2015,
+      "trial_count": 1,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.913516+00:00"
+    },
+    {
+      "id": 58,
+      "risk_category": "glp1_weight_loss",
+      "year": 2016,
+      "trial_count": 4,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.914097+00:00"
+    },
+    {
+      "id": 59,
+      "risk_category": "glp1_weight_loss",
+      "year": 2018,
+      "trial_count": 1,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.914097+00:00"
+    },
+    {
+      "id": 60,
+      "risk_category": "glp1_weight_loss",
+      "year": 2019,
+      "trial_count": 2,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.914097+00:00"
+    },
+    {
+      "id": 61,
+      "risk_category": "glp1_weight_loss",
+      "year": 2021,
+      "trial_count": 2,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.914097+00:00"
+    },
+    {
+      "id": 62,
+      "risk_category": "glp1_weight_loss",
+      "year": 2022,
+      "trial_count": 2,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.914097+00:00"
+    },
+    {
+      "id": 63,
+      "risk_category": "glp1_weight_loss",
+      "year": 2023,
+      "trial_count": 6,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.914097+00:00"
+    },
+    {
+      "id": 64,
+      "risk_category": "glp1_weight_loss",
+      "year": 2024,
+      "trial_count": 7,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.914097+00:00"
+    },
+    {
+      "id": 65,
+      "risk_category": "glp1_weight_loss",
+      "year": 2025,
+      "trial_count": 6,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.914097+00:00"
+    },
+    {
+      "id": 66,
+      "risk_category": "glp1_weight_loss",
+      "year": 2026,
+      "trial_count": 8,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.914097+00:00"
+    },
+    {
+      "id": 67,
+      "risk_category": "glp1_weight_loss",
+      "year": 2027,
+      "trial_count": 2,
+      "query_term": "GLP-1 AND gastroparesis",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:25.914097+00:00"
+    },
+    {
+      "id": 68,
+      "risk_category": "cpap",
+      "year": 2003,
+      "trial_count": 1,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.747218+00:00"
+    },
+    {
+      "id": 69,
+      "risk_category": "cpap",
+      "year": 2008,
+      "trial_count": 1,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 70,
+      "risk_category": "cpap",
+      "year": 2011,
+      "trial_count": 1,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 71,
+      "risk_category": "cpap",
+      "year": 2016,
+      "trial_count": 4,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 72,
+      "risk_category": "cpap",
+      "year": 2017,
+      "trial_count": 4,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 73,
+      "risk_category": "cpap",
+      "year": 2018,
+      "trial_count": 3,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 74,
+      "risk_category": "cpap",
+      "year": 2019,
+      "trial_count": 2,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 75,
+      "risk_category": "cpap",
+      "year": 2020,
+      "trial_count": 2,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 76,
+      "risk_category": "cpap",
+      "year": 2021,
+      "trial_count": 2,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 77,
+      "risk_category": "cpap",
+      "year": 2022,
+      "trial_count": 1,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 78,
+      "risk_category": "cpap",
+      "year": 2023,
+      "trial_count": 1,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 79,
+      "risk_category": "cpap",
+      "year": 2025,
+      "trial_count": 2,
+      "query_term": "Respironics AND (cancer OR foam)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:29.755107+00:00"
+    },
+    {
+      "id": 80,
+      "risk_category": "earplugs",
+      "year": 2001,
+      "trial_count": 2,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.724394+00:00"
+    },
+    {
+      "id": 81,
+      "risk_category": "earplugs",
+      "year": 2002,
+      "trial_count": 1,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 82,
+      "risk_category": "earplugs",
+      "year": 2003,
+      "trial_count": 1,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 83,
+      "risk_category": "earplugs",
+      "year": 2005,
+      "trial_count": 2,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 84,
+      "risk_category": "earplugs",
+      "year": 2006,
+      "trial_count": 2,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 85,
+      "risk_category": "earplugs",
+      "year": 2007,
+      "trial_count": 2,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 86,
+      "risk_category": "earplugs",
+      "year": 2012,
+      "trial_count": 1,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 87,
+      "risk_category": "earplugs",
+      "year": 2013,
+      "trial_count": 1,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 88,
+      "risk_category": "earplugs",
+      "year": 2014,
+      "trial_count": 2,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 89,
+      "risk_category": "earplugs",
+      "year": 2015,
+      "trial_count": 1,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 90,
+      "risk_category": "earplugs",
+      "year": 2016,
+      "trial_count": 1,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 91,
+      "risk_category": "earplugs",
+      "year": 2017,
+      "trial_count": 2,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 92,
+      "risk_category": "earplugs",
+      "year": 2018,
+      "trial_count": 1,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 93,
+      "risk_category": "earplugs",
+      "year": 2021,
+      "trial_count": 5,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 94,
+      "risk_category": "earplugs",
+      "year": 2022,
+      "trial_count": 1,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 95,
+      "risk_category": "earplugs",
+      "year": 2026,
+      "trial_count": 7,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 96,
+      "risk_category": "earplugs",
+      "year": 2027,
+      "trial_count": 1,
+      "query_term": "earplugs AND (hearing loss OR tinnitus)",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:12:31.733596+00:00"
+    },
+    {
+      "id": 97,
+      "risk_category": "opioid",
+      "year": 1989,
+      "trial_count": 1,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.345643+00:00"
+    },
+    {
+      "id": 98,
+      "risk_category": "opioid",
+      "year": 1994,
+      "trial_count": 2,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 99,
+      "risk_category": "opioid",
+      "year": 1996,
+      "trial_count": 1,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 100,
+      "risk_category": "opioid",
+      "year": 1997,
+      "trial_count": 2,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 101,
+      "risk_category": "opioid",
+      "year": 1998,
+      "trial_count": 1,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 102,
+      "risk_category": "opioid",
+      "year": 1999,
+      "trial_count": 2,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 103,
+      "risk_category": "opioid",
+      "year": 2000,
+      "trial_count": 2,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 104,
+      "risk_category": "opioid",
+      "year": 2001,
+      "trial_count": 8,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 105,
+      "risk_category": "opioid",
+      "year": 2002,
+      "trial_count": 5,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 106,
+      "risk_category": "opioid",
+      "year": 2003,
+      "trial_count": 7,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 107,
+      "risk_category": "opioid",
+      "year": 2004,
+      "trial_count": 6,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 108,
+      "risk_category": "opioid",
+      "year": 2005,
+      "trial_count": 22,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 109,
+      "risk_category": "opioid",
+      "year": 2006,
+      "trial_count": 15,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 110,
+      "risk_category": "opioid",
+      "year": 2007,
+      "trial_count": 9,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 111,
+      "risk_category": "opioid",
+      "year": 2008,
+      "trial_count": 18,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 112,
+      "risk_category": "opioid",
+      "year": 2009,
+      "trial_count": 24,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 113,
+      "risk_category": "opioid",
+      "year": 2010,
+      "trial_count": 23,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 114,
+      "risk_category": "opioid",
+      "year": 2011,
+      "trial_count": 24,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 115,
+      "risk_category": "opioid",
+      "year": 2012,
+      "trial_count": 32,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 116,
+      "risk_category": "opioid",
+      "year": 2013,
+      "trial_count": 17,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 117,
+      "risk_category": "opioid",
+      "year": 2014,
+      "trial_count": 37,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 118,
+      "risk_category": "opioid",
+      "year": 2015,
+      "trial_count": 49,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 119,
+      "risk_category": "opioid",
+      "year": 2016,
+      "trial_count": 47,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 120,
+      "risk_category": "opioid",
+      "year": 2017,
+      "trial_count": 64,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 121,
+      "risk_category": "opioid",
+      "year": 2018,
+      "trial_count": 83,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 122,
+      "risk_category": "opioid",
+      "year": 2019,
+      "trial_count": 127,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 123,
+      "risk_category": "opioid",
+      "year": 2020,
+      "trial_count": 131,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 124,
+      "risk_category": "opioid",
+      "year": 2021,
+      "trial_count": 149,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 125,
+      "risk_category": "opioid",
+      "year": 2022,
+      "trial_count": 142,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 126,
+      "risk_category": "opioid",
+      "year": 2023,
+      "trial_count": 141,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 127,
+      "risk_category": "opioid",
+      "year": 2024,
+      "trial_count": 135,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 128,
+      "risk_category": "opioid",
+      "year": 2025,
+      "trial_count": 140,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 129,
+      "risk_category": "opioid",
+      "year": 2026,
+      "trial_count": 143,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 130,
+      "risk_category": "opioid",
+      "year": 2027,
+      "trial_count": 38,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 131,
+      "risk_category": "opioid",
+      "year": 2028,
+      "trial_count": 4,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
+    },
+    {
+      "id": 132,
+      "risk_category": "opioid",
+      "year": 2029,
+      "trial_count": 1,
+      "query_term": "opioid AND (addiction OR \"use disorder\")",
+      "source_url": "https://clinicaltrials.gov/api/v2/studies",
+      "extracted_at": "2026-12-06T03:13:08.353732+00:00"
     }
   ],
   "emergence_signal_history": [
@@ -457175,7 +458075,7 @@
     }
   ],
   "leakage_model": {
-    "generated_at": "2026-12-06T02:57:20.831817+00:00",
+    "generated_at": "2026-12-06T03:13:20.566199+00:00",
     "scope_note": "This tests whether presumption-law states and PFAS regulatory/exposure signal correlate -- it does NOT test Bob's sharpest question (litigation substitution: does an easy WC claim path reduce PFAS lawsuits against manufacturers), because this project's own AFFF litigation data has no plaintiff-occupation or plaintiff-home-state field. That real test needs AFFF MDL plaintiff fact sheets, which sit behind PACER's per-page fee -- a real, named, one-time cost, not pulled here.",
     "thin_data_caveat": "Only 16 real pfas_regulation legislative rows exist project-wide -- read the regulation-bill averages as a weak, small-N signal, not a confident finding. The exposure-site comparison (480 real sites) is a larger, more defensible sample.",
     "rows": [
@@ -458947,8 +459847,8 @@
     "oldest_open_signal": "2026-11-15T01:13:18.019909+00:00",
     "by_source": {
       "maude": 230,
-      "nhtsa_odi": 21,
-      "cpsc": 3
+      "cpsc": 3,
+      "nhtsa_odi": 21
     }
   },
   "reserve_development_benchmark": {
@@ -458981,5 +459881,5 @@
       }
     }
   },
-  "generated_at": "2026-12-06T02:58:03.097595+00:00"
+  "generated_at": "2026-12-06T03:14:03.237690+00:00"
 }
