@@ -174,6 +174,29 @@
     <table class="compare-table" id="hereditary-variant-table"></table>
   </div>
 
+  <div class="section-label">Drug-metabolism variance &mdash; a confound-control candidate for adverse-event rates</div>
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>How much does poor-metabolizer allele frequency vary by population?</h2>
+    <p class="card-sub">CYP2D6 and CYP2C19 are the two liver enzymes most responsible for metabolizing many opioids and other commonly litigated drugs (CYP2D6 activates codeine/tramadol into their active forms). Real, public gnomAD population allele frequencies for one well-documented loss-of-function allele per gene, below, show this varies enormously by ancestry group -- a real candidate confound for this project's FDA adverse-event tracking, not yet joined against it. Population-level allele frequencies only, never an individual's genotype or metabolizer status, never used to score any person. Only a single-variant frequency, not a full diplotype/metabolizer-phenotype caller (see pharmacogenomic_variant_pipeline.py for why).</p>
+    <table class="compare-table" id="pharmacogenomic-table"></table>
+  </div>
+
+  <div class="section-label">Hydrogeology &mdash; real monitoring infrastructure, not a plume model</div>
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Is there real USGS groundwater monitoring infrastructure near each tracked site?</h2>
+    <p class="card-sub">Real USGS groundwater monitoring wells (NWIS Site Service) within 2km of each tracked Michigan contamination site, and the real watershed (Hydrologic Unit Code) of the nearest one. <b>Not an exposure-pathway or plume-migration model</b> -- it does not predict where contamination travels, only whether real monitoring infrastructure already exists nearby. An attempt to intersect sites against USGS's national "Principal Aquifers" dataset was tried first and abandoned after it returned zero matches even for famous, massive aquifers like the Ogallala -- confirmed broken, not shipped anyway (see groundwater_monitoring_context_pipeline.py). Scoped to Michigan's 400 tracked sites; top 15 by nearby well count:</p>
+    <table class="compare-table" id="groundwater-table"></table>
+  </div>
+
+  <div class="section-label">Documented molecular mechanism &mdash; the real "why", not just correlation</div>
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What's the actual documented causal chain behind each tracked chemical's health claim?</h2>
+    <p class="card-sub">Real Adverse Outcome Pathways (AOP-Wiki, the OECD-affiliated public toxicology database) for 3 tracked categories whose own real stressor list names the exact chemical/material -- not a loose keyword match. A full-text search across all 598 real AOPs on file found no match for this project's other tracked categories (glyphosate, hair relaxer chemicals, and several others) -- a genuine gap in AOP-Wiki's current coverage, reported honestly rather than forced.</p>
+    <div id="aop-pfas"></div>
+    <div id="aop-talc" style="margin-top:22px"></div>
+    <div id="aop-paraquat" style="margin-top:22px"></div>
+  </div>
+
   <div class="section-label">Treatment-side research activity &mdash; a real, population-level momentum signal</div>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Is the medical/research community still actively studying this condition?</h2>
@@ -379,6 +402,61 @@ function renderHereditaryVariantTable() {
       <td>${esc(p.label)}</td>
       <td>${p.alleleFrequency != null ? `${(p.alleleFrequency * 100).toFixed(4)}% (${p.alleleCount}/${p.alleleNumber.toLocaleString()})` : "&mdash;"}</td>
     </tr>`).join("")).join("")}
+  `;
+}
+
+function renderPharmacogenomicTable() {
+  const variants = MoatEngine.getPharmacogenomicVariantFrequencies();
+  const el = document.getElementById("pharmacogenomic-table");
+  if (!variants.length) { el.innerHTML = `<tr><td class="empty-note">No pharmacogenomic variant data on record yet.</td></tr>`; return; }
+  el.innerHTML = `
+    <tr><th>Gene / allele</th><th>Population (gnomAD ancestry group)</th><th>Real allele frequency (gnomAD ${esc(variants[0].cohort)} cohort)</th></tr>
+    ${variants.map(v => v.populations.slice(0, 3).map((p, i) => `<tr>
+      <td>${i === 0 ? `${esc(v.gene)} ${esc(v.starAllele)}` : ""}</td>
+      <td>${esc(p.label)}</td>
+      <td>${p.alleleFrequency != null ? `${(p.alleleFrequency * 100).toFixed(3)}% (${p.alleleCount.toLocaleString()}/${p.alleleNumber.toLocaleString()})` : "&mdash;"}</td>
+    </tr>`).join("")).join("")}
+  `;
+}
+
+function renderGroundwaterTable() {
+  const rows = MoatEngine.getGroundwaterMonitoringContext();
+  const el = document.getElementById("groundwater-table");
+  if (!rows.length) { el.innerHTML = `<tr><td class="empty-note">No groundwater monitoring context on record yet.</td></tr>`; return; }
+  const top15 = rows.slice().sort((a, b) => b.nearby_well_count - a.nearby_well_count).slice(0, 15);
+  const withNone = rows.filter(r => r.nearby_well_count === 0).length;
+  el.innerHTML = `
+    <tr><th>Site</th><th>Real wells within 2km</th><th>Nearest well's watershed (HUC)</th></tr>
+    ${top15.map(r => `<tr>
+      <td>${esc(r.site_name)}</td>
+      <td>${r.nearby_well_count}</td>
+      <td>${r.nearest_well_huc_code ? `${esc(r.nearest_well_huc_code)} (${r.nearest_well_distance_km}km away)` : "&mdash;"}</td>
+    </tr>`).join("")}
+    <tr><td colspan="3" class="empty-note" style="padding-top:12px">${withNone} of ${rows.length} tracked sites have no real USGS groundwater monitoring well within 2km on file.</td></tr>
+  `;
+}
+
+const AOP_CATEGORY_LABELS = { pfas: "PFAS / AFFF", talc: "Talc (asbestos-contamination causation theory)", paraquat: "Paraquat" };
+const AOP_EVENT_COLOR = { MolecularInitiatingEvent: "var(--accent-red)", KeyEvent: "var(--accent-amber)", AdverseOutcome: "var(--accent-blue)" };
+
+function renderAopChain(containerId, riskCategory) {
+  const pathway = MoatEngine.getAdverseOutcomePathway(riskCategory);
+  const el = document.getElementById(containerId);
+  if (!pathway) { el.innerHTML = ""; return; }
+  const byOrder = {};
+  pathway.events.forEach(e => { (byOrder[e.order] = byOrder[e.order] || []).push(e); });
+  const orders = Object.keys(byOrder).map(Number).sort((a, b) => a - b);
+  el.innerHTML = `
+    <div style="font-size:14px;font-weight:600;margin-bottom:2px">${esc(AOP_CATEGORY_LABELS[riskCategory] || riskCategory)}</div>
+    <div style="font-size:12px;color:var(--ink-faint);margin-bottom:10px">AOP-Wiki #${pathway.aopId}: "${esc(pathway.aopTitle.trim())}" &mdash; real stressor on file: ${esc(pathway.stressorMatched)}</div>
+    ${orders.map((o, i) => `
+      <div style="display:flex;align-items:flex-start;gap:10px;${i > 0 ? "margin-top:6px" : ""}">
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);width:14px;flex-shrink:0;padding-top:3px">${i > 0 ? "&darr;" : ""}</div>
+        <div>
+          ${byOrder[o].map(e => `<div style="font-size:13px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${AOP_EVENT_COLOR[e.type] || "var(--ink-faint)"};margin-right:7px"></span>${esc(e.name.trim())} <span style="color:var(--ink-faint);font-size:11px">(${e.type.replace(/([A-Z])/g, " $1").trim()})</span></div>`).join("")}
+        </div>
+      </div>
+    `).join("")}
   `;
 }
 
@@ -637,6 +715,11 @@ async function init() {
   renderCorrelationTable();
   renderRaceConfoundTable();
   renderHereditaryVariantTable();
+  renderPharmacogenomicTable();
+  renderGroundwaterTable();
+  renderAopChain("aop-pfas", "pfas");
+  renderAopChain("aop-talc", "talc");
+  renderAopChain("aop-paraquat", "paraquat");
   renderTrialMomentumTable();
   renderSamhsaTable();
   renderTscaTable();

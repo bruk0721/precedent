@@ -1313,6 +1313,55 @@ const MoatEngine = (() => {
     }));
   }
 
+  // Pharmacogenomic poor-metabolizer allele frequencies (gnomAD) -- a
+  // confound-control candidate for drug-metabolism-sensitive adverse-
+  // event signals (fda_adverse_events), not currently joined against
+  // that table automatically. Same population-level-only boundary:
+  // real, public allele frequencies, never an individual's genotype,
+  // never used to score any person. See pharmacogenomic_variant_
+  // pipeline.py for the real variant-disambiguation process.
+  function getPharmacogenomicVariantFrequencies() {
+    const rows = DB.pharmacogenomic_variant_frequencies || [];
+    const byVariant = {};
+    rows.forEach(r => {
+      const key = r.rsid;
+      if (!byVariant[key]) byVariant[key] = { gene: r.gene, starAllele: r.star_allele, phenotypeEffect: r.phenotype_effect, rsid: r.rsid, cohort: r.cohort, populations: [] };
+      byVariant[key].populations.push({ id: r.population_id, label: r.population_label, alleleCount: r.allele_count, alleleNumber: r.allele_number, alleleFrequency: r.allele_frequency });
+    });
+    return Object.values(byVariant).map(v => ({
+      ...v,
+      populations: v.populations.sort((a, b) => (b.alleleFrequency || 0) - (a.alleleFrequency || 0)),
+    }));
+  }
+
+  // Groundwater monitoring context (USGS NWIS) -- real nearby USGS
+  // groundwater monitoring wells per tracked Michigan contamination
+  // site, and the real watershed (HUC code) of the nearest one. NOT an
+  // exposure-pathway or plume model -- just reports whether real
+  // monitoring infrastructure exists nearby, honestly including sites
+  // with zero nearby wells. See groundwater_monitoring_context_
+  // pipeline.py for why this is scoped to Michigan only (a national
+  // aquifer-polygon approach was tried and found unreliable).
+  function getGroundwaterMonitoringContext() {
+    return DB.groundwater_monitoring_context || [];
+  }
+
+  // Adverse outcome pathways (AOP-Wiki) -- the real, documented
+  // molecular mechanism behind 3 tracked categories (paraquat, PFAS,
+  // talc via its asbestos causation theory), as an ordered real causal
+  // chain (Molecular Initiating Event -> Key Event(s) -> Adverse
+  // Outcome). See adverse_outcome_pathway_pipeline.py for why only
+  // these 3 categories have a real, precise match.
+  function getAdverseOutcomePathway(riskCategory) {
+    const rows = (DB.adverse_outcome_pathways || []).filter(r => r.risk_category === riskCategory);
+    if (!rows.length) return null;
+    const sorted = rows.slice().sort((a, b) => a.event_order - b.event_order);
+    return {
+      aopId: sorted[0].aop_id, aopTitle: sorted[0].aop_title, stressorMatched: sorted[0].stressor_matched,
+      events: sorted.map(r => ({ order: r.event_order, type: r.event_type, name: r.event_name })),
+    };
+  }
+
   function getRenewalWindow(quarterStartISO, quarterEndISO) {
     const start = new Date(quarterStartISO);
     const end = new Date(quarterEndISO);
@@ -1365,7 +1414,7 @@ const MoatEngine = (() => {
     getMaterialEvents, getAdverseEvents, getJpmlStats, getFederalRemediationContracts, getCyberIncidentFilings,
     getSettlementStage, getHistoricalScaleComparison, getEmergenceSignal,
     getMomentumBacktest, getSeverityMomentumComparison, getDiscoveryCandidates, getAggregationMap,
-    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getCoverageMatrix,
+    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getPharmacogenomicVariantFrequencies, getGroundwaterMonitoringContext, getAdverseOutcomePathway, getCoverageMatrix,
     getSamhsaTreatmentFacilities, getOshaInspections, getEpaTscaNotices, getSec10kRiskFactorMatches,
     get db() { return DB; },
   };
