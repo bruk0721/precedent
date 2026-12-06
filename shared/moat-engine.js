@@ -1286,6 +1286,33 @@ const MoatEngine = (() => {
     };
   }
 
+  // Hereditary cancer founder-variant population frequencies (gnomAD) --
+  // a sharper, more specific confound-control layer than the race
+  // breakdown above. CDC's "White" race category does not separate out
+  // Ashkenazi Jewish ancestry, which carries a real, dramatically
+  // elevated population frequency of specific BRCA1/BRCA2 founder
+  // mutations -- this surfaces the real, documented genetic mechanism
+  // the race breakdown structurally cannot show. Real, public,
+  // population-level reference-database allele frequencies (gnomAD),
+  // never individual genotype data, never a risk score for any person.
+  // Only 3 hand-curated, extremely well-documented variants -- see
+  // hereditary_cancer_variant_pipeline.py for why this is intentionally
+  // narrow (no Lynch-syndrome equivalent exists; it isn't driven by a
+  // small set of founder mutations the way these BRCA variants are).
+  function getHereditaryCancerVariantFrequencies() {
+    const rows = DB.hereditary_cancer_variant_frequencies || [];
+    const byVariant = {};
+    rows.forEach(r => {
+      const key = r.rsid;
+      if (!byVariant[key]) byVariant[key] = { gene: r.gene, label: r.variant_label, rsid: r.rsid, cohort: r.cohort, populations: [] };
+      byVariant[key].populations.push({ id: r.population_id, label: r.population_label, alleleCount: r.allele_count, alleleNumber: r.allele_number, alleleFrequency: r.allele_frequency });
+    });
+    return Object.values(byVariant).map(v => ({
+      ...v,
+      populations: v.populations.sort((a, b) => (b.alleleFrequency || 0) - (a.alleleFrequency || 0)),
+    }));
+  }
+
   function getRenewalWindow(quarterStartISO, quarterEndISO) {
     const start = new Date(quarterStartISO);
     const end = new Date(quarterEndISO);
@@ -1338,7 +1365,7 @@ const MoatEngine = (() => {
     getMaterialEvents, getAdverseEvents, getJpmlStats, getFederalRemediationContracts, getCyberIncidentFilings,
     getSettlementStage, getHistoricalScaleComparison, getEmergenceSignal,
     getMomentumBacktest, getSeverityMomentumComparison, getDiscoveryCandidates, getAggregationMap,
-    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getCoverageMatrix,
+    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getCoverageMatrix,
     getSamhsaTreatmentFacilities, getOshaInspections, getEpaTscaNotices, getSec10kRiskFactorMatches,
     get db() { return DB; },
   };

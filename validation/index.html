@@ -167,6 +167,8 @@
     <table class="compare-table" id="correlation-table"></table>
     <p class="card-sub" style="margin-top:16px">*<b>Composition-skew caution, explained honestly:</b> population groups have well-documented, publicly reported differences in baseline cancer incidence for reasons that have nothing to do with any tracked contamination site &mdash; age structure, screening access, and real population-level cancer-incidence variance by ancestry group (the same reason CDC/NCI publish this breakdown officially). We tried to build a real race-adjusted rate (pulling CDC WONDER's own age-adjusted rate measure) and it isn't supported at this granularity by CDC's own API &mdash; confirmed live, not assumed. So instead of fabricating an adjusted score, this column shows how far each state's own racial composition of cancer cases deviates from the national average composition (0% = matches the national average exactly; higher = more skewed) &mdash; a real, computed caution flag, not a corrected number. Read it as: the higher this is, the more care you should take before reading that state's raw correlation as exposure-driven. This is population-level epidemiology throughout, never individual genetic or health data, and never a risk score for any person. Michigan's own real breakdown, since it anchors this project's state-reported contamination-site data (EGLE):</p>
     <table class="compare-table" id="race-confound-table"></table>
+    <p class="card-sub" style="margin-top:16px"><b>A sharper layer than race alone:</b> CDC's "White" category does not separate out Ashkenazi Jewish ancestry, which carries a real, dramatically elevated population frequency of specific, well-documented BRCA1/BRCA2 founder mutations &mdash; the actual genetic mechanism behind part of the hereditary breast/ovarian cancer incidence this project tracks. Real, public, population-level allele frequencies from gnomAD (the standard reference database used throughout clinical genetics) &mdash; never an individual's genotype, never a risk score for any person. Deliberately narrow: only 3 hand-curated, extremely well-documented variants, no attempt at a full hereditary-cancer panel (see hereditary_cancer_variant_pipeline.py for why Lynch syndrome isn't included here).</p>
+    <table class="compare-table" id="hereditary-variant-table"></table>
   </div>
 
   <div class="section-label">Treatment-side research activity &mdash; a real, population-level momentum signal</div>
@@ -360,6 +362,20 @@ function renderRaceConfoundTable() {
       <td>${r.caseCount.toLocaleString()}</td>
       <td>${r.share != null ? (r.share * 100).toFixed(1) + "%" : "&mdash;"}</td>
     </tr>`).join("")}
+  `;
+}
+
+function renderHereditaryVariantTable() {
+  const variants = MoatEngine.getHereditaryCancerVariantFrequencies();
+  const el = document.getElementById("hereditary-variant-table");
+  if (!variants.length) { el.innerHTML = `<tr><td class="empty-note">No hereditary-cancer variant data on record yet.</td></tr>`; return; }
+  el.innerHTML = `
+    <tr><th>Gene / variant</th><th>Population (gnomAD ancestry group)</th><th>Real allele frequency (gnomAD ${esc(variants[0].cohort)} cohort)</th></tr>
+    ${variants.map(v => v.populations.slice(0, 3).map((p, i) => `<tr>
+      <td>${i === 0 ? `${esc(v.gene)} ${esc(v.label)}` : ""}</td>
+      <td>${esc(p.label)}</td>
+      <td>${p.alleleFrequency != null ? `${(p.alleleFrequency * 100).toFixed(4)}% (${p.alleleCount}/${p.alleleNumber.toLocaleString()})` : "&mdash;"}</td>
+    </tr>`).join("")).join("")}
   `;
 }
 
@@ -617,6 +633,7 @@ async function init() {
   renderSeverityMomentum("severity-momentum-talc", "talc", "Talc", "var(--accent-amber)");
   renderCorrelationTable();
   renderRaceConfoundTable();
+  renderHereditaryVariantTable();
   renderTrialMomentumTable();
   renderSamhsaTable();
   renderTscaTable();
