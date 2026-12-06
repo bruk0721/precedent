@@ -107,6 +107,9 @@
   .compare-table td:first-child { font-weight: 600; color: var(--ink); }
   .compare-table tr:last-child td { border-bottom: none; }
   .compare-table .score-cell { font-family: var(--font-mono); font-weight: 600; }
+  @media (max-width: 640px) {
+    .compare-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  }
 
   /* Portfolio loss simulation */
   .sim-controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; margin-top: 16px; }
