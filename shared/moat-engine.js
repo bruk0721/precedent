@@ -1187,6 +1187,33 @@ const MoatEngine = (() => {
     }).sort((a, b) => b.siteCount - a.siteCount);
   }
 
+  // Race-stratified cancer incidence (CDC WONDER D205, Group By: State x
+  // Year x Race) -- a real, population-level confound-control layer for
+  // the correlation table above, NOT individual genetic/health data and
+  // NOT a risk score. Population groups have well-documented, publicly
+  // reported differences in baseline cancer incidence for reasons that
+  // have nothing to do with any tracked contamination site (age
+  // structure, screening access, and real population-level ancestry-
+  // linked cancer-incidence variance -- the same reason CDC/NCI publish
+  // this breakdown officially). Without this, a state whose population
+  // composition alone predicts a different baseline cancer count could
+  // be misread as "exposure-driven." This function only surfaces the
+  // real published breakdown for one state's most recent year on file;
+  // it draws no conclusion about any site from it. See
+  // cancer_incidence_by_race_pipeline.py for the real CDC WONDER D205.V4
+  // Race-code discovery process.
+  function getCancerIncidenceByRaceForState(stateCode) {
+    const rows = (DB.cancer_incidence_by_race || []).filter(r => r.state_code === stateCode);
+    if (!rows.length) return null;
+    const latestYear = Math.max(...rows.map(r => r.year));
+    const latestRows = rows.filter(r => r.year === latestYear).sort((a, b) => b.case_count - a.case_count);
+    const total = latestRows.reduce((sum, r) => sum + r.case_count, 0);
+    return {
+      stateCode, year: latestYear, total,
+      byRace: latestRows.map(r => ({ raceLabel: r.race_label, caseCount: r.case_count, share: total ? r.case_count / total : null })),
+    };
+  }
+
   function getRenewalWindow(quarterStartISO, quarterEndISO) {
     const start = new Date(quarterStartISO);
     const end = new Date(quarterEndISO);
@@ -1239,7 +1266,7 @@ const MoatEngine = (() => {
     getMaterialEvents, getAdverseEvents, getJpmlStats, getFederalRemediationContracts, getCyberIncidentFilings,
     getSettlementStage, getHistoricalScaleComparison, getEmergenceSignal,
     getMomentumBacktest, getSeverityMomentumComparison, getDiscoveryCandidates, getAggregationMap,
-    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCoverageMatrix,
+    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCoverageMatrix,
     getSamhsaTreatmentFacilities, getOshaInspections, getEpaTscaNotices, getSec10kRiskFactorMatches,
     get db() { return DB; },
   };

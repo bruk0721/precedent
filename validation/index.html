@@ -165,6 +165,8 @@
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Do tracked contamination sites and cancer incidence line up geographically?</h2>
     <p class="card-sub">Two real, independent datasets, joined only by state: Nubuye's own tracked PFAS contamination sites (Michigan's own EGLE data, plus EPA's own national PFAS Analytic Tools Superfund-sites-with-detections layer &mdash; 45 states/territories, 480 real sites) and CDC WONDER's own United States Cancer Statistics Incidence database (D205, 1999-2022, all invasive sites combined). <b>This is a correlation table, not a causation claim</b> &mdash; a state with more tracked contamination sites and a high cancer-case count did not necessarily get that case count FROM those sites; larger, more populous states will show more contamination sites AND more cancer cases simply by being larger. Raw case counts are shown, not age-adjusted rates, specifically so this isn't dressed up as more rigorous than it is.</p>
     <table class="compare-table" id="correlation-table"></table>
+    <p class="card-sub" style="margin-top:16px"><b>A real confound worth controlling for:</b> population groups have well-documented, publicly reported differences in baseline cancer incidence for reasons that have nothing to do with any tracked contamination site &mdash; age structure, screening access, and real population-level cancer-incidence variance by ancestry group (the same reason CDC/NCI publish this breakdown officially). This is population-level epidemiology, never individual genetic or health data, and never a risk score for any person. Michigan below, since it anchors this project's own state-reported contamination-site data (EGLE):</p>
+    <table class="compare-table" id="race-confound-table"></table>
   </div>
 
   <div class="section-label">Behavioral-health infrastructure &mdash; context, not a signal</div>
@@ -335,6 +337,20 @@ function renderCorrelationTable() {
       <td>${esc(STATE_NAMES_FULL[r.state] || r.state)}</td>
       <td>${r.siteCount}</td>
       <td>${r.latestCount != null ? `${r.latestCount.toLocaleString()} (${r.latestYear})` : "no CDC WONDER data for this state"}</td>
+    </tr>`).join("")}
+  `;
+}
+
+function renderRaceConfoundTable() {
+  const data = MoatEngine.getCancerIncidenceByRaceForState("MI");
+  const el = document.getElementById("race-confound-table");
+  if (!data) { el.innerHTML = `<tr><td class="empty-note">No race-stratified CDC WONDER data on record yet.</td></tr>`; return; }
+  el.innerHTML = `
+    <tr><th>Race (CDC WONDER's own category)</th><th>Real cancer cases, Michigan, ${data.year}</th><th>Share of total</th></tr>
+    ${data.byRace.map(r => `<tr>
+      <td>${esc(r.raceLabel)}</td>
+      <td>${r.caseCount.toLocaleString()}</td>
+      <td>${r.share != null ? (r.share * 100).toFixed(1) + "%" : "&mdash;"}</td>
     </tr>`).join("")}
   `;
 }
@@ -550,6 +566,7 @@ async function init() {
   renderSeverityMomentum("severity-momentum-pfas", "pfas", "PFAS/AFFF", "var(--accent-blue)");
   renderSeverityMomentum("severity-momentum-talc", "talc", "Talc", "var(--accent-amber)");
   renderCorrelationTable();
+  renderRaceConfoundTable();
   renderSamhsaTable();
   renderTscaTable();
   renderDiscoveryScan();
