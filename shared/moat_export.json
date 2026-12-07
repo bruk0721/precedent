@@ -391714,7 +391714,7 @@
       "nubuye_tracked_category": "talc",
       "match_basis": "Direct category match: J&J Talcum Powder MDL already tracked (12 real severity_anchors rows, risk_category='talc').",
       "source_url": "https://www.legalreader.com/fraud-nuclear-verdicts-and-junk-science-push-8-courts-onto-new-judicial-hellholes-list/",
-      "extracted_at": "2026-12-05T06:13:00.912151+00:00"
+      "extracted_at": "2026-12-07T07:40:56.910239+00:00"
     },
     {
       "id": 2,
@@ -391725,9 +391725,9 @@
       "list_type": "hellhole",
       "litigation_type_cited": "novel product-liability/wrongful-death suit vs. Instagram/TikTok",
       "nubuye_tracked_category": null,
-      "match_basis": "No current Nubuye row in this category or venue.",
+      "match_basis": "No current Precedent row in this category or venue.",
       "source_url": "https://www.legalreader.com/fraud-nuclear-verdicts-and-junk-science-push-8-courts-onto-new-judicial-hellholes-list/",
-      "extracted_at": "2026-12-05T06:13:00.912151+00:00"
+      "extracted_at": "2026-12-07T07:40:56.910239+00:00"
     },
     {
       "id": 3,
@@ -391740,7 +391740,7 @@
       "nubuye_tracked_category": null,
       "match_basis": "Asbestos is not a tracked risk_category in this project; not matched despite AFFF's own MDL also sitting in D.S.C. -- different litigation entirely, not conflated.",
       "source_url": "https://www.legalreader.com/fraud-nuclear-verdicts-and-junk-science-push-8-courts-onto-new-judicial-hellholes-list/",
-      "extracted_at": "2026-12-05T06:13:00.912151+00:00"
+      "extracted_at": "2026-12-07T07:40:56.910239+00:00"
     },
     {
       "id": 4,
@@ -391751,9 +391751,9 @@
       "list_type": "hellhole",
       "litigation_type_cited": "coastal erosion ($744M verdict)",
       "nubuye_tracked_category": null,
-      "match_basis": "No current Nubuye row in this category or venue.",
+      "match_basis": "No current Precedent row in this category or venue.",
       "source_url": "https://www.legalreader.com/fraud-nuclear-verdicts-and-junk-science-push-8-courts-onto-new-judicial-hellholes-list/",
-      "extracted_at": "2026-12-05T06:13:00.912151+00:00"
+      "extracted_at": "2026-12-07T07:40:56.910239+00:00"
     },
     {
       "id": 5,
@@ -391764,9 +391764,9 @@
       "list_type": "hellhole",
       "litigation_type_cited": "not specified in source (named alongside fraud allegations)",
       "nubuye_tracked_category": null,
-      "match_basis": "No current Nubuye row in this venue.",
+      "match_basis": "No current Precedent row in this venue.",
       "source_url": "https://www.legalreader.com/fraud-nuclear-verdicts-and-junk-science-push-8-courts-onto-new-judicial-hellholes-list/",
-      "extracted_at": "2026-12-05T06:13:00.912151+00:00"
+      "extracted_at": "2026-12-07T07:40:56.910239+00:00"
     },
     {
       "id": 6,
@@ -391777,9 +391777,9 @@
       "list_type": "hellhole",
       "litigation_type_cited": "baby formula litigation (called \"junk science\" in source)",
       "nubuye_tracked_category": null,
-      "match_basis": "No current Nubuye row in this category.",
+      "match_basis": "No current Precedent row in this category.",
       "source_url": "https://www.legalreader.com/fraud-nuclear-verdicts-and-junk-science-push-8-courts-onto-new-judicial-hellholes-list/",
-      "extracted_at": "2026-12-05T06:13:00.912151+00:00"
+      "extracted_at": "2026-12-07T07:40:56.910239+00:00"
     },
     {
       "id": 7,
@@ -391792,7 +391792,7 @@
       "nubuye_tracked_category": null,
       "match_basis": "Checked and rejected: this project's only IL facility (3M Cordova) is in Rock Island County, not Cook/Madison/St. Clair -- not matched on same-state proximity alone.",
       "source_url": "https://www.legalreader.com/fraud-nuclear-verdicts-and-junk-science-push-8-courts-onto-new-judicial-hellholes-list/",
-      "extracted_at": "2026-12-05T06:13:00.912151+00:00"
+      "extracted_at": "2026-12-07T07:40:56.910239+00:00"
     },
     {
       "id": 8,
@@ -391803,9 +391803,9 @@
       "list_type": "hellhole",
       "litigation_type_cited": "not specified in source",
       "nubuye_tracked_category": null,
-      "match_basis": "No current Nubuye row in this venue.",
+      "match_basis": "No current Precedent row in this venue.",
       "source_url": "https://www.legalreader.com/fraud-nuclear-verdicts-and-junk-science-push-8-courts-onto-new-judicial-hellholes-list/",
-      "extracted_at": "2026-12-05T06:13:00.912151+00:00"
+      "extracted_at": "2026-12-07T07:40:56.910239+00:00"
     },
     {
       "id": 9,
@@ -391816,9 +391816,9 @@
       "list_type": "watch_list",
       "litigation_type_cited": "pharmaceutical litigation (AG Paxton suit vs. Kenvue/Tylenol)",
       "nubuye_tracked_category": null,
-      "match_basis": "No current Nubuye row in this category; Tylenol/acetaminophen-autism litigation is not yet tracked.",
+      "match_basis": "No current Precedent row in this category; Tylenol/acetaminophen-autism litigation is not yet tracked.",
       "source_url": "https://www.legalreader.com/fraud-nuclear-verdicts-and-junk-science-push-8-courts-onto-new-judicial-hellholes-list/",
-      "extracted_at": "2026-12-05T06:13:00.912151+00:00"
+      "extracted_at": "2026-12-07T07:40:56.910239+00:00"
     }
   ],
   "cancer_incidence_by_race": [
@@ -459737,7 +459737,7 @@
   ],
   "pharmacogenomic_variant_frequencies": [
     {
-      "id": 46,
+      "id": 73,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459751,10 +459751,10 @@
       "allele_frequency": 0.18466089489855486,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:55.463027+00:00"
+      "extracted_at": "2026-12-07T07:41:47.876089+00:00"
     },
     {
-      "id": 47,
+      "id": 74,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459768,10 +459768,10 @@
       "allele_frequency": 0.1755444148519505,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
+      "extracted_at": "2026-12-07T07:41:47.882337+00:00"
     },
     {
-      "id": 48,
+      "id": 75,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459785,10 +459785,10 @@
       "allele_frequency": 0.14835257864616844,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
+      "extracted_at": "2026-12-07T07:41:47.882337+00:00"
     },
     {
-      "id": 49,
+      "id": 76,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459802,10 +459802,10 @@
       "allele_frequency": 0.11156232659032438,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
+      "extracted_at": "2026-12-07T07:41:47.882337+00:00"
     },
     {
-      "id": 50,
+      "id": 77,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459819,10 +459819,10 @@
       "allele_frequency": 0.10235577670657751,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
+      "extracted_at": "2026-12-07T07:41:47.882337+00:00"
     },
     {
-      "id": 51,
+      "id": 78,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459836,10 +459836,10 @@
       "allele_frequency": 0.10046242494673639,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
+      "extracted_at": "2026-12-07T07:41:47.883563+00:00"
     },
     {
-      "id": 52,
+      "id": 79,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459853,10 +459853,10 @@
       "allele_frequency": 0.09834623504574244,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
+      "extracted_at": "2026-12-07T07:41:47.883563+00:00"
     },
     {
-      "id": 53,
+      "id": 80,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459870,10 +459870,10 @@
       "allele_frequency": 0.07047473200612557,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
+      "extracted_at": "2026-12-07T07:41:47.883563+00:00"
     },
     {
-      "id": 54,
+      "id": 81,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459887,10 +459887,10 @@
       "allele_frequency": 0.0025731662941207048,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
+      "extracted_at": "2026-12-07T07:41:47.883563+00:00"
     },
     {
-      "id": 55,
+      "id": 82,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459904,10 +459904,10 @@
       "allele_frequency": 0.31937112313580573,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:58.439073+00:00"
+      "extracted_at": "2026-12-07T07:41:49.903719+00:00"
     },
     {
-      "id": 56,
+      "id": 83,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459921,10 +459921,10 @@
       "allele_frequency": 0.30225131221147156,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:58.451121+00:00"
+      "extracted_at": "2026-12-07T07:41:49.906721+00:00"
     },
     {
-      "id": 57,
+      "id": 84,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459938,10 +459938,10 @@
       "allele_frequency": 0.18046536796536797,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:58.451121+00:00"
+      "extracted_at": "2026-12-07T07:41:49.906721+00:00"
     },
     {
-      "id": 58,
+      "id": 85,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459955,10 +459955,10 @@
       "allele_frequency": 0.1725835556252942,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:58.451121+00:00"
+      "extracted_at": "2026-12-07T07:41:49.906721+00:00"
     },
     {
-      "id": 59,
+      "id": 86,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459972,10 +459972,10 @@
       "allele_frequency": 0.1644636972860898,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:58.451121+00:00"
+      "extracted_at": "2026-12-07T07:41:49.906721+00:00"
     },
     {
-      "id": 60,
+      "id": 87,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459989,10 +459989,10 @@
       "allele_frequency": 0.14613342533758852,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:58.451121+00:00"
+      "extracted_at": "2026-12-07T07:41:49.906721+00:00"
     },
     {
-      "id": 61,
+      "id": 88,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -460006,10 +460006,10 @@
       "allele_frequency": 0.13246441116657423,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:58.452007+00:00"
+      "extracted_at": "2026-12-07T07:41:49.906721+00:00"
     },
     {
-      "id": 62,
+      "id": 89,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -460023,10 +460023,10 @@
       "allele_frequency": 0.11023325808878856,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:58.452007+00:00"
+      "extracted_at": "2026-12-07T07:41:49.906721+00:00"
     },
     {
-      "id": 63,
+      "id": 90,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -460040,13 +460040,13 @@
       "allele_frequency": 0.10389742546046607,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:09:58.452785+00:00"
+      "extracted_at": "2026-12-07T07:41:49.907720+00:00"
     },
     {
-      "id": 64,
+      "id": 91,
       "gene": "HLA-B*57:01",
       "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
-      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Precedent approximation.",
       "rsid": "rs2395029",
       "gnomad_variant_id": "6-31464003-T-G",
       "cohort": "exome",
@@ -460057,13 +460057,13 @@
       "allele_frequency": 0.046927145645740194,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:10:01.473384+00:00"
+      "extracted_at": "2026-12-07T07:41:52.042956+00:00"
     },
     {
-      "id": 65,
+      "id": 92,
       "gene": "HLA-B*57:01",
       "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
-      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Precedent approximation.",
       "rsid": "rs2395029",
       "gnomad_variant_id": "6-31464003-T-G",
       "cohort": "exome",
@@ -460074,13 +460074,13 @@
       "allele_frequency": 0.04307432432432432,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:10:01.483143+00:00"
+      "extracted_at": "2026-12-07T07:41:52.045564+00:00"
     },
     {
-      "id": 66,
+      "id": 93,
       "gene": "HLA-B*57:01",
       "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
-      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Precedent approximation.",
       "rsid": "rs2395029",
       "gnomad_variant_id": "6-31464003-T-G",
       "cohort": "exome",
@@ -460091,13 +460091,13 @@
       "allele_frequency": 0.03379147334325484,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:10:01.483143+00:00"
+      "extracted_at": "2026-12-07T07:41:52.045564+00:00"
     },
     {
-      "id": 67,
+      "id": 94,
       "gene": "HLA-B*57:01",
       "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
-      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Precedent approximation.",
       "rsid": "rs2395029",
       "gnomad_variant_id": "6-31464003-T-G",
       "cohort": "exome",
@@ -460108,13 +460108,13 @@
       "allele_frequency": 0.03193637970209543,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:10:01.485285+00:00"
+      "extracted_at": "2026-12-07T07:41:52.045564+00:00"
     },
     {
-      "id": 68,
+      "id": 95,
       "gene": "HLA-B*57:01",
       "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
-      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Precedent approximation.",
       "rsid": "rs2395029",
       "gnomad_variant_id": "6-31464003-T-G",
       "cohort": "exome",
@@ -460125,13 +460125,13 @@
       "allele_frequency": 0.021192528735632182,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:10:01.485285+00:00"
+      "extracted_at": "2026-12-07T07:41:52.045564+00:00"
     },
     {
-      "id": 69,
+      "id": 96,
       "gene": "HLA-B*57:01",
       "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
-      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Precedent approximation.",
       "rsid": "rs2395029",
       "gnomad_variant_id": "6-31464003-T-G",
       "cohort": "exome",
@@ -460142,13 +460142,13 @@
       "allele_frequency": 0.010680824484697064,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:10:01.485285+00:00"
+      "extracted_at": "2026-12-07T07:41:52.045564+00:00"
     },
     {
-      "id": 70,
+      "id": 97,
       "gene": "HLA-B*57:01",
       "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
-      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Precedent approximation.",
       "rsid": "rs2395029",
       "gnomad_variant_id": "6-31464003-T-G",
       "cohort": "exome",
@@ -460159,13 +460159,13 @@
       "allele_frequency": 0.00989171178675552,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:10:01.485907+00:00"
+      "extracted_at": "2026-12-07T07:41:52.045564+00:00"
     },
     {
-      "id": 71,
+      "id": 98,
       "gene": "HLA-B*57:01",
       "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
-      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Precedent approximation.",
       "rsid": "rs2395029",
       "gnomad_variant_id": "6-31464003-T-G",
       "cohort": "exome",
@@ -460176,13 +460176,13 @@
       "allele_frequency": 0.009513060303128023,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:10:01.485907+00:00"
+      "extracted_at": "2026-12-07T07:41:52.045564+00:00"
     },
     {
-      "id": 72,
+      "id": 99,
       "gene": "HLA-B*57:01",
       "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
-      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Precedent approximation.",
       "rsid": "rs2395029",
       "gnomad_variant_id": "6-31464003-T-G",
       "cohort": "exome",
@@ -460193,7 +460193,7 @@
       "allele_frequency": 0.0024457850970161423,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
-      "extracted_at": "2026-12-07T01:10:01.485907+00:00"
+      "extracted_at": "2026-12-07T07:41:52.045564+00:00"
     }
   ],
   "groundwater_monitoring_context": [
@@ -466851,7 +466851,7 @@
     }
   ],
   "leakage_model": {
-    "generated_at": "2026-12-07T01:10:11.837895+00:00",
+    "generated_at": "2026-12-07T07:42:10.994321+00:00",
     "scope_note": "This tests whether presumption-law states and PFAS regulatory/exposure signal correlate -- it does NOT test Bob's sharpest question (litigation substitution: does an easy WC claim path reduce PFAS lawsuits against manufacturers), because this project's own AFFF litigation data has no plaintiff-occupation or plaintiff-home-state field. That real test needs AFFF MDL plaintiff fact sheets, which sit behind PACER's per-page fee -- a real, named, one-time cost, not pulled here.",
     "thin_data_caveat": "Only 16 real pfas_regulation legislative rows exist project-wide -- read the regulation-bill averages as a weak, small-N signal, not a confident finding. The exposure-site comparison (480 real sites) is a larger, more defensible sample.",
     "rows": [
@@ -468622,9 +468622,9 @@
     "resolved_cases": [],
     "oldest_open_signal": "2026-11-15T01:13:18.019909+00:00",
     "by_source": {
-      "maude": 230,
       "nhtsa_odi": 21,
-      "cpsc": 3
+      "cpsc": 3,
+      "maude": 230
     }
   },
   "reserve_development_benchmark": {
@@ -468657,5 +468657,5 @@
       }
     }
   },
-  "generated_at": "2026-12-07T01:10:49.847802+00:00"
+  "generated_at": "2026-12-07T07:42:25.691616+00:00"
 }
