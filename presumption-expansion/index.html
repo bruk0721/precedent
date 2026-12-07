@@ -137,6 +137,14 @@
     <table class="compare-table" id="pfas-crossref-table"></table>
     <p class="empty-note" id="pfas-crossref-note" style="margin-top:10px;"></p>
     <div id="pfas-science-note" style="margin-top:14px;"></div>
+    <div id="afff-volume-note" style="margin-top:14px;"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>Self-insured and suing: 9 real matched municipalities</h2>
+    <p class="card-sub" id="crossref-sub"></p>
+    <table class="compare-table" id="crossref-table"></table>
+    <p class="empty-note" id="crossref-limits" style="margin-top:10px;"></p>
   </div>
 
   <div class="card">
@@ -257,6 +265,11 @@ function renderPfasCrossRef() {
   if (sci) {
     document.getElementById("pfas-science-note").innerHTML = `<div class="finding"><div class="flabel">${tierTag(sci.tier)} ${esc(sci.label)}</div><div class="fdetail">${esc(sci.detail)}</div><div class="fsrc">${esc(sci.source_name)}${srcLink(sci.source_url, "Source")}</div></div>`;
   }
+
+  const vol = DATA.afff_mdl_litigation_volume;
+  if (vol) {
+    document.getElementById("afff-volume-note").innerHTML = `<div class="finding"><div class="flabel">${tierTag(vol.tier)} ${esc(vol.label)}</div><div class="fdetail">${esc(vol.detail)}</div><div class="fsrc">${esc(vol.source_name)}${srcLink(vol.source_url, "Source")}</div></div>`;
+  }
 }
 
 function renderDenialHighlights() {
@@ -286,6 +299,16 @@ async function renderOshaTrend() {
   } catch (e) {
     body.innerHTML = '<p class="empty-note">OSHA illness-trend data unavailable.</p>';
   }
+}
+
+function renderSelfInsuredCrossref() {
+  const d = DATA.self_insured_afff_plaintiff_crossref;
+  if (!d) return;
+  document.getElementById("crossref-sub").textContent = d.methodology;
+  const table = document.getElementById("crossref-table");
+  table.innerHTML = `<tr><th>Municipality</th><th>Self-insured, per</th><th>AFFF/PFAS case</th></tr>` +
+    d.matches.map(m => `<tr><td>${esc(m.municipality)}</td><td>${esc(m.self_insured_source)}</td><td>${esc(m.afff_case)}</td></tr>`).join("");
+  document.getElementById("crossref-limits").innerHTML = `<strong>Honest limits:</strong> ${esc(d.honest_limits)}`;
 }
 
 function renderCandidates() {
@@ -327,6 +350,7 @@ function setupThemeToggle() {
   await MoatEngine.load("../shared/moat_export.json");
   renderPfasCrossRef();
   await renderOshaTrend();
+  renderSelfInsuredCrossref();
   renderFindings("precedent-findings", DATA.precedents);
   renderCandidates();
 })();
