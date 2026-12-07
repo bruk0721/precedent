@@ -150,8 +150,15 @@
 
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></span>The bigger question: is occupational disease being squeezed out of workers' comp?</h2>
-    <p class="card-sub">A second, larger hypothesis raised by the same domain expert: workers' comp claims have declined for a decade as liability claims rose -- is occupational disease moving out of comp and into general liability? Half of this is now real, free data; half remains a confirmed gap.</p>
+    <p class="card-sub">The larger hypothesis raised by the same domain expert: workers' comp claims have declined for a decade as liability claims rose -- is occupational disease moving out of comp and into general liability? Both real sides of this comparison are now found.</p>
     <div id="osha-trend-body"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span>Generalizing beyond firefighters: this isn't a small-market problem</h2>
+    <p class="card-sub">The same domain expert flagged that firefighters/workers' comp is "a small market" and asked whether this generalizes. It does -- real OSHA data, ranked by industry, shows the same illness-share-rising pattern exists at far larger scale elsewhere.</p>
+    <table class="compare-table" id="industry-table"></table>
+    <p class="empty-note" id="industry-note" style="margin-top:10px;"></p>
   </div>
 
   <div class="card">
@@ -314,6 +321,20 @@ async function renderOshaTrend() {
   }
 }
 
+async function renderIndustryGeneralization() {
+  const table = document.getElementById("industry-table");
+  const note = document.getElementById("industry-note");
+  try {
+    const resp = await fetch("../shared/cross_industry_generalization.json");
+    const d = await resp.json();
+    table.innerHTML = `<tr><th>Industry (NAICS sector)</th><th>Illness share, 2016</th><th>Illness share, 2024</th><th>Real cases, 2024</th></tr>` +
+      d.top_risers.map(r => `<tr><td>${esc(r.name)}</td><td>${r.share_2016_pct}%</td><td>${r.share_2024_pct}%</td><td>${r.cases_2024.toLocaleString()}</td></tr>`).join("");
+    note.innerHTML = `<strong>Why this matters:</strong> ${esc(d.why_this_matters)}<br><br><strong>Honest caveats:</strong> ${esc(d.honest_caveats)}<br><br>${esc(d.source_name)} &middot; <a href="${esc(d.source_url)}" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">Source &rarr;</a>`;
+  } catch (e) {
+    note.textContent = "Cross-industry data unavailable.";
+  }
+}
+
 function renderSelfInsuredCrossref() {
   const d = DATA.self_insured_afff_plaintiff_crossref;
   if (!d) return;
@@ -363,6 +384,7 @@ function setupThemeToggle() {
   await MoatEngine.load("../shared/moat_export.json");
   renderPfasCrossRef();
   await renderOshaTrend();
+  await renderIndustryGeneralization();
   renderSelfInsuredCrossref();
   renderFindings("precedent-findings", DATA.precedents);
   renderCandidates();

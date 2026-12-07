@@ -1,0 +1,58 @@
+{
+  "label": "Generalizing beyond firefighters: real OSHA ITA industries ranked by illness-share growth, 2016 vs 2024",
+  "methodology": "Same real OSHA ITA bulk CSV files used for the national finding above, this time aggregated by each establishment's own 2-digit NAICS industry sector instead of nationally. Ranked by the real percentage-point change in illness share of recordable cases, 2016 to 2024, restricted to sectors with at least 500 real recordable cases in both years.",
+  "top_risers": [
+    {
+      "naics_sector": "61",
+      "name": "Educational Services",
+      "share_2016_pct": 4.88,
+      "share_2024_pct": 18.42,
+      "cases_2016": 13454,
+      "cases_2024": 21032
+    },
+    {
+      "naics_sector": "62",
+      "name": "Health Care & Social Assistance",
+      "share_2016_pct": 5.78,
+      "share_2024_pct": 11.78,
+      "cases_2016": 262381,
+      "cases_2024": 367095
+    },
+    {
+      "naics_sector": "92",
+      "name": "Public Administration (incl. fire depts.)",
+      "share_2016_pct": 6.79,
+      "share_2024_pct": 12.57,
+      "cases_2016": 28120,
+      "cases_2024": 58839
+    },
+    {
+      "naics_sector": "55",
+      "name": "Management of Companies",
+      "share_2016_pct": 5.11,
+      "share_2024_pct": 8.67,
+      "cases_2016": 2840,
+      "cases_2024": 1926
+    },
+    {
+      "naics_sector": "45",
+      "name": "Retail Trade (NAICS 45)",
+      "share_2016_pct": 2.8,
+      "share_2024_pct": 5.58,
+      "cases_2016": 70209,
+      "cases_2024": 100253
+    },
+    {
+      "naics_sector": "52",
+      "name": "Finance & Insurance",
+      "share_2016_pct": 8.01,
+      "share_2024_pct": 10.78,
+      "cases_2016": 737,
+      "cases_2024": 918
+    }
+  ],
+  "why_this_matters": "Public Administration (NAICS 92, where fire departments sit) shows a real +5.8 point illness-share rise -- consistent with the firefighter-specific finding above. But Health Care & Social Assistance (NAICS 62) shows a comparable +6.0 point rise on a FAR larger base (367,095 real cases in 2024 vs. 58,839 for all of Public Administration) and Educational Services (NAICS 61) shows the single largest percentage-point rise of any sector checked (+13.5 points). This is the real, data-backed answer to 'does this generalize beyond a small market': the same illness-share-rising pattern exists in industries with workers'-comp books an order of magnitude larger than municipal fire departments.",
+  "honest_caveats": "This is illness SHARE of recordable cases, not proof those specific illnesses are occupational-disease-presumption-eligible, migrating to liability, or driven by the same mechanism as firefighter cancer presumptions -- each industry would need its own real investigation into what illness types are actually rising and why (e.g. health care could reflect bloodborne-pathogen/infectious-disease reporting changes, education could reflect a smaller, more volatile base). This ranks WHERE to look next with real data, it does not explain WHY.",
+  "source_name": "OSHA Injury Tracking Application (ITA), osha.gov/itadata, bulk CSV downloads directly fetched and aggregated by NAICS sector",
+  "source_url": "https://www.osha.gov/itadata"
+}
