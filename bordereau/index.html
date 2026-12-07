@@ -117,7 +117,7 @@ uvicorn main:app --reload --port 8000</code></pre>
     <p class="card-sub">One column of company names -- a header row named <code>company_name</code> (or <code>name</code>) is used if present, otherwise the first column. This reads <code>/v1/submission-check-batch</code>, which checks AI-agent-liability dockets, SEC 10-K risk factors, SEC 8-K cyber filings, curated settlement amounts, plaintiff-firm dockets, and material-event filings -- the same real sources the <a href="../submission-check/" style="color:var(--accent-blue);font-weight:600;">Submission Auto-Check</a> tool uses for a single name. It does NOT run the Disclosure Auditor's live EPA/OSHA/USAspending/GLEIF checks per row -- see the real limits below for why.</p>
     <div class="api-url-row">
       <label for="api-url" style="font-size:12.5px;color:var(--ink-faint);white-space:nowrap;">API base:</label>
-      <input type="text" id="api-url" value="http://localhost:8000">
+      <input type="text" id="api-url" value="https://precedent-demo-api.onrender.com">
     </div>
     <input type="file" id="file-input" accept=".csv">
     <p class="empty-note" id="file-status" style="margin-top:10px;"></p>

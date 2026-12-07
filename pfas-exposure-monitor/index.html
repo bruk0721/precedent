@@ -146,7 +146,7 @@ uvicorn main:app --reload --port 8000</code></pre>
     <p class="card-sub">Enter a real public company name or ticker. This pulls its current SEC Exhibit 21 and screens up to the first 15 entities (parent + subsidiaries) -- usually takes 20-40 seconds, since each entity is checked against two real EPA datasets live, one at a time.</p>
     <div class="api-url-row">
       <label for="api-url" style="font-size:12.5px;color:var(--ink-faint);white-space:nowrap;">API base:</label>
-      <input type="text" id="api-url" value="http://localhost:8000">
+      <input type="text" id="api-url" value="https://precedent-demo-api.onrender.com">
     </div>
     <div class="check-row">
       <input type="text" id="company-input" placeholder="e.g. Chemours">

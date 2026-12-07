@@ -158,7 +158,7 @@ uvicorn main:app --reload --port 8000</code></pre>
     <p class="card-sub">Matched against real state bills via LegiScan's full-text search. A narrow, specific phrase performs far better than a broad one -- this project's own earlier experience found an over-broad query like "PFAS presumption" returned mostly unrelated state budget bills. Each check uses up to 16 live LegiScan calls (1 search + up to 15 bill-detail lookups).</p>
     <div class="api-url-row">
       <label for="api-url" style="font-size:12.5px;color:var(--ink-faint);white-space:nowrap;">API base:</label>
-      <input type="text" id="api-url" value="http://localhost:8000">
+      <input type="text" id="api-url" value="https://precedent-demo-api.onrender.com">
     </div>
     <div class="check-row">
       <input type="text" id="keyword-input" placeholder="e.g. noneconomic damages cap">
