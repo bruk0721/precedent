@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precedent — Healthcare Dual-Exposure Check</title>
+<meta name="description" content="Real self-insured hospital and health-system rosters, checked against the real (and honestly limited) litigation picture for healthcare workers -- COVID-era employment suits, and a rare durable occupational-disease presumption.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-amber: #b8601f; --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9;
+    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --nav-bg: rgba(247, 248, 250, 0.78);
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 16px rgba(14, 17, 22, 0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-amber: #e2974f; --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e;
+    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --nav-bg: rgba(11, 13, 16, 0.78);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 100px; }
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 900px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
+  .brand-mark { height: 26px; padding: 0 9px; border-radius: 8px; flex-shrink: 0; background: var(--accent-blue); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-family: "Noto Sans Ethiopic", sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  :root[data-theme="dark"] .brand-mark { background: var(--accent-blue); color: #0b0d10; }
+  .nav-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .theme-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(14, 17, 22, 0.08); }
+  .theme-toggle:hover { background: var(--chip-bg); }
+  @media (max-width: 640px) {
+    nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
+    .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; order: 3; }
+    .compare-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  }
+  .legal-banner { background: var(--accent-amber-bg); color: var(--accent-amber); font-size: 13px; font-weight: 600; text-align: center; padding: 10px 20px; line-height: 1.5; }
+  .hero { padding: 44px 24px 30px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; top: -120px; left: 50%; transform: translateX(-50%); width: 640px; height: 320px; border-radius: 50%; pointer-events: none; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 16%, transparent) 0%, transparent 70%); }
+  :root[data-theme="dark"] .hero::before { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 26%, transparent) 0%, transparent 70%); }
+  .hero > * { position: relative; }
+  .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 20px; }
+  .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+  h1 { font-weight: 500; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 30ch; }
+  .hero p.dek { font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 64ch; margin: 0 auto; }
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
+  .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
+  .tag.green { background: var(--accent-green-bg); color: var(--accent-green); }
+  .tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+  .tag.gray { background: var(--accent-gray-bg); color: var(--accent-gray); }
+  .empty-note { color: var(--ink-faint); font-size: 13.5px; line-height: 1.6; }
+  .velocity-box { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .velocity-stat { flex: 1; min-width: 150px; background: var(--chip-bg); border-radius: 12px; padding: 14px 16px; }
+  .velocity-stat .num { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .velocity-stat .label { font-size: 11.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  .compare-table th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-faint); padding: 0 12px 8px 0; border-bottom: 1px solid var(--chip-bg); }
+  .compare-table td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--chip-bg); color: var(--ink-muted); vertical-align: top; }
+  .compare-table td:first-child { font-weight: 600; color: var(--ink); }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .finding { border-left: 3px solid var(--accent-blue); padding: 4px 0 4px 14px; margin-bottom: 16px; }
+  .finding:last-child { margin-bottom: 0; }
+  .finding .flabel { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .finding .fdetail { font-size: 13.5px; color: var(--ink-muted); line-height: 1.65; margin-bottom: 4px; }
+  .caveat-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
+  .roster-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .roster-chips span { font-size: 12px; font-weight: 500; padding: 5px 11px; border-radius: 999px; background: var(--chip-bg); color: var(--ink-muted); }
+</style>
+</head>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+<div class="legal-banner">&#9888; RESEARCH, NOT A FULL SCREEN. The litigation side is honestly weaker here than the Municipal screen -- no clean named-plaintiff exhibit exists for healthcare. See "The honest gap" below before using this in a client conversation.</div>
+
+<nav class="top">
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
+  <div class="nav-links">
+    <a href="../">&larr; Back to overview</a>
+    <a href="../municipal-dual-exposure/">Municipal Dual-Exposure Screen</a>
+    <a href="../education-dual-exposure/">Education Dual-Exposure Check</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="eyebrow-pill"><span class="dot"></span>Generalizing the dual-exposure pattern: healthcare</span>
+  <h1>Does the firefighter/PFAS pattern generalize to hospitals?</h1>
+  <p class="dek">Healthcare shows the same real OSHA illness-share rise as firefighting, on a far bigger base. This checks whether the same two-sided stack exists -- real self-insured hospitals do exist, but honestly, the litigation side doesn't match up as cleanly as it does for firefighters.</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Real self-insured hospitals &amp; health systems</h2>
+    <p class="card-sub" id="roster-sub"></p>
+    <table class="compare-table" id="roster-table"></table>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>The honest gap: no clean litigation exhibit</h2>
+    <p class="card-sub">Four real candidate litigation categories were checked directly. Only one gives usable, if imperfect, signal.</p>
+    <div id="litigation-body"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>One real, durable presumption law</h2>
+    <div id="presumption-body"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>Why healthcare is worth watching anyway</h2>
+    <div id="context-body"></div>
+  </div>
+</div>
+
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See the <a href="../municipal-dual-exposure/" style="color:var(--accent-blue);">Municipal Dual-Exposure Screen</a> for the stronger, fully-matched firefighter/PFAS version of this check.</p>
+
+<script>
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+function setupThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
+  let isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  apply(isDark);
+  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
+}
+
+(async function() {
+  setupThemeToggle();
+  const resp = await fetch("../shared/healthcare_dual_exposure.json");
+  const d = await resp.json();
+
+  const h = d.fl_self_insured_health_entities;
+  document.getElementById("roster-sub").textContent = `${h.total} real Florida-registered self-insured hospitals/health systems (${h.governmental.length} public, ${h.private.length} private) -- same source family as the Municipal screen (Florida DFS), just filtered for health-system names.`;
+  document.getElementById("roster-table").innerHTML = `<tr><th>Type</th><th>Real entities on file</th></tr>
+    <tr><td>Governmental (public hospital districts/authorities)</td><td>${h.governmental.map(esc).join(", ")}</td></tr>
+    <tr><td>Private (health systems)</td><td>${h.private.map(esc).join(", ")}</td></tr>`;
+
+  const lit = d.litigation_side_honest_assessment;
+  document.getElementById("litigation-body").innerHTML = `
+    <div class="finding">
+      <div class="flabel">${esc(lit.label)}</div>
+      <div class="fdetail">${esc(lit.detail)}</div>
+    </div>
+    <p class="card-sub" style="margin-bottom:8px;"><strong>Real example cases (narrative, not a structured exhibit):</strong></p>
+    <table class="compare-table"><tr><th>Case</th><th>Filed</th><th>Court / allegation</th></tr>
+    ${lit.named_example_cases.map(c => `<tr><td>${esc(c.case)}</td><td>${esc(c.filed)}</td><td>${esc(c.court || "")} &mdash; ${esc(c.allegation)}</td></tr>`).join("")}
+    </table>
+    <p class="empty-note" style="margin-top:10px;"><strong>Verdict:</strong> ${esc(lit.verdict)}</p>
+  `;
+
+  const p = d.presumption_law_side;
+  document.getElementById("presumption-body").innerHTML = `
+    <div class="finding">
+      <div class="flabel"><span class="tag green">Verified</span> ${esc(p.label)}</div>
+      <div class="fdetail">${esc(p.detail)}</div>
+      <div class="empty-note">${esc(p.source_name)} &middot; <a href="${esc(p.source_url)}" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">Source &rarr;</a></div>
+    </div>
+  `;
+
+  const c = d.industry_context;
+  document.getElementById("context-body").innerHTML = `
+    <p class="empty-note">${esc(c.label)}</p>
+    <p class="empty-note" style="margin-top:8px;">${esc(c.source_name)} &middot; <a href="${esc(c.source_url)}" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">Source &rarr;</a></p>
+  `;
+})();
+</script>
+</html>

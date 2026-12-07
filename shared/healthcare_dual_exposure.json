@@ -1,0 +1,72 @@
+{
+  "as_of": "2026-12-08",
+  "methodology": "Built the same way as the Municipal Dual-Exposure Screen: real, directly-fetched primary sources, not transcribed by hand. Florida's Dept. of Financial Services publishes TWO real self-insurer rosters -- governmental (public hospital districts/authorities) and private (health systems) -- both plain structured-text PDFs, both fetched and parsed directly.",
+  "fl_self_insured_health_entities": {
+    "governmental": [
+      "Halifax Health",
+      "North Broward Hospital District",
+      "Parrish Medical Center",
+      "Public Health Trust of Dade Co",
+      "Sarasota Co Public Hospital",
+      "South Broward Hospital System d/b/a Memorial Healthcare System"
+    ],
+    "private": [
+      "Adventist Health System Sunbelt Healthcare Co.",
+      "Ascension Health Alliance",
+      "Baptist Health Care, Inc",
+      "Baptist Health South Florida Inc",
+      "Baptist Health System Inc.",
+      "Baycare Health System Inc. Et Al.",
+      "Bon Secours Mercy Health Inc",
+      "Florida Health Sciences Center Inc",
+      "Genesis Health Inc",
+      "Health First Shared Services Inc",
+      "Indian River Memorial Hospital Inc",
+      "Johns Hopkins Health System Corp., The",
+      "Jupiter Health, Inc",
+      "Lakeland Regional Health Systems Inc.",
+      "Lee Health System, Inc",
+      "Martin Memorial Health Systems Inc.",
+      "Miami Childrens Health System, Inc.",
+      "Miami Jewish Health Systems Inc",
+      "Mt. Sinai Medical Center of Florida Inc.",
+      "NCH Healthcare System Inc.",
+      "Orlando Health Inc",
+      "Shands Jacksonville Healthcare Inc.",
+      "Shands Teaching Hospital & Clinics Inc.",
+      "Tallahassee Memorial Healthcare Inc.",
+      "Trinity Health Corp."
+    ],
+    "total": 31
+  },
+  "litigation_side_honest_assessment": {
+    "label": "Unlike the firefighter/AFFF link, healthcare has NO clean, structured, named-hospital-plaintiff litigation exhibit -- stated honestly rather than forced into a false parallel",
+    "detail": "Checked four real candidate litigation categories directly: (1) Ethylene oxide (Sterigenics/Sotera) sterilization-plant litigation is real (~870 Illinois suits settled for $408M, 79 Georgia claims settled for $35M, both confirmed via Sotera Health's own SEC filings) but every plaintiff is an individual (cancer patients, nearby residents, plant workers) -- no hospital appears as a named plaintiff or co-defendant anywhere; hospitals are Sterigenics' customers, not litigants. (2) Talc/J&J MDL 2738 (D.N.J., ~68,914 pending suits as of Aug. 2026) has no nurse-specific or healthcare-worker sub-category -- overwhelmingly consumer ovarian-cancer claims. (3) Surgical smoke / bloodborne-pathogen litigation: no active mass tort found naming healthcare workers as plaintiffs. (4) COVID-19 employment litigation against healthcare employers is real and was the single largest targeted sector (718 cases, 22.2% of all COVID employment litigation nationally as of a Sept. 2021 snapshot, per Fisher Phillips' litigation tracker) -- but this is a law firm's proprietary tracker and news coverage, not a free, structured, docket-level named-defendant list like 3M's AFFF exhibit.",
+    "named_example_cases": [
+      {
+        "case": "NY State Nurses Association v. Montefiore Medical Center, Westchester Medical Center, and NY Dept. of Health",
+        "filed": "April 2020",
+        "court": "federal court, NY",
+        "allegation": "inadequate PPE/safety measures during COVID-19"
+      },
+      {
+        "case": "Riverside Community Hospital (CA) union/decedent family suit",
+        "filed": "2020",
+        "allegation": "COVID-19 workplace safety"
+      }
+    ],
+    "verdict": "This screen checks real self-insured status, but cannot offer a verified litigation cross-reference the way the Municipal screen does for AFFF. That is reported honestly below as the real, current limit -- not worked around with a weaker proxy presented as equivalent."
+  },
+  "presumption_law_side": {
+    "label": "One real, durable, currently-in-force occupational-disease presumption for healthcare workers found -- narrower than the firefighter cancer-presumption analog",
+    "detail": "Minnesota Stat. SS176.87-176.872: a real, current (not COVID-era-limited) rebuttable presumption that tuberculosis contracted after patient/contaminated-material contact is work-related -- but it only covers institutional employees of state/county/municipal government and licensed nurses employed by state/county/city/nursing districts (public-sector only, TB only). Other leads checked and found NOT durable: California AB 375/SB 567 (bloodborne pathogen presumption bills) could not be confirmed as enacted; Washington RCW 51.32.181 is explicitly tied to a declared public-health emergency, not permanent; most 2020-21 state COVID presumption laws for healthcare workers were emergency/pandemic-period only and are now expired or dormant.",
+    "tier": "VERIFIED for Minnesota Stat. SS176.87-176.872 (directly confirmed via revisor.mn.gov); the California and Washington leads are explicitly NOT confirmed as current durable law",
+    "source_name": "Minnesota Statutes SS176.87-176.872 (revisor.mn.gov)",
+    "source_url": "https://www.revisor.mn.gov/statutes/cite/176.87"
+  },
+  "industry_context": {
+    "label": "Real OSHA ITA finding: Health Care & Social Assistance illness share rose from 5.78% to 11.78% of recordable cases, 2016 to 2024, on 367,095 real cases in 2024 alone",
+    "source_name": "OSHA Injury Tracking Application (ITA)",
+    "source_url": "https://www.osha.gov/itadata"
+  }
+}
