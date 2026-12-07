@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Bordereau Batch Check</title>
+<title>Precedent — Bordereau Batch Check</title>
 <meta name="description" content="Upload a real bordereau (a CSV of company names) and get every row checked against real federal litigation, regulatory, and compliance data in one pass -- not retyped one at a time.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,10 +85,10 @@
   .scroll-x { overflow-x: auto; max-height: 480px; overflow-y: auto; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../disclosure-audit/">Disclosure Auditor</a>
@@ -157,7 +157,7 @@ function setupThemeToggle() {
   const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
   let isDark = document.documentElement.getAttribute("data-theme") === "dark";
   apply(isDark);
-  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
+  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
 }
 
 function parseCsv(text) {

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Disclosure Schedule Auditor</title>
+<title>Precedent — Disclosure Schedule Auditor</title>
 <meta name="description" content="Cross-match an M&A target's own facility names against real EPA, OSHA, and USAspending federal enforcement records -- catching an undisclosed regulatory breach before a W&I bind, not after a claim.">
-<meta property="og:title" content="Disclosure Schedule Auditor — Nubuye">
+<meta property="og:title" content="Disclosure Schedule Auditor — Precedent">
 <meta property="og:description" content="A W&I pre-bind check: does the seller's VDR actually match what the federal government already knows about this target?">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,10 +116,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../portfolio-accumulation/">Portfolio Accumulation</a>
@@ -333,7 +333,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

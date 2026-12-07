@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — PFAS Exposure Monitor</title>
+<title>Precedent — PFAS Exposure Monitor</title>
 <meta name="description" content="Pull a real company's SEC Exhibit 21 subsidiary tree and check it live against EPA's real PFAS Analytic Tools data -- TRI on-site releases and TSCA Chemical Data Reporting manufacture/import -- for casualty underwriting.">
-<meta property="og:title" content="PFAS Exposure Monitor — Nubuye">
+<meta property="og:title" content="PFAS Exposure Monitor — Precedent">
 <meta property="og:description" content="A corporate family's real, live PFAS manufacture, import, and release exposure, by subsidiary.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,10 +114,10 @@
   details.entity .sub-finding { margin: 8px 0 0 18px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.6; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../console/">Underwriter Console</a>
@@ -176,7 +176,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 </div>
 
-<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. See also the <a href="../console/" style="color:var(--accent-blue);">Underwriter Console</a>'s accumulation screen and the <a href="../xray/" style="color:var(--accent-blue);">PFAS Exposure X-Ray</a>.</p>
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also the <a href="../console/" style="color:var(--accent-blue);">Underwriter Console</a>'s accumulation screen and the <a href="../xray/" style="color:var(--accent-blue);">PFAS Exposure X-Ray</a>.</p>
 
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -254,7 +254,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

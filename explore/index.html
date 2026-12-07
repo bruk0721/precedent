@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>All Tools — Nubuye</title>
-<meta name="description" content="Everything Nubuye has built, including the earlier maps and trackers that aren't on the homepage anymore.">
+<title>All Tools — Precedent</title>
+<meta name="description" content="Everything Precedent has built, including the earlier maps and trackers that aren't on the homepage anymore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
@@ -60,9 +60,9 @@
   .badge.prototype { background: var(--accent-red-bg, #f7e2df); color: var(--accent-red, #b33c30); }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <nav class="top">
-  <a href="../" class="brand"><span class="brand-mark">ነበየ</span> Nubuye</a>
+  <a href="../" class="brand"><span class="brand-mark">P</span> Precedent</a>
   <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
 </nav>
 <div class="wrap">
@@ -87,7 +87,7 @@
     <a class="item" href="../captive-tax-court-tracker/"><div class="top-row"><div class="name">Captive Tax Court Tracker</div><span class="badge key">Needs free API key</span></div><div class="desc">Real U.S. Tax Court filing velocity for IRS micro-captive (831(b)) enforcement.</div></a>
     <a class="item" href="../reconstruction-cost-index/"><div class="top-row"><div class="name">Reconstruction Cost Index</div><span class="badge free">No key needed</span></div><div class="desc">Real, live material-cost inflation (lumber, steel, gypsum) for property rebuild estimates.</div></a>
     <a class="item" href="../tort-reform-tracker/"><div class="top-row"><div class="name">Tort Reform Tracker</div><span class="badge key">Needs free API key</span></div><div class="desc">Real state legislative activity on a tort/legal-reform bill topic, via LegiScan.</div></a>
-    <a class="item" href="../venue-risk/"><div class="top-row"><div class="name">Judicial Hellholes Venue Tracker</div></div><div class="desc">ATRA's real published venue ranking, crossed against what Nubuye already tracks.</div></a>
+    <a class="item" href="../venue-risk/"><div class="top-row"><div class="name">Judicial Hellholes Venue Tracker</div></div><div class="desc">ATRA's real published venue ranking, crossed against what Precedent already tracks.</div></a>
     <a class="item" href="../uk-fire-risk/"><div class="top-row"><div class="name">UK Fire Authority Risk Profile</div></div><div class="desc">Real MHCLG injury-rate benchmark by Fire &amp; Rescue Authority.</div></a>
   </div>
 
@@ -138,7 +138,7 @@
   var apply = function(dark){ document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
   var isDark = document.documentElement.getAttribute("data-theme") === "dark";
   apply(isDark);
-  btn.addEventListener("click", function(){ isDark = !isDark; try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch(e){} apply(isDark); });
+  btn.addEventListener("click", function(){ isDark = !isDark; try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch(e){} apply(isDark); });
 })();
 </script>
 </html>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Portfolio Accumulation</title>
+<title>Precedent — Portfolio Accumulation</title>
 <meta name="description" content="Upload your book of insureds. Finds which of them are independently exposed to the same real, emerging risk category right now -- the cross-account concentration a single-account underwriting file never shows.">
-<meta property="og:title" content="Portfolio Accumulation — Nubuye">
+<meta property="og:title" content="Portfolio Accumulation — Precedent">
 <meta property="og:description" content="Ten unrelated-looking accounts, all quietly exposed to the same thing at once. This finds that before the market does.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,10 +124,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../book-monitor/">Book Monitor</a>
@@ -140,7 +140,7 @@
 <div class="hero">
   <span class="eyebrow-pill"><span class="dot"></span>Not another dashboard</span>
   <h1>Ten unrelated accounts, all quietly exposed to the same thing at once.</h1>
-  <p class="dek">No single account's file shows that. <strong>Upload your book of insureds</strong> and this cross-references every one of them, by name, against every real emerging-risk signal Nubuye tracks &mdash; SEC 10-K risk-factor language, material 8-K filings, cyber-incident disclosures, real litigation dockets &mdash; and surfaces only the cases where <strong>more than one account in this specific book</strong> is independently exposed to the same category right now. That's the accumulation a market event is made of, found before the market finds it.</p>
+  <p class="dek">No single account's file shows that. <strong>Upload your book of insureds</strong> and this cross-references every one of them, by name, against every real emerging-risk signal Precedent tracks &mdash; SEC 10-K risk-factor language, material 8-K filings, cyber-incident disclosures, real litigation dockets &mdash; and surfaces only the cases where <strong>more than one account in this specific book</strong> is independently exposed to the same category right now. That's the accumulation a market event is made of, found before the market finds it.</p>
 </div>
 
 <div class="wrap">
@@ -170,7 +170,7 @@
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually changes, and what it doesn't</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
     <ul class="caveat-list">
-      <li>This is <code>checkSubmission</code> &mdash; the same engine <a href="../submission-check/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Submission Auto-Check</a> already runs one account at a time &mdash; looped over a whole book, client-side, then grouped by risk category across accounts. No new data source, no new matching logic; the new thing is looking ACROSS accounts for where the same category hits more than one of them, which no single-account tool, including Nubuye's own, ever surfaces.</li>
+      <li>This is <code>checkSubmission</code> &mdash; the same engine <a href="../submission-check/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Submission Auto-Check</a> already runs one account at a time &mdash; looped over a whole book, client-side, then grouped by risk category across accounts. No new data source, no new matching logic; the new thing is looking ACROSS accounts for where the same category hits more than one of them, which no single-account tool, including Precedent's own, ever surfaces.</li>
       <li>A cluster only shows here when <b>2 or more</b> insureds in this specific uploaded book independently match the same category. One account alone matching a category is real but isn't accumulation &mdash; it's listed separately, not folded into a cluster.</li>
       <li>Matching is substring-based on a normalized legal name (same as every other check in this engine) &mdash; an unlisted subsidiary, a DBA, or a materially different legal name won't match. Zero matches means nothing was found under this exact name, not "cleared."</li>
       <li>CSV parsing here is intentionally simple (comma-split, no quoted-field support) &mdash; a real bordereau ingest would need a proper CSV/Excel parser. Stated, not hidden.</li>
@@ -332,7 +332,7 @@ function generateAccumulationMemo(cluster, totalBook) {
     "",
     "## Caveats",
     "- Matching is substring-based on each insured's normalized legal name -- an unlisted subsidiary, a DBA, or a materially different legal name for the same real entity would not be caught here.",
-    `- "${label}" is one of Nubuye's own curated/tracked categories -- a real concentration in an untracked emerging category would not show up in this memo at all.`,
+    `- "${label}" is one of Precedent's own curated/tracked categories -- a real concentration in an untracked emerging category would not show up in this memo at all.`,
     "- This reflects the book as uploaded, at the moment it was checked -- it is not yet rechecked automatically (see the caveats on this page for what a standing \"subscribed portfolio\" would need).",
   );
   return lines.join("\n");
@@ -419,7 +419,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

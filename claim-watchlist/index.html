@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Claim Watchlist Clash Triage</title>
+<title>Precedent — Claim Watchlist Clash Triage</title>
 <meta name="description" content="Cross-match a routine, single-claimant casualty claim against real federal pre-litigation complaint-velocity data (CPSC, openFDA MAUDE, NHTSA ODI) -- flag a seemingly innocuous claim before it develops into a major loss.">
-<meta property="og:title" content="Claim Watchlist Clash Triage — Nubuye">
+<meta property="og:title" content="Claim Watchlist Clash Triage — Precedent">
 <meta property="og:description" content="A routine $N=1 casualty claim, cross-matched against real federal defect-velocity data -- months before it becomes a mass tort.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,10 +112,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../portfolio-accumulation/">Portfolio Accumulation</a>
@@ -262,7 +262,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

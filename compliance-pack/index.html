@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Compliance Pack</title>
+<title>Precedent — Compliance Pack</title>
 <meta name="description" content="Two specific casualty-insurance pain points with little to no competition: catastrophe scenario support and third-party litigation funding disclosure tracking.">
-<meta property="og:title" content="Compliance Pack — Nubuye">
+<meta property="og:title" content="Compliance Pack — Precedent">
 <meta property="og:description" content="Catastrophe scenario support and third-party litigation funding disclosure tracking, built on real market data.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,10 +102,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../captive-tax-court-tracker/">Captive Tax Court Tracker</a>
@@ -128,7 +128,7 @@
 <div class="wrap">
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>RDS Liability scenario support</h2>
-    <p class="card-sub">The market's own real Realistic Disaster Scenario specification (fetched and read directly, not summarized secondhand) requires two internally-modelled liability scenarios per syndicate — it gives example categories, not numbers. The real example that matches Nubuye's own data almost exactly, quoted directly: <i>"An agent managing a syndicate with multiple peak exposures... would capture the cumulative effect of a number of vertical spikes"</i> (non-professional lines, s.22.2.2, "Multiple Public/Products Losses"). This generates that scenario from real, sourced severity data already on file.</p>
+    <p class="card-sub">The market's own real Realistic Disaster Scenario specification (fetched and read directly, not summarized secondhand) requires two internally-modelled liability scenarios per syndicate — it gives example categories, not numbers. The real example that matches Precedent's own data almost exactly, quoted directly: <i>"An agent managing a syndicate with multiple peak exposures... would capture the cumulative effect of a number of vertical spikes"</i> (non-professional lines, s.22.2.2, "Multiple Public/Products Losses"). This generates that scenario from real, sourced severity data already on file.</p>
     <div class="row">
       <label for="rds-category">Category</label>
       <select id="rds-category">
@@ -213,7 +213,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

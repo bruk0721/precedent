@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Hospital Infection & Care-Deficiency Radar</title>
+<title>Precedent — Hospital Infection & Care-Deficiency Radar</title>
 <meta name="description" content="Cross-match a hospital or nursing home's own name against real CMS infection-control citations and infection-rate performance -- live -- for US Excess Health Care Providers' Liability underwriting and claims.">
-<meta property="og:title" content="Hospital Infection & Care-Deficiency Radar — Nubuye">
+<meta property="og:title" content="Hospital Infection & Care-Deficiency Radar — Precedent">
 <meta property="og:description" content="A named facility, checked live against real CMS infection-control citations and infection-rate data.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,10 +116,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../portfolio-accumulation/">Portfolio Accumulation</a>
@@ -287,7 +287,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — UK Fire &amp; Rescue Authority Risk Profile</title>
+<title>Precedent — UK Fire &amp; Rescue Authority Risk Profile</title>
 <meta name="description" content="A real injury-rate benchmark across every English Fire and Rescue Authority, built from official MHCLG statistics -- not a US-style presumption-pricing engine, because the UK has no firefighter cancer presumption law to price against.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,10 +77,10 @@
   .scroll-x { overflow-x: auto; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../explore/">All tools</a>
@@ -121,7 +121,7 @@ function setupThemeToggle() {
   const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
   let isDark = document.documentElement.getAttribute("data-theme") === "dark";
   apply(isDark);
-  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
+  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
 }
 
 async function init() {

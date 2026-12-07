@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Submission Document Scanner</title>
+<title>Precedent — Submission Document Scanner</title>
 <meta name="description" content="Paste a real submission document — an SOV, a policy schedule, a contract — and it's scanned for real emerging-risk language, with external evidence for why each flag matters. Nothing leaves your browser.">
-<meta property="og:title" content="Submission Document Scanner — Nubuye">
+<meta property="og:title" content="Submission Document Scanner — Precedent">
 <meta property="og:description" content="Scan a real submission document for emerging-risk language. Nothing leaves your browser.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,10 +101,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../submission-check/">Submission Auto-Check</a>
@@ -122,7 +122,7 @@
 <div class="wrap">
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Paste a submission document</h2>
-    <p class="card-sub">Rule-based sentence-level keyword matching — the same extraction discipline every pipeline in Nubuye uses, not an unverified LLM call. A differently-worded clause may not match; this flags what it finds, honestly, not everything that could theoretically be there.</p>
+    <p class="card-sub">Rule-based sentence-level keyword matching — the same extraction discipline every pipeline in Precedent uses, not an unverified LLM call. A differently-worded clause may not match; this flags what it finds, honestly, not everything that could theoretically be there.</p>
     <textarea id="doc-input" placeholder="Paste the real text of a submission, SOV, or contract here..."></textarea>
     <div class="row">
       <button class="primary" id="scan-btn">Scan document</button>
@@ -197,7 +197,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

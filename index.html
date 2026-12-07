@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye</title>
-<meta name="description" content="Nubuye checks real government safety, compliance, and fire records so casualty insurers can catch a problem before it becomes a claim.">
-<meta property="og:title" content="Nubuye">
+<title>Precedent</title>
+<meta name="description" content="Precedent checks real government safety, compliance, and fire records so casualty insurers can catch a problem before it becomes a claim.">
+<meta property="og:title" content="Precedent">
 <meta property="og:description" content="Real government records, checked for you -- not a dashboard to dig through.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,10 +153,10 @@
   .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 20px; border-top: 1px solid var(--chip-bg); font-size: 12.5px; color: var(--ink-faint); }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="#products">Products</a>
     <a href="./explore/">All tools</a>
@@ -185,7 +185,7 @@
       <p>No sound needed &mdash; it's a 20-second motion walkthrough of the same underlying mechanism (plus a look at what's new), if you'd rather watch than click through all eight steps above.</p>
     </div>
     <div class="video-card">
-      <video src="./assets/nubuye-explainer.mp4?v=2" controls muted autoplay loop playsinline></video>
+      <video src="./assets/precedent-explainer.mp4?v=2" controls muted autoplay loop playsinline></video>
     </div>
     <p class="story-foot-note" style="text-align:center">Illustrative walkthrough of the mechanism, not a real claim or a specific prediction.</p>
   </section>
@@ -232,7 +232,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9v4m6-4v4M9 17h6"/></svg>
         </div>
         <h3>Judicial Hellholes Venue Tracker</h3>
-        <p>A real, separate question: nuclear verdicts and social inflation by venue. Cross-references ATRA's own published ranking against what Nubuye already tracks &mdash; one real match found, the rest stated honestly as not yet covered.</p>
+        <p>A real, separate question: nuclear verdicts and social inflation by venue. Cross-references ATRA's own published ranking against what Precedent already tracks &mdash; one real match found, the rest stated honestly as not yet covered.</p>
         <span class="go">Try it &rarr;</span>
       </a>
       <a class="product-card" href="./portfolio-accumulation/">
@@ -335,7 +335,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+        <div class="brand"><span class="brand-mark">P</span> Precedent</div>
         <p>Real government records, checked for you. Built for casualty insurers who want an answer, not a search.</p>
       </div>
       <div class="footer-col">
@@ -353,7 +353,7 @@
         <a href="./track-record/">Track record</a>
         <a href="./model-risk/">Model risk &amp; limitations</a>
         <a href="./about/">About</a>
-        <a href="mailto:hello@nubuye.com">Contact</a>
+        <a href="mailto:hello@precedent.com">Contact</a>
       </div>
       <div class="footer-col">
         <h4>Legal</h4>
@@ -362,7 +362,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Nubuye. All rights reserved.</span>
+      <span>&copy; 2026 Precedent. All rights reserved.</span>
       <span>Made for casualty insurers.</span>
     </div>
   </div>
@@ -378,7 +378,7 @@ function setupThemeToggle() {
   const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
   let isDark = document.documentElement.getAttribute("data-theme") === "dark";
   apply(isDark);
-  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
+  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
 }
 
 function setupTabs() {
@@ -476,7 +476,7 @@ const STORY_STEPS = [
   },
   {
     label: "Step 2 of 8 · ChangeSignal",
-    title: "Nubuye checks it against real records, live",
+    title: "Precedent checks it against real records, live",
     body: "The same manufacturer, company, facility, or location is checked at that moment against real government data — CPSC, openFDA, EPA, OSHA, CMS, NFIRS, or USAspending, depending on the check.",
     icon: `<svg viewBox="0 0 64 64">
       <rect x="10" y="12" width="28" height="8" rx="2.5" fill="var(--accent-blue-bg)" stroke="var(--accent-blue)" stroke-width="1.6"/>
@@ -531,8 +531,8 @@ const STORY_STEPS = [
   },
   {
     label: "Step 6 of 8 · Venue Tracker",
-    title: "Nubuye checks it against ATRA's own ranking, live",
-    body: "The real, published Judicial Hellholes list -- 8 venues plus a Watch List -- cross-referenced against the litigation categories Nubuye already tracks for your book.",
+    title: "Precedent checks it against ATRA's own ranking, live",
+    body: "The real, published Judicial Hellholes list -- 8 venues plus a Watch List -- cross-referenced against the litigation categories Precedent already tracks for your book.",
     icon: `<svg viewBox="0 0 64 64">
       <rect x="10" y="12" width="28" height="7" rx="2.5" fill="var(--accent-red-bg)" stroke="var(--accent-red)" stroke-width="1.6"/>
       <rect x="10" y="23" width="22" height="7" rx="2.5" fill="var(--accent-red-bg)" stroke="var(--accent-red)" stroke-width="1.6"/>

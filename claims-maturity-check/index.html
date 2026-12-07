@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Claims Maturity Check</title>
+<title>Precedent — Claims Maturity Check</title>
 <meta name="description" content="Is the causation science for a tracked category still accelerating, or flattening toward resolution? Real PubMed and clinical-trial growth, compared.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,10 +75,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../mechanism-strength/">Mechanism Strength</a>
@@ -113,7 +113,7 @@
   </div>
 </div>
 
-<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. See also <a href="../mechanism-strength/" style="color:var(--accent-blue);">Mechanism Strength Dashboard</a> for the underlying real signals per category.</p>
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also <a href="../mechanism-strength/" style="color:var(--accent-blue);">Mechanism Strength Dashboard</a> for the underlying real signals per category.</p>
 
 <script src="../shared/moat-engine.js?v=2"></script>
 <script>
@@ -153,7 +153,7 @@ function setupThemeToggle() {
   const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
   let isDark = document.documentElement.getAttribute("data-theme") === "dark";
   apply(isDark);
-  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
+  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
 }
 
 (async function() {

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Book Monitor</title>
+<title>Precedent — Book Monitor</title>
 <meta name="description" content="Upload a whole open-claims book, not one claim at a time. Cross-matches every row against real federal pre-litigation complaint-velocity data and surfaces only the ones that changed -- not a dashboard you have to read, a digest of what's new.">
-<meta property="og:title" content="Book Monitor — Nubuye">
+<meta property="og:title" content="Book Monitor — Precedent">
 <meta property="og:description" content="Stop checking one claim at a time. Upload the book; this tells you which rows just became a problem.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,10 +123,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../portfolio-accumulation/">Portfolio Accumulation</a>
@@ -180,9 +180,9 @@
     <ul class="caveat-list">
       <li>This is the <strong>same</strong> <code>checkClaimWatchlist</code> logic as the single-claim page, just looped over every row in the book, client-side. No new data source, no new matching logic -- only the delivery shape changes.</li>
       <li>CSV parsing here is intentionally simple (comma-split, no quoted-field support) -- a real bordereau ingest would need a proper CSV/Excel parser. Stated, not hidden.</li>
-      <li>The "Subscribed book" panel above reads two files a GitHub Actions workflow publishes daily from the private pipelines repo: the subscription list itself, and an append-only alert log stamped with when Nubuye first noticed each match (<code>claim_watchlist_subscriptions.py</code>). A row tagged <b>NEW</b> was newly detected within the last 2 days; everything else was already known as of a prior run -- that's the actual diff, not just "re-run the same check and show it again."</li>
+      <li>The "Subscribed book" panel above reads two files a GitHub Actions workflow publishes daily from the private pipelines repo: the subscription list itself, and an append-only alert log stamped with when Precedent first noticed each match (<code>claim_watchlist_subscriptions.py</code>). A row tagged <b>NEW</b> was newly detected within the last 2 days; everything else was already known as of a prior run -- that's the actual diff, not just "re-run the same check and show it again."</li>
       <li>The subscription list itself is still the illustrative 3-claim placeholder list from that script, not a real bordereau intake form -- subscribing a real book means adding rows to that file (or, eventually, an upload form that writes to it), not something this page can do yet.</li>
-      <li>No notification channel is wired to the alert log (no email/Slack credential exists in this environment) -- same disclosed gap as every other subscription engine Nubuye runs. You have to come look at this page; it doesn't yet come find you. That's the honest remaining gap between this and a real FloodFlash-style push.</li>
+      <li>No notification channel is wired to the alert log (no email/Slack credential exists in this environment) -- same disclosed gap as every other subscription engine Precedent runs. You have to come look at this page; it doesn't yet come find you. That's the honest remaining gap between this and a real FloodFlash-style push.</li>
       <li>The paste-a-CSV flow below this is still here for a one-off book that isn't on a standing subscription -- same underlying engine, just not rechecked daily.</li>
       <li>A match means the manufacturer+model is sitting on a real, currently-tracked federal complaint-velocity cluster -- not a legal conclusion that this specific claim is part of it.</li>
     </ul>
@@ -211,7 +211,7 @@ function renderMatch(m, isNew) {
 
 function normKey(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
 
-// An alert is "new" for badging purposes if Nubuye first detected it
+// An alert is "new" for badging purposes if Precedent first detected it
 // within the last 2 days -- matches claim_watchlist_subscriptions.py's
 // own diff semantics (alerts are only appended when NOT seen before).
 function recentAlertKeys(alerts) {
@@ -378,7 +378,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

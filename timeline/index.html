@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Litigation Timeline</title>
+<title>Precedent — Litigation Timeline</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
@@ -149,11 +149,11 @@
 </style>
 </head>
 <body>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <div class="rail-tooltip" id="rail-tooltip"></div>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../console/">Underwriter Console</a>
@@ -165,7 +165,7 @@
 <div class="hero">
   <span class="eyebrow-pill"><span class="dot"></span>Real, cited history</span>
   <h1>Litigation Timeline</h1>
-  <p class="dek">Every real, dated development behind the categories Nubuye tracks &mdash; pulled from Nubuye's own SEC/JPML data where possible, and cited to a real external source everywhere else. <strong>Asbestos is shown as the historical analog</strong>, not a category Nubuye prices. Circle size is a real dollar amount; squares are real case counts &mdash; the two are never compared on the same scale. For a live, keyword-level read on whether federal filings are currently accelerating, see the <a href="../mdl-docket-tracker/" style="color:var(--accent-blue);font-weight:600;">MDL Docket Tracker</a> (built, but honestly unverified pending a free CourtListener API token).</p>
+  <p class="dek">Every real, dated development behind the categories Precedent tracks &mdash; pulled from Precedent's own SEC/JPML data where possible, and cited to a real external source everywhere else. <strong>Asbestos is shown as the historical analog</strong>, not a category Precedent prices. Circle size is a real dollar amount; squares are real case counts &mdash; the two are never compared on the same scale. For a live, keyword-level read on whether federal filings are currently accelerating, see the <a href="../mdl-docket-tracker/" style="color:var(--accent-blue);font-weight:600;">MDL Docket Tracker</a> (built, but honestly unverified pending a free CourtListener API token).</p>
 </div>
 
 <div class="wrap">
@@ -182,7 +182,7 @@
   <div id="milestone-list"></div>
 
   <footer>
-    Every entry above is either pulled directly from Nubuye's own real pipeline data (SEC EDGAR, JPML) or cited to a real external source &mdash; see each entry's own link. <span id="snapshot-date"></span>
+    Every entry above is either pulled directly from Precedent's own real pipeline data (SEC EDGAR, JPML) or cited to a real external source &mdash; see each entry's own link. <span id="snapshot-date"></span>
   </footer>
 </div>
 
@@ -420,7 +420,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
     renderFilters();
     renderRail();

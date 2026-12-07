@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Mechanism Strength Dashboard</title>
+<title>Precedent — Mechanism Strength Dashboard</title>
 <meta name="description" content="For a tracked mass-tort category, see every real signal about the strength of its causal evidence side by side -- no fabricated score.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,10 +80,10 @@
   .chain-arrow { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); width: 14px; flex-shrink: 0; padding-top: 3px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../population-context-check/">Population Context Check</a>
@@ -119,7 +119,7 @@
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
     <ul class="caveat-list">
       <li><strong>Not a single composite score.</strong> This project deliberately never computes one fabricated number from these signals -- see the rest of this site's "no sibyl_score anywhere on purpose" discipline. You see the real evidence and judge strength yourself.</li>
-      <li><strong>AOP coverage is genuinely thin.</strong> Only paraquat, PFAS, and talc (via its asbestos causation theory) have a real documented AOP on file; a full-text search across all 598 real AOP-Wiki pathways found no match for the other 8 tracked categories -- a real gap in AOP-Wiki's current coverage, not a Nubuye omission.</li>
+      <li><strong>AOP coverage is genuinely thin.</strong> Only paraquat, PFAS, and talc (via its asbestos causation theory) have a real documented AOP on file; a full-text search across all 598 real AOP-Wiki pathways found no match for the other 8 tracked categories -- a real gap in AOP-Wiki's current coverage, not a Precedent omission.</li>
       <li><strong>PubMed momentum only covers 2 of 11 categories</strong> (PFAS, talc) on file right now -- the other 9 will show "insufficient data" for that signal specifically, honestly, rather than a guessed number.</li>
       <li>A high trial/publication count is not itself proof of causation -- it shows how much the question is being actively studied, not which way the evidence points.</li>
       <li>Differentiated from Moody's CoMeta (literature-surveillance NLP with no structured AOP framework) and Verisk (no mechanism layer at all) -- see the research report this was built from.</li>
@@ -127,7 +127,7 @@
   </div>
 </div>
 
-<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. One of four new reserving-signal products built from direct research into what the casualty industry's existing vendors (Moody's CoMeta, Verisk, Russell Group, Marsh) don't do. See also <a href="../mechanism-lookup/" style="color:var(--accent-blue);">Mechanism Lookup</a> for any chemical name, not just tracked categories.</p>
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. One of four new reserving-signal products built from direct research into what the casualty industry's existing vendors (Moody's CoMeta, Verisk, Russell Group, Marsh) don't do. See also <a href="../mechanism-lookup/" style="color:var(--accent-blue);">Mechanism Lookup</a> for any chemical name, not just tracked categories.</p>
 
 <script src="../shared/moat-engine.js?v=2"></script>
 <script>
@@ -175,7 +175,7 @@ function setupThemeToggle() {
   const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
   let isDark = document.documentElement.getAttribute("data-theme") === "dark";
   apply(isDark);
-  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
+  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
 }
 
 (async function() {

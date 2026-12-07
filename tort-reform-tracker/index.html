@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Tort Reform Legislative Tracker</title>
+<title>Precedent — Tort Reform Legislative Tracker</title>
 <meta name="description" content="Real state legislative activity velocity for a tort/legal-reform bill topic, from LegiScan -- built, but honestly unverified pending a free LegiScan API key.">
-<meta property="og:title" content="Tort Reform Legislative Tracker — Nubuye">
+<meta property="og:title" content="Tort Reform Legislative Tracker — Precedent">
 <meta property="og:description" content="State legislative activity velocity for tort reform topics. The third tool on this site that's built but not yet verified against real data.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,10 +117,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../captive-tax-court-tracker/">Captive Tax Court Tracker</a>
@@ -187,7 +187,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 </div>
 
-<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. See also the <a href="../captive-tax-court-tracker/" style="color:var(--accent-blue);">Captive Tax Court Tracker</a> and <a href="../console/" style="color:var(--accent-blue);">Underwriter Console</a>.</p>
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also the <a href="../captive-tax-court-tracker/" style="color:var(--accent-blue);">Captive Tax Court Tracker</a> and <a href="../console/" style="color:var(--accent-blue);">Underwriter Console</a>.</p>
 
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -274,7 +274,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

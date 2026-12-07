@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Reconstruction Cost Inflation Tracker</title>
+<title>Precedent — Reconstruction Cost Inflation Tracker</title>
 <meta name="description" content="Real, live BLS Producer Price Index values for the materials that drive a property rebuild estimate -- lumber, steel, gypsum, and the construction-materials composite -- via FRED's public, keyless data export.">
-<meta property="og:title" content="Reconstruction Cost Inflation Tracker — Nubuye">
+<meta property="og:title" content="Reconstruction Cost Inflation Tracker — Precedent">
 <meta property="og:description" content="Real, live material-cost inflation data for property rebuild estimates -- no API key needed at all.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,10 +101,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../captive-tax-court-tracker/">Captive Tax Court Tracker</a>
@@ -152,7 +152,7 @@
   </div>
 </div>
 
-<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. See also the <a href="../captive-tax-court-tracker/" style="color:var(--accent-blue);">Captive Tax Court Tracker</a> and <a href="../compliance-pack/" style="color:var(--accent-blue);">Compliance Pack</a>.</p>
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also the <a href="../captive-tax-court-tracker/" style="color:var(--accent-blue);">Captive Tax Court Tracker</a> and <a href="../compliance-pack/" style="color:var(--accent-blue);">Compliance Pack</a>.</p>
 
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -211,7 +211,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

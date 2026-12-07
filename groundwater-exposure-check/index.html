@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Hydrogeological Exposure Check</title>
+<title>Precedent — Hydrogeological Exposure Check</title>
 <meta name="description" content="Is this insured address sitting somewhere with real USGS groundwater monitoring nearby, or a blind spot? Live, keyless check against USGS NWIS.">
-<meta property="og:title" content="Hydrogeological Exposure Check — Nubuye">
+<meta property="og:title" content="Hydrogeological Exposure Check — Precedent">
 <meta property="og:description" content="Real USGS groundwater monitoring well density and watershed, for any US address, checked live.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,10 +119,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../mechanism-lookup/">Mechanism Lookup</a>
@@ -180,7 +180,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 </div>
 
-<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. See also <a href="../mechanism-lookup/" style="color:var(--accent-blue);">Mechanism Lookup</a> for the documented molecular mechanism behind a chemical's health claim, and the <a href="../validation/" style="color:var(--accent-blue);">Methodology Validation</a> page for how this fits the rest of this project's hydrogeology work.</p>
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also <a href="../mechanism-lookup/" style="color:var(--accent-blue);">Mechanism Lookup</a> for the documented molecular mechanism behind a chemical's health claim, and the <a href="../validation/" style="color:var(--accent-blue);">Methodology Validation</a> page for how this fits the rest of this project's hydrogeology work.</p>
 
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -295,7 +295,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

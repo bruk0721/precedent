@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Mechanism Lookup</title>
+<title>Precedent — Mechanism Lookup</title>
 <meta name="description" content="Is there a documented molecular mechanism behind a chemical's health claim? Live search of AOP-Wiki, the OECD-affiliated public toxicology database.">
-<meta property="og:title" content="Mechanism Lookup — Nubuye">
+<meta property="og:title" content="Mechanism Lookup — Precedent">
 <meta property="og:description" content="Real Adverse Outcome Pathways for any chemical on file, checked live.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,10 +109,10 @@
   .chain-arrow { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); width: 14px; flex-shrink: 0; padding-top: 3px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../groundwater-exposure-check/">Hydrogeological Exposure Check</a>
@@ -158,7 +158,7 @@
   </div>
 </div>
 
-<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. See also the <a href="../groundwater-exposure-check/" style="color:var(--accent-blue);">Hydrogeological Exposure Check</a> for a location-level USGS groundwater check, and the <a href="../validation/" style="color:var(--accent-blue);">Methodology Validation</a> page for how this fits the rest of this project's mechanism-evidence work.</p>
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also the <a href="../groundwater-exposure-check/" style="color:var(--accent-blue);">Hydrogeological Exposure Check</a> for a location-level USGS groundwater check, and the <a href="../validation/" style="color:var(--accent-blue);">Methodology Validation</a> page for how this fits the rest of this project's mechanism-evidence work.</p>
 
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -285,7 +285,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

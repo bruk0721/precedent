@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — ChangeSignal</title>
+<title>Precedent — ChangeSignal</title>
 <meta name="description" content="Detects material clinical change between successive medical assessments on a bodily-injury claim and drafts the finished reserve-review memo itself -- the completed document a claims handler would otherwise write by hand, not a to-do list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,10 +126,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 20px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../explore/">All tools</a>
@@ -218,7 +218,7 @@
         <li><strong>The construction-defect section above is a mechanism demo, not a second validated product.</strong> It reuses the exact same compare &rarr; flag &rarr; memo engine and memo generator as the medical-claims version (see <code>construction_defect_engine.py</code>, which imports <code>generate_reserve_review_memo</code> from the same module rather than forking it), over a different structured field schema. It answers "is this one trick or a platform," not "is this validated for construction defect" -- that needs real successive expert/inspection reports, which (checked, not assumed) aren't publicly available the way WCAB panel decisions are.</li>
         <li><strong>The real-claims upload's work-capacity matching is keyword-based, not a controlled vocabulary.</strong> It maps free text like "modified duty" or "unable to return to previous job" onto the engine's 4 severity buckets; anything it doesn't recognize defaults to the lowest-severity bucket ("Full duty") rather than guessing upward, and is listed in a visible warning so it's never a silent miscategorization. Same honesty rule for ambiguous yes/no fields.</li>
         <li>Every generated action requires human approval. This never independently changes a reserve or makes a medical/legal determination.</li>
-        <li><strong>The memo is a draft, not a dollar recommendation.</strong> It names the direction of reserve pressure (escalated/worsened) with its cited evidence; it never invents a reserve figure, which would be a real actuarial/legal claim Nubuye has no basis for. A human still reviews and signs it before it goes in the file.</li>
+        <li><strong>The memo is a draft, not a dollar recommendation.</strong> It names the direction of reserve pressure (escalated/worsened) with its cited evidence; it never invents a reserve figure, which would be a real actuarial/legal claim Precedent has no basis for. A human still reviews and signs it before it goes in the file.</li>
       </ul>
       <p style="font-size:13px;color:var(--ink-muted);line-height:1.6;margin-top:16px;"><strong>How the 7 real cases were found:</strong> Real managing-agent claims data is only available DURING Lloyd's 10-week Accelerator, after a mutual NDA -- checked live, no pre-application path exists. A genuine free alternative does: California's WCAB publishes every panel decision as a real PDF, no login or fee -- 5,884 for 2026 alone. Asked to scale this to 25-50, we read 196 real decisions and landed at 6, not 25-50 (~5-15% hit rate -- most are legal/procedural disputes, not clinical trajectories). Then asked whether LLM extraction could unlock the rest: no API key is set in this environment for a standalone script, but that was never the real bottleneck -- Claude reads and extracts these directly, no separate API call needed, which is how every case here was actually produced. Tested this concretely on a fresh, non-overlapping batch of 59 more decisions using a faster digest-based triage: same ~5-15% hit rate. That confirms corpus composition, not extraction technology, is the real ceiling -- one more real case (O'Brien, a genuine apportionment-shift boundary case) came out of it.</p>
     </div>
@@ -235,7 +235,7 @@ function setupThemeToggle() {
   const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
   let isDark = document.documentElement.getAttribute("data-theme") === "dark";
   apply(isDark);
-  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
+  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
 }
 
 function renderTransition(t) {

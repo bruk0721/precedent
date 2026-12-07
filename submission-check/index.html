@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Submission Auto-Check</title>
+<title>Precedent — Submission Auto-Check</title>
 <meta name="description" content="Drop this into your submission-intake or underwriting workflow: every new account name gets checked against real litigation and regulatory signal, with zero manual step. Try it live, or call it as an API.">
-<meta property="og:title" content="Submission Auto-Check — Nubuye">
+<meta property="og:title" content="Submission Auto-Check — Precedent">
 <meta property="og:description" content="Every new account name, auto-checked against real litigation and regulatory signal — zero manual step.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,10 +104,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../portfolio-accumulation/">Portfolio Accumulation</a>
@@ -120,7 +120,7 @@
 <div class="hero">
   <span class="eyebrow-pill"><span class="dot"></span>Drop-in submission check</span>
   <h1>Every new account, auto-checked. Zero manual step.</h1>
-  <p class="dek">Drop this into submission intake or underwriting workflow: type (or send) a company name, and it's checked against every real litigation and regulatory source Nubuye tracks — by company name, not a chemical-liability NAICS code, so it works for a software or AI company exactly as it does for a chemical manufacturer. <strong>Try it below — this runs live, in your browser, against the real exported data.</strong></p>
+  <p class="dek">Drop this into submission intake or underwriting workflow: type (or send) a company name, and it's checked against every real litigation and regulatory source Precedent tracks — by company name, not a chemical-liability NAICS code, so it works for a software or AI company exactly as it does for a chemical manufacturer. <strong>Try it below — this runs live, in your browser, against the real exported data.</strong></p>
 </div>
 
 <div class="wrap">
@@ -217,7 +217,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

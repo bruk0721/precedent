@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — CPSC Recall Velocity</title>
+<title>Precedent — CPSC Recall Velocity</title>
 <meta name="description" content="Is a real CPSC recall category accelerating? Live, keyless check of CPSC's real Recall API comparing two time windows, for casualty underwriting.">
-<meta property="og:title" content="CPSC Recall Velocity — Nubuye">
+<meta property="og:title" content="CPSC Recall Velocity — Precedent">
 <meta property="og:description" content="A named product category's real CPSC recall rate, this window vs. the last one.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,10 +114,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../claim-watchlist/">Claim Watchlist</a>
@@ -177,7 +177,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 </div>
 
-<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. See also <a href="../claim-watchlist/" style="color:var(--accent-blue);">Claim Watchlist</a> for a named manufacturer/model, and the <a href="../pfas-exposure-monitor/" style="color:var(--accent-blue);">PFAS Exposure Monitor</a> for a corporate family's chemical exposure.</p>
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also <a href="../claim-watchlist/" style="color:var(--accent-blue);">Claim Watchlist</a> for a named manufacturer/model, and the <a href="../pfas-exposure-monitor/" style="color:var(--accent-blue);">PFAS Exposure Monitor</a> for a corporate family's chemical exposure.</p>
 
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -256,7 +256,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

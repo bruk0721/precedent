@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Underwriter Console</title>
+<title>Precedent — Underwriter Console</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
@@ -184,11 +184,11 @@
 </style>
 </head>
 <body>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <div class="map-tooltip" id="facility-map-tooltip"></div>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../xray/">PFAS X-Ray</a>
@@ -201,7 +201,7 @@
 <div class="hero">
   <span class="eyebrow-pill"><span class="dot"></span>Live underwriter console</span>
   <h1>Underwriter Console</h1>
-  <p class="dek">Enter a NAICS code and a state to see the real signal Nubuye's data pipelines have found &mdash; pulled live from CourtListener, SEC EDGAR, and LegiScan, not simulated, across two latent-liability categories (PFAS/AFFF and talc litigation) on the same curated-company basis. <strong>No signal found is not the same as no risk</strong>: an empty result below means nothing has been collected yet, not that it's been checked and cleared.</p>
+  <p class="dek">Enter a NAICS code and a state to see the real signal Precedent's data pipelines have found &mdash; pulled live from CourtListener, SEC EDGAR, and LegiScan, not simulated, across two latent-liability categories (PFAS/AFFF and talc litigation) on the same curated-company basis. <strong>No signal found is not the same as no risk</strong>: an empty result below means nothing has been collected yet, not that it's been checked and cleared.</p>
 </div>
 
 <div class="wrap">
@@ -265,7 +265,7 @@
   <details class="card accordion" id="firm-tracker-card">
     <summary><h2>Plaintiff firm tracker</h2><span class="hint" id="firm-tracker-hint"></span><span class="chevron">&#9656;</span></summary>
     <div class="disclosure-body">
-      <p class="card-sub">Every real plaintiff-firm filing Nubuye has pulled so far, ranked by how many distinct dockets each firm appears in &mdash; not scoped to any one NAICS.</p>
+      <p class="card-sub">Every real plaintiff-firm filing Precedent has pulled so far, ranked by how many distinct dockets each firm appears in &mdash; not scoped to any one NAICS.</p>
       <div id="firm-tracker-body"></div>
     </div>
   </details>
@@ -273,7 +273,7 @@
   <details class="card accordion" id="renewal-card">
     <summary><h2>Renewal window monitor</h2><span class="hint" id="renewal-hint"></span><span class="chevron">&#9656;</span></summary>
     <div class="disclosure-body">
-      <p class="card-sub">Filter enacted legislation to a renewal quarter. <strong>Caveat:</strong> the date shown is each bill's signing/history-action date, not an independently verified statutory effective date &mdash; some statutes take effect later than signing, and Nubuye hasn't yet confirmed how often that gap applies to the bills below. This list spans every tracked category in one flat table; for the fuller state-by-state map of one category at a time, see the <a href="../presumption2/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Presumption Expansion Tracker</a> or the <a href="../pfas2/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">PFAS Litigation Tracker</a>.</p>
+      <p class="card-sub">Filter enacted legislation to a renewal quarter. <strong>Caveat:</strong> the date shown is each bill's signing/history-action date, not an independently verified statutory effective date &mdash; some statutes take effect later than signing, and Precedent hasn't yet confirmed how often that gap applies to the bills below. This list spans every tracked category in one flat table; for the fuller state-by-state map of one category at a time, see the <a href="../presumption2/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Presumption Expansion Tracker</a> or the <a href="../pfas2/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">PFAS Litigation Tracker</a>.</p>
       <div class="input-row" style="margin-bottom:14px">
         <div class="field">
           <label for="renewal-quarter">Quarter</label>
@@ -287,7 +287,7 @@
   <details class="card accordion" id="market-filings-card">
     <summary><h2>Market exclusion filings</h2><span class="hint" id="market-filings-hint"></span><span class="chevron">&#9656;</span></summary>
     <div class="disclosure-body">
-      <p class="card-sub">Real state insurance rate/form filings (via Texas TDI's public filing list) showing where the insurance market has already approved PFAS/forever-chemical exclusion endorsements &mdash; a different signal than litigation risk: not "is there liability," but "has pricing already reacted." <strong>Texas only</strong> (the one state Nubuye has actually pulled) &mdash; not implied to be nationwide.</p>
+      <p class="card-sub">Real state insurance rate/form filings (via Texas TDI's public filing list) showing where the insurance market has already approved PFAS/forever-chemical exclusion endorsements &mdash; a different signal than litigation risk: not "is there liability," but "has pricing already reacted." <strong>Texas only</strong> (the one state Precedent has actually pulled) &mdash; not implied to be nationwide.</p>
       <div id="market-filings-body"></div>
     </div>
   </details>
@@ -321,7 +321,7 @@
   <details class="card accordion" id="contamination-sites-card">
     <summary><h2>State contamination sites</h2><span class="hint" id="contamination-sites-hint"></span><span class="chevron">&#9656;</span></summary>
     <div class="disclosure-body">
-      <p class="card-sub">Real PFAS contamination sites (landfills, airports, fire-training grounds, industrial sites) from Michigan EGLE's public contamination-site registry &mdash; the outcome counterpart to the EPA TRI/ECHO data above: not what a facility released or was cited for, but where contamination was actually confirmed. <strong>Michigan only</strong> (the one state Nubuye has actually pulled). Does this line up with anything else real? See <a href="../validation/#contamination-cancer" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Methodology Validation</a>'s contamination-vs-cancer-incidence check, built from this same site list.</p>
+      <p class="card-sub">Real PFAS contamination sites (landfills, airports, fire-training grounds, industrial sites) from Michigan EGLE's public contamination-site registry &mdash; the outcome counterpart to the EPA TRI/ECHO data above: not what a facility released or was cited for, but where contamination was actually confirmed. <strong>Michigan only</strong> (the one state Precedent has actually pulled). Does this line up with anything else real? See <a href="../validation/#contamination-cancer" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Methodology Validation</a>'s contamination-vs-cancer-incidence check, built from this same site list.</p>
       <div id="contamination-map-wrap" style="margin-bottom:14px;"><svg id="contamination-map" viewBox="0 0 960 600" style="width:100%;height:auto;max-height:280px;"></svg></div>
       <div id="contamination-sites-body"></div>
     </div>
@@ -346,7 +346,7 @@
   <details class="card accordion" id="other-categories-card">
     <summary><h2>Other tracked categories (opioid, insulin/PBM, climate litigation)</h2><span class="hint" id="other-categories-hint"></span><span class="chevron">&#9656;</span></summary>
     <div class="disclosure-body">
-      <p class="card-sub">Three real categories added after a direct question about other emerging/unknown casualty risk, each with no curated defendant/NAICS yet. Opioid (MDL-2804) and insulin/PBM (MDL-3080) have real JPML pending-case counts and a curated settlement-stage assessment, same as the categories above. Climate-attribution litigation is structurally different from every other category Nubuye tracks &mdash; real, growing (e.g. City &amp; County of Honolulu v. Sunoco LP), but with NO federal MDL at all, since this litigation runs in STATE courts, which the JPML and CourtListener/RECAP both don't cover. Tracked instead only via real 10-K risk-factor language (Chevron, ConocoPhillips, Sunoco, Murphy Oil, and others) and a real, accelerating climate-attribution-science PubMed signal &mdash; see the Validation page's discovery scan. No current-scale number exists for it, stated here rather than hidden.</p>
+      <p class="card-sub">Three real categories added after a direct question about other emerging/unknown casualty risk, each with no curated defendant/NAICS yet. Opioid (MDL-2804) and insulin/PBM (MDL-3080) have real JPML pending-case counts and a curated settlement-stage assessment, same as the categories above. Climate-attribution litigation is structurally different from every other category Precedent tracks &mdash; real, growing (e.g. City &amp; County of Honolulu v. Sunoco LP), but with NO federal MDL at all, since this litigation runs in STATE courts, which the JPML and CourtListener/RECAP both don't cover. Tracked instead only via real 10-K risk-factor language (Chevron, ConocoPhillips, Sunoco, Murphy Oil, and others) and a real, accelerating climate-attribution-science PubMed signal &mdash; see the Validation page's discovery scan. No current-scale number exists for it, stated here rather than hidden.</p>
       <div id="other-categories-body"></div>
     </div>
   </details>
@@ -426,7 +426,7 @@
   </div>
 
   <footer>
-    Every figure in this console comes from a real pipeline run against CourtListener, SEC EDGAR, or LegiScan &mdash; the same data behind Nubuye's scenario trackers, queried live in your browser against a snapshot exported from the underlying database. <span id="snapshot-date"></span>
+    Every figure in this console comes from a real pipeline run against CourtListener, SEC EDGAR, or LegiScan &mdash; the same data behind Precedent's scenario trackers, queried live in your browser against a snapshot exported from the underlying database. <span id="snapshot-date"></span>
   </footer>
 </div>
 
@@ -655,7 +655,7 @@ function renderFacilityReports(defendants, reports) {
 // show risk directly on the object/location, not beside it. us-states-
 // 10m.json is the same real topojson file already used by the Presumption
 // tracker's own US map (copied here, not re-fetched from a CDN, same
-// zero-extra-dependency pattern as everything else in Nubuye).
+// zero-extra-dependency pattern as everything else in Precedent).
 let _usMapGeo = null;
 async function renderFacilityMap(byFacility) {
   const wrap = document.getElementById("facility-map-wrap");
@@ -947,7 +947,7 @@ function renderHistoricalScale() {
   }).join("");
 }
 
-const LAST_VISIT_KEY = "nubuye:consoleLastVisit";
+const LAST_VISIT_KEY = "precedent:consoleLastVisit";
 
 function renderSinceLastVisit() {
   const hint = document.getElementById("since-visit-hint");
@@ -1012,7 +1012,7 @@ function renderAggregationMap() {
       </div>
       ${downstreamHtml}
     </div>`;
-  }).join("") + `<div class="empty-note" style="margin-top:4px">One real settlement against ${esc(rows[0].parent)} doesn't just touch one named defendant -- it potentially touches ${rows[0].subsidiaryCount} subsidiary entities that may not share its name on a policy, ${rows[0].facilityCount} real physical sites across ${rows[0].facilityStates.length} state(s), and ${rows[0].downstreamCount} entire downstream industries. That's the real shape of aggregation risk Nubuye can show -- not a fabricated correlation coefficient.</div>`;
+  }).join("") + `<div class="empty-note" style="margin-top:4px">One real settlement against ${esc(rows[0].parent)} doesn't just touch one named defendant -- it potentially touches ${rows[0].subsidiaryCount} subsidiary entities that may not share its name on a policy, ${rows[0].facilityCount} real physical sites across ${rows[0].facilityStates.length} state(s), and ${rows[0].downstreamCount} entire downstream industries. That's the real shape of aggregation risk Precedent can show -- not a fabricated correlation coefficient.</div>`;
 }
 
 function renderEmergenceSignal() {
@@ -1273,7 +1273,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }

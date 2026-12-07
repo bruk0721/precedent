@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — Methodology Validation</title>
+<title>Precedent — Methodology Validation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
@@ -130,10 +130,10 @@
 </style>
 </head>
 <body>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../console/">Underwriter Console</a>
@@ -144,13 +144,13 @@
 <div class="hero">
   <span class="eyebrow-pill"><span class="dot"></span>Methodology validation</span>
   <h1>Would this have worked before the fact?</h1>
-  <p class="dek">A methodology that only "detects" PFAS as risky in 2026 &mdash; after a $10.3B settlement and 15,270 pending MDL actions already exist &mdash; proves nothing. Anyone could tell you that after the fact. Below: the exact same Emergence Signal formula, recomputed using <strong>only the data that existed at each earlier point in time</strong>, checked against what's now known to have actually happened &mdash; plus the same methodology pointed at three real candidates Nubuye has never tracked.</p>
+  <p class="dek">A methodology that only "detects" PFAS as risky in 2026 &mdash; after a $10.3B settlement and 15,270 pending MDL actions already exist &mdash; proves nothing. Anyone could tell you that after the fact. Below: the exact same Emergence Signal formula, recomputed using <strong>only the data that existed at each earlier point in time</strong>, checked against what's now known to have actually happened &mdash; plus the same methodology pointed at three real candidates Precedent has never tracked.</p>
 </div>
 
 <div class="wrap">
   <div class="card" id="emergence-backtest">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Backtest: would the signal have shown up early?</h2>
-    <p class="card-sub">Each bar is the momentum score the <a href="../console/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Emergence Signal</a> would have reported "as of" that year, computed using only publication data through that year &mdash; not hindsight. Real milestones from Nubuye's own sourced timeline are marked where they fall.</p>
+    <p class="card-sub">Each bar is the momentum score the <a href="../console/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Emergence Signal</a> would have reported "as of" that year, computed using only publication data through that year &mdash; not hindsight. Real milestones from Precedent's own sourced timeline are marked where they fall.</p>
     <div id="backtest-pfas"></div>
     <div id="backtest-talc" style="margin-top:32px"></div>
   </div>
@@ -158,7 +158,7 @@
   <div class="section-label">Severity vs. momentum &mdash; the harder question</div>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Does the score track eventual settlement SIZE, not just timing?</h2>
-    <p class="card-sub">The backtest above proves the model would have flagged PFAS early. That proves <i>timing</i>, not <i>magnitude</i> &mdash; a real pricing signal needs both. This joins the same real backtest scores against Nubuye's own real, dated settlement amounts. <b>Stated honestly, this does not show a clean win for the methodology</b>: PFAS's momentum score and real settlement size both trended up together through 2023, but talc's momentum score actually fell in its own later years while its real settlement size kept rising &mdash; the scientific-literature-momentum formula tracks research attention, not eventual severity, and a maturing tort can show both at once moving in opposite directions.</p>
+    <p class="card-sub">The backtest above proves the model would have flagged PFAS early. That proves <i>timing</i>, not <i>magnitude</i> &mdash; a real pricing signal needs both. This joins the same real backtest scores against Precedent's own real, dated settlement amounts. <b>Stated honestly, this does not show a clean win for the methodology</b>: PFAS's momentum score and real settlement size both trended up together through 2023, but talc's momentum score actually fell in its own later years while its real settlement size kept rising &mdash; the scientific-literature-momentum formula tracks research attention, not eventual severity, and a maturing tort can show both at once moving in opposite directions.</p>
     <div id="severity-momentum-pfas"></div>
     <div id="severity-momentum-talc" style="margin-top:24px"></div>
   </div>
@@ -166,7 +166,7 @@
   <div class="section-label">Geographic correlation &mdash; real, not causal</div>
   <div class="card" id="contamination-cancer">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Do tracked contamination sites and cancer incidence line up geographically?</h2>
-    <p class="card-sub">Two real, independent datasets, joined only by state: Nubuye's own tracked PFAS contamination sites (Michigan's own EGLE data, plus EPA's own national PFAS Analytic Tools Superfund-sites-with-detections layer &mdash; 45 states/territories, 480 real sites) and CDC WONDER's own United States Cancer Statistics Incidence database (D205, 1999-2022, all invasive sites combined). <b>This is a correlation table, not a causation claim</b> &mdash; a state with more tracked contamination sites and a high cancer-case count did not necessarily get that case count FROM those sites; larger, more populous states will show more contamination sites AND more cancer cases simply by being larger. Raw case counts are shown, not age-adjusted rates, specifically so this isn't dressed up as more rigorous than it is.</p>
+    <p class="card-sub">Two real, independent datasets, joined only by state: Precedent's own tracked PFAS contamination sites (Michigan's own EGLE data, plus EPA's own national PFAS Analytic Tools Superfund-sites-with-detections layer &mdash; 45 states/territories, 480 real sites) and CDC WONDER's own United States Cancer Statistics Incidence database (D205, 1999-2022, all invasive sites combined). <b>This is a correlation table, not a causation claim</b> &mdash; a state with more tracked contamination sites and a high cancer-case count did not necessarily get that case count FROM those sites; larger, more populous states will show more contamination sites AND more cancer cases simply by being larger. Raw case counts are shown, not age-adjusted rates, specifically so this isn't dressed up as more rigorous than it is.</p>
     <table class="compare-table" id="correlation-table"></table>
     <p class="card-sub" style="margin-top:16px">*<b>Composition-skew caution, explained honestly:</b> population groups have well-documented, publicly reported differences in baseline cancer incidence for reasons that have nothing to do with any tracked contamination site &mdash; age structure, screening access, and real population-level cancer-incidence variance by ancestry group (the same reason CDC/NCI publish this breakdown officially). We tried to build a real race-adjusted rate (pulling CDC WONDER's own age-adjusted rate measure) and it isn't supported at this granularity by CDC's own API &mdash; confirmed live, not assumed. So instead of fabricating an adjusted score, this column shows how far each state's own racial composition of cancer cases deviates from the national average composition (0% = matches the national average exactly; higher = more skewed) &mdash; a real, computed caution flag, not a corrected number. Read it as: the higher this is, the more care you should take before reading that state's raw correlation as exposure-driven. This is population-level epidemiology throughout, never individual genetic or health data, and never a risk score for any person. Michigan's own real breakdown, since it anchors this project's state-reported contamination-site data (EGLE):</p>
     <table class="compare-table" id="race-confound-table"></table>
@@ -177,7 +177,7 @@
   <div class="section-label">Drug-metabolism variance &mdash; a confound-control candidate for adverse-event rates</div>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>How much does drug-reaction allele frequency vary by population?</h2>
-    <p class="card-sub">CYP2D6 and CYP2C19 are the two liver enzymes most responsible for metabolizing many opioids and other commonly litigated drugs (CYP2D6 activates codeine/tramadol into their active forms). HLA-B*57:01 is a real, FDA-labeled requirement: abacavir, an HIV antiretroviral, must not be prescribed without testing for it first, due to a real, sometimes fatal hypersensitivity reaction in carriers (HLA-B itself is too polymorphic for gnomAD's standard calling to resolve cleanly, so this uses the real proxy SNP -- rs2395029 in the adjacent HCP5 gene -- actually used in clinical testing, not a Nubuye approximation). Real, public gnomAD population allele frequencies below show all three vary enormously by ancestry group -- a real candidate confound for this project's FDA adverse-event tracking, not yet joined against it. Population-level allele frequencies only, never an individual's genotype or metabolizer status, never used to score any person. Only single-variant frequencies, not full diplotype/metabolizer-phenotype calls (see pharmacogenomic_variant_pipeline.py for why).</p>
+    <p class="card-sub">CYP2D6 and CYP2C19 are the two liver enzymes most responsible for metabolizing many opioids and other commonly litigated drugs (CYP2D6 activates codeine/tramadol into their active forms). HLA-B*57:01 is a real, FDA-labeled requirement: abacavir, an HIV antiretroviral, must not be prescribed without testing for it first, due to a real, sometimes fatal hypersensitivity reaction in carriers (HLA-B itself is too polymorphic for gnomAD's standard calling to resolve cleanly, so this uses the real proxy SNP -- rs2395029 in the adjacent HCP5 gene -- actually used in clinical testing, not a Precedent approximation). Real, public gnomAD population allele frequencies below show all three vary enormously by ancestry group -- a real candidate confound for this project's FDA adverse-event tracking, not yet joined against it. Population-level allele frequencies only, never an individual's genotype or metabolizer status, never used to score any person. Only single-variant frequencies, not full diplotype/metabolizer-phenotype calls (see pharmacogenomic_variant_pipeline.py for why).</p>
     <table class="compare-table" id="pharmacogenomic-table"></table>
   </div>
 
@@ -221,7 +221,7 @@
   <div class="section-label">Discovery scan &mdash; the harder test</div>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Pointed at candidates nobody asked it to track</h2>
-    <p class="card-sub">Every category above was already a known mass tort before Nubuye tracked it. The harder, more valuable test: run the identical scientific-momentum formula against real candidates and see whether the methodology correctly tells them apart. Four groups below: genuinely speculative candidates (microplastics, 6PPD-quinone, and bisphenol A as a mature-signal contrast); real-but-new federal MDLs Nubuye had simply never tracked before a direct question about other hazards worth watching &mdash; hair relaxer chemicals (MDL-3060, uterine cancer), social media/adolescent mental health (MDL-3047, already an active insurance-coverage fight), glyphosate/Roundup (MDL-2741, a mature contrast case now mostly resolved into a $7.25B proposed settlement), GLP-1 weight-loss drugs (MDL-3094, gastroparesis claims, still at "no settlement yet" per real JPML pending/total ratio), paraquat (MDL-3004, Parkinson's claims, reportedly moving toward a global settlement as of early 2026), and opioid (MDL-2804, where the litigation has largely resolved via Purdue's May 2026 bankruptcy-trust plan and a ~$50B multistate settlement, yet the underlying science is still accelerating -- a real divergence, not forced into either bucket); two further mature-tort contrast cases, Philips CPAP (MDL-3014, a real 2024 economic-loss settlement that is explicitly NOT the same claim pool as its still-active personal-injury MDL) and 3M's Combat Arms earplugs (MDL-2885, the most completely resolved MDL on file at 2 of 391,239 actions still pending); a weak-fit case, insulin/PBM pricing (MDL-3080, a real, current antitrust claim where a scientific-momentum signal is a structurally poor match since this isn't an exposure-based health tort); and climate-attribution litigation, which is real and growing (e.g. Honolulu v. Sunoco) but has NO federal MDL at all -- it's state-court litigation, structurally outside what the JPML or CourtListener/RECAP cover, so unlike every other row here it carries no current-scale number alongside its momentum score.</p>
+    <p class="card-sub">Every category above was already a known mass tort before Precedent tracked it. The harder, more valuable test: run the identical scientific-momentum formula against real candidates and see whether the methodology correctly tells them apart. Four groups below: genuinely speculative candidates (microplastics, 6PPD-quinone, and bisphenol A as a mature-signal contrast); real-but-new federal MDLs Precedent had simply never tracked before a direct question about other hazards worth watching &mdash; hair relaxer chemicals (MDL-3060, uterine cancer), social media/adolescent mental health (MDL-3047, already an active insurance-coverage fight), glyphosate/Roundup (MDL-2741, a mature contrast case now mostly resolved into a $7.25B proposed settlement), GLP-1 weight-loss drugs (MDL-3094, gastroparesis claims, still at "no settlement yet" per real JPML pending/total ratio), paraquat (MDL-3004, Parkinson's claims, reportedly moving toward a global settlement as of early 2026), and opioid (MDL-2804, where the litigation has largely resolved via Purdue's May 2026 bankruptcy-trust plan and a ~$50B multistate settlement, yet the underlying science is still accelerating -- a real divergence, not forced into either bucket); two further mature-tort contrast cases, Philips CPAP (MDL-3014, a real 2024 economic-loss settlement that is explicitly NOT the same claim pool as its still-active personal-injury MDL) and 3M's Combat Arms earplugs (MDL-2885, the most completely resolved MDL on file at 2 of 391,239 actions still pending); a weak-fit case, insulin/PBM pricing (MDL-3080, a real, current antitrust claim where a scientific-momentum signal is a structurally poor match since this isn't an exposure-based health tort); and climate-attribution litigation, which is real and growing (e.g. Honolulu v. Sunoco) but has NO federal MDL at all -- it's state-court litigation, structurally outside what the JPML or CourtListener/RECAP cover, so unlike every other row here it carries no current-scale number alongside its momentum score.</p>
     <div class="candidate-row" id="candidate-cards"></div>
     <table class="compare-table" id="compare-table"></table>
   </div>
@@ -229,7 +229,7 @@
   <div class="section-label">Aggregate loss simulation</div>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What's the actual exceedance curve?</h2>
-    <p class="card-sub">The real deliverable casualty-cat and property-cat models exist to produce: not "this is risky," but "at the 1-in-20 year level, here's the aggregate loss." Built honestly, in two separate real/assumed pieces: the <b>severity distribution</b> is real &mdash; bootstrap-resampled directly from Nubuye's own sourced severity-anchor dollar figures, nothing invented. The <b>claim count</b> is a scenario you choose, explicitly labeled as your assumption, not a frequency Nubuye claims to predict.</p>
+    <p class="card-sub">The real deliverable casualty-cat and property-cat models exist to produce: not "this is risky," but "at the 1-in-20 year level, here's the aggregate loss." Built honestly, in two separate real/assumed pieces: the <b>severity distribution</b> is real &mdash; bootstrap-resampled directly from Precedent's own sourced severity-anchor dollar figures, nothing invented. The <b>claim count</b> is a scenario you choose, explicitly labeled as your assumption, not a frequency Precedent claims to predict.</p>
     <div class="sim-controls">
       <div class="sim-field">
         <label for="sim-category">Category</label>
@@ -250,7 +250,7 @@
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>Does this look like a reserving early-warning signal, or just noise?</h2>
     <p class="card-sub" style="margin-bottom:14px">
-      Built from a direct, real Q&amp;A about what would actually convince a casualty actuary Nubuye's signal is useful for reserving specifically (NM General Liability has repeatedly been the line where central and syndicate reserve views diverge most, per real 2020-2025 market reserving reviews). The question: does this category's REAL claims-resolution rate match what a GENERIC liability development curve assumes by now, or is it developing slower than standard reserving patterns expect? Both real MDL formation dates below were verified live against the JPML's own court filings, not assumed.
+      Built from a direct, real Q&amp;A about what would actually convince a casualty actuary Precedent's signal is useful for reserving specifically (NM General Liability has repeatedly been the line where central and syndicate reserve views diverge most, per real 2020-2025 market reserving reviews). The question: does this category's REAL claims-resolution rate match what a GENERIC liability development curve assumes by now, or is it developing slower than standard reserving patterns expect? Both real MDL formation dates below were verified live against the JPML's own court filings, not assumed.
     </p>
     <div id="rda-pfas"></div>
     <div id="rda-talc"></div>
@@ -348,7 +348,7 @@ function renderBacktestChart(containerId, riskCategory, label) {
     <div class="backtest-chart">${bars}</div>
     <div class="backtest-legend">
       <span><span class="sw" style="background:${color}"></span>Momentum score (0-100)</span>
-      <span style="color:var(--accent-red)">&#9650; real, sourced milestone from Nubuye's own timeline</span>
+      <span style="color:var(--accent-red)">&#9650; real, sourced milestone from Precedent's own timeline</span>
     </div>
     ${leadSummary}
     <div class="backtest-readout" id="${containerId}-readout"></div>`;
@@ -681,7 +681,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }
