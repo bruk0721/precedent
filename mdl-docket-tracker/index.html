@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nubuye — MDL Docket Tracker</title>
+<title>Precedent — MDL Docket Tracker</title>
 <meta name="description" content="Real federal MDL docket filing velocity for a mass-tort keyword, from CourtListener/RECAP -- built, but honestly unverified pending a free CourtListener API token.">
-<meta property="og:title" content="MDL Docket Tracker — Nubuye">
+<meta property="og:title" content="MDL Docket Tracker — Precedent">
 <meta property="og:description" content="Federal MDL docket filing velocity by keyword. The one tool on this site that's built but not yet verified against real data.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,10 +117,10 @@
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
 </head>
-<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <nav class="top">
-  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../captive-tax-court-tracker/">Captive Tax Court Tracker</a>
@@ -189,7 +189,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   </div>
 </div>
 
-<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. See also <a href="../cpsc-recall-velocity/" style="color:var(--accent-blue);">CPSC Recall Velocity</a> and the <a href="../timeline/" style="color:var(--accent-blue);">Litigation Timeline</a>.</p>
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also <a href="../cpsc-recall-velocity/" style="color:var(--accent-blue);">CPSC Recall Velocity</a> and the <a href="../timeline/" style="color:var(--accent-blue);">Litigation Timeline</a>.</p>
 
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -270,7 +270,7 @@ function setupThemeToggle() {
   apply(isDark);
   btn.addEventListener("click", () => {
     isDark = !isDark;
-    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
     apply(isDark);
   });
 }
