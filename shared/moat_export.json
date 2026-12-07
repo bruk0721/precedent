@@ -459737,7 +459737,7 @@
   ],
   "pharmacogenomic_variant_frequencies": [
     {
-      "id": 1,
+      "id": 46,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459751,10 +459751,10 @@
       "allele_frequency": 0.18466089489855486,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:39.303127+00:00"
+      "extracted_at": "2026-12-07T01:09:55.463027+00:00"
     },
     {
-      "id": 2,
+      "id": 47,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459768,10 +459768,10 @@
       "allele_frequency": 0.1755444148519505,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:39.307351+00:00"
+      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
     },
     {
-      "id": 3,
+      "id": 48,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459785,10 +459785,10 @@
       "allele_frequency": 0.14835257864616844,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:39.307351+00:00"
+      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
     },
     {
-      "id": 4,
+      "id": 49,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459802,10 +459802,10 @@
       "allele_frequency": 0.11156232659032438,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:39.307351+00:00"
+      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
     },
     {
-      "id": 5,
+      "id": 50,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459819,10 +459819,10 @@
       "allele_frequency": 0.10235577670657751,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:39.307351+00:00"
+      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
     },
     {
-      "id": 6,
+      "id": 51,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459836,10 +459836,10 @@
       "allele_frequency": 0.10046242494673639,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:39.307351+00:00"
+      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
     },
     {
-      "id": 7,
+      "id": 52,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459853,10 +459853,10 @@
       "allele_frequency": 0.09834623504574244,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:39.307351+00:00"
+      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
     },
     {
-      "id": 8,
+      "id": 53,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459870,10 +459870,10 @@
       "allele_frequency": 0.07047473200612557,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:39.307351+00:00"
+      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
     },
     {
-      "id": 9,
+      "id": 54,
       "gene": "CYP2D6",
       "star_allele": "*4 (c.506-1G>A, historically \"1846G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects activation of codeine/tramadol and clearance of many other opioids.",
@@ -459887,10 +459887,10 @@
       "allele_frequency": 0.0025731662941207048,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/22-42128945-C-T?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:39.307351+00:00"
+      "extracted_at": "2026-12-07T01:09:55.475157+00:00"
     },
     {
-      "id": 10,
+      "id": 55,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459904,10 +459904,10 @@
       "allele_frequency": 0.31937112313580573,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:41.536813+00:00"
+      "extracted_at": "2026-12-07T01:09:58.439073+00:00"
     },
     {
-      "id": 11,
+      "id": 56,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459921,10 +459921,10 @@
       "allele_frequency": 0.30225131221147156,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:41.543637+00:00"
+      "extracted_at": "2026-12-07T01:09:58.451121+00:00"
     },
     {
-      "id": 12,
+      "id": 57,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459938,10 +459938,10 @@
       "allele_frequency": 0.18046536796536797,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:41.543637+00:00"
+      "extracted_at": "2026-12-07T01:09:58.451121+00:00"
     },
     {
-      "id": 13,
+      "id": 58,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459955,10 +459955,10 @@
       "allele_frequency": 0.1725835556252942,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:41.544662+00:00"
+      "extracted_at": "2026-12-07T01:09:58.451121+00:00"
     },
     {
-      "id": 14,
+      "id": 59,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459972,10 +459972,10 @@
       "allele_frequency": 0.1644636972860898,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:41.544662+00:00"
+      "extracted_at": "2026-12-07T01:09:58.451121+00:00"
     },
     {
-      "id": 15,
+      "id": 60,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -459989,10 +459989,10 @@
       "allele_frequency": 0.14613342533758852,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:41.544662+00:00"
+      "extracted_at": "2026-12-07T01:09:58.451121+00:00"
     },
     {
-      "id": 16,
+      "id": 61,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -460006,10 +460006,10 @@
       "allele_frequency": 0.13246441116657423,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:41.544662+00:00"
+      "extracted_at": "2026-12-07T01:09:58.452007+00:00"
     },
     {
-      "id": 17,
+      "id": 62,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -460023,10 +460023,10 @@
       "allele_frequency": 0.11023325808878856,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:41.544662+00:00"
+      "extracted_at": "2026-12-07T01:09:58.452007+00:00"
     },
     {
-      "id": 18,
+      "id": 63,
       "gene": "CYP2C19",
       "star_allele": "*2 (c.681G>A, historically \"681G>A\")",
       "phenotype_effect": "Loss of function -- poor metabolizer allele. Affects clearance of several opioids and psychiatric medications.",
@@ -460040,7 +460040,160 @@
       "allele_frequency": 0.10389742546046607,
       "gnomad_dataset": "gnomad_r4",
       "source_url": "https://gnomad.broadinstitute.org/variant/10-94781859-G-A?dataset=gnomad_r4",
-      "extracted_at": "2026-12-06T03:55:41.545658+00:00"
+      "extracted_at": "2026-12-07T01:09:58.452785+00:00"
+    },
+    {
+      "id": 64,
+      "gene": "HLA-B*57:01",
+      "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "rsid": "rs2395029",
+      "gnomad_variant_id": "6-31464003-T-G",
+      "cohort": "exome",
+      "population_id": "sas",
+      "population_label": "South Asian",
+      "allele_count": 2981,
+      "allele_number": 63524,
+      "allele_frequency": 0.046927145645740194,
+      "gnomad_dataset": "gnomad_r4",
+      "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
+      "extracted_at": "2026-12-07T01:10:01.473384+00:00"
+    },
+    {
+      "id": 65,
+      "gene": "HLA-B*57:01",
+      "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "rsid": "rs2395029",
+      "gnomad_variant_id": "6-31464003-T-G",
+      "cohort": "exome",
+      "population_id": "asj",
+      "population_label": "Ashkenazi Jewish",
+      "allele_count": 459,
+      "allele_number": 10656,
+      "allele_frequency": 0.04307432432432432,
+      "gnomad_dataset": "gnomad_r4",
+      "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
+      "extracted_at": "2026-12-07T01:10:01.483143+00:00"
+    },
+    {
+      "id": 66,
+      "gene": "HLA-B*57:01",
+      "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "rsid": "rs2395029",
+      "gnomad_variant_id": "6-31464003-T-G",
+      "cohort": "exome",
+      "population_id": "nfe",
+      "population_label": "Non-Finnish European",
+      "allele_count": 6176,
+      "allele_number": 182768,
+      "allele_frequency": 0.03379147334325484,
+      "gnomad_dataset": "gnomad_r4",
+      "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
+      "extracted_at": "2026-12-07T01:10:01.483143+00:00"
+    },
+    {
+      "id": 67,
+      "gene": "HLA-B*57:01",
+      "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "rsid": "rs2395029",
+      "gnomad_variant_id": "6-31464003-T-G",
+      "cohort": "exome",
+      "population_id": "remaining",
+      "population_label": "Remaining (unassigned ancestry group)",
+      "allele_count": 506,
+      "allele_number": 15844,
+      "allele_frequency": 0.03193637970209543,
+      "gnomad_dataset": "gnomad_r4",
+      "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
+      "extracted_at": "2026-12-07T01:10:01.485285+00:00"
+    },
+    {
+      "id": 68,
+      "gene": "HLA-B*57:01",
+      "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "rsid": "rs2395029",
+      "gnomad_variant_id": "6-31464003-T-G",
+      "cohort": "exome",
+      "population_id": "mid",
+      "population_label": "Middle Eastern",
+      "allele_count": 59,
+      "allele_number": 2784,
+      "allele_frequency": 0.021192528735632182,
+      "gnomad_dataset": "gnomad_r4",
+      "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
+      "extracted_at": "2026-12-07T01:10:01.485285+00:00"
+    },
+    {
+      "id": 69,
+      "gene": "HLA-B*57:01",
+      "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "rsid": "rs2395029",
+      "gnomad_variant_id": "6-31464003-T-G",
+      "cohort": "exome",
+      "population_id": "fin",
+      "population_label": "Finnish",
+      "allele_count": 342,
+      "allele_number": 32020,
+      "allele_frequency": 0.010680824484697064,
+      "gnomad_dataset": "gnomad_r4",
+      "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
+      "extracted_at": "2026-12-07T01:10:01.485285+00:00"
+    },
+    {
+      "id": 70,
+      "gene": "HLA-B*57:01",
+      "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "rsid": "rs2395029",
+      "gnomad_variant_id": "6-31464003-T-G",
+      "cohort": "exome",
+      "population_id": "afr",
+      "population_label": "African/African American",
+      "allele_count": 95,
+      "allele_number": 9604,
+      "allele_frequency": 0.00989171178675552,
+      "gnomad_dataset": "gnomad_r4",
+      "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
+      "extracted_at": "2026-12-07T01:10:01.485907+00:00"
+    },
+    {
+      "id": 71,
+      "gene": "HLA-B*57:01",
+      "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "rsid": "rs2395029",
+      "gnomad_variant_id": "6-31464003-T-G",
+      "cohort": "exome",
+      "population_id": "amr",
+      "population_label": "Admixed American",
+      "allele_count": 295,
+      "allele_number": 31010,
+      "allele_frequency": 0.009513060303128023,
+      "gnomad_dataset": "gnomad_r4",
+      "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
+      "extracted_at": "2026-12-07T01:10:01.485907+00:00"
+    },
+    {
+      "id": 72,
+      "gene": "HLA-B*57:01",
+      "star_allele": "via HCP5 tag SNP rs2395029 (n.743T>G)",
+      "phenotype_effect": "Real, FDA-labeled requirement: abacavir (HIV antiretroviral) must not be prescribed without first testing for HLA-B*57:01, due to a real, severe, sometimes fatal hypersensitivity reaction in carriers. HLA-B itself is too polymorphic for gnomAD's standard short-variant calling to resolve cleanly -- this SNP, in the adjacent HCP5 gene, is in strong enough linkage disequilibrium with HLA-B*57:01 that it is the real proxy used in actual clinical pharmacogenomic testing, not a Nubuye approximation.",
+      "rsid": "rs2395029",
+      "gnomad_variant_id": "6-31464003-T-G",
+      "cohort": "exome",
+      "population_id": "eas",
+      "population_label": "East Asian",
+      "allele_count": 30,
+      "allele_number": 12266,
+      "allele_frequency": 0.0024457850970161423,
+      "gnomad_dataset": "gnomad_r4",
+      "source_url": "https://gnomad.broadinstitute.org/variant/6-31464003-T-G?dataset=gnomad_r4",
+      "extracted_at": "2026-12-07T01:10:01.485907+00:00"
     }
   ],
   "groundwater_monitoring_context": [
@@ -466698,7 +466851,7 @@
     }
   ],
   "leakage_model": {
-    "generated_at": "2026-12-06T21:10:53.808004+00:00",
+    "generated_at": "2026-12-07T01:10:11.837895+00:00",
     "scope_note": "This tests whether presumption-law states and PFAS regulatory/exposure signal correlate -- it does NOT test Bob's sharpest question (litigation substitution: does an easy WC claim path reduce PFAS lawsuits against manufacturers), because this project's own AFFF litigation data has no plaintiff-occupation or plaintiff-home-state field. That real test needs AFFF MDL plaintiff fact sheets, which sit behind PACER's per-page fee -- a real, named, one-time cost, not pulled here.",
     "thin_data_caveat": "Only 16 real pfas_regulation legislative rows exist project-wide -- read the regulation-bill averages as a weak, small-N signal, not a confident finding. The exposure-site comparison (480 real sites) is a larger, more defensible sample.",
     "rows": [
@@ -467994,6 +468147,474 @@
     ],
     "methodology_note": "Descriptive injury-rate benchmark only. The UK has no statutory firefighter cancer presumption law (IIAC has declined to prescribe it), so this is not a presumption-pricing engine -- it flags FRAs whose reported personnel-injury rate per 1,000 operational incidents is >=25% above either the England-wide benchmark or that FRA's own trailing 5-year average."
   },
+  "npdb_malpractice_severity_calibration": {
+    "source": "NPDB Public Use Data File, Medical Malpractice Payment Report subset (HRSA)",
+    "rectype_row_counts": {
+      "M": 250672,
+      "P": 284906
+    },
+    "methodology_note": "Aggregate reference distributions only, built from RECTYPE='P' records (the current reporting format, which is the only one where HRSA's own OUTCOME/severity field is populated). Payment amounts are HRSA's own range-midpoint coding, not exact dollar figures. Not linkable to any individual patient or clinical record -- use as a liability-scale reference for a given allegation type and severity tier, never as a per-case prediction.",
+    "allegations": [
+      {
+        "allegation_code": "101",
+        "allegation_label": "Failure to Diagnose",
+        "total_n_with_severity_and_payment": 47701,
+        "severity_payment_curve": [
+          {
+            "outcome_code": "1",
+            "outcome_label": "Emotional Injury Only",
+            "n": 222,
+            "median_payment": 77500.0,
+            "p25_payment": 27500.0,
+            "p75_payment": 245000.0
+          },
+          {
+            "outcome_code": "2",
+            "outcome_label": "Insignificant Injury",
+            "n": 325,
+            "median_payment": 17500.0,
+            "p25_payment": 8750.0,
+            "p75_payment": 47500.0
+          },
+          {
+            "outcome_code": "3",
+            "outcome_label": "Minor Temporary Injury",
+            "n": 2943,
+            "median_payment": 47500.0,
+            "p25_payment": 17500.0,
+            "p75_payment": 125000.0
+          },
+          {
+            "outcome_code": "4",
+            "outcome_label": "Major Temporary Injury",
+            "n": 3629,
+            "median_payment": 125000.0,
+            "p25_payment": 47500.0,
+            "p75_payment": 275000.0
+          },
+          {
+            "outcome_code": "5",
+            "outcome_label": "Minor Permanent Injury",
+            "n": 4077,
+            "median_payment": 125000.0,
+            "p25_payment": 47500.0,
+            "p75_payment": 295000.0
+          },
+          {
+            "outcome_code": "6",
+            "outcome_label": "Significant Permanent Injury",
+            "n": 7521,
+            "median_payment": 275000.0,
+            "p25_payment": 125000.0,
+            "p75_payment": 525000.0
+          },
+          {
+            "outcome_code": "7",
+            "outcome_label": "Major Permanent Injury",
+            "n": 6560,
+            "median_payment": 395000.0,
+            "p25_payment": 175000.0,
+            "p75_payment": 745000.0
+          },
+          {
+            "outcome_code": "8",
+            "outcome_label": "Quadriplegic, Brain Damage, Lifelong Care",
+            "n": 2405,
+            "median_payment": 495000.0,
+            "p25_payment": 245000.0,
+            "p75_payment": 995000.0
+          },
+          {
+            "outcome_code": "9",
+            "outcome_label": "Death",
+            "n": 19632,
+            "median_payment": 245000.0,
+            "p25_payment": 115000.0,
+            "p75_payment": 495000.0
+          },
+          {
+            "outcome_code": "10",
+            "outcome_label": "Cannot Be Determined from Available Records",
+            "n": 387,
+            "median_payment": 145000.0,
+            "p25_payment": 47500.0,
+            "p75_payment": 295000.0
+          }
+        ]
+      },
+      {
+        "allegation_code": "200",
+        "allegation_label": "Delay in Diagnosis",
+        "total_n_with_severity_and_payment": 20858,
+        "severity_payment_curve": [
+          {
+            "outcome_code": "1",
+            "outcome_label": "Emotional Injury Only",
+            "n": 73,
+            "median_payment": 62500.0,
+            "p25_payment": 27500.0,
+            "p75_payment": 145000.0
+          },
+          {
+            "outcome_code": "2",
+            "outcome_label": "Insignificant Injury",
+            "n": 113,
+            "median_payment": 27500.0,
+            "p25_payment": 12500.0,
+            "p75_payment": 87500.0
+          },
+          {
+            "outcome_code": "3",
+            "outcome_label": "Minor Temporary Injury",
+            "n": 1157,
+            "median_payment": 57500.0,
+            "p25_payment": 22500.0,
+            "p75_payment": 145000.0
+          },
+          {
+            "outcome_code": "4",
+            "outcome_label": "Major Temporary Injury",
+            "n": 1774,
+            "median_payment": 145000.0,
+            "p25_payment": 57500.0,
+            "p75_payment": 305000.0
+          },
+          {
+            "outcome_code": "5",
+            "outcome_label": "Minor Permanent Injury",
+            "n": 2267,
+            "median_payment": 195000.0,
+            "p25_payment": 72500.0,
+            "p75_payment": 425000.0
+          },
+          {
+            "outcome_code": "6",
+            "outcome_label": "Significant Permanent Injury",
+            "n": 4096,
+            "median_payment": 295000.0,
+            "p25_payment": 145000.0,
+            "p75_payment": 595000.0
+          },
+          {
+            "outcome_code": "7",
+            "outcome_label": "Major Permanent Injury",
+            "n": 3127,
+            "median_payment": 395000.0,
+            "p25_payment": 185000.0,
+            "p75_payment": 745000.0
+          },
+          {
+            "outcome_code": "8",
+            "outcome_label": "Quadriplegic, Brain Damage, Lifelong Care",
+            "n": 1104,
+            "median_payment": 495000.0,
+            "p25_payment": 245000.0,
+            "p75_payment": 995000.0
+          },
+          {
+            "outcome_code": "9",
+            "outcome_label": "Death",
+            "n": 6988,
+            "median_payment": 245000.0,
+            "p25_payment": 115000.0,
+            "p75_payment": 495000.0
+          },
+          {
+            "outcome_code": "10",
+            "outcome_label": "Cannot Be Determined from Available Records",
+            "n": 159,
+            "median_payment": 135000.0,
+            "p25_payment": 47500.0,
+            "p75_payment": 295000.0
+          }
+        ]
+      },
+      {
+        "allegation_code": "106",
+        "allegation_label": "Failure to Monitor",
+        "total_n_with_severity_and_payment": 9826,
+        "severity_payment_curve": [
+          {
+            "outcome_code": "1",
+            "outcome_label": "Emotional Injury Only",
+            "n": 101,
+            "median_payment": 47500.0,
+            "p25_payment": 17500.0,
+            "p75_payment": 135000.0
+          },
+          {
+            "outcome_code": "2",
+            "outcome_label": "Insignificant Injury",
+            "n": 105,
+            "median_payment": 12500.0,
+            "p25_payment": 4500.0,
+            "p75_payment": 37500.0
+          },
+          {
+            "outcome_code": "3",
+            "outcome_label": "Minor Temporary Injury",
+            "n": 864,
+            "median_payment": 27500.0,
+            "p25_payment": 12500.0,
+            "p75_payment": 72500.0
+          },
+          {
+            "outcome_code": "4",
+            "outcome_label": "Major Temporary Injury",
+            "n": 787,
+            "median_payment": 97500.0,
+            "p25_payment": 37500.0,
+            "p75_payment": 195000.0
+          },
+          {
+            "outcome_code": "5",
+            "outcome_label": "Minor Permanent Injury",
+            "n": 683,
+            "median_payment": 87500.0,
+            "p25_payment": 32500.0,
+            "p75_payment": 225000.0
+          },
+          {
+            "outcome_code": "6",
+            "outcome_label": "Significant Permanent Injury",
+            "n": 1072,
+            "median_payment": 225000.0,
+            "p25_payment": 87500.0,
+            "p75_payment": 495000.0
+          },
+          {
+            "outcome_code": "7",
+            "outcome_label": "Major Permanent Injury",
+            "n": 922,
+            "median_payment": 325000.0,
+            "p25_payment": 145000.0,
+            "p75_payment": 745000.0
+          },
+          {
+            "outcome_code": "8",
+            "outcome_label": "Quadriplegic, Brain Damage, Lifelong Care",
+            "n": 598,
+            "median_payment": 595000.0,
+            "p25_payment": 245000.0,
+            "p75_payment": 995000.0
+          },
+          {
+            "outcome_code": "9",
+            "outcome_label": "Death",
+            "n": 4627,
+            "median_payment": 175000.0,
+            "p25_payment": 67500.0,
+            "p75_payment": 395000.0
+          },
+          {
+            "outcome_code": "10",
+            "outcome_label": "Cannot Be Determined from Available Records",
+            "n": 67,
+            "median_payment": 87500.0,
+            "p25_payment": 47500.0,
+            "p75_payment": 195000.0
+          }
+        ]
+      },
+      {
+        "allegation_code": "112",
+        "allegation_label": "Failure to Recognize a Complication",
+        "total_n_with_severity_and_payment": 9932,
+        "severity_payment_curve": [
+          {
+            "outcome_code": "1",
+            "outcome_label": "Emotional Injury Only",
+            "n": 38,
+            "median_payment": 77500.0,
+            "p25_payment": 47500.0,
+            "p75_payment": 175000.0
+          },
+          {
+            "outcome_code": "2",
+            "outcome_label": "Insignificant Injury",
+            "n": 101,
+            "median_payment": 27500.0,
+            "p25_payment": 12500.0,
+            "p75_payment": 52500.0
+          },
+          {
+            "outcome_code": "3",
+            "outcome_label": "Minor Temporary Injury",
+            "n": 848,
+            "median_payment": 57500.0,
+            "p25_payment": 22500.0,
+            "p75_payment": 145000.0
+          },
+          {
+            "outcome_code": "4",
+            "outcome_label": "Major Temporary Injury",
+            "n": 1464,
+            "median_payment": 175000.0,
+            "p25_payment": 72500.0,
+            "p75_payment": 295000.0
+          },
+          {
+            "outcome_code": "5",
+            "outcome_label": "Minor Permanent Injury",
+            "n": 1048,
+            "median_payment": 145000.0,
+            "p25_payment": 72500.0,
+            "p75_payment": 275000.0
+          },
+          {
+            "outcome_code": "6",
+            "outcome_label": "Significant Permanent Injury",
+            "n": 1495,
+            "median_payment": 275000.0,
+            "p25_payment": 145000.0,
+            "p75_payment": 525000.0
+          },
+          {
+            "outcome_code": "7",
+            "outcome_label": "Major Permanent Injury",
+            "n": 1009,
+            "median_payment": 495000.0,
+            "p25_payment": 195000.0,
+            "p75_payment": 925000.0
+          },
+          {
+            "outcome_code": "8",
+            "outcome_label": "Quadriplegic, Brain Damage, Lifelong Care",
+            "n": 400,
+            "median_payment": 745000.0,
+            "p25_payment": 335000.0,
+            "p75_payment": 995000.0
+          },
+          {
+            "outcome_code": "9",
+            "outcome_label": "Death",
+            "n": 3441,
+            "median_payment": 245000.0,
+            "p25_payment": 125000.0,
+            "p75_payment": 495000.0
+          },
+          {
+            "outcome_code": "10",
+            "outcome_label": "Cannot Be Determined from Available Records",
+            "n": 88,
+            "median_payment": 125000.0,
+            "p25_payment": 72500.0,
+            "p75_payment": 195000.0
+          }
+        ]
+      },
+      {
+        "allegation_code": "108",
+        "allegation_label": "Failure to Order Appropriate Test",
+        "total_n_with_severity_and_payment": 4804,
+        "severity_payment_curve": [
+          {
+            "outcome_code": "1",
+            "outcome_label": "Emotional Injury Only",
+            "n": 65,
+            "median_payment": 47500.0,
+            "p25_payment": 27500.0,
+            "p75_payment": 185000.0
+          },
+          {
+            "outcome_code": "2",
+            "outcome_label": "Insignificant Injury",
+            "n": 28,
+            "median_payment": 32500.0,
+            "p25_payment": 17500.0,
+            "p75_payment": 77500.0
+          },
+          {
+            "outcome_code": "3",
+            "outcome_label": "Minor Temporary Injury",
+            "n": 207,
+            "median_payment": 42500.0,
+            "p25_payment": 17500.0,
+            "p75_payment": 97500.0
+          },
+          {
+            "outcome_code": "4",
+            "outcome_label": "Major Temporary Injury",
+            "n": 294,
+            "median_payment": 145000.0,
+            "p25_payment": 47500.0,
+            "p75_payment": 295000.0
+          },
+          {
+            "outcome_code": "5",
+            "outcome_label": "Minor Permanent Injury",
+            "n": 339,
+            "median_payment": 115000.0,
+            "p25_payment": 52500.0,
+            "p75_payment": 245000.0
+          },
+          {
+            "outcome_code": "6",
+            "outcome_label": "Significant Permanent Injury",
+            "n": 711,
+            "median_payment": 295000.0,
+            "p25_payment": 135000.0,
+            "p75_payment": 595000.0
+          },
+          {
+            "outcome_code": "7",
+            "outcome_label": "Major Permanent Injury",
+            "n": 641,
+            "median_payment": 415000.0,
+            "p25_payment": 195000.0,
+            "p75_payment": 845000.0
+          },
+          {
+            "outcome_code": "8",
+            "outcome_label": "Quadriplegic, Brain Damage, Lifelong Care",
+            "n": 276,
+            "median_payment": 545000.0,
+            "p25_payment": 245000.0,
+            "p75_payment": 995000.0
+          },
+          {
+            "outcome_code": "9",
+            "outcome_label": "Death",
+            "n": 2202,
+            "median_payment": 245000.0,
+            "p25_payment": 105000.0,
+            "p75_payment": 495000.0
+          },
+          {
+            "outcome_code": "10",
+            "outcome_label": "Cannot Be Determined from Available Records",
+            "n": 41,
+            "median_payment": 145000.0,
+            "p25_payment": 47500.0,
+            "p75_payment": 395000.0
+          }
+        ]
+      },
+      {
+        "allegation_code": "111",
+        "allegation_label": "Failure to Perform Resuscitation",
+        "total_n_with_severity_and_payment": 190,
+        "severity_payment_curve": [
+          {
+            "outcome_code": "8",
+            "outcome_label": "Quadriplegic, Brain Damage, Lifelong Care",
+            "n": 39,
+            "median_payment": 585000.0,
+            "p25_payment": 195000.0,
+            "p75_payment": 1950000.0
+          },
+          {
+            "outcome_code": "9",
+            "outcome_label": "Death",
+            "n": 151,
+            "median_payment": 275000.0,
+            "p25_payment": 125000.0,
+            "p75_payment": 625000.0
+          }
+        ]
+      }
+    ]
+  },
   "outcomes_ledger_summary": {
     "total_tracked": 254,
     "open_pending": 254,
@@ -468001,9 +468622,9 @@
     "resolved_cases": [],
     "oldest_open_signal": "2026-11-15T01:13:18.019909+00:00",
     "by_source": {
-      "cpsc": 3,
+      "maude": 230,
       "nhtsa_odi": 21,
-      "maude": 230
+      "cpsc": 3
     }
   },
   "reserve_development_benchmark": {
@@ -468036,5 +468657,5 @@
       }
     }
   },
-  "generated_at": "2026-12-06T21:11:00.249820+00:00"
+  "generated_at": "2026-12-07T01:10:49.847802+00:00"
 }
