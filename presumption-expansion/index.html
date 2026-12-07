@@ -131,6 +131,13 @@
   </div>
 
   <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>A real, untested hypothesis: presumption coverage vs. PFAS exposure-site density</h2>
+    <p class="card-sub">Raised directly by a domain expert reviewing this project: if cancer-presumption states pay firefighter cancer claims through workers' comp, do their cities and counties pursue PFAS/AFFF manufacturer litigation differently than non-presumption states? This cross-references real cancer-presumption-state status against the real tracked PFAS-site count per state -- it is a correlation observation only, not a litigation-volume measure, and not a causal claim.</p>
+    <table class="compare-table" id="pfas-crossref-table"></table>
+    <p class="empty-note" id="pfas-crossref-note" style="margin-top:10px;"></p>
+  </div>
+
+  <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-5.26a4 4 0 100-5.3 4 4 0 000 5.3zm-6 0a4 4 0 100-5.3 4 4 0 000 5.3z"/></svg></span>Real precedents for expanding past first responders</h2>
     <p class="card-sub">The question of whether presumption coverage could reach private-sector workers isn't hypothetical -- it has real, if narrow, precedent.</p>
     <div id="precedent-findings"></div>
@@ -156,6 +163,7 @@
 
 <p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also <a href="../firefighter-pricing/" style="color:var(--accent-blue);">Firefighter Presumption Pricing</a> for the per-department cancer-presumption cost model this research also feeds.</p>
 
+<script src="../shared/moat-engine.js?v=2"></script>
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 function srcLink(url, label) { return url ? ` &middot; <a href="${esc(url)}" target="_blank" rel="noopener" class="fsrc-link" style="color:var(--accent-blue);font-weight:600;">${esc(label || "Source")} &rarr;</a>` : ""; }
@@ -213,6 +221,31 @@ function renderFindings(containerId, findings) {
   `).join("");
 }
 
+function renderPfasCrossRef() {
+  const table = document.getElementById("pfas-crossref-table");
+  const note = document.getElementById("pfas-crossref-note");
+  if (typeof MoatEngine === "undefined" || !MoatEngine.getPfasSiteCountByState) {
+    note.textContent = "PFAS site data unavailable.";
+    return;
+  }
+  const siteCounts = MoatEngine.getPfasSiteCountByState();
+  const cancerCat = DATA.disease_categories.find(c => c.id === "cancer");
+  const presumptionStates = new Set(cancerCat ? cancerCat.states_2023 : []);
+
+  const allStates = Object.keys(siteCounts);
+  const presumptionGroup = allStates.filter(s => presumptionStates.has(s));
+  const nonPresumptionGroup = allStates.filter(s => !presumptionStates.has(s));
+
+  const sum = arr => arr.reduce((s, st) => s + (siteCounts[st] || 0), 0);
+  const avg = arr => arr.length ? sum(arr) / arr.length : null;
+
+  table.innerHTML = `<tr><th>Group</th><th>States w/ a tracked PFAS site</th><th>Total tracked sites</th><th>Avg sites/state</th></tr>
+    <tr><td>Cancer-presumption states</td><td>${presumptionGroup.length}</td><td>${sum(presumptionGroup)}</td><td>${avg(presumptionGroup)?.toFixed(1) ?? "&mdash;"}</td></tr>
+    <tr><td>Non-presumption states</td><td>${nonPresumptionGroup.length}</td><td>${sum(nonPresumptionGroup)}</td><td>${avg(nonPresumptionGroup)?.toFixed(1) ?? "&mdash;"}</td></tr>`;
+
+  note.innerHTML = `<strong>Read carefully:</strong> "tracked PFAS sites" combines Michigan's own state-reported contamination sites (400, Michigan-only -- a real coverage gap, not a national count) with EPA's national PFAS-Superfund-sites-with-detections layer (480 sites, 45 states/territories). It is a real, if incomplete, exposure-site proxy -- it is <strong>not</strong> a count of PFAS/AFFF lawsuits, settlements, or claims, which this project does not track state-by-state anywhere. A difference between the two groups above says nothing about causation, and Michigan's own site count is structurally overweighted in whichever group Michigan falls into. Treat this as a first, honest look at whether the hypothesis is even worth building real litigation-volume data to test -- not an answer to it.`;
+}
+
 function renderCandidates() {
   const m = DATA.expansion_prediction_model || {};
   const all = [...(m.cancer_candidates || []).map(c => ({...c, kind: "Cancer"})), ...(m.ptsd_candidates || []).map(c => ({...c, kind: "PTSD"}))];
@@ -248,6 +281,8 @@ function setupThemeToggle() {
 
   renderFindings("denial-findings", DATA.claims_denial_reality?.findings);
   renderFindings("market-findings", DATA.insurance_market_effects?.findings);
+  await MoatEngine.load("../shared/moat_export.json");
+  renderPfasCrossRef();
   renderFindings("precedent-findings", DATA.precedents);
   renderCandidates();
 })();

@@ -1259,6 +1259,21 @@ const MoatEngine = (() => {
     }).sort((a, b) => b.siteCount - a.siteCount);
   }
 
+  // Real per-state PFAS-tracked-site count only (no cancer-incidence
+  // join) -- same two real sources as getContaminationCancerCorrelation
+  // (Michigan EGLE sites + EPA's national PFAS Superfund-sites layer),
+  // exposed standalone for cross-referencing against other state-level
+  // datasets (e.g. firefighter presumption-law coverage) that don't
+  // need the cancer-incidence join.
+  function getPfasSiteCountByState() {
+    const mi = DB.state_contamination_sites || [];
+    const national = DB.national_pfas_superfund_sites || [];
+    const siteCountByState = {};
+    mi.forEach(s => { siteCountByState[s.state] = (siteCountByState[s.state] || 0) + 1; });
+    national.forEach(s => { siteCountByState[s.state] = (siteCountByState[s.state] || 0) + 1; });
+    return siteCountByState;
+  }
+
   // Race-stratified cancer incidence (CDC WONDER D205, Group By: State x
   // Year x Race) -- a real, population-level confound-control layer for
   // the correlation table above, NOT individual genetic/health data and
@@ -1560,7 +1575,7 @@ const MoatEngine = (() => {
     getMaterialEvents, getAdverseEvents, getJpmlStats, getFederalRemediationContracts, getCyberIncidentFilings,
     getSettlementStage, getHistoricalScaleComparison, getEmergenceSignal,
     getMomentumBacktest, getSeverityMomentumComparison, getDiscoveryCandidates, getAggregationMap,
-    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getPharmacogenomicVariantFrequencies, getGroundwaterMonitoringContext, getAdverseOutcomePathway, getMechanismStrengthDashboard, getPopulationContextCheck, getSystemicClashIndex, getClaimsMaturityCheck, getPharmacogenomicPortfolioMultiplier, getCoverageMatrix,
+    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getPfasSiteCountByState, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getPharmacogenomicVariantFrequencies, getGroundwaterMonitoringContext, getAdverseOutcomePathway, getMechanismStrengthDashboard, getPopulationContextCheck, getSystemicClashIndex, getClaimsMaturityCheck, getPharmacogenomicPortfolioMultiplier, getCoverageMatrix,
     getSamhsaTreatmentFacilities, getOshaInspections, getEpaTscaNotices, getSec10kRiskFactorMatches,
     get db() { return DB; },
   };
