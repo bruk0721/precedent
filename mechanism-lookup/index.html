@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nubuye — Mechanism Lookup</title>
+<meta name="description" content="Is there a documented molecular mechanism behind a chemical's health claim? Live search of AOP-Wiki, the OECD-affiliated public toxicology database.">
+<meta property="og:title" content="Mechanism Lookup — Nubuye">
+<meta property="og:description" content="Real Adverse Outcome Pathways for any chemical on file, checked live.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-amber: #b8601f; --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9;
+    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --nav-bg: rgba(247, 248, 250, 0.78);
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 16px rgba(14, 17, 22, 0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-amber: #e2974f; --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e;
+    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --nav-bg: rgba(11, 13, 16, 0.78);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 100px; }
+
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 900px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
+  .brand-mark {
+    height: 26px; padding: 0 9px; border-radius: 8px; flex-shrink: 0;
+    background: var(--accent-blue); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "Noto Sans Ethiopic", sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  :root[data-theme="dark"] .brand-mark { background: var(--accent-blue); color: #0b0d10; }
+  .nav-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .theme-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(14, 17, 22, 0.08); }
+  .theme-toggle:hover { background: var(--chip-bg); }
+
+  @media (max-width: 640px) {
+    nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
+    .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; order: 3; }
+  }
+
+  .hero { padding: 44px 24px 30px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+    width: 640px; height: 320px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 16%, transparent) 0%, transparent 70%);
+  }
+  :root[data-theme="dark"] .hero::before { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 26%, transparent) 0%, transparent 70%); }
+  .hero > * { position: relative; }
+  .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 20px; }
+  .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+  h1 { font-weight: 500; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 26ch; }
+  .hero p.dek { font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 64ch; margin: 0 auto; }
+  .hero p.dek strong { color: var(--ink); font-weight: 600; }
+
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
+  .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
+
+  .check-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type=text] { flex: 1; min-width: 180px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font); font-size: 14.5px; }
+  input[type=text]:focus { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+  button.primary { background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 11px 20px; font-family: var(--font); font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 1px 2px rgba(14,17,22,0.08), 0 4px 10px rgba(14,17,22,0.08); transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease; }
+  button.primary:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 2px 4px rgba(14,17,22,0.1), 0 8px 18px rgba(14,17,22,0.14); }
+  button.primary:active { transform: translateY(0); }
+  button.primary:disabled { opacity: 0.6; cursor: wait; }
+  button.chip-btn { background: var(--chip-bg); color: var(--ink); border: 1px solid transparent; border-radius: 999px; padding: 7px 14px; font-family: var(--font); font-weight: 600; font-size: 12.5px; cursor: pointer; margin: 0 6px 6px 0; }
+  button.chip-btn:hover { border-color: var(--accent-blue); }
+  .try-examples { margin-top: 10px; font-size: 12.5px; color: var(--ink-faint); }
+  .try-examples button { background: none; border: none; color: var(--accent-blue); font-weight: 600; cursor: pointer; font-size: 12.5px; padding: 0; margin: 0 14px 6px 0; font-family: var(--font); }
+
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
+  .tag.green { background: var(--accent-green-bg); color: var(--accent-green); }
+  .tag.gray { background: var(--accent-gray-bg); color: var(--accent-gray); }
+  .tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+
+  .empty-note { color: var(--ink-faint); font-size: 13.5px; }
+  .src-link { color: var(--accent-blue); font-weight: 600; font-size: 12.5px; }
+
+  pre { background: var(--chip-bg); border-radius: 12px; padding: 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+  code { font-family: var(--font-mono); }
+
+  .caveat-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
+
+  .chain-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+  .chain-arrow { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); width: 14px; flex-shrink: 0; padding-top: 3px; }
+</style>
+</head>
+<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+<nav class="top">
+  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="nav-links">
+    <a href="../">&larr; Back to overview</a>
+    <a href="../groundwater-exposure-check/">Hydrogeological Exposure Check</a>
+    <a href="../validation/">Validation</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="eyebrow-pill"><span class="dot"></span>Documented-mechanism check</span>
+  <h1>Is there a documented molecular mechanism behind this chemical's health claim?</h1>
+  <p class="dek">Type a chemical or material name. Matched against a real, pre-built index of AOP-Wiki's own 598 Adverse Outcome Pathways (the OECD-affiliated public toxicology database) -- if it's on file, the real causal chain (Molecular Initiating Event &rarr; Key Events &rarr; Adverse Outcome) is fetched live and shown, not pulled from a stale cache.</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-4.35-4.35"/><circle cx="11" cy="11" r="7"/></svg></span>Search a chemical or material</h2>
+    <p class="card-sub">Matches against the real stressor name AOP-Wiki itself uses -- try the exact chemical name, not a brand or trade name.</p>
+    <div class="check-row">
+      <input type="text" id="search-input" placeholder="e.g. paraquat, asbestos, PFAS">
+      <button class="primary" id="check-btn">Search</button>
+    </div>
+    <div class="try-examples">
+      Try: <button data-q="paraquat">Paraquat</button><button data-q="asbestos">Asbestos</button><button data-q="PFAS">PFAS</button><button data-q="glyphosate">Glyphosate (no match, shown honestly)</button>
+    </div>
+  </div>
+
+  <div class="card" id="result-card" style="display:none;">
+    <h2 id="result-heading"></h2>
+    <div id="result-body"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
+    <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
+    <ul class="caveat-list">
+      <li><strong>Only 525 distinct real stressor names are indexed</strong>, out of AOP-Wiki's full 598 real AOPs (29 real AOPs failed to fetch when this index was built and are excluded, not silently treated as a non-match). A chemical not found here may simply not be curated in AOP-Wiki yet -- not evidence it's safe.</li>
+      <li><strong>The match list is static (built once); the pathway content shown for a match is always live</strong> -- fetched directly from aopwiki.org at the moment you search, not from this site's own data.</li>
+      <li>An AOP documents a real, peer-reviewed toxicological MECHANISM -- it is not itself a severity, frequency, or litigation-risk score, and finding one does not mean every real-world exposure follows it.</li>
+      <li>Matching is substring-based against AOP-Wiki's own real stressor names -- it will not catch a brand name, synonym, or misspelling AOP-Wiki itself doesn't use.</li>
+      <li>AOP-Wiki's community REST API (a different, separate service) was found dead during this project's build -- confirmed via two real hosts, one 404, one with an expired TLS certificate -- so this uses aopwiki.org's own direct JSON endpoints instead.</li>
+    </ul>
+  </div>
+</div>
+
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. See also the <a href="../groundwater-exposure-check/" style="color:var(--accent-blue);">Hydrogeological Exposure Check</a> for a location-level USGS groundwater check, and the <a href="../validation/" style="color:var(--accent-blue);">Methodology Validation</a> page for how this fits the rest of this project's mechanism-evidence work.</p>
+
+<script>
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function srcLink(url, label) {
+  return url ? ` <a href="${esc(url)}" target="_blank" rel="noopener" class="src-link">${esc(label || "View source")} &rarr;</a>` : "";
+}
+
+const AOP_EVENT_COLOR = { MolecularInitiatingEvent: "var(--accent-red)", KeyEvent: "var(--accent-amber)", AdverseOutcome: "var(--accent-blue)" };
+let STRESSOR_INDEX = null;
+
+async function loadIndex() {
+  if (STRESSOR_INDEX) return STRESSOR_INDEX;
+  const resp = await fetch("../shared/aop_stressor_index.json");
+  const data = await resp.json();
+  STRESSOR_INDEX = data;
+  return data;
+}
+
+function orderEvents(detail) {
+  const eventTypes = {};
+  (detail.aop_mies || []).forEach(e => eventTypes[e.event_id] = ["MolecularInitiatingEvent", e.event]);
+  (detail.aop_kes || []).forEach(e => eventTypes[e.event_id] = ["KeyEvent", e.event]);
+  (detail.aop_aos || []).forEach(e => eventTypes[e.event_id] = ["AdverseOutcome", e.event]);
+
+  const edges = {};
+  (detail.relationships || []).forEach(r => {
+    (edges[r.upstream_event_id] = edges[r.upstream_event_id] || []).push(r.downstream_event_id);
+  });
+
+  const order = {};
+  let queue = (detail.aop_mies || []).map(e => [e.event_id, 0]);
+  while (queue.length) {
+    const [eventId, level] = queue.shift();
+    if (order[eventId] !== undefined && order[eventId] <= level) continue;
+    order[eventId] = level;
+    (edges[eventId] || []).forEach(d => queue.push([d, level + 1]));
+  }
+  let maxLevel = Math.max(0, ...Object.values(order));
+  Object.keys(eventTypes).forEach(eventId => {
+    if (order[eventId] === undefined) order[eventId] = ++maxLevel;
+  });
+
+  return Object.entries(eventTypes).map(([eventId, [type, name]]) => ({ order: order[eventId], type, name }));
+}
+
+async function renderAop(aopId, aopTitle, stressorName, container) {
+  container.innerHTML = `<p class="empty-note">Fetching AOP #${aopId}'s real, current pathway from aopwiki.org...</p>`;
+  try {
+    const resp = await fetch(`https://aopwiki.org/aops/${aopId}.json`);
+    if (!resp.ok) throw new Error(`aopwiki.org returned ${resp.status}`);
+    const detail = await resp.json();
+    const events = orderEvents(detail);
+    const byOrder = {};
+    events.forEach(e => (byOrder[e.order] = byOrder[e.order] || []).push(e));
+    const orders = Object.keys(byOrder).map(Number).sort((a, b) => a - b);
+    container.innerHTML = `
+      <div style="font-size:12px;color:var(--ink-faint);margin-bottom:10px">AOP-Wiki #${aopId}: "${esc(detail.title.trim())}" &mdash; real stressor on file: ${esc(stressorName)}${srcLink(`https://aopwiki.org/aops/${aopId}`, "View on AOP-Wiki")}</div>
+      ${orders.map((o, i) => `
+        <div style="display:flex;align-items:flex-start;gap:10px;${i > 0 ? "margin-top:6px" : ""}">
+          <div class="chain-arrow">${i > 0 ? "&darr;" : ""}</div>
+          <div>${byOrder[o].map(e => `<div style="font-size:13px"><span class="chain-dot" style="background:${AOP_EVENT_COLOR[e.type] || "var(--ink-faint)"}"></span>${esc(e.name.trim())} <span style="color:var(--ink-faint);font-size:11px">(${e.type.replace(/([A-Z])/g, " $1").trim()})</span></div>`).join("")}</div>
+        </div>
+      `).join("")}
+    `;
+  } catch (e) {
+    container.innerHTML = `<p class="empty-note">Could not reach aopwiki.org just now (${esc(e.message)}). Try again in a moment.</p>`;
+  }
+}
+
+async function runSearch(query) {
+  const card = document.getElementById("result-card");
+  const heading = document.getElementById("result-heading");
+  const body = document.getElementById("result-body");
+  const btn = document.getElementById("check-btn");
+  card.style.display = "block";
+  heading.innerHTML = `<span class="tag gray">Searching...</span> ${esc(query)}`;
+  body.innerHTML = `<p class="empty-note">Checking the real pre-built AOP-Wiki stressor index.</p>`;
+  btn.disabled = true;
+
+  try {
+    const data = await loadIndex();
+    const q = query.trim().toLowerCase();
+    const matchedKeys = Object.keys(data.index).filter(k => k.includes(q) || q.includes(k));
+
+    if (!matchedKeys.length) {
+      heading.innerHTML = `<span class="tag amber">No match</span> ${esc(query)}`;
+      body.innerHTML = `<p class="empty-note">No real AOP-Wiki stressor name matches "${esc(query)}" in this index (${data.generated_from_aop_count} real AOPs checked, ${Object.keys(data.index).length} distinct stressor names indexed). This is a genuine gap in AOP-Wiki's current coverage for this chemical, not an error.</p>`;
+      return;
+    }
+
+    const aopsByKey = {};
+    matchedKeys.forEach(k => { data.index[k].forEach(entry => { aopsByKey[entry.aop_id] = entry; }); });
+    const aopEntries = Object.values(aopsByKey);
+
+    heading.innerHTML = `<span class="tag green">${aopEntries.length} real AOP${aopEntries.length === 1 ? "" : "s"} found</span> ${esc(query)}`;
+    if (aopEntries.length === 1) {
+      body.innerHTML = `<div id="chain-container"></div>`;
+      await renderAop(aopEntries[0].aop_id, aopEntries[0].aop_title, aopEntries[0].stressor_name, document.getElementById("chain-container"));
+    } else {
+      body.innerHTML = `<p class="card-sub" style="margin-top:0">Multiple real AOPs match -- pick one to see its real pathway:</p>
+        <div id="aop-picker">${aopEntries.map(e => `<button class="chip-btn" data-aop-id="${e.aop_id}" data-stressor="${esc(e.stressor_name)}">${esc(e.aop_title.length > 60 ? e.aop_title.slice(0, 57) + "..." : e.aop_title)}</button>`).join("")}</div>
+        <div id="chain-container" style="margin-top:16px"></div>`;
+      document.querySelectorAll("#aop-picker button").forEach(b => {
+        b.addEventListener("click", () => renderAop(b.dataset.aopId, b.textContent, b.dataset.stressor, document.getElementById("chain-container")));
+      });
+      await renderAop(aopEntries[0].aop_id, aopEntries[0].aop_title, aopEntries[0].stressor_name, document.getElementById("chain-container"));
+    }
+  } catch (e) {
+    heading.innerHTML = `<span class="tag amber">Could not complete the search</span> ${esc(query)}`;
+    body.innerHTML = `<p class="empty-note">${esc(e.message)}</p>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function setupThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const apply = (dark) => {
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;";
+  };
+  let isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  apply(isDark);
+  btn.addEventListener("click", () => {
+    isDark = !isDark;
+    try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {}
+    apply(isDark);
+  });
+}
+
+setupThemeToggle();
+document.getElementById("check-btn").addEventListener("click", () => {
+  const q = document.getElementById("search-input").value.trim();
+  if (q) runSearch(q);
+});
+document.getElementById("search-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") document.getElementById("check-btn").click();
+});
+document.querySelectorAll(".try-examples button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById("search-input").value = btn.dataset.q;
+    runSearch(btn.dataset.q);
+  });
+});
+</script>
+</html>

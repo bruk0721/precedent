@@ -1,0 +1,5321 @@
+{
+  "index": {
+    "mpp+": [
+      {
+        "aop_id": 3,
+        "aop_title": "Inhibition of the mitochondrial complex I of nigro-striatal neurons leads to parkinsonian motor deficits",
+        "stressor_name": "MPP+"
+      }
+    ],
+    "rotenone": [
+      {
+        "aop_id": 3,
+        "aop_title": "Inhibition of the mitochondrial complex I of nigro-striatal neurons leads to parkinsonian motor deficits",
+        "stressor_name": "Rotenone"
+      },
+      {
+        "aop_id": 326,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and decreased cell proliferation",
+        "stressor_name": "Rotenone"
+      }
+    ],
+    "deguelin": [
+      {
+        "aop_id": 3,
+        "aop_title": "Inhibition of the mitochondrial complex I of nigro-striatal neurons leads to parkinsonian motor deficits",
+        "stressor_name": "Deguelin"
+      }
+    ],
+    "pyrimidifen": [
+      {
+        "aop_id": 3,
+        "aop_title": "Inhibition of the mitochondrial complex I of nigro-striatal neurons leads to parkinsonian motor deficits",
+        "stressor_name": "Pyrimidifen"
+      }
+    ],
+    "fenpyroximate": [
+      {
+        "aop_id": 3,
+        "aop_title": "Inhibition of the mitochondrial complex I of nigro-striatal neurons leads to parkinsonian motor deficits",
+        "stressor_name": "Fenpyroximate"
+      }
+    ],
+    "tebufenpyrad": [
+      {
+        "aop_id": 3,
+        "aop_title": "Inhibition of the mitochondrial complex I of nigro-striatal neurons leads to parkinsonian motor deficits",
+        "stressor_name": "Tebufenpyrad"
+      }
+    ],
+    "tebufenozide": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "Tebufenozide"
+      },
+      {
+        "aop_id": 342,
+        "aop_title": "Ecdysone receptor hyperactivation leading to mortality via mis-timed activation of nuclear receptor cascade",
+        "stressor_name": "Tebufenozide"
+      }
+    ],
+    "20-hydroxyecdysone": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "20-hydroxyecdysone"
+      },
+      {
+        "aop_id": 342,
+        "aop_title": "Ecdysone receptor hyperactivation leading to mortality via mis-timed activation of nuclear receptor cascade",
+        "stressor_name": "20-hydroxyecdysone"
+      }
+    ],
+    "ponasterone a": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "Ponasterone A"
+      },
+      {
+        "aop_id": 342,
+        "aop_title": "Ecdysone receptor hyperactivation leading to mortality via mis-timed activation of nuclear receptor cascade",
+        "stressor_name": "Ponasterone A"
+      }
+    ],
+    "methoxyfenozide": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "Methoxyfenozide"
+      },
+      {
+        "aop_id": 342,
+        "aop_title": "Ecdysone receptor hyperactivation leading to mortality via mis-timed activation of nuclear receptor cascade",
+        "stressor_name": "Methoxyfenozide"
+      }
+    ],
+    "halofenozide": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "Halofenozide"
+      },
+      {
+        "aop_id": 342,
+        "aop_title": "Ecdysone receptor hyperactivation leading to mortality via mis-timed activation of nuclear receptor cascade",
+        "stressor_name": "Halofenozide"
+      }
+    ],
+    "chromafenozide": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "Chromafenozide"
+      },
+      {
+        "aop_id": 342,
+        "aop_title": "Ecdysone receptor hyperactivation leading to mortality via mis-timed activation of nuclear receptor cascade",
+        "stressor_name": "Chromafenozide"
+      }
+    ],
+    "cyasterone": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "Cyasterone"
+      }
+    ],
+    "makisterone a": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "Makisterone A"
+      }
+    ],
+    "inokosterone": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "Inokosterone"
+      }
+    ],
+    "ecdysone": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "Ecdysone"
+      }
+    ],
+    "rh-5849": [
+      {
+        "aop_id": 4,
+        "aop_title": "Ecdysone receptor agonism leading to mortality via suppression of Ftz-f1",
+        "stressor_name": "RH-5849"
+      },
+      {
+        "aop_id": 342,
+        "aop_title": "Ecdysone receptor hyperactivation leading to mortality via mis-timed activation of nuclear receptor cascade",
+        "stressor_name": "RH-5849"
+      }
+    ],
+    "gw6471": [
+      {
+        "aop_id": 6,
+        "aop_title": "Antagonist binding to PPAR\u03b1 leading to body-weight loss",
+        "stressor_name": "GW6471"
+      }
+    ],
+    "nitrotoluenes (hypothesized binding)": [
+      {
+        "aop_id": 6,
+        "aop_title": "Antagonist binding to PPAR\u03b1 leading to body-weight loss",
+        "stressor_name": "Nitrotoluenes (hypothesized binding)"
+      }
+    ],
+    "pparalpha antagonists": [
+      {
+        "aop_id": 6,
+        "aop_title": "Antagonist binding to PPAR\u03b1 leading to body-weight loss",
+        "stressor_name": "PPARalpha antagonists"
+      },
+      {
+        "aop_id": 529,
+        "aop_title": "Xenobiotic binding to peroxisome proliferator-activated receptors (PPARs) causes dysregulation of lipid metabolism leading to liver steatosis",
+        "stressor_name": "PPARalpha antagonists"
+      }
+    ],
+    "picrotoxin": [
+      {
+        "aop_id": 10,
+        "aop_title": "Binding to the picrotoxin site of ionotropic GABA receptors leading to epileptic seizures in adult brain",
+        "stressor_name": "Picrotoxin"
+      }
+    ],
+    "lindane": [
+      {
+        "aop_id": 10,
+        "aop_title": "Binding to the picrotoxin site of ionotropic GABA receptors leading to epileptic seizures in adult brain",
+        "stressor_name": "Lindane"
+      }
+    ],
+    "dieldrin": [
+      {
+        "aop_id": 10,
+        "aop_title": "Binding to the picrotoxin site of ionotropic GABA receptors leading to epileptic seizures in adult brain",
+        "stressor_name": "Dieldrin"
+      }
+    ],
+    "heptachlor": [
+      {
+        "aop_id": 10,
+        "aop_title": "Binding to the picrotoxin site of ionotropic GABA receptors leading to epileptic seizures in adult brain",
+        "stressor_name": "Heptachlor"
+      }
+    ],
+    "endosulfan": [
+      {
+        "aop_id": 10,
+        "aop_title": "Binding to the picrotoxin site of ionotropic GABA receptors leading to epileptic seizures in adult brain",
+        "stressor_name": "Endosulfan"
+      },
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Endosulfan"
+      }
+    ],
+    "rdx": [
+      {
+        "aop_id": 10,
+        "aop_title": "Binding to the picrotoxin site of ionotropic GABA receptors leading to epileptic seizures in adult brain",
+        "stressor_name": "RDX"
+      }
+    ],
+    "fipronil": [
+      {
+        "aop_id": 10,
+        "aop_title": "Binding to the picrotoxin site of ionotropic GABA receptors leading to epileptic seizures in adult brain",
+        "stressor_name": "Fipronil"
+      }
+    ],
+    "lead": [
+      {
+        "aop_id": 12,
+        "aop_title": "Chronic binding of antagonist to N-methyl-D-aspartate receptors (NMDARs) during brain development leads to neurodegeneration with impairment in learning and memory in aging",
+        "stressor_name": "Lead"
+      },
+      {
+        "aop_id": 499,
+        "aop_title": "Activation of MEK-ERK1/2 leads to deficits in learning and cognition via disrupted neurotransmitter release",
+        "stressor_name": "Lead"
+      },
+      {
+        "aop_id": 500,
+        "aop_title": "Activation of MEK-ERK1/2 leads to deficits in learning and cognition via ROS and apoptosis",
+        "stressor_name": "Lead"
+      },
+      {
+        "aop_id": 552,
+        "aop_title": "Inhibiton of L-Type Calcium Channels leading to heart failure via QT interval prolongation and Torsades de Pointes (TdP)",
+        "stressor_name": "Lead"
+      },
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "Lead"
+      },
+      {
+        "aop_id": 556,
+        "aop_title": "Decreased Na/K ATPase activity leading to heart failure",
+        "stressor_name": "Lead"
+      },
+      {
+        "aop_id": 558,
+        "aop_title": "Phosphodiesterase inhibition leading to heart failure",
+        "stressor_name": "Lead"
+      },
+      {
+        "aop_id": 560,
+        "aop_title": "Inhibition of Funny current (If) leading to Arrhythmias",
+        "stressor_name": "Lead"
+      }
+    ],
+    "methylmercuric(ii) chloride": [
+      {
+        "aop_id": 17,
+        "aop_title": "Binding of electrophilic chemicals to SH(thiol)-group of proteins and /or to seleno-proteins involved in protection against oxidative stress during brain development leads to impairment of learning and memory",
+        "stressor_name": "Methylmercuric(II) chloride"
+      }
+    ],
+    "mercuric chloride": [
+      {
+        "aop_id": 17,
+        "aop_title": "Binding of electrophilic chemicals to SH(thiol)-group of proteins and /or to seleno-proteins involved in protection against oxidative stress during brain development leads to impairment of learning and memory",
+        "stressor_name": "Mercuric chloride"
+      },
+      {
+        "aop_id": 492,
+        "aop_title": "Glutathione conjugation leading to reproductive dysfunction via oxidative stress",
+        "stressor_name": "Mercuric chloride"
+      }
+    ],
+    "acrylamide": [
+      {
+        "aop_id": 17,
+        "aop_title": "Binding of electrophilic chemicals to SH(thiol)-group of proteins and /or to seleno-proteins involved in protection against oxidative stress during brain development leads to impairment of learning and memory",
+        "stressor_name": "Acrylamide"
+      }
+    ],
+    "2,3,7,8-tetrachlorodibenzo-p-dioxin (tcdd)": [
+      {
+        "aop_id": 21,
+        "aop_title": "Aryl hydrocarbon receptor activation leading to early life stage mortality, via increased COX-2",
+        "stressor_name": "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)"
+      },
+      {
+        "aop_id": 439,
+        "aop_title": "Activation of the AhR leading to metastatic breast cancer",
+        "stressor_name": "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)"
+      },
+      {
+        "aop_id": 455,
+        "aop_title": "Aryl hydrocarbon receptor activation leading to early life stage mortality via sox9 repression induced impeded craniofacial development",
+        "stressor_name": "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)"
+      },
+      {
+        "aop_id": 456,
+        "aop_title": "Aryl hydrocarbon receptor activation leading to early life stage mortality via sox9 repression induced cardiovascular toxicity",
+        "stressor_name": "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)"
+      },
+      {
+        "aop_id": 458,
+        "aop_title": "AhR activation in the liver leading to Subsequent Adverse Neurodevelopmental Outcomes in Mammals",
+        "stressor_name": "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)"
+      },
+      {
+        "aop_id": 459,
+        "aop_title": "AhR activation in the thyroid leading to Subsequent Adverse Neurodevelopmental Outcomes in Mammals",
+        "stressor_name": "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)"
+      },
+      {
+        "aop_id": 494,
+        "aop_title": "AhR activation leading to liver fibrosis",
+        "stressor_name": "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)"
+      },
+      {
+        "aop_id": 563,
+        "aop_title": "Aryl hydrocarbon Receptor (AHR) activation causes Premature Ovarian Insufficiency via Bax mediated apoptosis",
+        "stressor_name": "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)"
+      },
+      {
+        "aop_id": 577,
+        "aop_title": "AhR activation leading to endometriosis",
+        "stressor_name": "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)"
+      },
+      {
+        "aop_id": 578,
+        "aop_title": "AhR activation leading to cancer progression via immunosuppression",
+        "stressor_name": "2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)"
+      }
+    ],
+    "17beta-trenbolone": [
+      {
+        "aop_id": 23,
+        "aop_title": "Androgen receptor agonism leading to reproductive dysfunction (in repeat-spawning fish)",
+        "stressor_name": "17beta-Trenbolone"
+      },
+      {
+        "aop_id": 376,
+        "aop_title": "Androgen receptor agonism leading to male-biased sex ratio",
+        "stressor_name": "17beta-Trenbolone"
+      },
+      {
+        "aop_id": 496,
+        "aop_title": "Androgen receptor agonism leading to reproduction dysfunction \uff08in zebrafish\uff09",
+        "stressor_name": "17beta-Trenbolone"
+      },
+      {
+        "aop_id": 547,
+        "aop_title": "Androgen receptor agonism leading to long anogenital distance (AGD) in female offspring",
+        "stressor_name": "17beta-Trenbolone"
+      }
+    ],
+    "fadrozole": [
+      {
+        "aop_id": 25,
+        "aop_title": "Aromatase inhibition leading to reproductive dysfunction",
+        "stressor_name": "Fadrozole"
+      },
+      {
+        "aop_id": 153,
+        "aop_title": "Aromatase Inhibition leading to Ovulation Inhibition and Decreased Fertility in Female Rats",
+        "stressor_name": "Fadrozole"
+      },
+      {
+        "aop_id": 346,
+        "aop_title": "Aromatase inhibition leads to male-biased sex ratio via impacts on gonad differentiation",
+        "stressor_name": "Fadrozole"
+      }
+    ],
+    "pirinixic acid": [
+      {
+        "aop_id": 37,
+        "aop_title": "PPAR\u03b1 activation leading to hepatocellular adenomas and carcinomas in rodents",
+        "stressor_name": "pirinixic acid"
+      }
+    ],
+    "clofibrate": [
+      {
+        "aop_id": 37,
+        "aop_title": "PPAR\u03b1 activation leading to hepatocellular adenomas and carcinomas in rodents",
+        "stressor_name": "Clofibrate"
+      },
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "Clofibrate"
+      },
+      {
+        "aop_id": 323,
+        "aop_title": "PPARalpha Agonism Leading to Decreased Viable Offspring via Decreased 11-Ketotestosterone",
+        "stressor_name": "Clofibrate"
+      }
+    ],
+    "bis(2-ethylhexyl) phthalate": [
+      {
+        "aop_id": 37,
+        "aop_title": "PPAR\u03b1 activation leading to hepatocellular adenomas and carcinomas in rodents",
+        "stressor_name": "Bis(2-ethylhexyl) phthalate"
+      },
+      {
+        "aop_id": 307,
+        "aop_title": "Decreased testosterone synthesis leading to short anogenital distance (AGD) in male (mammalian) offspring",
+        "stressor_name": "Bis(2-ethylhexyl) phthalate"
+      }
+    ],
+    "nafenopin": [
+      {
+        "aop_id": 37,
+        "aop_title": "PPAR\u03b1 activation leading to hepatocellular adenomas and carcinomas in rodents",
+        "stressor_name": "Nafenopin"
+      }
+    ],
+    "ciprofibrate": [
+      {
+        "aop_id": 37,
+        "aop_title": "PPAR\u03b1 activation leading to hepatocellular adenomas and carcinomas in rodents",
+        "stressor_name": "ciprofibrate"
+      }
+    ],
+    "gemfibrozil": [
+      {
+        "aop_id": 37,
+        "aop_title": "PPAR\u03b1 activation leading to hepatocellular adenomas and carcinomas in rodents",
+        "stressor_name": "Gemfibrozil"
+      },
+      {
+        "aop_id": 323,
+        "aop_title": "PPARalpha Agonism Leading to Decreased Viable Offspring via Decreased 11-Ketotestosterone",
+        "stressor_name": "Gemfibrozil"
+      }
+    ],
+    "perfluorooctanoic acid": [
+      {
+        "aop_id": 37,
+        "aop_title": "PPAR\u03b1 activation leading to hepatocellular adenomas and carcinomas in rodents",
+        "stressor_name": "PERFLUOROOCTANOIC ACID"
+      },
+      {
+        "aop_id": 166,
+        "aop_title": "PPARalpha activation leading to pancreatic acinar tumors in the rat and mouse",
+        "stressor_name": "PERFLUOROOCTANOIC ACID"
+      }
+    ],
+    "bezafibrate": [
+      {
+        "aop_id": 37,
+        "aop_title": "PPAR\u03b1 activation leading to hepatocellular adenomas and carcinomas in rodents",
+        "stressor_name": "Bezafibrate"
+      }
+    ],
+    "fenofibrate": [
+      {
+        "aop_id": 37,
+        "aop_title": "PPAR\u03b1 activation leading to hepatocellular adenomas and carcinomas in rodents",
+        "stressor_name": "Fenofibrate"
+      },
+      {
+        "aop_id": 323,
+        "aop_title": "PPARalpha Agonism Leading to Decreased Viable Offspring via Decreased 11-Ketotestosterone",
+        "stressor_name": "Fenofibrate"
+      }
+    ],
+    "allyl alcohol": [
+      {
+        "aop_id": 38,
+        "aop_title": "Protein Alkylation leading to Liver Fibrosis",
+        "stressor_name": "Allyl Alcohol"
+      }
+    ],
+    "carbon tetrachloride": [
+      {
+        "aop_id": 38,
+        "aop_title": "Protein Alkylation leading to Liver Fibrosis",
+        "stressor_name": "Carbon tetrachloride"
+      }
+    ],
+    "retinol": [
+      {
+        "aop_id": 38,
+        "aop_title": "Protein Alkylation leading to Liver Fibrosis",
+        "stressor_name": "Retinol"
+      }
+    ],
+    "dimethyl nitrosamine": [
+      {
+        "aop_id": 38,
+        "aop_title": "Protein Alkylation leading to Liver Fibrosis",
+        "stressor_name": "Dimethyl nitrosamine"
+      }
+    ],
+    "thioacetamide": [
+      {
+        "aop_id": 38,
+        "aop_title": "Protein Alkylation leading to Liver Fibrosis",
+        "stressor_name": "Thioacetamide"
+      }
+    ],
+    "toluene diisocyanate": [
+      {
+        "aop_id": 39,
+        "aop_title": "Covalent Binding, Protein, leading to Increase, Allergic Respiratory Hypersensitivity Response",
+        "stressor_name": "Toluene diisocyanate"
+      }
+    ],
+    "methimazole": [
+      {
+        "aop_id": 42,
+        "aop_title": "Inhibition of Thyroperoxidase and Subsequent Adverse Neurodevelopmental Outcomes in Mammals",
+        "stressor_name": "Methimazole"
+      },
+      {
+        "aop_id": 159,
+        "aop_title": "Thyroperoxidase inhibition leading to increased mortality via reduced anterior swim bladder inflation",
+        "stressor_name": "Methimazole"
+      },
+      {
+        "aop_id": 175,
+        "aop_title": "Thyroperoxidase inhibition leading to altered amphibian metamorphosis",
+        "stressor_name": "Methimazole"
+      },
+      {
+        "aop_id": 271,
+        "aop_title": "Inhibition of thyroid peroxidase leading to impaired fertility in fish",
+        "stressor_name": "Methimazole"
+      },
+      {
+        "aop_id": 363,
+        "aop_title": "Thyroperoxidase inhibition leading to altered visual function via altered retinal layer structure",
+        "stressor_name": "Methimazole"
+      }
+    ],
+    "propylthiouracil": [
+      {
+        "aop_id": 42,
+        "aop_title": "Inhibition of Thyroperoxidase and Subsequent Adverse Neurodevelopmental Outcomes in Mammals",
+        "stressor_name": "Propylthiouracil"
+      },
+      {
+        "aop_id": 159,
+        "aop_title": "Thyroperoxidase inhibition leading to increased mortality via reduced anterior swim bladder inflation",
+        "stressor_name": "Propylthiouracil"
+      },
+      {
+        "aop_id": 175,
+        "aop_title": "Thyroperoxidase inhibition leading to altered amphibian metamorphosis",
+        "stressor_name": "Propylthiouracil"
+      },
+      {
+        "aop_id": 271,
+        "aop_title": "Inhibition of thyroid peroxidase leading to impaired fertility in fish",
+        "stressor_name": "Propylthiouracil"
+      },
+      {
+        "aop_id": 363,
+        "aop_title": "Thyroperoxidase inhibition leading to altered visual function via altered retinal layer structure",
+        "stressor_name": "Propylthiouracil"
+      }
+    ],
+    "vatalanib": [
+      {
+        "aop_id": 43,
+        "aop_title": "Disruption of VEGFR Signaling Leading to Developmental Defects",
+        "stressor_name": "Vatalanib"
+      }
+    ],
+    "sunitinib malate sunitinib (inn)": [
+      {
+        "aop_id": 43,
+        "aop_title": "Disruption of VEGFR Signaling Leading to Developmental Defects",
+        "stressor_name": "Sunitinib malate Sunitinib (INN)"
+      }
+    ],
+    "perchlorate": [
+      {
+        "aop_id": 54,
+        "aop_title": "Inhibition of Na+/I- symporter (NIS) leads to learning and memory impairment",
+        "stressor_name": "Perchlorate"
+      },
+      {
+        "aop_id": 176,
+        "aop_title": "Sodium Iodide Symporter (NIS) Inhibition leading to altered amphibian metamorphosis",
+        "stressor_name": "Perchlorate"
+      }
+    ],
+    "nitrate": [
+      {
+        "aop_id": 54,
+        "aop_title": "Inhibition of Na+/I- symporter (NIS) leads to learning and memory impairment",
+        "stressor_name": "Nitrate"
+      }
+    ],
+    "thiocyanate": [
+      {
+        "aop_id": 54,
+        "aop_title": "Inhibition of Na+/I- symporter (NIS) leads to learning and memory impairment",
+        "stressor_name": "Thiocyanate"
+      }
+    ],
+    "dysidenin": [
+      {
+        "aop_id": 54,
+        "aop_title": "Inhibition of Na+/I- symporter (NIS) leads to learning and memory impairment",
+        "stressor_name": "Dysidenin"
+      }
+    ],
+    "aryltrifluoroborates": [
+      {
+        "aop_id": 54,
+        "aop_title": "Inhibition of Na+/I- symporter (NIS) leads to learning and memory impairment",
+        "stressor_name": "Aryltrifluoroborates"
+      }
+    ],
+    "tributyltin": [
+      {
+        "aop_id": 72,
+        "aop_title": "Epigenetic modification of PPARG leading to adipogenesis",
+        "stressor_name": "Tributyltin"
+      },
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Tributyltin"
+      }
+    ],
+    "fluoxetine": [
+      {
+        "aop_id": 97,
+        "aop_title": "5-hydroxytryptamine transporter (5-HTT; SERT) inhibition leading to population decline",
+        "stressor_name": "Fluoxetine"
+      },
+      {
+        "aop_id": 195,
+        "aop_title": "5-hydroxytryptamine transporter (5-HTT) inhibition leading to population increase",
+        "stressor_name": "Fluoxetine"
+      },
+      {
+        "aop_id": 203,
+        "aop_title": "5-hydroxytryptamine transporter inhibition leading to decreased reproductive success and population decline",
+        "stressor_name": "Fluoxetine"
+      }
+    ],
+    "colchicine": [
+      {
+        "aop_id": 106,
+        "aop_title": "Chemical binding to tubulin in oocytes leading to aneuploid offspring",
+        "stressor_name": "Colchicine"
+      }
+    ],
+    "vinblastine sulfate": [
+      {
+        "aop_id": 106,
+        "aop_title": "Chemical binding to tubulin in oocytes leading to aneuploid offspring",
+        "stressor_name": "Vinblastine sulfate"
+      }
+    ],
+    "benomyl": [
+      {
+        "aop_id": 106,
+        "aop_title": "Chemical binding to tubulin in oocytes leading to aneuploid offspring",
+        "stressor_name": "Benomyl"
+      },
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Benomyl"
+      }
+    ],
+    "nocodazole": [
+      {
+        "aop_id": 106,
+        "aop_title": "Chemical binding to tubulin in oocytes leading to aneuploid offspring",
+        "stressor_name": "Nocodazole"
+      }
+    ],
+    "phenobarbital": [
+      {
+        "aop_id": 107,
+        "aop_title": "Constitutive androstane receptor activation leading to hepatocellular adenomas and carcinomas in the mouse and the rat",
+        "stressor_name": "Phenobarbital"
+      },
+      {
+        "aop_id": 162,
+        "aop_title": "Enhanced hepatic clearance of thyroid hormones leading to thyroid follicular cell adenomas and carcinomas in the rat and mouse",
+        "stressor_name": "Phenobarbital"
+      }
+    ],
+    "metofluthrin": [
+      {
+        "aop_id": 107,
+        "aop_title": "Constitutive androstane receptor activation leading to hepatocellular adenomas and carcinomas in the mouse and the rat",
+        "stressor_name": "metofluthrin"
+      }
+    ],
+    "tcpobop": [
+      {
+        "aop_id": 107,
+        "aop_title": "Constitutive androstane receptor activation leading to hepatocellular adenomas and carcinomas in the mouse and the rat",
+        "stressor_name": "TCPOBOP"
+      }
+    ],
+    "dibenzo-p-dioxin": [
+      {
+        "aop_id": 131,
+        "aop_title": "Aryl hydrocarbon receptor activation leading to uroporphyria",
+        "stressor_name": "Dibenzo-p-dioxin"
+      }
+    ],
+    "polychlorinated biphenyl": [
+      {
+        "aop_id": 131,
+        "aop_title": "Aryl hydrocarbon receptor activation leading to uroporphyria",
+        "stressor_name": "Polychlorinated biphenyl"
+      },
+      {
+        "aop_id": 150,
+        "aop_title": "Aryl hydrocarbon receptor activation leading to early life stage mortality, via reduced VEGF",
+        "stressor_name": "Polychlorinated biphenyl"
+      },
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Polychlorinated biphenyl"
+      },
+      {
+        "aop_id": 458,
+        "aop_title": "AhR activation in the liver leading to Subsequent Adverse Neurodevelopmental Outcomes in Mammals",
+        "stressor_name": "Polychlorinated biphenyl"
+      },
+      {
+        "aop_id": 459,
+        "aop_title": "AhR activation in the thyroid leading to Subsequent Adverse Neurodevelopmental Outcomes in Mammals",
+        "stressor_name": "Polychlorinated biphenyl"
+      }
+    ],
+    "hexachlorobenzene": [
+      {
+        "aop_id": 131,
+        "aop_title": "Aryl hydrocarbon receptor activation leading to uroporphyria",
+        "stressor_name": "Hexachlorobenzene"
+      }
+    ],
+    "polycyclic aromatic hydrocarbons (pahs)": [
+      {
+        "aop_id": 131,
+        "aop_title": "Aryl hydrocarbon receptor activation leading to uroporphyria",
+        "stressor_name": "Polycyclic aromatic hydrocarbons (PAHs)"
+      },
+      {
+        "aop_id": 397,
+        "aop_title": "Bulky DNA adducts leading to mutations",
+        "stressor_name": "Polycyclic aromatic hydrocarbons (PAHs)"
+      },
+      {
+        "aop_id": 550,
+        "aop_title": "Increased LMNA gene mutation leading to heart failure",
+        "stressor_name": "Polycyclic aromatic hydrocarbons (PAHs)"
+      },
+      {
+        "aop_id": 556,
+        "aop_title": "Decreased Na/K ATPase activity leading to heart failure",
+        "stressor_name": "Polycyclic aromatic hydrocarbons (PAHs)"
+      },
+      {
+        "aop_id": 563,
+        "aop_title": "Aryl hydrocarbon Receptor (AHR) activation causes Premature Ovarian Insufficiency via Bax mediated apoptosis",
+        "stressor_name": "Polycyclic aromatic hydrocarbons (PAHs)"
+      }
+    ],
+    "vinyl acetate": [
+      {
+        "aop_id": 136,
+        "aop_title": "Intracellular Acidification Induced Olfactory Epithelial Injury Leading to Site of Contact Nasal Tumors",
+        "stressor_name": "Vinyl acetate"
+      }
+    ],
+    "nanoparticles": [
+      {
+        "aop_id": 144,
+        "aop_title": "Endocytic lysosomal uptake leading to liver fibrosis",
+        "stressor_name": "nanoparticles"
+      },
+      {
+        "aop_id": 392,
+        "aop_title": "Decreased fibrinolysis and activated bradykinin system leading to hyperinflammation",
+        "stressor_name": "nanoparticles"
+      },
+      {
+        "aop_id": 451,
+        "aop_title": "Interaction with lung resident cell membrane components leads to lung cancer",
+        "stressor_name": "nanoparticles"
+      }
+    ],
+    "ros": [
+      {
+        "aop_id": 144,
+        "aop_title": "Endocytic lysosomal uptake leading to liver fibrosis",
+        "stressor_name": "ROS"
+      }
+    ],
+    "o-methyl-serine dodecylamide hydrochloride (msdh)": [
+      {
+        "aop_id": 144,
+        "aop_title": "Endocytic lysosomal uptake leading to liver fibrosis",
+        "stressor_name": "o-methyl-serine dodecylamide hydrochloride (MSDH)"
+      }
+    ],
+    "3-aminopropanal": [
+      {
+        "aop_id": 144,
+        "aop_title": "Endocytic lysosomal uptake leading to liver fibrosis",
+        "stressor_name": "3-aminopropanal"
+      }
+    ],
+    "artesunate": [
+      {
+        "aop_id": 144,
+        "aop_title": "Endocytic lysosomal uptake leading to liver fibrosis",
+        "stressor_name": "artesunate"
+      }
+    ],
+    "chloroquine bis(phosphate)": [
+      {
+        "aop_id": 144,
+        "aop_title": "Endocytic lysosomal uptake leading to liver fibrosis",
+        "stressor_name": "Chloroquine bis(phosphate)"
+      }
+    ],
+    "norfloxacin": [
+      {
+        "aop_id": 144,
+        "aop_title": "Endocytic lysosomal uptake leading to liver fibrosis",
+        "stressor_name": "Norfloxacin"
+      }
+    ],
+    "ciprofloxacin": [
+      {
+        "aop_id": 144,
+        "aop_title": "Endocytic lysosomal uptake leading to liver fibrosis",
+        "stressor_name": "Ciprofloxacin"
+      },
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Ciprofloxacin"
+      }
+    ],
+    "reactive oxygen species": [
+      {
+        "aop_id": 148,
+        "aop_title": "EGFR Activation Leading to Decreased Lung Function",
+        "stressor_name": "Reactive oxygen species"
+      },
+      {
+        "aop_id": 149,
+        "aop_title": "Peptide Oxidation Leading to Hypertension",
+        "stressor_name": "Reactive oxygen species"
+      },
+      {
+        "aop_id": 282,
+        "aop_title": "Adverse outcome pathway on photochemical toxicity initiated by light exposure",
+        "stressor_name": "Reactive oxygen species"
+      },
+      {
+        "aop_id": 296,
+        "aop_title": "Oxidative DNA damage leading to chromosomal aberrations and mutations",
+        "stressor_name": "Reactive oxygen species"
+      },
+      {
+        "aop_id": 462,
+        "aop_title": "Activation of reactive oxygen species leading the atherosclerosis",
+        "stressor_name": "Reactive oxygen species"
+      }
+    ],
+    "polychlorinated dibenzodioxins": [
+      {
+        "aop_id": 150,
+        "aop_title": "Aryl hydrocarbon receptor activation leading to early life stage mortality, via reduced VEGF",
+        "stressor_name": "Polychlorinated dibenzodioxins"
+      },
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Polychlorinated dibenzodioxins"
+      }
+    ],
+    "polychlorinated dibenzofurans": [
+      {
+        "aop_id": 150,
+        "aop_title": "Aryl hydrocarbon receptor activation leading to early life stage mortality, via reduced VEGF",
+        "stressor_name": "Polychlorinated dibenzofurans"
+      }
+    ],
+    "halogenated phenols": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Halogenated phenols"
+      }
+    ],
+    "polybrominated diphenyl ethers": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Polybrominated diphenyl ethers"
+      }
+    ],
+    "isoflavones": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Isoflavones"
+      }
+    ],
+    "perflourinated chemicals": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Perflourinated chemicals"
+      }
+    ],
+    "phthalates": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Phthalates"
+      }
+    ],
+    "tetrabromobisphenol a": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Tetrabromobisphenol A"
+      },
+      {
+        "aop_id": 504,
+        "aop_title": "SULT1E1 inhibition leading to uterine adenocarcinoma via increased estrogen availability at target organ level",
+        "stressor_name": "Tetrabromobisphenol A"
+      }
+    ],
+    "clonixin": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Clonixin"
+      }
+    ],
+    "meclofenamic acid": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Meclofenamic acid"
+      }
+    ],
+    "2,6-dinitro-p-cresol": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "2,6-dinitro-p-cresol"
+      }
+    ],
+    "triclopyr": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "Triclopyr"
+      }
+    ],
+    "2,2',4,4'-tetrahydroxybenzophenone": [
+      {
+        "aop_id": 152,
+        "aop_title": "Interference with thyroid serum binding protein transthyretin and subsequent adverse human neurodevelopmental toxicity",
+        "stressor_name": "2,2',4,4'-Tetrahydroxybenzophenone"
+      },
+      {
+        "aop_id": 175,
+        "aop_title": "Thyroperoxidase inhibition leading to altered amphibian metamorphosis",
+        "stressor_name": "2,2',4,4'-Tetrahydroxybenzophenone"
+      }
+    ],
+    "letrozole": [
+      {
+        "aop_id": 153,
+        "aop_title": "Aromatase Inhibition leading to Ovulation Inhibition and Decreased Fertility in Female Rats",
+        "stressor_name": "Letrozole"
+      },
+      {
+        "aop_id": 346,
+        "aop_title": "Aromatase inhibition leads to male-biased sex ratio via impacts on gonad differentiation",
+        "stressor_name": "Letrozole"
+      }
+    ],
+    "1,2,4-triazole": [
+      {
+        "aop_id": 153,
+        "aop_title": "Aromatase Inhibition leading to Ovulation Inhibition and Decreased Fertility in Female Rats",
+        "stressor_name": "1,2,4-triazole"
+      }
+    ],
+    "tacrolimus (also fk506)": [
+      {
+        "aop_id": 154,
+        "aop_title": "Inhibition of Calcineurin Activity Leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Tacrolimus (also FK506)"
+      },
+      {
+        "aop_id": 622,
+        "aop_title": "Calcineurin inhibitor induced nephrotoxicity leading to kidney failure",
+        "stressor_name": "Tacrolimus (also FK506)"
+      }
+    ],
+    "cyclosporin": [
+      {
+        "aop_id": 154,
+        "aop_title": "Inhibition of Calcineurin Activity Leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Cyclosporin"
+      },
+      {
+        "aop_id": 622,
+        "aop_title": "Calcineurin inhibitor induced nephrotoxicity leading to kidney failure",
+        "stressor_name": "Cyclosporin"
+      }
+    ],
+    "pimecrolimus": [
+      {
+        "aop_id": 154,
+        "aop_title": "Inhibition of Calcineurin Activity Leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Pimecrolimus"
+      }
+    ],
+    "gossypol": [
+      {
+        "aop_id": 154,
+        "aop_title": "Inhibition of Calcineurin Activity Leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Gossypol"
+      }
+    ],
+    "kaempferol": [
+      {
+        "aop_id": 154,
+        "aop_title": "Inhibition of Calcineurin Activity Leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Kaempferol"
+      }
+    ],
+    "dodecylbenzene sulfonate": [
+      {
+        "aop_id": 154,
+        "aop_title": "Inhibition of Calcineurin Activity Leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Dodecylbenzene sulfonate"
+      }
+    ],
+    "dibefurin": [
+      {
+        "aop_id": 154,
+        "aop_title": "Inhibition of Calcineurin Activity Leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Dibefurin"
+      }
+    ],
+    "ascomycin": [
+      {
+        "aop_id": 154,
+        "aop_title": "Inhibition of Calcineurin Activity Leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Ascomycin"
+      }
+    ],
+    "1,5-dibenzoyloxymethyl-norcantharidin": [
+      {
+        "aop_id": 154,
+        "aop_title": "Inhibition of Calcineurin Activity Leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "1,5-dibenzoyloxymethyl-norcantharidin"
+      }
+    ],
+    "iopanoic acid": [
+      {
+        "aop_id": 155,
+        "aop_title": "Deiodinase 2 inhibition leading to increased mortality via reduced posterior swim bladder inflation",
+        "stressor_name": "iopanoic acid"
+      }
+    ],
+    "mercaptobenzothiazole": [
+      {
+        "aop_id": 159,
+        "aop_title": "Thyroperoxidase inhibition leading to increased mortality via reduced anterior swim bladder inflation",
+        "stressor_name": "Mercaptobenzothiazole"
+      },
+      {
+        "aop_id": 175,
+        "aop_title": "Thyroperoxidase inhibition leading to altered amphibian metamorphosis",
+        "stressor_name": "Mercaptobenzothiazole"
+      }
+    ],
+    "emamectin benzoate": [
+      {
+        "aop_id": 160,
+        "aop_title": "Ionotropic gamma-aminobutyric acid receptor activation mediated neurotransmission inhibition leading to mortality",
+        "stressor_name": "Emamectin benzoate"
+      },
+      {
+        "aop_id": 161,
+        "aop_title": "Glutamate-gated chloride channel activation leading to neurotransmission inhibition associated mortality",
+        "stressor_name": "Emamectin benzoate"
+      }
+    ],
+    "thiazopyr": [
+      {
+        "aop_id": 162,
+        "aop_title": "Enhanced hepatic clearance of thyroid hormones leading to thyroid follicular cell adenomas and carcinomas in the rat and mouse",
+        "stressor_name": "thiazopyr"
+      }
+    ],
+    "pyrethrins and pyrethroids": [
+      {
+        "aop_id": 162,
+        "aop_title": "Enhanced hepatic clearance of thyroid hormones leading to thyroid follicular cell adenomas and carcinomas in the rat and mouse",
+        "stressor_name": "Pyrethrins and Pyrethroids"
+      },
+      {
+        "aop_id": 442,
+        "aop_title": "Binding to voltage gate sodium channels during development leads to cognitive impairment",
+        "stressor_name": "Pyrethrins and Pyrethroids"
+      },
+      {
+        "aop_id": 553,
+        "aop_title": "Inhibition of Voltage-gated sodium channels (Na\u207a channels)  leading to heart failure",
+        "stressor_name": "Pyrethrins and Pyrethroids"
+      }
+    ],
+    "troglitazone": [
+      {
+        "aop_id": 163,
+        "aop_title": "PPARgamma activation leading to sarcomas in rats, mice, and hamsters",
+        "stressor_name": "Troglitazone"
+      }
+    ],
+    "tamoxifen": [
+      {
+        "aop_id": 165,
+        "aop_title": "Antiestrogen activity leading to ovarian adenomas and granular cell tumors in the mouse",
+        "stressor_name": "Tamoxifen"
+      },
+      {
+        "aop_id": 440,
+        "aop_title": "Hypothalamus estrogen receptors activity suppression leading to ovarian cancer via ovarian epithelial cell hyperplasia",
+        "stressor_name": "Tamoxifen"
+      },
+      {
+        "aop_id": 503,
+        "aop_title": "Activation of uterine estrogen receptor-alfa leading to endometrial adenocarcinoma, via epigenetic modulation",
+        "stressor_name": "Tamoxifen"
+      },
+      {
+        "aop_id": 625,
+        "aop_title": "Estrogen receptor antagonism leading to increased liver fibrosis",
+        "stressor_name": "Tamoxifen"
+      }
+    ],
+    "raloxifene": [
+      {
+        "aop_id": 165,
+        "aop_title": "Antiestrogen activity leading to ovarian adenomas and granular cell tumors in the mouse",
+        "stressor_name": "Raloxifene"
+      },
+      {
+        "aop_id": 440,
+        "aop_title": "Hypothalamus estrogen receptors activity suppression leading to ovarian cancer via ovarian epithelial cell hyperplasia",
+        "stressor_name": "Raloxifene"
+      }
+    ],
+    "fulvestrant": [
+      {
+        "aop_id": 165,
+        "aop_title": "Antiestrogen activity leading to ovarian adenomas and granular cell tumors in the mouse",
+        "stressor_name": "Fulvestrant"
+      }
+    ],
+    "diethylstilbestrol": [
+      {
+        "aop_id": 167,
+        "aop_title": "Early-life estrogen receptor agonism leading to endometrial adenosquamous carcinoma via promotion of sine oculis homeobox 1 progenitor cells",
+        "stressor_name": "Diethylstilbestrol"
+      }
+    ],
+    "genistein": [
+      {
+        "aop_id": 167,
+        "aop_title": "Early-life estrogen receptor agonism leading to endometrial adenosquamous carcinoma via promotion of sine oculis homeobox 1 progenitor cells",
+        "stressor_name": "Genistein"
+      }
+    ],
+    "atrazine": [
+      {
+        "aop_id": 168,
+        "aop_title": "GnRH pulse disruption leading to mammary adenomas and carcinomas in the SD rat.",
+        "stressor_name": "atrazine"
+      },
+      {
+        "aop_id": 169,
+        "aop_title": "GnRH pulse disruption leading to pituitary adenomas and carcinomas in the SD rat.",
+        "stressor_name": "atrazine"
+      },
+      {
+        "aop_id": 492,
+        "aop_title": "Glutathione conjugation leading to reproductive dysfunction via oxidative stress",
+        "stressor_name": "atrazine"
+      },
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "atrazine"
+      },
+      {
+        "aop_id": 567,
+        "aop_title": "Binding to plastoquinone B site leading to decreased population growth rate via photosystem II inhibition",
+        "stressor_name": "atrazine"
+      }
+    ],
+    "haloperidol": [
+      {
+        "aop_id": 170,
+        "aop_title": "Anti-dopaminergic activity leading to mammary adenomas and carcinomas in the SD rat",
+        "stressor_name": "Haloperidol"
+      },
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "Haloperidol"
+      }
+    ],
+    "reserpine": [
+      {
+        "aop_id": 170,
+        "aop_title": "Anti-dopaminergic activity leading to mammary adenomas and carcinomas in the SD rat",
+        "stressor_name": "Reserpine"
+      }
+    ],
+    "bleomycin": [
+      {
+        "aop_id": 173,
+        "aop_title": "Substance interaction with the pulmonary resident cell membrane components leading to pulmonary fibrosis",
+        "stressor_name": "Bleomycin"
+      },
+      {
+        "aop_id": 550,
+        "aop_title": "Increased LMNA gene mutation leading to heart failure",
+        "stressor_name": "Bleomycin"
+      }
+    ],
+    "carbon nanotubes, multi-walled carbon nanotubes, single-walled carbon nanotubes, carbon nanofibres": [
+      {
+        "aop_id": 173,
+        "aop_title": "Substance interaction with the pulmonary resident cell membrane components leading to pulmonary fibrosis",
+        "stressor_name": "Carbon nanotubes, Multi-walled carbon nanotubes, single-walled carbon nanotubes, carbon nanofibres"
+      },
+      {
+        "aop_id": 409,
+        "aop_title": "Frustrated phagocytosis leads to malignant mesothelioma",
+        "stressor_name": "Carbon nanotubes, Multi-walled carbon nanotubes, single-walled carbon nanotubes, carbon nanofibres"
+      }
+    ],
+    "flunixin meglumine": [
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "flunixin meglumine"
+      }
+    ],
+    "ketoprofen": [
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "Ketoprofen"
+      }
+    ],
+    "diclofenac sodium": [
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "Diclofenac sodium"
+      },
+      {
+        "aop_id": 186,
+        "aop_title": "unknown MIE leading to renal failure and mortality",
+        "stressor_name": "Diclofenac sodium"
+      }
+    ],
+    "indomethacin": [
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "Indomethacin"
+      }
+    ],
+    "ibuprofen": [
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "Ibuprofen"
+      }
+    ],
+    "meloxicam": [
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "Meloxicam"
+      }
+    ],
+    "celecoxib": [
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "Celecoxib"
+      }
+    ],
+    "nimesulide": [
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "nimesulide"
+      }
+    ],
+    "phenylbutazone": [
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "Phenylbutazone"
+      }
+    ],
+    "carprofen": [
+      {
+        "aop_id": 177,
+        "aop_title": "Cyclooxygenase 1 (COX1) inhibition leading to renal failure and mortality",
+        "stressor_name": "Carprofen"
+      }
+    ],
+    "warfarin": [
+      {
+        "aop_id": 187,
+        "aop_title": "Anticoagulant rodenticide inhibition of vitamin K epoxide reductase resulting coagulopathy and hemorrhage",
+        "stressor_name": "Warfarin"
+      }
+    ],
+    "coumachlor": [
+      {
+        "aop_id": 187,
+        "aop_title": "Anticoagulant rodenticide inhibition of vitamin K epoxide reductase resulting coagulopathy and hemorrhage",
+        "stressor_name": "coumachlor"
+      }
+    ],
+    "coumatetralyl": [
+      {
+        "aop_id": 187,
+        "aop_title": "Anticoagulant rodenticide inhibition of vitamin K epoxide reductase resulting coagulopathy and hemorrhage",
+        "stressor_name": "coumatetralyl"
+      }
+    ],
+    "chlorophacinone": [
+      {
+        "aop_id": 187,
+        "aop_title": "Anticoagulant rodenticide inhibition of vitamin K epoxide reductase resulting coagulopathy and hemorrhage",
+        "stressor_name": "chlorophacinone"
+      }
+    ],
+    "diphacinone": [
+      {
+        "aop_id": 187,
+        "aop_title": "Anticoagulant rodenticide inhibition of vitamin K epoxide reductase resulting coagulopathy and hemorrhage",
+        "stressor_name": "diphacinone"
+      }
+    ],
+    "pindone": [
+      {
+        "aop_id": 187,
+        "aop_title": "Anticoagulant rodenticide inhibition of vitamin K epoxide reductase resulting coagulopathy and hemorrhage",
+        "stressor_name": "pindone"
+      }
+    ],
+    "3-[3-(4'-bromo[1,1'-biphenyl]-4-yl)-3-hydroxy-1-phenylpropyl]-4-hydroxy-2-benzopyrone": [
+      {
+        "aop_id": 187,
+        "aop_title": "Anticoagulant rodenticide inhibition of vitamin K epoxide reductase resulting coagulopathy and hemorrhage",
+        "stressor_name": "3-[3-(4'-bromo[1,1'-biphenyl]-4-yl)-3-hydroxy-1-phenylpropyl]-4-hydroxy-2-benzopyrone"
+      }
+    ],
+    "fluvoxamine": [
+      {
+        "aop_id": 195,
+        "aop_title": "5-hydroxytryptamine transporter (5-HTT) inhibition leading to population increase",
+        "stressor_name": "Fluvoxamine"
+      },
+      {
+        "aop_id": 203,
+        "aop_title": "5-hydroxytryptamine transporter inhibition leading to decreased reproductive success and population decline",
+        "stressor_name": "Fluvoxamine"
+      }
+    ],
+    "dibenzo[b,f][1,4]oxazepine": [
+      {
+        "aop_id": 196,
+        "aop_title": "Volatile Organic Chemicals Activate TRPA1 Receptor to Induce Sensory Pulmonary Irritation",
+        "stressor_name": "Dibenzo[B,F][1,4]Oxazepine"
+      }
+    ],
+    "2-chlorobenzalmalononitrile": [
+      {
+        "aop_id": 196,
+        "aop_title": "Volatile Organic Chemicals Activate TRPA1 Receptor to Induce Sensory Pulmonary Irritation",
+        "stressor_name": "2-Chlorobenzalmalononitrile"
+      }
+    ],
+    "fenoxycarb": [
+      {
+        "aop_id": 201,
+        "aop_title": "Juvenile hormone receptor agonism leading to male offspring induction associated population decline",
+        "stressor_name": "fenoxycarb"
+      }
+    ],
+    "diofenolan": [
+      {
+        "aop_id": 201,
+        "aop_title": "Juvenile hormone receptor agonism leading to male offspring induction associated population decline",
+        "stressor_name": "DIOFENOLAN"
+      }
+    ],
+    "pyriproxyfen": [
+      {
+        "aop_id": 201,
+        "aop_title": "Juvenile hormone receptor agonism leading to male offspring induction associated population decline",
+        "stressor_name": "pyriproxyfen"
+      }
+    ],
+    "(7s)-hydroprene": [
+      {
+        "aop_id": 201,
+        "aop_title": "Juvenile hormone receptor agonism leading to male offspring induction associated population decline",
+        "stressor_name": "(7S)-Hydroprene"
+      }
+    ],
+    "kinoprene": [
+      {
+        "aop_id": 201,
+        "aop_title": "Juvenile hormone receptor agonism leading to male offspring induction associated population decline",
+        "stressor_name": "kinoprene"
+      }
+    ],
+    "etoposide": [
+      {
+        "aop_id": 202,
+        "aop_title": "Inhibitor binding to topoisomerase II leading to infant leukaemia",
+        "stressor_name": "Etoposide"
+      }
+    ],
+    "bioflavonoids": [
+      {
+        "aop_id": 202,
+        "aop_title": "Inhibitor binding to topoisomerase II leading to infant leukaemia",
+        "stressor_name": "Bioflavonoids"
+      }
+    ],
+    "chlorpyrifos": [
+      {
+        "aop_id": 202,
+        "aop_title": "Inhibitor binding to topoisomerase II leading to infant leukaemia",
+        "stressor_name": "Chlorpyrifos"
+      },
+      {
+        "aop_id": 490,
+        "aop_title": "Co-activation of IP3R and RyR leads to reduced IQ and increased socio-economic burden through non-cholinergic mechanisms",
+        "stressor_name": "Chlorpyrifos"
+      },
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Chlorpyrifos"
+      }
+    ],
+    "etoposide quinone": [
+      {
+        "aop_id": 202,
+        "aop_title": "Inhibitor binding to topoisomerase II leading to infant leukaemia",
+        "stressor_name": "etoposide quinone"
+      }
+    ],
+    "sertraline": [
+      {
+        "aop_id": 203,
+        "aop_title": "5-hydroxytryptamine transporter inhibition leading to decreased reproductive success and population decline",
+        "stressor_name": "sertraline"
+      }
+    ],
+    "norfluoxetine": [
+      {
+        "aop_id": 203,
+        "aop_title": "5-hydroxytryptamine transporter inhibition leading to decreased reproductive success and population decline",
+        "stressor_name": "norfluoxetine"
+      }
+    ],
+    "chemical": [
+      {
+        "aop_id": 205,
+        "aop_title": "AOP from chemical insult to cell death",
+        "stressor_name": "Chemical"
+      }
+    ],
+    "silver nanoparticles": [
+      {
+        "aop_id": 207,
+        "aop_title": "NADPH oxidase and P38 MAPK activation leading to reproductive failure in Caenorhabditis elegans",
+        "stressor_name": "Silver nanoparticles"
+      },
+      {
+        "aop_id": 324,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell cycle disruption",
+        "stressor_name": "Silver nanoparticles"
+      },
+      {
+        "aop_id": 325,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell death",
+        "stressor_name": "Silver nanoparticles"
+      },
+      {
+        "aop_id": 331,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and cell death",
+        "stressor_name": "Silver nanoparticles"
+      },
+      {
+        "aop_id": 333,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and cell death",
+        "stressor_name": "Silver nanoparticles"
+      }
+    ],
+    "uv-activated titanium dioxide nanoparticles": [
+      {
+        "aop_id": 208,
+        "aop_title": "Janus kinase (JAK)/Signal transducer and activator of transcription (STAT) and Transforming growth factor (TGF)-beta pathways activation leading to reproductive failure",
+        "stressor_name": "UV-activated Titanium dioxide nanoparticles"
+      }
+    ],
+    "silica nanoparticles": [
+      {
+        "aop_id": 209,
+        "aop_title": "Perturbation of cholesterol and glutathione homeostasis leading to hepatotoxicity: Integrated multi-OMICS approach for building AOP",
+        "stressor_name": "Silica nanoparticles"
+      },
+      {
+        "aop_id": 481,
+        "aop_title": "AOPs of amorphous silica nanoparticles: ROS-mediated oxidative stress increased respiratory dysfunction and diseases.",
+        "stressor_name": "Silica nanoparticles"
+      }
+    ],
+    "graphene oxide nanoparticles": [
+      {
+        "aop_id": 210,
+        "aop_title": "Activation of c-Jun N-terminal kinase (JNK) and Forkhead box O (FOXO) and reduction of WNT pathways leading to reproductive failure: Integrated multi-OMICS approach for AOP building",
+        "stressor_name": "Graphene oxide nanoparticles"
+      },
+      {
+        "aop_id": 237,
+        "aop_title": "Substance interaction with lung resident cell membrane components leading to atherosclerosis via acute phase response",
+        "stressor_name": "Graphene oxide nanoparticles"
+      }
+    ],
+    "prototypical stressor": [
+      {
+        "aop_id": 211,
+        "aop_title": "Handbook development AOP",
+        "stressor_name": "Prototypical stressor"
+      }
+    ],
+    "methoxyacetic acid": [
+      {
+        "aop_id": 212,
+        "aop_title": "Histone deacetylase inhibition leading to testicular atrophy",
+        "stressor_name": "Methoxyacetic acid"
+      }
+    ],
+    "butyrate": [
+      {
+        "aop_id": 212,
+        "aop_title": "Histone deacetylase inhibition leading to testicular atrophy",
+        "stressor_name": "Butyrate"
+      },
+      {
+        "aop_id": 274,
+        "aop_title": "Histone deacetylase inhibition leads to impeded craniofacial development",
+        "stressor_name": "Butyrate"
+      }
+    ],
+    "trichostatin a": [
+      {
+        "aop_id": 212,
+        "aop_title": "Histone deacetylase inhibition leading to testicular atrophy",
+        "stressor_name": "Trichostatin A"
+      },
+      {
+        "aop_id": 274,
+        "aop_title": "Histone deacetylase inhibition leads to impeded craniofacial development",
+        "stressor_name": "Trichostatin A"
+      }
+    ],
+    "valproate": [
+      {
+        "aop_id": 212,
+        "aop_title": "Histone deacetylase inhibition leading to testicular atrophy",
+        "stressor_name": "Valproate"
+      }
+    ],
+    "ssri (selective serotonin reuptake inhibitor)": [
+      {
+        "aop_id": 214,
+        "aop_title": "Network of SSRIs (selective serotonin reuptake inhibitors)",
+        "stressor_name": "SSRI (Selective serotonin reuptake inhibitor)"
+      },
+      {
+        "aop_id": 226,
+        "aop_title": "SSRI (Selective serotonin reuptake inhibitor) to hypertension",
+        "stressor_name": "SSRI (Selective serotonin reuptake inhibitor)"
+      },
+      {
+        "aop_id": 568,
+        "aop_title": "Inhibition, 5-hydroxytryptamine transporter (5-HTT; SERT) leads to Inhibition, Feeding",
+        "stressor_name": "SSRI (Selective serotonin reuptake inhibitor)"
+      }
+    ],
+    "increase cortisone levels (induced by stress)": [
+      {
+        "aop_id": 214,
+        "aop_title": "Network of SSRIs (selective serotonin reuptake inhibitors)",
+        "stressor_name": "Increase cortisone levels (induced by stress)"
+      },
+      {
+        "aop_id": 221,
+        "aop_title": "Mental stress to depression",
+        "stressor_name": "Increase cortisone levels (induced by stress)"
+      },
+      {
+        "aop_id": 222,
+        "aop_title": "Mental stress to agitation",
+        "stressor_name": "Increase cortisone levels (induced by stress)"
+      }
+    ],
+    "gamma radiation": [
+      {
+        "aop_id": 216,
+        "aop_title": "Deposition of energy leading to population decline via DNA strand breaks and follicular atresia",
+        "stressor_name": "Gamma radiation"
+      },
+      {
+        "aop_id": 238,
+        "aop_title": "Deposition of energy leading to population decline via DNA strand breaks and oocyte apoptosis",
+        "stressor_name": "Gamma radiation"
+      },
+      {
+        "aop_id": 299,
+        "aop_title": "Deposition of energy leading to population decline via DNA oxidation and follicular atresia",
+        "stressor_name": "Gamma radiation"
+      },
+      {
+        "aop_id": 311,
+        "aop_title": "Deposition of energy leading to population decline via DNA oxidation and oocyte apoptosis",
+        "stressor_name": "Gamma radiation"
+      },
+      {
+        "aop_id": 330,
+        "aop_title": "Excessive reactive oxygen species production leading to mortality (4)",
+        "stressor_name": "Gamma radiation"
+      },
+      {
+        "aop_id": 386,
+        "aop_title": "Deposition of ionizing energy leading to population decline via inhibition of photosynthesis",
+        "stressor_name": "Gamma radiation"
+      },
+      {
+        "aop_id": 387,
+        "aop_title": "Deposition of ionising energy leading to population decline via mitochondrial dysfunction",
+        "stressor_name": "Gamma radiation"
+      },
+      {
+        "aop_id": 388,
+        "aop_title": "Deposition of ionising energy  leading to population decline via programmed cell death",
+        "stressor_name": "Gamma radiation"
+      },
+      {
+        "aop_id": 396,
+        "aop_title": "Deposition of ionizing energy leads to population decline via impaired meiosis",
+        "stressor_name": "Gamma radiation"
+      }
+    ],
+    "ionizing radiation": [
+      {
+        "aop_id": 216,
+        "aop_title": "Deposition of energy leading to population decline via DNA strand breaks and follicular atresia",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 238,
+        "aop_title": "Deposition of energy leading to population decline via DNA strand breaks and oocyte apoptosis",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 272,
+        "aop_title": "Deposition of energy leading to lung cancer",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 293,
+        "aop_title": "Increased DNA damage leading to increased risk of breast cancer",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 294,
+        "aop_title": "Increased reactive oxygen and nitrogen species (RONS) leading to increased risk of breast cancer",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 296,
+        "aop_title": "Oxidative DNA damage leading to chromosomal aberrations and mutations",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 298,
+        "aop_title": "Increase in reactive oxygen species (ROS) leading to human treatment-resistant gastric cancer",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 299,
+        "aop_title": "Deposition of energy leading to population decline via DNA oxidation and follicular atresia",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 324,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell cycle disruption",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 325,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell death",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 326,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and decreased cell proliferation",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 331,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and cell death",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 332,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and decreased cell proliferation",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 333,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and cell death",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 386,
+        "aop_title": "Deposition of ionizing energy leading to population decline via inhibition of photosynthesis",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 387,
+        "aop_title": "Deposition of ionising energy leading to population decline via mitochondrial dysfunction",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 388,
+        "aop_title": "Deposition of ionising energy  leading to population decline via programmed cell death",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 396,
+        "aop_title": "Deposition of ionizing energy leads to population decline via impaired meiosis",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 432,
+        "aop_title": "Deposition of Energy by Ionizing Radiation leading to Acute Myeloid Leukemia",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 441,
+        "aop_title": "Ionizing radiation-induced DNA damage leads to microcephaly via apoptosis and premature cell differentiation",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 470,
+        "aop_title": "Deposition of energy leads to abnormal vascular remodeling",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 478,
+        "aop_title": "Deposition of energy leading to occurrence of cataracts",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 482,
+        "aop_title": "Deposition of energy leading to occurrence of bone loss",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 483,
+        "aop_title": "Deposition of Energy Leading to Learning and Memory Impairment",
+        "stressor_name": "Ionizing Radiation"
+      },
+      {
+        "aop_id": 550,
+        "aop_title": "Increased LMNA gene mutation leading to heart failure",
+        "stressor_name": "Ionizing Radiation"
+      }
+    ],
+    "nonsteroidal anti-inflammatory drugs (nsaid)": [
+      {
+        "aop_id": 217,
+        "aop_title": "Gastric ulcer formation",
+        "stressor_name": "NonSteroidal Anti-Inflammatory Drugs (NSAID)"
+      }
+    ],
+    "helicobacter pylori": [
+      {
+        "aop_id": 217,
+        "aop_title": "Gastric ulcer formation",
+        "stressor_name": "Helicobacter pylori"
+      }
+    ],
+    "ketoconazole": [
+      {
+        "aop_id": 218,
+        "aop_title": "Inhibition of CYP7B activity leads to decreased reproductive success via decreased locomotor activity",
+        "stressor_name": "Ketoconazole"
+      },
+      {
+        "aop_id": 219,
+        "aop_title": "Inhibition of CYP7B activity leads to decreased reproductive success via decreased sexual behavior",
+        "stressor_name": "Ketoconazole"
+      },
+      {
+        "aop_id": 349,
+        "aop_title": "Inhibition of 11\u03b2-hydroxylase leading to decresed population trajectory",
+        "stressor_name": "Ketoconazole"
+      },
+      {
+        "aop_id": 606,
+        "aop_title": "Ecdysone receptor antagonism leading to mortality via inhibition of chitin synthase 1",
+        "stressor_name": "Ketoconazole"
+      }
+    ],
+    ">85 known cyp2e1 substrates": [
+      {
+        "aop_id": 220,
+        "aop_title": "Cyp2E1 Activation Leading to Liver Cancer",
+        "stressor_name": ">85 known Cyp2E1 substrates"
+      }
+    ],
+    "serotonin transporter activation": [
+      {
+        "aop_id": 223,
+        "aop_title": "Serotonin transporter activation to seizure",
+        "stressor_name": "serotonin transporter activation"
+      },
+      {
+        "aop_id": 224,
+        "aop_title": "Serotonin transporter activation to depression",
+        "stressor_name": "serotonin transporter activation"
+      },
+      {
+        "aop_id": 225,
+        "aop_title": "Serotonin transporter activation to agitation",
+        "stressor_name": "serotonin transporter activation"
+      }
+    ],
+    "nsaid (nonsteroidal anti-inflammatory drug) inhibits ptgs1": [
+      {
+        "aop_id": 227,
+        "aop_title": "NSAID induced PTGS1 inactivation to gastric ulcer",
+        "stressor_name": "NSAID (Nonsteroidal anti-inflammatory drug) inhibits PTGS1"
+      }
+    ],
+    "nsaid (nonsteroidal anti-inflammatory drug) inhibits ptgs2": [
+      {
+        "aop_id": 228,
+        "aop_title": "NSAID induced PTGS2 inactivation to gastric ulcer",
+        "stressor_name": "NSAID (Nonsteroidal anti-inflammatory drug) inhibits PTGS2"
+      }
+    ],
+    "helicobacter pylori infection": [
+      {
+        "aop_id": 229,
+        "aop_title": "Helicobacter pylori to gastric ulcer",
+        "stressor_name": "Helicobacter pylori infection"
+      }
+    ],
+    "nfe2/nrf2 repression": [
+      {
+        "aop_id": 232,
+        "aop_title": "NFE2/Nrf2 repression to steatosis",
+        "stressor_name": "NFE2/Nrf2 repression"
+      }
+    ],
+    "lipopolysaccharride": [
+      {
+        "aop_id": 237,
+        "aop_title": "Substance interaction with lung resident cell membrane components leading to atherosclerosis via acute phase response",
+        "stressor_name": "Lipopolysaccharride"
+      }
+    ],
+    "carbon nanotubes": [
+      {
+        "aop_id": 237,
+        "aop_title": "Substance interaction with lung resident cell membrane components leading to atherosclerosis via acute phase response",
+        "stressor_name": "Carbon nanotubes"
+      },
+      {
+        "aop_id": 241,
+        "aop_title": "Latent Transforming Growth Factor beta1 activation leads to pulmonary fibrosis",
+        "stressor_name": "Carbon nanotubes"
+      },
+      {
+        "aop_id": 409,
+        "aop_title": "Frustrated phagocytosis leads to malignant mesothelioma",
+        "stressor_name": "Carbon nanotubes"
+      }
+    ],
+    "insoluble nano-sized particles": [
+      {
+        "aop_id": 237,
+        "aop_title": "Substance interaction with lung resident cell membrane components leading to atherosclerosis via acute phase response",
+        "stressor_name": "Insoluble nano-sized particles"
+      }
+    ],
+    "virus": [
+      {
+        "aop_id": 237,
+        "aop_title": "Substance interaction with lung resident cell membrane components leading to atherosclerosis via acute phase response",
+        "stressor_name": "Virus"
+      },
+      {
+        "aop_id": 374,
+        "aop_title": "Binding of Sars-CoV-2 spike protein to ACE 2 receptors expressed on brain cells (neuronal and non-neuronal) leads to neuroinflammation resulting in encephalitis",
+        "stressor_name": "Virus"
+      }
+    ],
+    "sodium metam": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Sodium metam"
+      }
+    ],
+    "dimethyl dithiocarbamate": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Dimethyl dithiocarbamate"
+      }
+    ],
+    "thiram": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Thiram"
+      }
+    ],
+    "disulfiram": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Disulfiram"
+      },
+      {
+        "aop_id": 436,
+        "aop_title": "Inhibition of RALDH2 causes reduced all-trans retinoic acid levels, leading to transposition of the great arteries",
+        "stressor_name": "Disulfiram"
+      }
+    ],
+    "ferbam": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Ferbam"
+      }
+    ],
+    "dazornet": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Dazornet"
+      }
+    ],
+    "pyrolidine dithiocarbamate": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Pyrolidine dithiocarbamate"
+      }
+    ],
+    "mancozeb": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Mancozeb"
+      }
+    ],
+    "maneb": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Maneb"
+      }
+    ],
+    "nabam-sodium": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Nabam-sodium"
+      }
+    ],
+    "ziram": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Ziram"
+      }
+    ],
+    "zineb": [
+      {
+        "aop_id": 242,
+        "aop_title": "Inhibition of lysyl oxidase leading to enhanced chronic fish toxicity",
+        "stressor_name": "Zineb"
+      }
+    ],
+    "3,5-dichlorophenol": [
+      {
+        "aop_id": 245,
+        "aop_title": "Reduction in photophosphorylation leading to growth inhibition in aquatic plants",
+        "stressor_name": "3,5-Dichlorophenol"
+      },
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "3,5-Dichlorophenol"
+      }
+    ],
+    "tenofovir": [
+      {
+        "aop_id": 256,
+        "aop_title": "Inhibition of mitochondrial DNA polymerase gamma leading to kidney toxicity",
+        "stressor_name": "Tenofovir"
+      }
+    ],
+    "tenofovir disoproxil fumarate": [
+      {
+        "aop_id": 256,
+        "aop_title": "Inhibition of mitochondrial DNA polymerase gamma leading to kidney toxicity",
+        "stressor_name": "Tenofovir disoproxil fumarate"
+      }
+    ],
+    "adefovir": [
+      {
+        "aop_id": 256,
+        "aop_title": "Inhibition of mitochondrial DNA polymerase gamma leading to kidney toxicity",
+        "stressor_name": "Adefovir"
+      }
+    ],
+    "adefovir dipivoxil": [
+      {
+        "aop_id": 256,
+        "aop_title": "Inhibition of mitochondrial DNA polymerase gamma leading to kidney toxicity",
+        "stressor_name": "Adefovir dipivoxil"
+      }
+    ],
+    "cidofovir": [
+      {
+        "aop_id": 256,
+        "aop_title": "Inhibition of mitochondrial DNA polymerase gamma leading to kidney toxicity",
+        "stressor_name": "Cidofovir"
+      }
+    ],
+    "aminoglycosides": [
+      {
+        "aop_id": 257,
+        "aop_title": "Receptor mediated endocytosis and lysosomal overload leading to kidney toxicity",
+        "stressor_name": "Aminoglycosides"
+      }
+    ],
+    "gentamicin": [
+      {
+        "aop_id": 257,
+        "aop_title": "Receptor mediated endocytosis and lysosomal overload leading to kidney toxicity",
+        "stressor_name": "Gentamicin"
+      }
+    ],
+    "tobramycin": [
+      {
+        "aop_id": 257,
+        "aop_title": "Receptor mediated endocytosis and lysosomal overload leading to kidney toxicity",
+        "stressor_name": "Tobramycin"
+      }
+    ],
+    "vancomycin": [
+      {
+        "aop_id": 257,
+        "aop_title": "Receptor mediated endocytosis and lysosomal overload leading to kidney toxicity",
+        "stressor_name": "Vancomycin"
+      }
+    ],
+    "polymyxin b": [
+      {
+        "aop_id": 257,
+        "aop_title": "Receptor mediated endocytosis and lysosomal overload leading to kidney toxicity",
+        "stressor_name": "Polymyxin B"
+      }
+    ],
+    "colistin": [
+      {
+        "aop_id": 257,
+        "aop_title": "Receptor mediated endocytosis and lysosomal overload leading to kidney toxicity",
+        "stressor_name": "Colistin"
+      }
+    ],
+    "albumin": [
+      {
+        "aop_id": 257,
+        "aop_title": "Receptor mediated endocytosis and lysosomal overload leading to kidney toxicity",
+        "stressor_name": "Albumin"
+      }
+    ],
+    "low molecular weight proteins": [
+      {
+        "aop_id": 257,
+        "aop_title": "Receptor mediated endocytosis and lysosomal overload leading to kidney toxicity",
+        "stressor_name": "low molecular weight proteins"
+      }
+    ],
+    "cadmium": [
+      {
+        "aop_id": 257,
+        "aop_title": "Receptor mediated endocytosis and lysosomal overload leading to kidney toxicity",
+        "stressor_name": "Cadmium"
+      },
+      {
+        "aop_id": 499,
+        "aop_title": "Activation of MEK-ERK1/2 leads to deficits in learning and cognition via disrupted neurotransmitter release",
+        "stressor_name": "Cadmium"
+      },
+      {
+        "aop_id": 500,
+        "aop_title": "Activation of MEK-ERK1/2 leads to deficits in learning and cognition via ROS and apoptosis",
+        "stressor_name": "Cadmium"
+      },
+      {
+        "aop_id": 521,
+        "aop_title": "Essential element imbalance leads to reproductive failure via oxidative stress",
+        "stressor_name": "Cadmium"
+      },
+      {
+        "aop_id": 550,
+        "aop_title": "Increased LMNA gene mutation leading to heart failure",
+        "stressor_name": "Cadmium"
+      },
+      {
+        "aop_id": 552,
+        "aop_title": "Inhibiton of L-Type Calcium Channels leading to heart failure via QT interval prolongation and Torsades de Pointes (TdP)",
+        "stressor_name": "Cadmium"
+      },
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "Cadmium"
+      },
+      {
+        "aop_id": 560,
+        "aop_title": "Inhibition of Funny current (If) leading to Arrhythmias",
+        "stressor_name": "Cadmium"
+      },
+      {
+        "aop_id": 615,
+        "aop_title": "Suppression of Keap1 cysteine oxidation leading to liver inflammation",
+        "stressor_name": "Cadmium"
+      }
+    ],
+    "acetaminophen": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Acetaminophen"
+      }
+    ],
+    "enflurane": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Enflurane"
+      }
+    ],
+    "halothane": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Halothane"
+      }
+    ],
+    "isoflurane": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Isoflurane"
+      }
+    ],
+    "methoxyflurane": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Methoxyflurane"
+      }
+    ],
+    "sevoflurane": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Sevoflurane"
+      }
+    ],
+    "chemical:584015 (1-~13~c)aniline": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Chemical:584015 (1-~13~C)Aniline"
+      }
+    ],
+    "chlorzoxazone": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Chlorzoxazone"
+      }
+    ],
+    "titanium oxide (tio)": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Titanium oxide (TiO)"
+      }
+    ],
+    "isoniazid": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Isoniazid"
+      }
+    ],
+    "ethanol": [
+      {
+        "aop_id": 260,
+        "aop_title": "CYP2E1 activation and formation of protein adducts leading to neurodegeneration",
+        "stressor_name": "Ethanol"
+      },
+      {
+        "aop_id": 436,
+        "aop_title": "Inhibition of RALDH2 causes reduced all-trans retinoic acid levels, leading to transposition of the great arteries",
+        "stressor_name": "Ethanol"
+      }
+    ],
+    "calcium channel blockers": [
+      {
+        "aop_id": 261,
+        "aop_title": "L-type calcium channel blockade leading to heart failure via decrease in cardiac contractility",
+        "stressor_name": "Calcium channel blockers"
+      }
+    ],
+    "nifedipine": [
+      {
+        "aop_id": 261,
+        "aop_title": "L-type calcium channel blockade leading to heart failure via decrease in cardiac contractility",
+        "stressor_name": "Nifedipine"
+      },
+      {
+        "aop_id": 552,
+        "aop_title": "Inhibiton of L-Type Calcium Channels leading to heart failure via QT interval prolongation and Torsades de Pointes (TdP)",
+        "stressor_name": "Nifedipine"
+      }
+    ],
+    "amlodipine": [
+      {
+        "aop_id": 261,
+        "aop_title": "L-type calcium channel blockade leading to heart failure via decrease in cardiac contractility",
+        "stressor_name": "Amlodipine"
+      },
+      {
+        "aop_id": 552,
+        "aop_title": "Inhibiton of L-Type Calcium Channels leading to heart failure via QT interval prolongation and Torsades de Pointes (TdP)",
+        "stressor_name": "Amlodipine"
+      }
+    ],
+    "felodipine": [
+      {
+        "aop_id": 261,
+        "aop_title": "L-type calcium channel blockade leading to heart failure via decrease in cardiac contractility",
+        "stressor_name": "Felodipine"
+      }
+    ],
+    "nisoldipine": [
+      {
+        "aop_id": 261,
+        "aop_title": "L-type calcium channel blockade leading to heart failure via decrease in cardiac contractility",
+        "stressor_name": "Nisoldipine"
+      }
+    ],
+    "nimodipine": [
+      {
+        "aop_id": 261,
+        "aop_title": "L-type calcium channel blockade leading to heart failure via decrease in cardiac contractility",
+        "stressor_name": "Nimodipine"
+      },
+      {
+        "aop_id": 552,
+        "aop_title": "Inhibiton of L-Type Calcium Channels leading to heart failure via QT interval prolongation and Torsades de Pointes (TdP)",
+        "stressor_name": "Nimodipine"
+      }
+    ],
+    "nitrendipine": [
+      {
+        "aop_id": 261,
+        "aop_title": "L-type calcium channel blockade leading to heart failure via decrease in cardiac contractility",
+        "stressor_name": "Nitrendipine"
+      }
+    ],
+    "diltiazem": [
+      {
+        "aop_id": 261,
+        "aop_title": "L-type calcium channel blockade leading to heart failure via decrease in cardiac contractility",
+        "stressor_name": "Diltiazem"
+      },
+      {
+        "aop_id": 552,
+        "aop_title": "Inhibiton of L-Type Calcium Channels leading to heart failure via QT interval prolongation and Torsades de Pointes (TdP)",
+        "stressor_name": "Diltiazem"
+      }
+    ],
+    "verapamil": [
+      {
+        "aop_id": 261,
+        "aop_title": "L-type calcium channel blockade leading to heart failure via decrease in cardiac contractility",
+        "stressor_name": "Verapamil"
+      },
+      {
+        "aop_id": 552,
+        "aop_title": "Inhibiton of L-Type Calcium Channels leading to heart failure via QT interval prolongation and Torsades de Pointes (TdP)",
+        "stressor_name": "Verapamil"
+      }
+    ],
+    "2,4-dinitrophenol": [
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "2,4-Dinitrophenol"
+      }
+    ],
+    "pentachlorophenol": [
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "Pentachlorophenol"
+      }
+    ],
+    "carbonyl cyanide-p-trifluoromethoxyphenylhydrazone": [
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "Carbonyl cyanide-p-trifluoromethoxyphenylhydrazone"
+      }
+    ],
+    "carbonyl cyanide m-chlorophenyl hydrazone": [
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "Carbonyl cyanide m-chlorophenyl hydrazone"
+      }
+    ],
+    "triclosan": [
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "Triclosan"
+      },
+      {
+        "aop_id": 504,
+        "aop_title": "SULT1E1 inhibition leading to uterine adenocarcinoma via increased estrogen availability at target organ level",
+        "stressor_name": "Triclosan"
+      },
+      {
+        "aop_id": 626,
+        "aop_title": "Decreased peroxisome proliferator-activated receptor alpha activity leading to increased liver fibrosis",
+        "stressor_name": "Triclosan"
+      }
+    ],
+    "dinoseb": [
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "Dinoseb"
+      }
+    ],
+    "emodin": [
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "Emodin"
+      }
+    ],
+    "arsenite": [
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "Arsenite"
+      }
+    ],
+    "niclosamide ethanolamine": [
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "Niclosamide ethanolamine"
+      }
+    ],
+    "oxyclozanide": [
+      {
+        "aop_id": 263,
+        "aop_title": "Uncoupling of oxidative phosphorylation leading to  growth inhibition via decreased cell proliferation",
+        "stressor_name": "Oxyclozanide"
+      }
+    ],
+    "ethylene thiourea": [
+      {
+        "aop_id": 271,
+        "aop_title": "Inhibition of thyroid peroxidase leading to impaired fertility in fish",
+        "stressor_name": "Ethylene thiourea"
+      }
+    ],
+    "valproic acid": [
+      {
+        "aop_id": 274,
+        "aop_title": "Histone deacetylase inhibition leads to impeded craniofacial development",
+        "stressor_name": "Valproic acid"
+      }
+    ],
+    "suberoylanilide hydroxamic acid": [
+      {
+        "aop_id": 274,
+        "aop_title": "Histone deacetylase inhibition leads to impeded craniofacial development",
+        "stressor_name": "Suberoylanilide hydroxamic acid"
+      }
+    ],
+    "ms-275": [
+      {
+        "aop_id": 274,
+        "aop_title": "Histone deacetylase inhibition leads to impeded craniofacial development",
+        "stressor_name": "MS-275"
+      }
+    ],
+    "apicidin": [
+      {
+        "aop_id": 274,
+        "aop_title": "Histone deacetylase inhibition leads to impeded craniofacial development",
+        "stressor_name": "Apicidin"
+      }
+    ],
+    "il-1 receptor antagonist\uff08il-1ra\uff09(anakinra)": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "IL-1 receptor antagonist\uff08IL-1Ra\uff09(Anakinra)"
+      }
+    ],
+    "anti-il-1b antibody (canakinumab)": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "anti-IL-1b antibody (Canakinumab)"
+      }
+    ],
+    "soluble il-1r (rilonacept)": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "soluble IL-1R (Rilonacept)"
+      }
+    ],
+    "anti-il-1b antibody (gevokizumab)": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "anti-IL-1b antibody (Gevokizumab)"
+      }
+    ],
+    "dexamethasone": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Dexamethasone"
+      },
+      {
+        "aop_id": 334,
+        "aop_title": "Glucocorticoid Receptor Agonism Leading to Impaired Fin Regeneration",
+        "stressor_name": "Dexamethasone"
+      }
+    ],
+    "minocycline": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "minocycline"
+      }
+    ],
+    "belnacasan (vx-765)": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Belnacasan (VX-765)"
+      }
+    ],
+    "pralnacasan (vx-740, hmr3480)": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Pralnacasan (VX-740, HMR3480)"
+      }
+    ],
+    "cinnamic aldehyde": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "cinnamic aldehyde"
+      }
+    ],
+    "dimethyl fumarate": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Dimethyl fumarate"
+      }
+    ],
+    "curcumin": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "curcumin"
+      }
+    ],
+    "iguratimod": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "iguratimod"
+      }
+    ],
+    "(-)-epigallocatechin gallate": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "(-)-Epigallocatechin gallate"
+      },
+      {
+        "aop_id": 486,
+        "aop_title": "Binding to the extracellular protein laminin leading to decreased cognitive function",
+        "stressor_name": "(-)-Epigallocatechin gallate"
+      }
+    ],
+    "tak-242": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "TAK-242"
+      }
+    ],
+    "irak4 inhibitors": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "IRAK4 inhibitors"
+      }
+    ],
+    "dehydroxymethylepoxyquinomicin (dhmeq)": [
+      {
+        "aop_id": 277,
+        "aop_title": "Impaired IL-1R1 signaling leading to Impaired T-Cell Dependent Antibody Response",
+        "stressor_name": "Dehydroxymethylepoxyquinomicin (DHMEQ)"
+      }
+    ],
+    "light (290-700 nm)": [
+      {
+        "aop_id": 282,
+        "aop_title": "Adverse outcome pathway on photochemical toxicity initiated by light exposure",
+        "stressor_name": "Light (290-700 nm)"
+      }
+    ],
+    "photoreactive chemicals": [
+      {
+        "aop_id": 282,
+        "aop_title": "Adverse outcome pathway on photochemical toxicity initiated by light exposure",
+        "stressor_name": "Photoreactive chemicals"
+      }
+    ],
+    "antimycin a": [
+      {
+        "aop_id": 286,
+        "aop_title": "Mitochondrial complex III antagonism leading to growth inhibition (1)",
+        "stressor_name": "Antimycin A"
+      },
+      {
+        "aop_id": 287,
+        "aop_title": "Mitochondrial complex III antagonism leading to growth inhibition (2)",
+        "stressor_name": "Antimycin A"
+      },
+      {
+        "aop_id": 587,
+        "aop_title": "Inhibition of the mitochondrial complex III of nigro-striatal neurons leads to parkinsonian motor deficits",
+        "stressor_name": "Antimycin A"
+      }
+    ],
+    "finasteride, dutasteride, epristeride": [
+      {
+        "aop_id": 289,
+        "aop_title": "Inhibition of 5\u03b1-reductase leading to decreased population growth rate via impaired fecundity in female fish",
+        "stressor_name": "finasteride, dutasteride, epristeride"
+      }
+    ],
+    "5-azacytidine": [
+      {
+        "aop_id": 290,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (1)",
+        "stressor_name": "5-Azacytidine"
+      },
+      {
+        "aop_id": 291,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (2)",
+        "stressor_name": "5-Azacytidine"
+      },
+      {
+        "aop_id": 336,
+        "aop_title": "DNA methyltransferase inhibition leading to population decline (1)",
+        "stressor_name": "5-Azacytidine"
+      },
+      {
+        "aop_id": 337,
+        "aop_title": "DNA methyltransferase inhibition leading to population decline (2)",
+        "stressor_name": "5-Azacytidine"
+      },
+      {
+        "aop_id": 338,
+        "aop_title": "DNA methyltransferase inhibition leading to population decline (3)",
+        "stressor_name": "5-Azacytidine"
+      },
+      {
+        "aop_id": 339,
+        "aop_title": "DNA methyltransferase inhibition leading to population decline (4)",
+        "stressor_name": "5-Azacytidine"
+      },
+      {
+        "aop_id": 340,
+        "aop_title": "DNA methyltransferase inhibition leading to transgenerational effects (1)",
+        "stressor_name": "5-Azacytidine"
+      },
+      {
+        "aop_id": 341,
+        "aop_title": "DNA methyltransferase inhibition leading to transgenerational effects (2)",
+        "stressor_name": "5-Azacytidine"
+      }
+    ],
+    "decitabine": [
+      {
+        "aop_id": 290,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (1)",
+        "stressor_name": "Decitabine"
+      },
+      {
+        "aop_id": 291,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (2)",
+        "stressor_name": "Decitabine"
+      }
+    ],
+    "sinefungin": [
+      {
+        "aop_id": 290,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (1)",
+        "stressor_name": "Sinefungin"
+      },
+      {
+        "aop_id": 291,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (2)",
+        "stressor_name": "Sinefungin"
+      }
+    ],
+    "psammaplin a": [
+      {
+        "aop_id": 290,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (1)",
+        "stressor_name": "Psammaplin A"
+      },
+      {
+        "aop_id": 291,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (2)",
+        "stressor_name": "Psammaplin A"
+      }
+    ],
+    "hydralazine hydrochloride": [
+      {
+        "aop_id": 290,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (1)",
+        "stressor_name": "Hydralazine hydrochloride"
+      },
+      {
+        "aop_id": 291,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (2)",
+        "stressor_name": "Hydralazine hydrochloride"
+      }
+    ],
+    "zebularine": [
+      {
+        "aop_id": 290,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (1)",
+        "stressor_name": "Zebularine"
+      },
+      {
+        "aop_id": 291,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (2)",
+        "stressor_name": "Zebularine"
+      }
+    ],
+    "rg 108": [
+      {
+        "aop_id": 290,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (1)",
+        "stressor_name": "RG 108"
+      },
+      {
+        "aop_id": 291,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (2)",
+        "stressor_name": "RG 108"
+      }
+    ],
+    "temozolomide": [
+      {
+        "aop_id": 290,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (1)",
+        "stressor_name": "Temozolomide"
+      },
+      {
+        "aop_id": 291,
+        "aop_title": "Mitochondrial ATP synthase antagonism leading to growth inhibition (2)",
+        "stressor_name": "Temozolomide"
+      }
+    ],
+    "1-phenyl 2-thiourea": [
+      {
+        "aop_id": 292,
+        "aop_title": "Inhibition of tyrosinase leads to decreased population in fish",
+        "stressor_name": "1-phenyl 2-thiourea"
+      }
+    ],
+    "other dna damaging agents": [
+      {
+        "aop_id": 293,
+        "aop_title": "Increased DNA damage leading to increased risk of breast cancer",
+        "stressor_name": "Other DNA damaging agents"
+      },
+      {
+        "aop_id": 294,
+        "aop_title": "Increased reactive oxygen and nitrogen species (RONS) leading to increased risk of breast cancer",
+        "stressor_name": "Other DNA damaging agents"
+      }
+    ],
+    "hydrogen peroxide": [
+      {
+        "aop_id": 296,
+        "aop_title": "Oxidative DNA damage leading to chromosomal aberrations and mutations",
+        "stressor_name": "Hydrogen peroxide"
+      },
+      {
+        "aop_id": 324,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell cycle disruption",
+        "stressor_name": "Hydrogen peroxide"
+      },
+      {
+        "aop_id": 325,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell death",
+        "stressor_name": "Hydrogen peroxide"
+      },
+      {
+        "aop_id": 326,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and decreased cell proliferation",
+        "stressor_name": "Hydrogen peroxide"
+      },
+      {
+        "aop_id": 331,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and cell death",
+        "stressor_name": "Hydrogen peroxide"
+      },
+      {
+        "aop_id": 332,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and decreased cell proliferation",
+        "stressor_name": "Hydrogen peroxide"
+      },
+      {
+        "aop_id": 333,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and cell death",
+        "stressor_name": "Hydrogen peroxide"
+      },
+      {
+        "aop_id": 615,
+        "aop_title": "Suppression of Keap1 cysteine oxidation leading to liver inflammation",
+        "stressor_name": "Hydrogen peroxide"
+      }
+    ],
+    "potassium bromate": [
+      {
+        "aop_id": 296,
+        "aop_title": "Oxidative DNA damage leading to chromosomal aberrations and mutations",
+        "stressor_name": "Potassium bromate"
+      }
+    ],
+    "cadmium chloride": [
+      {
+        "aop_id": 296,
+        "aop_title": "Oxidative DNA damage leading to chromosomal aberrations and mutations",
+        "stressor_name": "Cadmium chloride"
+      }
+    ],
+    "tert-butyl hydroperoxide": [
+      {
+        "aop_id": 296,
+        "aop_title": "Oxidative DNA damage leading to chromosomal aberrations and mutations",
+        "stressor_name": "tert-Butyl hydroperoxide"
+      },
+      {
+        "aop_id": 324,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell cycle disruption",
+        "stressor_name": "tert-Butyl hydroperoxide"
+      },
+      {
+        "aop_id": 326,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and decreased cell proliferation",
+        "stressor_name": "tert-Butyl hydroperoxide"
+      },
+      {
+        "aop_id": 331,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and cell death",
+        "stressor_name": "tert-Butyl hydroperoxide"
+      },
+      {
+        "aop_id": 333,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and cell death",
+        "stressor_name": "tert-Butyl hydroperoxide"
+      }
+    ],
+    "hydroquinone": [
+      {
+        "aop_id": 296,
+        "aop_title": "Oxidative DNA damage leading to chromosomal aberrations and mutations",
+        "stressor_name": "Hydroquinone"
+      }
+    ],
+    "4-nitroquinoline 1-oxide": [
+      {
+        "aop_id": 296,
+        "aop_title": "Oxidative DNA damage leading to chromosomal aberrations and mutations",
+        "stressor_name": "4-Nitroquinoline 1-oxide"
+      }
+    ],
+    "disulphiram": [
+      {
+        "aop_id": 297,
+        "aop_title": "Inhibition of retinaldehyde dehydrogenase leads to population decline",
+        "stressor_name": "Disulphiram"
+      }
+    ],
+    "diethylaminobenzaldehyde": [
+      {
+        "aop_id": 297,
+        "aop_title": "Inhibition of retinaldehyde dehydrogenase leads to population decline",
+        "stressor_name": "Diethylaminobenzaldehyde"
+      }
+    ],
+    "citral": [
+      {
+        "aop_id": 297,
+        "aop_title": "Inhibition of retinaldehyde dehydrogenase leads to population decline",
+        "stressor_name": "Citral"
+      }
+    ],
+    "paclobutrazol": [
+      {
+        "aop_id": 297,
+        "aop_title": "Inhibition of retinaldehyde dehydrogenase leads to population decline",
+        "stressor_name": "Paclobutrazol"
+      }
+    ],
+    "nitrofen": [
+      {
+        "aop_id": 297,
+        "aop_title": "Inhibition of retinaldehyde dehydrogenase leads to population decline",
+        "stressor_name": "nitrofen"
+      },
+      {
+        "aop_id": 436,
+        "aop_title": "Inhibition of RALDH2 causes reduced all-trans retinoic acid levels, leading to transposition of the great arteries",
+        "stressor_name": "nitrofen"
+      }
+    ],
+    "4-biphenyl carboxylic acid": [
+      {
+        "aop_id": 297,
+        "aop_title": "Inhibition of retinaldehyde dehydrogenase leads to population decline",
+        "stressor_name": "4-biphenyl carboxylic acid"
+      }
+    ],
+    "bisdiamine": [
+      {
+        "aop_id": 297,
+        "aop_title": "Inhibition of retinaldehyde dehydrogenase leads to population decline",
+        "stressor_name": "Bisdiamine"
+      },
+      {
+        "aop_id": 436,
+        "aop_title": "Inhibition of RALDH2 causes reduced all-trans retinoic acid levels, leading to transposition of the great arteries",
+        "stressor_name": "Bisdiamine"
+      }
+    ],
+    "sb-210661": [
+      {
+        "aop_id": 297,
+        "aop_title": "Inhibition of retinaldehyde dehydrogenase leads to population decline",
+        "stressor_name": "SB-210661"
+      }
+    ],
+    "wnt": [
+      {
+        "aop_id": 298,
+        "aop_title": "Increase in reactive oxygen species (ROS) leading to human treatment-resistant gastric cancer",
+        "stressor_name": "Wnt"
+      }
+    ],
+    "wnt2": [
+      {
+        "aop_id": 298,
+        "aop_title": "Increase in reactive oxygen species (ROS) leading to human treatment-resistant gastric cancer",
+        "stressor_name": "WNT2"
+      }
+    ],
+    "porcupine": [
+      {
+        "aop_id": 298,
+        "aop_title": "Increase in reactive oxygen species (ROS) leading to human treatment-resistant gastric cancer",
+        "stressor_name": "Porcupine"
+      }
+    ],
+    "wntless": [
+      {
+        "aop_id": 298,
+        "aop_title": "Increase in reactive oxygen species (ROS) leading to human treatment-resistant gastric cancer",
+        "stressor_name": "Wntless"
+      }
+    ],
+    "ferric nitrilotriacetate": [
+      {
+        "aop_id": 298,
+        "aop_title": "Increase in reactive oxygen species (ROS) leading to human treatment-resistant gastric cancer",
+        "stressor_name": "ferric nitrilotriacetate"
+      }
+    ],
+    "aminooxyacetic acid": [
+      {
+        "aop_id": 301,
+        "aop_title": "Inhibition of Cystathionine Beta synthase leading to impaired the early development of anterior-posterior axis",
+        "stressor_name": "Aminooxyacetic acid"
+      }
+    ],
+    "s-(4-carboxybutyl)-d,l-homocysteine; 5-(3-amino-3-carboxypropyl)sulfanyl-pentanoic acid": [
+      {
+        "aop_id": 301,
+        "aop_title": "Inhibition of Cystathionine Beta synthase leading to impaired the early development of anterior-posterior axis",
+        "stressor_name": "S-(4-Carboxybutyl)-D,L-homocysteine; 5-(3-Amino-3-carboxypropyl)sulfanyl-pentanoic acid"
+      }
+    ],
+    "high aspect ratio material": [
+      {
+        "aop_id": 303,
+        "aop_title": "Frustrated phagocytosis-induced lung cancer",
+        "stressor_name": "High aspect ratio material"
+      },
+      {
+        "aop_id": 409,
+        "aop_title": "Frustrated phagocytosis leads to malignant mesothelioma",
+        "stressor_name": "High aspect ratio material"
+      }
+    ],
+    "finasteride": [
+      {
+        "aop_id": 305,
+        "aop_title": "5\u03b1-reductase inhibition leading to short anogenital distance (AGD) in male (mammalian) offspring",
+        "stressor_name": "Finasteride"
+      },
+      {
+        "aop_id": 571,
+        "aop_title": "5\u03b1-reductase inhibition leading to hypospadias in male (mammalian) offspring",
+        "stressor_name": "Finasteride"
+      },
+      {
+        "aop_id": 576,
+        "aop_title": "5\u03b1-reductase inhibition leading to increased nipple retention (NR) in male (rodent) offspring",
+        "stressor_name": "Finasteride"
+      }
+    ],
+    "flutamide": [
+      {
+        "aop_id": 306,
+        "aop_title": "Androgen receptor (AR) antagonism leading to short anogenital distance (AGD) in male (mammalian) offspring",
+        "stressor_name": "Flutamide"
+      },
+      {
+        "aop_id": 344,
+        "aop_title": "Androgen receptor (AR) antagonism leading to nipple retention (NR) in male (mammalian) offspring",
+        "stressor_name": "Flutamide"
+      },
+      {
+        "aop_id": 345,
+        "aop_title": "Androgen receptor (AR) antagonism leading to decreased fertility in females",
+        "stressor_name": "Flutamide"
+      },
+      {
+        "aop_id": 477,
+        "aop_title": "Androgen receptor (AR) antagonism leading to hypospadias in male (mammalian) offspring",
+        "stressor_name": "Flutamide"
+      },
+      {
+        "aop_id": 619,
+        "aop_title": "Androgen receptor antagonism leads to delayed preputial separation via reduced fibroblast growth factor in genital-tubercle tissues",
+        "stressor_name": "Flutamide"
+      }
+    ],
+    "dibutyl phthalate": [
+      {
+        "aop_id": 307,
+        "aop_title": "Decreased testosterone synthesis leading to short anogenital distance (AGD) in male (mammalian) offspring",
+        "stressor_name": "Dibutyl phthalate"
+      },
+      {
+        "aop_id": 570,
+        "aop_title": "Decreased testosterone synthesis leading to hypospadias in male (mammalian) offspring",
+        "stressor_name": "Dibutyl phthalate"
+      },
+      {
+        "aop_id": 575,
+        "aop_title": "Decreased testosterone synthesis leading to increased nipple retention (NR) in male (rodent) offspring",
+        "stressor_name": "Dibutyl phthalate"
+      },
+      {
+        "aop_id": 619,
+        "aop_title": "Androgen receptor antagonism leads to delayed preputial separation via reduced fibroblast growth factor in genital-tubercle tissues",
+        "stressor_name": "Dibutyl phthalate"
+      }
+    ],
+    "progesterone,estrogen,melatonin,letrozole": [
+      {
+        "aop_id": 309,
+        "aop_title": "Luteinizing hormone receptor antagonism leading to reproductive dysfunction",
+        "stressor_name": "Progesterone,estrogen,melatonin,Letrozole"
+      }
+    ],
+    "glucocorticoids": [
+      {
+        "aop_id": 309,
+        "aop_title": "Luteinizing hormone receptor antagonism leading to reproductive dysfunction",
+        "stressor_name": "glucocorticoids"
+      }
+    ],
+    "cetrorelix": [
+      {
+        "aop_id": 309,
+        "aop_title": "Luteinizing hormone receptor antagonism leading to reproductive dysfunction",
+        "stressor_name": "Cetrorelix"
+      }
+    ],
+    "interleukin-6": [
+      {
+        "aop_id": 309,
+        "aop_title": "Luteinizing hormone receptor antagonism leading to reproductive dysfunction",
+        "stressor_name": "Interleukin-6"
+      }
+    ],
+    "benzo[a]pyrene": [
+      {
+        "aop_id": 310,
+        "aop_title": "Embryonic Activation of the AHR leading to Reproductive failure, via epigenetic down-regulation of GnRHR",
+        "stressor_name": "benzo[a]pyrene"
+      },
+      {
+        "aop_id": 563,
+        "aop_title": "Aryl hydrocarbon Receptor (AHR) activation causes Premature Ovarian Insufficiency via Bax mediated apoptosis",
+        "stressor_name": "benzo[a]pyrene"
+      },
+      {
+        "aop_id": 624,
+        "aop_title": "Decreased adiponectin receptor 2 signaling leading to increased liver fibrosis",
+        "stressor_name": "benzo[a]pyrene"
+      },
+      {
+        "aop_id": 626,
+        "aop_title": "Decreased peroxisome proliferator-activated receptor alpha activity leading to increased liver fibrosis",
+        "stressor_name": "benzo[a]pyrene"
+      }
+    ],
+    "imiquimod": [
+      {
+        "aop_id": 313,
+        "aop_title": "Stimulation of TLR7/8 in dendric cells leading to Psoriatic skin disease",
+        "stressor_name": "Imiquimod"
+      }
+    ],
+    "resiquimod": [
+      {
+        "aop_id": 313,
+        "aop_title": "Stimulation of TLR7/8 in dendric cells leading to Psoriatic skin disease",
+        "stressor_name": "Resiquimod"
+      }
+    ],
+    "bisphenol a": [
+      {
+        "aop_id": 314,
+        "aop_title": "Binding to estrogen receptor (ER)-\u03b1 in immune cells leading to exacerbation of systemic lupus erythematosus (SLE)",
+        "stressor_name": "Bisphenol A"
+      },
+      {
+        "aop_id": 522,
+        "aop_title": "Estrogen antagonism leading to increased risk of autism-like behavior",
+        "stressor_name": "Bisphenol A"
+      },
+      {
+        "aop_id": 535,
+        "aop_title": "Binding and activation of GPER leading to learning and memory impairments",
+        "stressor_name": "Bisphenol A"
+      },
+      {
+        "aop_id": 554,
+        "aop_title": "\u03b2-adrenergic receptor agonists leading to arrhythmias.",
+        "stressor_name": "Bisphenol A"
+      }
+    ],
+    "17beta-estradiol": [
+      {
+        "aop_id": 314,
+        "aop_title": "Binding to estrogen receptor (ER)-\u03b1 in immune cells leading to exacerbation of systemic lupus erythematosus (SLE)",
+        "stressor_name": "17beta-Estradiol"
+      },
+      {
+        "aop_id": 503,
+        "aop_title": "Activation of uterine estrogen receptor-alfa leading to endometrial adenocarcinoma, via epigenetic modulation",
+        "stressor_name": "17beta-Estradiol"
+      },
+      {
+        "aop_id": 504,
+        "aop_title": "SULT1E1 inhibition leading to uterine adenocarcinoma via increased estrogen availability at target organ level",
+        "stressor_name": "17beta-Estradiol"
+      }
+    ],
+    "pf-06651600 (cas no\uff1a1792180-81-4),": [
+      {
+        "aop_id": 315,
+        "aop_title": "Inhibition of JAK3 leading to impairment of T-Cell Dependent Antibody Response",
+        "stressor_name": "PF-06651600 (CAS No\uff1a1792180-81-4),"
+      }
+    ],
+    "rb1": [
+      {
+        "aop_id": 315,
+        "aop_title": "Inhibition of JAK3 leading to impairment of T-Cell Dependent Antibody Response",
+        "stressor_name": "RB1"
+      }
+    ],
+    "pm 2.5": [
+      {
+        "aop_id": 319,
+        "aop_title": "Binding to ACE2 leading to lung fibrosis",
+        "stressor_name": "PM 2.5"
+      }
+    ],
+    "streptozocin": [
+      {
+        "aop_id": 319,
+        "aop_title": "Binding to ACE2 leading to lung fibrosis",
+        "stressor_name": "Streptozocin"
+      }
+    ],
+    "losartan": [
+      {
+        "aop_id": 319,
+        "aop_title": "Binding to ACE2 leading to lung fibrosis",
+        "stressor_name": "Losartan"
+      }
+    ],
+    "dx600": [
+      {
+        "aop_id": 319,
+        "aop_title": "Binding to ACE2 leading to lung fibrosis",
+        "stressor_name": "DX600"
+      }
+    ],
+    "cationic polyamidoamine dendrimer (nanoparticle)": [
+      {
+        "aop_id": 319,
+        "aop_title": "Binding to ACE2 leading to lung fibrosis",
+        "stressor_name": "cationic polyamidoamine dendrimer (nanoparticle)"
+      }
+    ],
+    "sars-cov": [
+      {
+        "aop_id": 320,
+        "aop_title": "Binding of SARS-CoV-2 to ACE2 receptor leading to acute respiratory distress associated mortality",
+        "stressor_name": "SARS-CoV"
+      },
+      {
+        "aop_id": 377,
+        "aop_title": "Dysregulated prolonged Toll Like Receptor 9 (TLR9) activation leading to Multi Organ Failure involving Acute Respiratory Distress Syndrome (ARDS)",
+        "stressor_name": "SARS-CoV"
+      },
+      {
+        "aop_id": 430,
+        "aop_title": "Binding of SARS-CoV-2 to ACE2 leads to viral infection proliferation",
+        "stressor_name": "SARS-CoV"
+      }
+    ],
+    "hcov-nl63": [
+      {
+        "aop_id": 320,
+        "aop_title": "Binding of SARS-CoV-2 to ACE2 receptor leading to acute respiratory distress associated mortality",
+        "stressor_name": "HCoV-NL63"
+      },
+      {
+        "aop_id": 430,
+        "aop_title": "Binding of SARS-CoV-2 to ACE2 leads to viral infection proliferation",
+        "stressor_name": "HCoV-NL63"
+      }
+    ],
+    "sars-cov-2": [
+      {
+        "aop_id": 320,
+        "aop_title": "Binding of SARS-CoV-2 to ACE2 receptor leading to acute respiratory distress associated mortality",
+        "stressor_name": "Sars-CoV-2"
+      },
+      {
+        "aop_id": 374,
+        "aop_title": "Binding of Sars-CoV-2 spike protein to ACE 2 receptors expressed on brain cells (neuronal and non-neuronal) leads to neuroinflammation resulting in encephalitis",
+        "stressor_name": "Sars-CoV-2"
+      },
+      {
+        "aop_id": 377,
+        "aop_title": "Dysregulated prolonged Toll Like Receptor 9 (TLR9) activation leading to Multi Organ Failure involving Acute Respiratory Distress Syndrome (ARDS)",
+        "stressor_name": "Sars-CoV-2"
+      },
+      {
+        "aop_id": 392,
+        "aop_title": "Decreased fibrinolysis and activated bradykinin system leading to hyperinflammation",
+        "stressor_name": "Sars-CoV-2"
+      },
+      {
+        "aop_id": 422,
+        "aop_title": "Binding of SARS-CoV-2 to ACE2 in enterocytes leads to intestinal barrier disruption",
+        "stressor_name": "Sars-CoV-2"
+      },
+      {
+        "aop_id": 430,
+        "aop_title": "Binding of SARS-CoV-2 to ACE2 leads to viral infection proliferation",
+        "stressor_name": "Sars-CoV-2"
+      }
+    ],
+    "paraquat": [
+      {
+        "aop_id": 324,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell cycle disruption",
+        "stressor_name": "Paraquat"
+      },
+      {
+        "aop_id": 325,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell death",
+        "stressor_name": "Paraquat"
+      },
+      {
+        "aop_id": 326,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and decreased cell proliferation",
+        "stressor_name": "Paraquat"
+      },
+      {
+        "aop_id": 331,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and cell death",
+        "stressor_name": "Paraquat"
+      },
+      {
+        "aop_id": 333,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and cell death",
+        "stressor_name": "Paraquat"
+      },
+      {
+        "aop_id": 593,
+        "aop_title": "Redox cycling of a chemical by mitochondria leads to degeneration of nigrostriatal dopaminergic neurons",
+        "stressor_name": "Paraquat"
+      }
+    ],
+    "ultraviolet b radiation": [
+      {
+        "aop_id": 324,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell cycle disruption",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 325,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell death",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 326,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and decreased cell proliferation",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 327,
+        "aop_title": "Excessive reactive oxygen species production leading to mortality (1)",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 328,
+        "aop_title": "Excessive reactive oxygen species production leading to mortality (2)",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 329,
+        "aop_title": "Excessive reactive oxygen species production leading to mortality (3)",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 330,
+        "aop_title": "Excessive reactive oxygen species production leading to mortality (4)",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 331,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and cell death",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 332,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and decreased cell proliferation",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 333,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and cell death",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 386,
+        "aop_title": "Deposition of ionizing energy leading to population decline via inhibition of photosynthesis",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 387,
+        "aop_title": "Deposition of ionising energy leading to population decline via mitochondrial dysfunction",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 388,
+        "aop_title": "Deposition of ionising energy  leading to population decline via programmed cell death",
+        "stressor_name": "Ultraviolet B radiation"
+      },
+      {
+        "aop_id": 389,
+        "aop_title": "Oxygen-evolving complex damage leading to population decline via inhibition of photosynthesis",
+        "stressor_name": "Ultraviolet B radiation"
+      }
+    ],
+    "silver": [
+      {
+        "aop_id": 324,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell cycle disruption",
+        "stressor_name": "Silver"
+      },
+      {
+        "aop_id": 325,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell death",
+        "stressor_name": "Silver"
+      },
+      {
+        "aop_id": 331,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and cell death",
+        "stressor_name": "Silver"
+      },
+      {
+        "aop_id": 333,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and cell death",
+        "stressor_name": "Silver"
+      }
+    ],
+    "heavy metals (cadmium, lead, copper, iron, nickel)": [
+      {
+        "aop_id": 324,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell cycle disruption",
+        "stressor_name": "Heavy metals (cadmium, lead, copper, iron, nickel)"
+      },
+      {
+        "aop_id": 325,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via oxidative DNA damage and cell death",
+        "stressor_name": "Heavy metals (cadmium, lead, copper, iron, nickel)"
+      },
+      {
+        "aop_id": 326,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and decreased cell proliferation",
+        "stressor_name": "Heavy metals (cadmium, lead, copper, iron, nickel)"
+      },
+      {
+        "aop_id": 331,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via lipid peroxidation and cell death",
+        "stressor_name": "Heavy metals (cadmium, lead, copper, iron, nickel)"
+      },
+      {
+        "aop_id": 332,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and decreased cell proliferation",
+        "stressor_name": "Heavy metals (cadmium, lead, copper, iron, nickel)"
+      },
+      {
+        "aop_id": 333,
+        "aop_title": "Increase in reactive oxygen species leading to growth inhibition via protein oxidation and cell death",
+        "stressor_name": "Heavy metals (cadmium, lead, copper, iron, nickel)"
+      },
+      {
+        "aop_id": 499,
+        "aop_title": "Activation of MEK-ERK1/2 leads to deficits in learning and cognition via disrupted neurotransmitter release",
+        "stressor_name": "Heavy metals (cadmium, lead, copper, iron, nickel)"
+      },
+      {
+        "aop_id": 500,
+        "aop_title": "Activation of MEK-ERK1/2 leads to deficits in learning and cognition via ROS and apoptosis",
+        "stressor_name": "Heavy metals (cadmium, lead, copper, iron, nickel)"
+      },
+      {
+        "aop_id": 521,
+        "aop_title": "Essential element imbalance leads to reproductive failure via oxidative stress",
+        "stressor_name": "Heavy metals (cadmium, lead, copper, iron, nickel)"
+      },
+      {
+        "aop_id": 539,
+        "aop_title": "Decreased Sodium/Potassium ATPase activity leads to Heart failure",
+        "stressor_name": "Heavy metals (cadmium, lead, copper, iron, nickel)"
+      }
+    ],
+    "beclomethasone dipropionate monohydrate": [
+      {
+        "aop_id": 334,
+        "aop_title": "Glucocorticoid Receptor Agonism Leading to Impaired Fin Regeneration",
+        "stressor_name": "Beclomethasone dipropionate monohydrate"
+      }
+    ],
+    "diuron": [
+      {
+        "aop_id": 335,
+        "aop_title": "AOP for urothelial carcinogenesis due to chemical cytotoxicity by mitochondrial impairment",
+        "stressor_name": "Diuron"
+      },
+      {
+        "aop_id": 567,
+        "aop_title": "Binding to plastoquinone B site leading to decreased population growth rate via photosystem II inhibition",
+        "stressor_name": "Diuron"
+      }
+    ],
+    "dca": [
+      {
+        "aop_id": 335,
+        "aop_title": "AOP for urothelial carcinogenesis due to chemical cytotoxicity by mitochondrial impairment",
+        "stressor_name": "DCA"
+      }
+    ],
+    "dcpmu": [
+      {
+        "aop_id": 335,
+        "aop_title": "AOP for urothelial carcinogenesis due to chemical cytotoxicity by mitochondrial impairment",
+        "stressor_name": "DCPMU"
+      }
+    ],
+    "muristerone a": [
+      {
+        "aop_id": 342,
+        "aop_title": "Ecdysone receptor hyperactivation leading to mortality via mis-timed activation of nuclear receptor cascade",
+        "stressor_name": "Muristerone A"
+      }
+    ],
+    "vinclozolin": [
+      {
+        "aop_id": 344,
+        "aop_title": "Androgen receptor (AR) antagonism leading to nipple retention (NR) in male (mammalian) offspring",
+        "stressor_name": "Vinclozolin"
+      },
+      {
+        "aop_id": 477,
+        "aop_title": "Androgen receptor (AR) antagonism leading to hypospadias in male (mammalian) offspring",
+        "stressor_name": "Vinclozolin"
+      },
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Vinclozolin"
+      },
+      {
+        "aop_id": 619,
+        "aop_title": "Androgen receptor antagonism leads to delayed preputial separation via reduced fibroblast growth factor in genital-tubercle tissues",
+        "stressor_name": "Vinclozolin"
+      }
+    ],
+    "procymidone": [
+      {
+        "aop_id": 344,
+        "aop_title": "Androgen receptor (AR) antagonism leading to nipple retention (NR) in male (mammalian) offspring",
+        "stressor_name": "Procymidone"
+      },
+      {
+        "aop_id": 477,
+        "aop_title": "Androgen receptor (AR) antagonism leading to hypospadias in male (mammalian) offspring",
+        "stressor_name": "Procymidone"
+      },
+      {
+        "aop_id": 619,
+        "aop_title": "Androgen receptor antagonism leads to delayed preputial separation via reduced fibroblast growth factor in genital-tubercle tissues",
+        "stressor_name": "Procymidone"
+      }
+    ],
+    "exemestane": [
+      {
+        "aop_id": 346,
+        "aop_title": "Aromatase inhibition leads to male-biased sex ratio via impacts on gonad differentiation",
+        "stressor_name": "Exemestane"
+      }
+    ],
+    "stressor:292 clotrimazole": [
+      {
+        "aop_id": 346,
+        "aop_title": "Aromatase inhibition leads to male-biased sex ratio via impacts on gonad differentiation",
+        "stressor_name": "Stressor:292 Clotrimazole"
+      }
+    ],
+    "prochloraz": [
+      {
+        "aop_id": 346,
+        "aop_title": "Aromatase inhibition leads to male-biased sex ratio via impacts on gonad differentiation",
+        "stressor_name": "Prochloraz"
+      }
+    ],
+    "n-(5-hydroxytricyclo[3.3.1.13,7]dec-2-yl)-\u03b1,\u03b1-dimethyl-4-[5-(trifluoromethyl)-2-pyridinyl]-1-piperazineacetamide": [
+      {
+        "aop_id": 348,
+        "aop_title": "Inhibition of 11\u03b2-Hydroxysteroid Dehydrogenase leading to decreased population trajectory",
+        "stressor_name": "N-(5-Hydroxytricyclo[3.3.1.13,7]dec-2-yl)-\u03b1,\u03b1-dimethyl-4-[5-(trifluoromethyl)-2-pyridinyl]-1-piperazineacetamide"
+      }
+    ],
+    "carbenoxolone": [
+      {
+        "aop_id": 348,
+        "aop_title": "Inhibition of 11\u03b2-Hydroxysteroid Dehydrogenase leading to decreased population trajectory",
+        "stressor_name": "Carbenoxolone"
+      },
+      {
+        "aop_id": 628,
+        "aop_title": "Decreased 11-beta-hydroxysteroid dehydrogenase type 1 reductase activity leading to increased liver fibrosis",
+        "stressor_name": "Carbenoxolone"
+      }
+    ],
+    "glycyrrhizin": [
+      {
+        "aop_id": 348,
+        "aop_title": "Inhibition of 11\u03b2-Hydroxysteroid Dehydrogenase leading to decreased population trajectory",
+        "stressor_name": "Glycyrrhizin"
+      }
+    ],
+    "pf915275": [
+      {
+        "aop_id": 348,
+        "aop_title": "Inhibition of 11\u03b2-Hydroxysteroid Dehydrogenase leading to decreased population trajectory",
+        "stressor_name": "PF915275"
+      }
+    ],
+    "metyrapone": [
+      {
+        "aop_id": 349,
+        "aop_title": "Inhibition of 11\u03b2-hydroxylase leading to decresed population trajectory",
+        "stressor_name": "Metyrapone"
+      }
+    ],
+    "lysodren, mitotan, mitotane": [
+      {
+        "aop_id": 349,
+        "aop_title": "Inhibition of 11\u03b2-hydroxylase leading to decresed population trajectory",
+        "stressor_name": "Lysodren, Mitotan, Mitotane"
+      }
+    ],
+    "etomidate": [
+      {
+        "aop_id": 349,
+        "aop_title": "Inhibition of 11\u03b2-hydroxylase leading to decresed population trajectory",
+        "stressor_name": "Etomidate"
+      }
+    ],
+    "osilodrostat(lci699)": [
+      {
+        "aop_id": 349,
+        "aop_title": "Inhibition of 11\u03b2-hydroxylase leading to decresed population trajectory",
+        "stressor_name": "Osilodrostat(LCI699)"
+      }
+    ],
+    "polyoxin b": [
+      {
+        "aop_id": 360,
+        "aop_title": "Chitin synthase 1 inhibition leading to mortality",
+        "stressor_name": "Polyoxin B"
+      }
+    ],
+    "polyoxin d": [
+      {
+        "aop_id": 360,
+        "aop_title": "Chitin synthase 1 inhibition leading to mortality",
+        "stressor_name": "Polyoxin D"
+      }
+    ],
+    "nikkomycins": [
+      {
+        "aop_id": 360,
+        "aop_title": "Chitin synthase 1 inhibition leading to mortality",
+        "stressor_name": "Nikkomycins"
+      }
+    ],
+    "captan": [
+      {
+        "aop_id": 360,
+        "aop_title": "Chitin synthase 1 inhibition leading to mortality",
+        "stressor_name": "Captan"
+      }
+    ],
+    "captafol": [
+      {
+        "aop_id": 360,
+        "aop_title": "Chitin synthase 1 inhibition leading to mortality",
+        "stressor_name": "Captafol"
+      }
+    ],
+    "folpet": [
+      {
+        "aop_id": 360,
+        "aop_title": "Chitin synthase 1 inhibition leading to mortality",
+        "stressor_name": "Folpet"
+      }
+    ],
+    "bacteria": [
+      {
+        "aop_id": 374,
+        "aop_title": "Binding of Sars-CoV-2 spike protein to ACE 2 receptors expressed on brain cells (neuronal and non-neuronal) leads to neuroinflammation resulting in encephalitis",
+        "stressor_name": "bacteria"
+      }
+    ],
+    "chemical:33664 17-methyltestosterone": [
+      {
+        "aop_id": 376,
+        "aop_title": "Androgen receptor agonism leading to male-biased sex ratio",
+        "stressor_name": "Chemical:33664 17-Methyltestosterone"
+      }
+    ],
+    "5alpha-dihydrotestosterone": [
+      {
+        "aop_id": 376,
+        "aop_title": "Androgen receptor agonism leading to male-biased sex ratio",
+        "stressor_name": "5alpha-Dihydrotestosterone"
+      }
+    ],
+    "methyldihydrotestosterone": [
+      {
+        "aop_id": 376,
+        "aop_title": "Androgen receptor agonism leading to male-biased sex ratio",
+        "stressor_name": "Methyldihydrotestosterone"
+      }
+    ],
+    "11-keto-testosterone": [
+      {
+        "aop_id": 376,
+        "aop_title": "Androgen receptor agonism leading to male-biased sex ratio",
+        "stressor_name": "11-Keto-testosterone"
+      }
+    ],
+    "cell free mitochondrial dna (mtdna)": [
+      {
+        "aop_id": 377,
+        "aop_title": "Dysregulated prolonged Toll Like Receptor 9 (TLR9) activation leading to Multi Organ Failure involving Acute Respiratory Distress Syndrome (ARDS)",
+        "stressor_name": "cell free mitochondrial DNA (mtDNA)"
+      }
+    ],
+    "unmethylated cpg motifs (dna;rna;odn)": [
+      {
+        "aop_id": 377,
+        "aop_title": "Dysregulated prolonged Toll Like Receptor 9 (TLR9) activation leading to Multi Organ Failure involving Acute Respiratory Distress Syndrome (ARDS)",
+        "stressor_name": "unmethylated CpG motifs (DNA;RNA;ODN)"
+      }
+    ],
+    "danger associated molecular patters (damps)": [
+      {
+        "aop_id": 377,
+        "aop_title": "Dysregulated prolonged Toll Like Receptor 9 (TLR9) activation leading to Multi Organ Failure involving Acute Respiratory Distress Syndrome (ARDS)",
+        "stressor_name": "Danger Associated Molecular Patters (DAMPs)"
+      }
+    ],
+    "pathogen associated molecular patterns (pamps)": [
+      {
+        "aop_id": 377,
+        "aop_title": "Dysregulated prolonged Toll Like Receptor 9 (TLR9) activation leading to Multi Organ Failure involving Acute Respiratory Distress Syndrome (ARDS)",
+        "stressor_name": "Pathogen Associated Molecular Patterns (PAMPs)"
+      }
+    ],
+    "stressor:624 sars-cov-2": [
+      {
+        "aop_id": 379,
+        "aop_title": "Binding to ACE2 leading to thrombosis and disseminated intravascular coagulation",
+        "stressor_name": "Stressor:624 SARS-CoV-2"
+      }
+    ],
+    "nanomaterials": [
+      {
+        "aop_id": 392,
+        "aop_title": "Decreased fibrinolysis and activated bradykinin system leading to hyperinflammation",
+        "stressor_name": "nanomaterials"
+      },
+      {
+        "aop_id": 451,
+        "aop_title": "Interaction with lung resident cell membrane components leads to lung cancer",
+        "stressor_name": "nanomaterials"
+      }
+    ],
+    "titanium dioxide nanoparticles": [
+      {
+        "aop_id": 392,
+        "aop_title": "Decreased fibrinolysis and activated bradykinin system leading to hyperinflammation",
+        "stressor_name": "Titanium dioxide nanoparticles"
+      },
+      {
+        "aop_id": 451,
+        "aop_title": "Interaction with lung resident cell membrane components leads to lung cancer",
+        "stressor_name": "Titanium dioxide nanoparticles"
+      }
+    ],
+    "iron nanoparticles": [
+      {
+        "aop_id": 392,
+        "aop_title": "Decreased fibrinolysis and activated bradykinin system leading to hyperinflammation",
+        "stressor_name": "Iron nanoparticles"
+      }
+    ],
+    "triphenyl phosphate": [
+      {
+        "aop_id": 393,
+        "aop_title": "AOP for thyroid disorder caused by triphenyl phosphate via TR\u03b2 activation",
+        "stressor_name": "Triphenyl phosphate"
+      },
+      {
+        "aop_id": 401,
+        "aop_title": "G protein-coupled estrogen receptor 1 (GPER) signal pathway in the lipid metabolism disrupting effects",
+        "stressor_name": "Triphenyl phosphate"
+      },
+      {
+        "aop_id": 624,
+        "aop_title": "Decreased adiponectin receptor 2 signaling leading to increased liver fibrosis",
+        "stressor_name": "Triphenyl phosphate"
+      },
+      {
+        "aop_id": 625,
+        "aop_title": "Estrogen receptor antagonism leading to increased liver fibrosis",
+        "stressor_name": "Triphenyl phosphate"
+      }
+    ],
+    "aristolochic acid": [
+      {
+        "aop_id": 397,
+        "aop_title": "Bulky DNA adducts leading to mutations",
+        "stressor_name": "Aristolochic acid"
+      }
+    ],
+    "aflatoxin b1": [
+      {
+        "aop_id": 397,
+        "aop_title": "Bulky DNA adducts leading to mutations",
+        "stressor_name": "Aflatoxin B1"
+      }
+    ],
+    "rosmarinic acid": [
+      {
+        "aop_id": 399,
+        "aop_title": "Inhibition of Fyna leading to increased mortality via decreased eye size (Microphthalmos)",
+        "stressor_name": "Rosmarinic acid"
+      }
+    ],
+    "saracatinib": [
+      {
+        "aop_id": 399,
+        "aop_title": "Inhibition of Fyna leading to increased mortality via decreased eye size (Microphthalmos)",
+        "stressor_name": "Saracatinib"
+      }
+    ],
+    "staurosporine": [
+      {
+        "aop_id": 399,
+        "aop_title": "Inhibition of Fyna leading to increased mortality via decreased eye size (Microphthalmos)",
+        "stressor_name": "Staurosporine"
+      }
+    ],
+    "cigarette smoke": [
+      {
+        "aop_id": 403,
+        "aop_title": "combined unhealthy lifestyle factors leading to metabolic syndrome",
+        "stressor_name": "Cigarette smoke"
+      },
+      {
+        "aop_id": 411,
+        "aop_title": "Oxidative stress Leading to Decreased Lung Function",
+        "stressor_name": "Cigarette smoke"
+      },
+      {
+        "aop_id": 424,
+        "aop_title": "Oxidative stress Leading to Decreased Lung Function via CFTR dysfunction",
+        "stressor_name": "Cigarette smoke"
+      },
+      {
+        "aop_id": 425,
+        "aop_title": "Oxidative Stress Leading to Decreased Lung Function via Decreased FOXJ1",
+        "stressor_name": "Cigarette smoke"
+      },
+      {
+        "aop_id": 563,
+        "aop_title": "Aryl hydrocarbon Receptor (AHR) activation causes Premature Ovarian Insufficiency via Bax mediated apoptosis",
+        "stressor_name": "Cigarette smoke"
+      }
+    ],
+    "high fat diet": [
+      {
+        "aop_id": 403,
+        "aop_title": "combined unhealthy lifestyle factors leading to metabolic syndrome",
+        "stressor_name": "high fat diet"
+      }
+    ],
+    "physical inactivity": [
+      {
+        "aop_id": 403,
+        "aop_title": "combined unhealthy lifestyle factors leading to metabolic syndrome",
+        "stressor_name": "physical inactivity"
+      }
+    ],
+    "mental stress": [
+      {
+        "aop_id": 403,
+        "aop_title": "combined unhealthy lifestyle factors leading to metabolic syndrome",
+        "stressor_name": "Mental stress"
+      }
+    ],
+    "psychosocial stress": [
+      {
+        "aop_id": 403,
+        "aop_title": "combined unhealthy lifestyle factors leading to metabolic syndrome",
+        "stressor_name": "psychosocial stress"
+      }
+    ],
+    "work stress": [
+      {
+        "aop_id": 403,
+        "aop_title": "combined unhealthy lifestyle factors leading to metabolic syndrome",
+        "stressor_name": "work stress"
+      }
+    ],
+    "organophosphates": [
+      {
+        "aop_id": 405,
+        "aop_title": "Organo-Phosphate Chemicals induced inhibition of AChE  leading to impaired cognitive function",
+        "stressor_name": "Organophosphates"
+      },
+      {
+        "aop_id": 450,
+        "aop_title": "Inhibition of AChE and activation of CYP2E1 leading to sensory axonal peripheral neuropathy and mortality",
+        "stressor_name": "Organophosphates"
+      },
+      {
+        "aop_id": 490,
+        "aop_title": "Co-activation of IP3R and RyR leads to reduced IQ and increased socio-economic burden through non-cholinergic mechanisms",
+        "stressor_name": "Organophosphates"
+      },
+      {
+        "aop_id": 543,
+        "aop_title": "Inhibition of neuropathy target esterase leading to delayed neuropathy via lysolecithin cell membrane integration",
+        "stressor_name": "Organophosphates"
+      },
+      {
+        "aop_id": 544,
+        "aop_title": "Inhibition of neuropathy target esterase leading to delayed neuropathy via increased inflammation",
+        "stressor_name": "Organophosphates"
+      },
+      {
+        "aop_id": 552,
+        "aop_title": "Inhibiton of L-Type Calcium Channels leading to heart failure via QT interval prolongation and Torsades de Pointes (TdP)",
+        "stressor_name": "Organophosphates"
+      },
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "Organophosphates"
+      },
+      {
+        "aop_id": 556,
+        "aop_title": "Decreased Na/K ATPase activity leading to heart failure",
+        "stressor_name": "Organophosphates"
+      },
+      {
+        "aop_id": 560,
+        "aop_title": "Inhibition of Funny current (If) leading to Arrhythmias",
+        "stressor_name": "Organophosphates"
+      },
+      {
+        "aop_id": 562,
+        "aop_title": "HCN Channel Inhibition leading to Arrhythmias",
+        "stressor_name": "Organophosphates"
+      }
+    ],
+    "paraoxon": [
+      {
+        "aop_id": 405,
+        "aop_title": "Organo-Phosphate Chemicals induced inhibition of AChE  leading to impaired cognitive function",
+        "stressor_name": "Paraoxon"
+      },
+      {
+        "aop_id": 450,
+        "aop_title": "Inhibition of AChE and activation of CYP2E1 leading to sensory axonal peripheral neuropathy and mortality",
+        "stressor_name": "Paraoxon"
+      }
+    ],
+    "methyl parathion": [
+      {
+        "aop_id": 405,
+        "aop_title": "Organo-Phosphate Chemicals induced inhibition of AChE  leading to impaired cognitive function",
+        "stressor_name": "Methyl parathion"
+      },
+      {
+        "aop_id": 450,
+        "aop_title": "Inhibition of AChE and activation of CYP2E1 leading to sensory axonal peripheral neuropathy and mortality",
+        "stressor_name": "Methyl parathion"
+      },
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Methyl parathion"
+      }
+    ],
+    "ethyl parathion": [
+      {
+        "aop_id": 405,
+        "aop_title": "Organo-Phosphate Chemicals induced inhibition of AChE  leading to impaired cognitive function",
+        "stressor_name": "Ethyl Parathion"
+      },
+      {
+        "aop_id": 450,
+        "aop_title": "Inhibition of AChE and activation of CYP2E1 leading to sensory axonal peripheral neuropathy and mortality",
+        "stressor_name": "Ethyl Parathion"
+      }
+    ],
+    "n-methyl carbamates": [
+      {
+        "aop_id": 405,
+        "aop_title": "Organo-Phosphate Chemicals induced inhibition of AChE  leading to impaired cognitive function",
+        "stressor_name": "N-methyl Carbamates"
+      }
+    ],
+    "multi-walled carbon nanotubes": [
+      {
+        "aop_id": 409,
+        "aop_title": "Frustrated phagocytosis leads to malignant mesothelioma",
+        "stressor_name": "Multi-walled carbon nanotubes"
+      }
+    ],
+    "asbestos fibers": [
+      {
+        "aop_id": 409,
+        "aop_title": "Frustrated phagocytosis leads to malignant mesothelioma",
+        "stressor_name": "Asbestos fibers"
+      }
+    ],
+    "single walled carbon nanotubes": [
+      {
+        "aop_id": 409,
+        "aop_title": "Frustrated phagocytosis leads to malignant mesothelioma",
+        "stressor_name": "Single walled carbon nanotubes"
+      }
+    ],
+    "bio (6-bromoindirubin-3\u2019-oxime)": [
+      {
+        "aop_id": 410,
+        "aop_title": "GSK3beta inactivation leading to increased mortality via defects in developing inner ear",
+        "stressor_name": "BIO (6-bromoindirubin-3\u2019-oxime)"
+      }
+    ],
+    "acrolein": [
+      {
+        "aop_id": 411,
+        "aop_title": "Oxidative stress Leading to Decreased Lung Function",
+        "stressor_name": "Acrolein"
+      },
+      {
+        "aop_id": 424,
+        "aop_title": "Oxidative stress Leading to Decreased Lung Function via CFTR dysfunction",
+        "stressor_name": "Acrolein"
+      }
+    ],
+    "ozone": [
+      {
+        "aop_id": 411,
+        "aop_title": "Oxidative stress Leading to Decreased Lung Function",
+        "stressor_name": "Ozone"
+      },
+      {
+        "aop_id": 424,
+        "aop_title": "Oxidative stress Leading to Decreased Lung Function via CFTR dysfunction",
+        "stressor_name": "Ozone"
+      }
+    ],
+    "nitrogen dioxide": [
+      {
+        "aop_id": 411,
+        "aop_title": "Oxidative stress Leading to Decreased Lung Function",
+        "stressor_name": "Nitrogen dioxide"
+      }
+    ],
+    "diesel engine exhaust": [
+      {
+        "aop_id": 411,
+        "aop_title": "Oxidative stress Leading to Decreased Lung Function",
+        "stressor_name": "Diesel engine exhaust"
+      },
+      {
+        "aop_id": 451,
+        "aop_title": "Interaction with lung resident cell membrane components leads to lung cancer",
+        "stressor_name": "Diesel engine exhaust"
+      }
+    ],
+    "uranium": [
+      {
+        "aop_id": 413,
+        "aop_title": "Oxidation and antagonism of reduced glutathione leading to mortality via acute renal failure",
+        "stressor_name": "Uranium"
+      },
+      {
+        "aop_id": 447,
+        "aop_title": "Kidney failure induced by inhibition of mitochondrial electron transfer chain through apoptosis, inflammation and oxidative stress pathways",
+        "stressor_name": "Uranium"
+      }
+    ],
+    "arsenic": [
+      {
+        "aop_id": 413,
+        "aop_title": "Oxidation and antagonism of reduced glutathione leading to mortality via acute renal failure",
+        "stressor_name": "Arsenic"
+      },
+      {
+        "aop_id": 499,
+        "aop_title": "Activation of MEK-ERK1/2 leads to deficits in learning and cognition via disrupted neurotransmitter release",
+        "stressor_name": "Arsenic"
+      },
+      {
+        "aop_id": 500,
+        "aop_title": "Activation of MEK-ERK1/2 leads to deficits in learning and cognition via ROS and apoptosis",
+        "stressor_name": "Arsenic"
+      },
+      {
+        "aop_id": 519,
+        "aop_title": "Cardiac ion channels blockade  leading to  increased incidence of cardiovascular morbidity and mortality",
+        "stressor_name": "Arsenic"
+      },
+      {
+        "aop_id": 550,
+        "aop_title": "Increased LMNA gene mutation leading to heart failure",
+        "stressor_name": "Arsenic"
+      }
+    ],
+    "bis(2,4,6-trimethylphenyl)-lambda~2~-germane--selenium (1/1)": [
+      {
+        "aop_id": 413,
+        "aop_title": "Oxidation and antagonism of reduced glutathione leading to mortality via acute renal failure",
+        "stressor_name": "Bis(2,4,6-trimethylphenyl)-lambda~2~-germane--selenium (1/1)"
+      }
+    ],
+    "diethylhexyl phthalate": [
+      {
+        "aop_id": 431,
+        "aop_title": "Increased tumor necrosis factor (TNF) leading to increased risk of gestational diabetes mellitus (GDM)",
+        "stressor_name": "Diethylhexyl phthalate"
+      }
+    ],
+    "4-diethylaminobenzaldehyde (deab)": [
+      {
+        "aop_id": 436,
+        "aop_title": "Inhibition of RALDH2 causes reduced all-trans retinoic acid levels, leading to transposition of the great arteries",
+        "stressor_name": "4-diethylaminobenzaldehyde (DEAB)"
+      }
+    ],
+    "win18466": [
+      {
+        "aop_id": 436,
+        "aop_title": "Inhibition of RALDH2 causes reduced all-trans retinoic acid levels, leading to transposition of the great arteries",
+        "stressor_name": "WIN18466"
+      }
+    ],
+    "all-trans retionic acid": [
+      {
+        "aop_id": 436,
+        "aop_title": "Inhibition of RALDH2 causes reduced all-trans retinoic acid levels, leading to transposition of the great arteries",
+        "stressor_name": "All-trans retionic acid"
+      }
+    ],
+    "vitamin a": [
+      {
+        "aop_id": 436,
+        "aop_title": "Inhibition of RALDH2 causes reduced all-trans retinoic acid levels, leading to transposition of the great arteries",
+        "stressor_name": "Vitamin A"
+      }
+    ],
+    "bms-89453": [
+      {
+        "aop_id": 436,
+        "aop_title": "Inhibition of RALDH2 causes reduced all-trans retinoic acid levels, leading to transposition of the great arteries",
+        "stressor_name": "BMS-89453"
+      }
+    ],
+    "clomiphene citrate (1:1)": [
+      {
+        "aop_id": 440,
+        "aop_title": "Hypothalamus estrogen receptors activity suppression leading to ovarian cancer via ovarian epithelial cell hyperplasia",
+        "stressor_name": "Clomiphene citrate (1:1)"
+      }
+    ],
+    "ethyl alcohol": [
+      {
+        "aop_id": 443,
+        "aop_title": "DNA damage and mutations leading to Metastatic Breast Cancer",
+        "stressor_name": "Ethyl alcohol"
+      }
+    ],
+    "uranium, soluble salts": [
+      {
+        "aop_id": 447,
+        "aop_title": "Kidney failure induced by inhibition of mitochondrial electron transfer chain through apoptosis, inflammation and oxidative stress pathways",
+        "stressor_name": "Uranium, soluble salts"
+      }
+    ],
+    "fumonisin b1": [
+      {
+        "aop_id": 449,
+        "aop_title": "Ceramide synthase inhibition leading to neural tube defects",
+        "stressor_name": "Fumonisin B1"
+      }
+    ],
+    "welding fumes": [
+      {
+        "aop_id": 451,
+        "aop_title": "Interaction with lung resident cell membrane components leads to lung cancer",
+        "stressor_name": "welding fumes"
+      }
+    ],
+    "carbon black": [
+      {
+        "aop_id": 451,
+        "aop_title": "Interaction with lung resident cell membrane components leads to lung cancer",
+        "stressor_name": "Carbon black"
+      }
+    ],
+    "di(2-ethylhexyl) phthalate": [
+      {
+        "aop_id": 457,
+        "aop_title": "Succinate dehydrogenase inhibition leading to increased insulin resistance through reduction in circulating thyroxine",
+        "stressor_name": "Di(2-ethylhexyl) phthalate"
+      },
+      {
+        "aop_id": 570,
+        "aop_title": "Decreased testosterone synthesis leading to hypospadias in male (mammalian) offspring",
+        "stressor_name": "Di(2-ethylhexyl) phthalate"
+      },
+      {
+        "aop_id": 575,
+        "aop_title": "Decreased testosterone synthesis leading to increased nipple retention (NR) in male (rodent) offspring",
+        "stressor_name": "Di(2-ethylhexyl) phthalate"
+      }
+    ],
+    "mono(2-ethylhexyl) phthalate": [
+      {
+        "aop_id": 457,
+        "aop_title": "Succinate dehydrogenase inhibition leading to increased insulin resistance through reduction in circulating thyroxine",
+        "stressor_name": "Mono(2-ethylhexyl) phthalate"
+      }
+    ],
+    "pcb 126": [
+      {
+        "aop_id": 458,
+        "aop_title": "AhR activation in the liver leading to Subsequent Adverse Neurodevelopmental Outcomes in Mammals",
+        "stressor_name": "PCB 126"
+      },
+      {
+        "aop_id": 459,
+        "aop_title": "AhR activation in the thyroid leading to Subsequent Adverse Neurodevelopmental Outcomes in Mammals",
+        "stressor_name": "PCB 126"
+      }
+    ],
+    "vismodegib": [
+      {
+        "aop_id": 460,
+        "aop_title": "Antagonism of Smoothened receptor leading to orofacial clefting",
+        "stressor_name": "Vismodegib"
+      }
+    ],
+    "sant-1": [
+      {
+        "aop_id": 460,
+        "aop_title": "Antagonism of Smoothened receptor leading to orofacial clefting",
+        "stressor_name": "SANT-1"
+      }
+    ],
+    "sant-2": [
+      {
+        "aop_id": 460,
+        "aop_title": "Antagonism of Smoothened receptor leading to orofacial clefting",
+        "stressor_name": "SANT-2"
+      }
+    ],
+    "sant-3": [
+      {
+        "aop_id": 460,
+        "aop_title": "Antagonism of Smoothened receptor leading to orofacial clefting",
+        "stressor_name": "SANT-3"
+      }
+    ],
+    "sant-4": [
+      {
+        "aop_id": 460,
+        "aop_title": "Antagonism of Smoothened receptor leading to orofacial clefting",
+        "stressor_name": "SANT-4"
+      }
+    ],
+    "cisplatin": [
+      {
+        "aop_id": 472,
+        "aop_title": "DNA adduct formation leading to kidney failure",
+        "stressor_name": "Cisplatin"
+      }
+    ],
+    "oxaliplatin": [
+      {
+        "aop_id": 472,
+        "aop_title": "DNA adduct formation leading to kidney failure",
+        "stressor_name": "Oxaliplatin"
+      }
+    ],
+    "carboplatin": [
+      {
+        "aop_id": 472,
+        "aop_title": "DNA adduct formation leading to kidney failure",
+        "stressor_name": "Carboplatin"
+      }
+    ],
+    "boscalid": [
+      {
+        "aop_id": 474,
+        "aop_title": "Succinate dehydrogenase inactivation leads to cancer by promoting EMT",
+        "stressor_name": "Boscalid"
+      },
+      {
+        "aop_id": 534,
+        "aop_title": "Succinate dehydrogenase (SDH) inhibition leads to oxidative stress",
+        "stressor_name": "Boscalid"
+      },
+      {
+        "aop_id": 546,
+        "aop_title": "Succinate dehydrogenase inactivation leads to cancer through hypoxic-like mechanisms",
+        "stressor_name": "Boscalid"
+      }
+    ],
+    "bixafen": [
+      {
+        "aop_id": 474,
+        "aop_title": "Succinate dehydrogenase inactivation leads to cancer by promoting EMT",
+        "stressor_name": "Bixafen"
+      },
+      {
+        "aop_id": 534,
+        "aop_title": "Succinate dehydrogenase (SDH) inhibition leads to oxidative stress",
+        "stressor_name": "Bixafen"
+      },
+      {
+        "aop_id": 546,
+        "aop_title": "Succinate dehydrogenase inactivation leads to cancer through hypoxic-like mechanisms",
+        "stressor_name": "Bixafen"
+      }
+    ],
+    "sedaxane": [
+      {
+        "aop_id": 474,
+        "aop_title": "Succinate dehydrogenase inactivation leads to cancer by promoting EMT",
+        "stressor_name": "Sedaxane"
+      },
+      {
+        "aop_id": 534,
+        "aop_title": "Succinate dehydrogenase (SDH) inhibition leads to oxidative stress",
+        "stressor_name": "Sedaxane"
+      },
+      {
+        "aop_id": 546,
+        "aop_title": "Succinate dehydrogenase inactivation leads to cancer through hypoxic-like mechanisms",
+        "stressor_name": "Sedaxane"
+      }
+    ],
+    "sodium l-glutamate": [
+      {
+        "aop_id": 475,
+        "aop_title": "Binding of chemicals to ionotropic glutamate receptors leads to impairment of learning and memory via loss of drebrin from dendritic spines of neurons",
+        "stressor_name": "Sodium L-glutamate"
+      }
+    ],
+    "amyloid beta": [
+      {
+        "aop_id": 475,
+        "aop_title": "Binding of chemicals to ionotropic glutamate receptors leads to impairment of learning and memory via loss of drebrin from dendritic spines of neurons",
+        "stressor_name": "amyloid beta"
+      }
+    ],
+    "lotenone": [
+      {
+        "aop_id": 475,
+        "aop_title": "Binding of chemicals to ionotropic glutamate receptors leads to impairment of learning and memory via loss of drebrin from dendritic spines of neurons",
+        "stressor_name": "lotenone"
+      }
+    ],
+    "n-methyl-d-aspartic acid": [
+      {
+        "aop_id": 475,
+        "aop_title": "Binding of chemicals to ionotropic glutamate receptors leads to impairment of learning and memory via loss of drebrin from dendritic spines of neurons",
+        "stressor_name": "N-Methyl-D-aspartic acid"
+      }
+    ],
+    "3,3\u2032,5,5\u2032 tetrabromobisphenol a": [
+      {
+        "aop_id": 485,
+        "aop_title": "Thyroid hormone antagonism leading to impaired oligodendrocyte maturation during development and subsequent decreased cognition",
+        "stressor_name": "3,3\u2032,5,5\u2032 tetrabromobisphenol A"
+      },
+      {
+        "aop_id": 487,
+        "aop_title": "Unknown MIE altering cholesterol metabolism leading to decreased cognition",
+        "stressor_name": "3,3\u2032,5,5\u2032 tetrabromobisphenol A"
+      }
+    ],
+    "nh-375": [
+      {
+        "aop_id": 485,
+        "aop_title": "Thyroid hormone antagonism leading to impaired oligodendrocyte maturation during development and subsequent decreased cognition",
+        "stressor_name": "NH-375"
+      }
+    ],
+    "lei gong teng (common threewingnut root)": [
+      {
+        "aop_id": 486,
+        "aop_title": "Binding to the extracellular protein laminin leading to decreased cognitive function",
+        "stressor_name": "Lei Gong Teng (Common Threewingnut Root)"
+      }
+    ],
+    "tian ma (tall gastrodia tuber)": [
+      {
+        "aop_id": 487,
+        "aop_title": "Unknown MIE altering cholesterol metabolism leading to decreased cognition",
+        "stressor_name": "Tian Ma (Tall Gastrodia Tuber)"
+      },
+      {
+        "aop_id": 488,
+        "aop_title": "Increased reactive oxygen species production leading to decreased cognitive function",
+        "stressor_name": "Tian Ma (Tall Gastrodia Tuber)"
+      }
+    ],
+    "deltamethrin": [
+      {
+        "aop_id": 489,
+        "aop_title": "Inhibition of voltage-gated sodium channels leading to decreased cognition",
+        "stressor_name": "Deltamethrin"
+      }
+    ],
+    "chlorpyrifos oxon": [
+      {
+        "aop_id": 490,
+        "aop_title": "Co-activation of IP3R and RyR leads to reduced IQ and increased socio-economic burden through non-cholinergic mechanisms",
+        "stressor_name": "Chlorpyrifos oxon"
+      }
+    ],
+    "gant 58": [
+      {
+        "aop_id": 491,
+        "aop_title": "Decrease, GLI1/2 target gene expression leads to orofacial clefting",
+        "stressor_name": "GANT 58"
+      }
+    ],
+    "gant61": [
+      {
+        "aop_id": 491,
+        "aop_title": "Decrease, GLI1/2 target gene expression leads to orofacial clefting",
+        "stressor_name": "GANT61"
+      }
+    ],
+    "diethyl maleate": [
+      {
+        "aop_id": 492,
+        "aop_title": "Glutathione conjugation leading to reproductive dysfunction via oxidative stress",
+        "stressor_name": "Diethyl maleate"
+      }
+    ],
+    "manganese": [
+      {
+        "aop_id": 499,
+        "aop_title": "Activation of MEK-ERK1/2 leads to deficits in learning and cognition via disrupted neurotransmitter release",
+        "stressor_name": "Manganese"
+      },
+      {
+        "aop_id": 500,
+        "aop_title": "Activation of MEK-ERK1/2 leads to deficits in learning and cognition via ROS and apoptosis",
+        "stressor_name": "Manganese"
+      }
+    ],
+    "polychlorinated biphenyls; mixture of specific pcbs": [
+      {
+        "aop_id": 504,
+        "aop_title": "SULT1E1 inhibition leading to uterine adenocarcinoma via increased estrogen availability at target organ level",
+        "stressor_name": "Polychlorinated biphenyls; mixture of specific PCBs"
+      }
+    ],
+    "1-ethyl-1-nitrosourea": [
+      {
+        "aop_id": 504,
+        "aop_title": "SULT1E1 inhibition leading to uterine adenocarcinoma via increased estrogen availability at target organ level",
+        "stressor_name": "1-Ethyl-1-nitrosourea"
+      }
+    ],
+    "cyclizine": [
+      {
+        "aop_id": 504,
+        "aop_title": "SULT1E1 inhibition leading to uterine adenocarcinoma via increased estrogen availability at target organ level",
+        "stressor_name": "Cyclizine"
+      }
+    ],
+    "redox status": [
+      {
+        "aop_id": 504,
+        "aop_title": "SULT1E1 inhibition leading to uterine adenocarcinoma via increased estrogen availability at target organ level",
+        "stressor_name": "Redox status"
+      }
+    ],
+    "polyethylene as low mol.wt.": [
+      {
+        "aop_id": 505,
+        "aop_title": "Reactive Oxygen Species (ROS) formation leads to cancer via inflammation pathway",
+        "stressor_name": "Polyethylene AS low Mol.Wt."
+      }
+    ],
+    "polyvinyl chloride": [
+      {
+        "aop_id": 505,
+        "aop_title": "Reactive Oxygen Species (ROS) formation leads to cancer via inflammation pathway",
+        "stressor_name": "Polyvinyl chloride"
+      }
+    ],
+    "influenza virus": [
+      {
+        "aop_id": 506,
+        "aop_title": "Binding of Influenza A Virus (IAV) to Sialic Acid Glycan Receptor leads to viral infection proliferation",
+        "stressor_name": "Influenza Virus"
+      }
+    ],
+    "cisapride": [
+      {
+        "aop_id": 519,
+        "aop_title": "Cardiac ion channels blockade  leading to  increased incidence of cardiovascular morbidity and mortality",
+        "stressor_name": "Cisapride"
+      },
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "Cisapride"
+      }
+    ],
+    "terfenadine": [
+      {
+        "aop_id": 519,
+        "aop_title": "Cardiac ion channels blockade  leading to  increased incidence of cardiovascular morbidity and mortality",
+        "stressor_name": "Terfenadine"
+      },
+      {
+        "aop_id": 519,
+        "aop_title": "Cardiac ion channels blockade  leading to  increased incidence of cardiovascular morbidity and mortality",
+        "stressor_name": "terfenadine"
+      },
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "Terfenadine"
+      }
+    ],
+    "halogenated hydrocarbons": [
+      {
+        "aop_id": 519,
+        "aop_title": "Cardiac ion channels blockade  leading to  increased incidence of cardiovascular morbidity and mortality",
+        "stressor_name": "Halogenated Hydrocarbons"
+      }
+    ],
+    "gluten": [
+      {
+        "aop_id": 524,
+        "aop_title": "Gluten-driven immune activation leading to celiac disease in genetically predisposed individuals",
+        "stressor_name": "Gluten"
+      }
+    ],
+    "bacterial or viral infections": [
+      {
+        "aop_id": 524,
+        "aop_title": "Gluten-driven immune activation leading to celiac disease in genetically predisposed individuals",
+        "stressor_name": "Bacterial or viral Infections"
+      }
+    ],
+    "tissue transglutaminase 2 (tg2) enzyme activity": [
+      {
+        "aop_id": 524,
+        "aop_title": "Gluten-driven immune activation leading to celiac disease in genetically predisposed individuals",
+        "stressor_name": "Tissue transglutaminase 2 (TG2) enzyme activity"
+      }
+    ],
+    "perfluorooctanesulfonic acid": [
+      {
+        "aop_id": 529,
+        "aop_title": "Xenobiotic binding to peroxisome proliferator-activated receptors (PPARs) causes dysregulation of lipid metabolism leading to liver steatosis",
+        "stressor_name": "Perfluorooctanesulfonic acid"
+      },
+      {
+        "aop_id": 626,
+        "aop_title": "Decreased peroxisome proliferator-activated receptor alpha activity leading to increased liver fibrosis",
+        "stressor_name": "Perfluorooctanesulfonic acid"
+      }
+    ],
+    "ppar agonist": [
+      {
+        "aop_id": 529,
+        "aop_title": "Xenobiotic binding to peroxisome proliferator-activated receptors (PPARs) causes dysregulation of lipid metabolism leading to liver steatosis",
+        "stressor_name": "PPAR agonist"
+      }
+    ],
+    "per- and polyfluorinated substances (pfas)": [
+      {
+        "aop_id": 529,
+        "aop_title": "Xenobiotic binding to peroxisome proliferator-activated receptors (PPARs) causes dysregulation of lipid metabolism leading to liver steatosis",
+        "stressor_name": "Per- and Polyfluorinated Substances (PFAS)"
+      }
+    ],
+    "17-methyltestosterone": [
+      {
+        "aop_id": 547,
+        "aop_title": "Androgen receptor agonism leading to long anogenital distance (AGD) in female offspring",
+        "stressor_name": "17-Methyltestosterone"
+      }
+    ],
+    "testosterone propionate": [
+      {
+        "aop_id": 547,
+        "aop_title": "Androgen receptor agonism leading to long anogenital distance (AGD) in female offspring",
+        "stressor_name": "Testosterone propionate"
+      }
+    ],
+    "ethyl methanesulfonate": [
+      {
+        "aop_id": 550,
+        "aop_title": "Increased LMNA gene mutation leading to heart failure",
+        "stressor_name": "Ethyl methanesulfonate"
+      }
+    ],
+    "uv-b and uv-c": [
+      {
+        "aop_id": 550,
+        "aop_title": "Increased LMNA gene mutation leading to heart failure",
+        "stressor_name": "UV-B and UV-C"
+      }
+    ],
+    "camptothecin": [
+      {
+        "aop_id": 550,
+        "aop_title": "Increased LMNA gene mutation leading to heart failure",
+        "stressor_name": "Camptothecin"
+      }
+    ],
+    "malathion": [
+      {
+        "aop_id": 551,
+        "aop_title": "Increased Muscarinic M2 Receptor leading to Arrhythmia",
+        "stressor_name": "Malathion"
+      },
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Malathion"
+      }
+    ],
+    "carbamate pesticides": [
+      {
+        "aop_id": 551,
+        "aop_title": "Increased Muscarinic M2 Receptor leading to Arrhythmia",
+        "stressor_name": "Carbamate pesticides"
+      }
+    ],
+    "cholinergic drugs": [
+      {
+        "aop_id": 551,
+        "aop_title": "Increased Muscarinic M2 Receptor leading to Arrhythmia",
+        "stressor_name": "Cholinergic drugs"
+      }
+    ],
+    "mercury": [
+      {
+        "aop_id": 552,
+        "aop_title": "Inhibiton of L-Type Calcium Channels leading to heart failure via QT interval prolongation and Torsades de Pointes (TdP)",
+        "stressor_name": "Mercury"
+      },
+      {
+        "aop_id": 556,
+        "aop_title": "Decreased Na/K ATPase activity leading to heart failure",
+        "stressor_name": "Mercury"
+      },
+      {
+        "aop_id": 558,
+        "aop_title": "Phosphodiesterase inhibition leading to heart failure",
+        "stressor_name": "Mercury"
+      }
+    ],
+    "lidocaine": [
+      {
+        "aop_id": 553,
+        "aop_title": "Inhibition of Voltage-gated sodium channels (Na\u207a channels)  leading to heart failure",
+        "stressor_name": "Lidocaine"
+      }
+    ],
+    "flecainide": [
+      {
+        "aop_id": 553,
+        "aop_title": "Inhibition of Voltage-gated sodium channels (Na\u207a channels)  leading to heart failure",
+        "stressor_name": "Flecainide"
+      }
+    ],
+    "bupivacaine": [
+      {
+        "aop_id": 553,
+        "aop_title": "Inhibition of Voltage-gated sodium channels (Na\u207a channels)  leading to heart failure",
+        "stressor_name": "Bupivacaine"
+      }
+    ],
+    "tetracaine": [
+      {
+        "aop_id": 553,
+        "aop_title": "Inhibition of Voltage-gated sodium channels (Na\u207a channels)  leading to heart failure",
+        "stressor_name": "Tetracaine"
+      }
+    ],
+    "tetrodotoxin": [
+      {
+        "aop_id": 553,
+        "aop_title": "Inhibition of Voltage-gated sodium channels (Na\u207a channels)  leading to heart failure",
+        "stressor_name": "Tetrodotoxin"
+      }
+    ],
+    "saxitoxin": [
+      {
+        "aop_id": 553,
+        "aop_title": "Inhibition of Voltage-gated sodium channels (Na\u207a channels)  leading to heart failure",
+        "stressor_name": "Saxitoxin"
+      }
+    ],
+    "p,p'-ddt": [
+      {
+        "aop_id": 553,
+        "aop_title": "Inhibition of Voltage-gated sodium channels (Na\u207a channels)  leading to heart failure",
+        "stressor_name": "p,p'-DDT"
+      }
+    ],
+    "tetrodotoxin derivatives": [
+      {
+        "aop_id": 553,
+        "aop_title": "Inhibition of Voltage-gated sodium channels (Na\u207a channels)  leading to heart failure",
+        "stressor_name": "Tetrodotoxin derivatives"
+      }
+    ],
+    "isoproterenol": [
+      {
+        "aop_id": 554,
+        "aop_title": "\u03b2-adrenergic receptor agonists leading to arrhythmias.",
+        "stressor_name": "Isoproterenol"
+      },
+      {
+        "aop_id": 558,
+        "aop_title": "Phosphodiesterase inhibition leading to heart failure",
+        "stressor_name": "Isoproterenol"
+      }
+    ],
+    "epinephrine": [
+      {
+        "aop_id": 554,
+        "aop_title": "\u03b2-adrenergic receptor agonists leading to arrhythmias.",
+        "stressor_name": "Epinephrine"
+      }
+    ],
+    "norepinephrine": [
+      {
+        "aop_id": 554,
+        "aop_title": "\u03b2-adrenergic receptor agonists leading to arrhythmias.",
+        "stressor_name": "Norepinephrine"
+      }
+    ],
+    "theophylline": [
+      {
+        "aop_id": 554,
+        "aop_title": "\u03b2-adrenergic receptor agonists leading to arrhythmias.",
+        "stressor_name": "Theophylline"
+      }
+    ],
+    "milrinone": [
+      {
+        "aop_id": 554,
+        "aop_title": "\u03b2-adrenergic receptor agonists leading to arrhythmias.",
+        "stressor_name": "Milrinone"
+      },
+      {
+        "aop_id": 558,
+        "aop_title": "Phosphodiesterase inhibition leading to heart failure",
+        "stressor_name": "Milrinone"
+      }
+    ],
+    "sotalol": [
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "Sotalol"
+      }
+    ],
+    "dofetilide": [
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "Dofetilide"
+      }
+    ],
+    "amiodarone": [
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "Amiodarone"
+      },
+      {
+        "aop_id": 560,
+        "aop_title": "Inhibition of Funny current (If) leading to Arrhythmias",
+        "stressor_name": "Amiodarone"
+      }
+    ],
+    "ziprasidone": [
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "ziprasidone"
+      }
+    ],
+    "fluoroquinolones:": [
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "Fluoroquinolones:"
+      }
+    ],
+    "e-4031": [
+      {
+        "aop_id": 555,
+        "aop_title": "Inhibition, Ether-a-go-go (ERG) Voltage-Gated Potassium Channel leading to heart failure",
+        "stressor_name": "E-4031"
+      },
+      {
+        "aop_id": 556,
+        "aop_title": "Decreased Na/K ATPase activity leading to heart failure",
+        "stressor_name": "E-4031"
+      }
+    ],
+    "digoxin": [
+      {
+        "aop_id": 556,
+        "aop_title": "Decreased Na/K ATPase activity leading to heart failure",
+        "stressor_name": "Digoxin"
+      }
+    ],
+    "ouabain": [
+      {
+        "aop_id": 556,
+        "aop_title": "Decreased Na/K ATPase activity leading to heart failure",
+        "stressor_name": "Ouabain"
+      }
+    ],
+    "thapsigargin": [
+      {
+        "aop_id": 556,
+        "aop_title": "Decreased Na/K ATPase activity leading to heart failure",
+        "stressor_name": "Thapsigargin"
+      }
+    ],
+    "enoximone": [
+      {
+        "aop_id": 558,
+        "aop_title": "Phosphodiesterase inhibition leading to heart failure",
+        "stressor_name": "Enoximone"
+      }
+    ],
+    "roflumilast": [
+      {
+        "aop_id": 558,
+        "aop_title": "Phosphodiesterase inhibition leading to heart failure",
+        "stressor_name": "Roflumilast"
+      }
+    ],
+    "catecholamines": [
+      {
+        "aop_id": 558,
+        "aop_title": "Phosphodiesterase inhibition leading to heart failure",
+        "stressor_name": "Catecholamines"
+      }
+    ],
+    "forskolin": [
+      {
+        "aop_id": 558,
+        "aop_title": "Phosphodiesterase inhibition leading to heart failure",
+        "stressor_name": "Forskolin"
+      }
+    ],
+    "donepezil": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Donepezil"
+      }
+    ],
+    "neostigmine": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Neostigmine"
+      }
+    ],
+    "pyridostigmine": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Pyridostigmine"
+      }
+    ],
+    "parathion": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Parathion"
+      }
+    ],
+    "diazinon": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Diazinon"
+      }
+    ],
+    "sarin": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Sarin"
+      }
+    ],
+    "tabun": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Tabun"
+      }
+    ],
+    "carbaryl": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Carbaryl"
+      }
+    ],
+    "aldicarb": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Aldicarb"
+      }
+    ],
+    "physostigmine": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Physostigmine"
+      }
+    ],
+    "carbofuran": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Carbofuran"
+      }
+    ],
+    "pilocarpine": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Pilocarpine"
+      }
+    ],
+    "bethanechol": [
+      {
+        "aop_id": 559,
+        "aop_title": "Inhibition of acetylcholinesterase (AChE) leading to arrhythmias",
+        "stressor_name": "Bethanechol"
+      }
+    ],
+    "ivabradine": [
+      {
+        "aop_id": 560,
+        "aop_title": "Inhibition of Funny current (If) leading to Arrhythmias",
+        "stressor_name": "Ivabradine"
+      },
+      {
+        "aop_id": 562,
+        "aop_title": "HCN Channel Inhibition leading to Arrhythmias",
+        "stressor_name": "Ivabradine"
+      }
+    ],
+    "zatebradine": [
+      {
+        "aop_id": 560,
+        "aop_title": "Inhibition of Funny current (If) leading to Arrhythmias",
+        "stressor_name": "Zatebradine"
+      },
+      {
+        "aop_id": 562,
+        "aop_title": "HCN Channel Inhibition leading to Arrhythmias",
+        "stressor_name": "Zatebradine"
+      }
+    ],
+    "isobutylmethylxanthine": [
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Isobutylmethylxanthine"
+      }
+    ],
+    "aldrin": [
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Aldrin"
+      }
+    ],
+    "technical chlordane": [
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Technical chlordane"
+      }
+    ],
+    "cypermethrin": [
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Cypermethrin"
+      }
+    ],
+    "methoxychlor": [
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Methoxychlor"
+      }
+    ],
+    "oxadiazon": [
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Oxadiazon"
+      }
+    ],
+    "metolachlor": [
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "Metolachlor"
+      }
+    ],
+    "p,p'-dde": [
+      {
+        "aop_id": 561,
+        "aop_title": "Aromatase induction leading to estrogen receptor alpha activation via increased estradiol",
+        "stressor_name": "p,p'-DDE"
+      }
+    ],
+    "cilobradine": [
+      {
+        "aop_id": 562,
+        "aop_title": "HCN Channel Inhibition leading to Arrhythmias",
+        "stressor_name": "Cilobradine"
+      }
+    ],
+    "4-bromo-2-(methylamino)-benzimidazole": [
+      {
+        "aop_id": 562,
+        "aop_title": "HCN Channel Inhibition leading to Arrhythmias",
+        "stressor_name": "4-bromo-2-(methylamino)-benzimidazole"
+      }
+    ],
+    "7,12-dimethylbenz(a)anthracene": [
+      {
+        "aop_id": 563,
+        "aop_title": "Aryl hydrocarbon Receptor (AHR) activation causes Premature Ovarian Insufficiency via Bax mediated apoptosis",
+        "stressor_name": "7,12-Dimethylbenz(a)anthracene"
+      }
+    ],
+    "1,1'-ethane-1,2-diylbis(pentabromobenzene)": [
+      {
+        "aop_id": 564,
+        "aop_title": "DBDPE-induced inhibition of mitochondrial complex \u2160 leading to population decline via neurotoxicity and metabotoxicity.",
+        "stressor_name": "1,1'-Ethane-1,2-diylbis(pentabromobenzene)"
+      },
+      {
+        "aop_id": 591,
+        "aop_title": "DBDPE-induced DNA damage increase in liver leading to Non-alcoholic fatty liver disease via liver steatosis and inhibition of regeneration",
+        "stressor_name": "1,1'-Ethane-1,2-diylbis(pentabromobenzene)"
+      },
+      {
+        "aop_id": 592,
+        "aop_title": "DBDPE-induced DNA strand breaks and LDH activity inhibition leading to population growth rate decline via energy metabolism disrupt and apoptosis",
+        "stressor_name": "1,1'-Ethane-1,2-diylbis(pentabromobenzene)"
+      }
+    ],
+    "3,3',5,5'-tetrabromobisphenol a": [
+      {
+        "aop_id": 565,
+        "aop_title": "17\u03b2-Hydroxysteroid dehydrogenase 2, inhibition leading to activation, estrogen receptor alpha",
+        "stressor_name": "3,3',5,5'-Tetrabromobisphenol A"
+      }
+    ],
+    "metribuzin": [
+      {
+        "aop_id": 567,
+        "aop_title": "Binding to plastoquinone B site leading to decreased population growth rate via photosystem II inhibition",
+        "stressor_name": "Metribuzin"
+      }
+    ],
+    "chlorotoluron": [
+      {
+        "aop_id": 567,
+        "aop_title": "Binding to plastoquinone B site leading to decreased population growth rate via photosystem II inhibition",
+        "stressor_name": "Chlorotoluron"
+      }
+    ],
+    "picoxystrobin": [
+      {
+        "aop_id": 587,
+        "aop_title": "Inhibition of the mitochondrial complex III of nigro-striatal neurons leads to parkinsonian motor deficits",
+        "stressor_name": "Picoxystrobin"
+      }
+    ],
+    "cuo nanoparticles": [
+      {
+        "aop_id": 590,
+        "aop_title": "Increase of intracellular copper leading to cuproptosis via interference with energy metabolism",
+        "stressor_name": "CuO nanoparticles"
+      }
+    ],
+    "elesclomol": [
+      {
+        "aop_id": 590,
+        "aop_title": "Increase of intracellular copper leading to cuproptosis via interference with energy metabolism",
+        "stressor_name": "Elesclomol"
+      }
+    ],
+    "wilson's disease": [
+      {
+        "aop_id": 590,
+        "aop_title": "Increase of intracellular copper leading to cuproptosis via interference with energy metabolism",
+        "stressor_name": "Wilson's disease"
+      }
+    ],
+    "cucurbitacin b": [
+      {
+        "aop_id": 606,
+        "aop_title": "Ecdysone receptor antagonism leading to mortality via inhibition of chitin synthase 1",
+        "stressor_name": "Cucurbitacin B"
+      }
+    ],
+    "cucurbitacin d": [
+      {
+        "aop_id": 606,
+        "aop_title": "Ecdysone receptor antagonism leading to mortality via inhibition of chitin synthase 1",
+        "stressor_name": "Cucurbitacin D"
+      }
+    ],
+    "all-trans retinoic acid": [
+      {
+        "aop_id": 615,
+        "aop_title": "Suppression of Keap1 cysteine oxidation leading to liver inflammation",
+        "stressor_name": "All-trans retinoic acid"
+      }
+    ],
+    "brusatol": [
+      {
+        "aop_id": 615,
+        "aop_title": "Suppression of Keap1 cysteine oxidation leading to liver inflammation",
+        "stressor_name": "Brusatol"
+      }
+    ],
+    "ml385": [
+      {
+        "aop_id": 615,
+        "aop_title": "Suppression of Keap1 cysteine oxidation leading to liver inflammation",
+        "stressor_name": "ML385"
+      }
+    ],
+    "zinc": [
+      {
+        "aop_id": 615,
+        "aop_title": "Suppression of Keap1 cysteine oxidation leading to liver inflammation",
+        "stressor_name": "Zinc"
+      }
+    ],
+    "linuron": [
+      {
+        "aop_id": 619,
+        "aop_title": "Androgen receptor antagonism leads to delayed preputial separation via reduced fibroblast growth factor in genital-tubercle tissues",
+        "stressor_name": "Linuron"
+      }
+    ],
+    "perfluorononanoic acid": [
+      {
+        "aop_id": 624,
+        "aop_title": "Decreased adiponectin receptor 2 signaling leading to increased liver fibrosis",
+        "stressor_name": "Perfluorononanoic acid"
+      },
+      {
+        "aop_id": 626,
+        "aop_title": "Decreased peroxisome proliferator-activated receptor alpha activity leading to increased liver fibrosis",
+        "stressor_name": "Perfluorononanoic acid"
+      },
+      {
+        "aop_id": 628,
+        "aop_title": "Decreased 11-beta-hydroxysteroid dehydrogenase type 1 reductase activity leading to increased liver fibrosis",
+        "stressor_name": "Perfluorononanoic acid"
+      }
+    ],
+    "permethrin": [
+      {
+        "aop_id": 624,
+        "aop_title": "Decreased adiponectin receptor 2 signaling leading to increased liver fibrosis",
+        "stressor_name": "Permethrin"
+      },
+      {
+        "aop_id": 626,
+        "aop_title": "Decreased peroxisome proliferator-activated receptor alpha activity leading to increased liver fibrosis",
+        "stressor_name": "Permethrin"
+      }
+    ],
+    "diisononyl cyclohexane-1,2-dicarboxylate": [
+      {
+        "aop_id": 624,
+        "aop_title": "Decreased adiponectin receptor 2 signaling leading to increased liver fibrosis",
+        "stressor_name": "Diisononyl cyclohexane-1,2-dicarboxylate"
+      },
+      {
+        "aop_id": 625,
+        "aop_title": "Estrogen receptor antagonism leading to increased liver fibrosis",
+        "stressor_name": "Diisononyl cyclohexane-1,2-dicarboxylate"
+      },
+      {
+        "aop_id": 627,
+        "aop_title": "Decreased peroxisome proliferator-activated receptor gamma activity leading to increased liver fibrosis",
+        "stressor_name": "Diisononyl cyclohexane-1,2-dicarboxylate"
+      }
+    ],
+    "2,4'-dihydroxydiphenyl sulfone": [
+      {
+        "aop_id": 625,
+        "aop_title": "Estrogen receptor antagonism leading to increased liver fibrosis",
+        "stressor_name": "2,4'-Dihydroxydiphenyl sulfone"
+      }
+    ],
+    "bps-mpe4": [
+      {
+        "aop_id": 625,
+        "aop_title": "Estrogen receptor antagonism leading to increased liver fibrosis",
+        "stressor_name": "BPS-MPE4"
+      }
+    ],
+    "(z)-4-hydroxytamoxifen": [
+      {
+        "aop_id": 625,
+        "aop_title": "Estrogen receptor antagonism leading to increased liver fibrosis",
+        "stressor_name": "(Z)-4-Hydroxytamoxifen"
+      }
+    ],
+    "tributyltin chloride": [
+      {
+        "aop_id": 625,
+        "aop_title": "Estrogen receptor antagonism leading to increased liver fibrosis",
+        "stressor_name": "Tributyltin chloride"
+      },
+      {
+        "aop_id": 626,
+        "aop_title": "Decreased peroxisome proliferator-activated receptor alpha activity leading to increased liver fibrosis",
+        "stressor_name": "Tributyltin chloride"
+      },
+      {
+        "aop_id": 627,
+        "aop_title": "Decreased peroxisome proliferator-activated receptor gamma activity leading to increased liver fibrosis",
+        "stressor_name": "Tributyltin chloride"
+      },
+      {
+        "aop_id": 629,
+        "aop_title": "Leptin receptor agonism leading to increased liver fibrosis",
+        "stressor_name": "Tributyltin chloride"
+      }
+    ],
+    "2-chloro-5-nitro-n-phenylbenzamide": [
+      {
+        "aop_id": 627,
+        "aop_title": "Decreased peroxisome proliferator-activated receptor gamma activity leading to increased liver fibrosis",
+        "stressor_name": "2-Chloro-5-nitro-N-phenylbenzamide"
+      }
+    ],
+    "carbenoxolone sodium": [
+      {
+        "aop_id": 628,
+        "aop_title": "Decreased 11-beta-hydroxysteroid dehydrogenase type 1 reductase activity leading to increased liver fibrosis",
+        "stressor_name": "Carbenoxolone sodium"
+      }
+    ]
+  },
+  "generated_from_aop_count": 598,
+  "failed_aop_ids": [
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660
+  ]
+}
