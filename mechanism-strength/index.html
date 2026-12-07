@@ -187,6 +187,7 @@ function setupThemeToggle() {
     const c = CATEGORIES.find(c => c.key === select.value);
     runCheck(c.key, c.label);
   });
+  select.value = "pfas";
   runCheck("pfas", "PFAS/AFFF");
 })();
 </script>
