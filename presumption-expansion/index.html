@@ -296,6 +296,18 @@ async function renderOshaTrend() {
       <p class="empty-note" style="margin-top:10px;"><strong>The honest gap:</strong> ${esc(d.honest_gap)}</p>
       <p class="empty-note" style="margin-top:10px;">${esc(d.source_name)} &middot; <a href="${esc(d.source_url)}" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">Source &rarr;</a></p>
     `;
+    const t = d.real_tort_filing_comparison;
+    if (t) {
+      body.innerHTML += `
+        <div class="finding" style="margin-top:18px;">
+          <div class="flabel">${tierTag(t.tier)} ${esc(t.label)}</div>
+          <div class="fdetail">${esc(t.detail)}</div>
+          <div class="fdetail" style="margin-top:8px;"><strong>What this means for the thesis:</strong> ${esc(t.comparison_to_workers_comp_side)}</div>
+          <div class="fdetail" style="margin-top:8px;"><strong>Critical caveats:</strong> ${esc(t.critical_caveats)}</div>
+          <div class="fsrc">${esc(t.source_name)}${srcLink(t.source_url, "Source")}</div>
+        </div>
+      `;
+    }
   } catch (e) {
     body.innerHTML = '<p class="empty-note">OSHA illness-trend data unavailable.</p>';
   }
