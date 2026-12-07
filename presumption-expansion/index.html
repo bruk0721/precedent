@@ -121,6 +121,7 @@
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>Presumption does not mean paid: the real denial picture</h2>
     <p class="card-sub">A presumption shifts the burden of proof -- it does not guarantee a paid claim. Real, cited findings:</p>
+    <div id="denial-highlights"></div>
     <div id="denial-findings"></div>
   </div>
 
@@ -135,6 +136,12 @@
     <p class="card-sub">Raised directly by a domain expert reviewing this project: if cancer-presumption states pay firefighter cancer claims through workers' comp, do their cities and counties pursue PFAS/AFFF manufacturer litigation differently than non-presumption states? This cross-references real cancer-presumption-state status against the real tracked PFAS-site count per state -- it is a correlation observation only, not a litigation-volume measure, and not a causal claim.</p>
     <table class="compare-table" id="pfas-crossref-table"></table>
     <p class="empty-note" id="pfas-crossref-note" style="margin-top:10px;"></p>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></span>The bigger question: is occupational disease being squeezed out of workers' comp?</h2>
+    <p class="card-sub">A second, larger hypothesis raised by the same domain expert: workers' comp claims have declined for a decade as liability claims rose -- is occupational disease moving out of comp and into general liability? Half of this is now real, free data; half remains a confirmed gap.</p>
+    <div id="osha-trend-body"></div>
   </div>
 
   <div class="card">
@@ -246,6 +253,35 @@ function renderPfasCrossRef() {
   note.innerHTML = `<strong>Read carefully:</strong> "tracked PFAS sites" combines Michigan's own state-reported contamination sites (400, Michigan-only -- a real coverage gap, not a national count) with EPA's national PFAS-Superfund-sites-with-detections layer (480 sites, 45 states/territories). It is a real, if incomplete, exposure-site proxy -- it is <strong>not</strong> a count of PFAS/AFFF lawsuits, settlements, or claims, which this project does not track state-by-state anywhere. A difference between the two groups above says nothing about causation, and Michigan's own site count is structurally overweighted in whichever group Michigan falls into. Treat this as a first, honest look at whether the hypothesis is even worth building real litigation-volume data to test -- not an answer to it.`;
 }
 
+function renderDenialHighlights() {
+  const d = DATA.claims_denial_reality || {};
+  const items = [d.oregon_claim_level_data, d.national_ncci_data, d.colorado_parallel_system, d.ohio_natural_experiment, d.dead_ends_checked]
+    .filter(Boolean)
+    .map(x => ({ label: x.label, detail: x.detail, tier: x.tier, source_name: x.source_name, source_url: x.source_url }));
+  renderFindings("denial-highlights", items);
+}
+
+async function renderOshaTrend() {
+  const body = document.getElementById("osha-trend-body");
+  try {
+    const resp = await fetch("../shared/osha_illness_injury_trend.json");
+    const d = await resp.json();
+    const n16 = d.national["2016"], n24 = d.national["2024"];
+    body.innerHTML = `
+      <table class="compare-table">
+        <tr><th>Year</th><th>Reporting establishments</th><th>Real injuries</th><th>Real illnesses</th><th>Illness share</th></tr>
+        <tr><td>2016</td><td>${n16.establishments.toLocaleString()}</td><td>${n16.injuries.toLocaleString()}</td><td>${n16.illnesses.toLocaleString()}</td><td>${n16.illness_share_pct}%</td></tr>
+        <tr><td>2024</td><td>${n24.establishments.toLocaleString()}</td><td>${n24.injuries.toLocaleString()}</td><td>${n24.illnesses.toLocaleString()}</td><td>${n24.illness_share_pct}%</td></tr>
+      </table>
+      <p class="empty-note" style="margin-top:10px;"><strong>Real finding:</strong> among OSHA ITA-reporting establishments, illness's share of recordable cases rose from ${n16.illness_share_pct}% to ${n24.illness_share_pct}%. <strong>Critical confound, stated plainly:</strong> ${esc(d.critical_confound)}</p>
+      <p class="empty-note" style="margin-top:10px;"><strong>The honest gap:</strong> ${esc(d.honest_gap)}</p>
+      <p class="empty-note" style="margin-top:10px;">${esc(d.source_name)} &middot; <a href="${esc(d.source_url)}" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">Source &rarr;</a></p>
+    `;
+  } catch (e) {
+    body.innerHTML = '<p class="empty-note">OSHA illness-trend data unavailable.</p>';
+  }
+}
+
 function renderCandidates() {
   const m = DATA.expansion_prediction_model || {};
   const all = [...(m.cancer_candidates || []).map(c => ({...c, kind: "Cancer"})), ...(m.ptsd_candidates || []).map(c => ({...c, kind: "PTSD"}))];
@@ -279,10 +315,12 @@ function setupThemeToggle() {
   select.addEventListener("change", () => renderStateResult(select.value));
   renderStateResult("TX");
 
+  renderDenialHighlights();
   renderFindings("denial-findings", DATA.claims_denial_reality?.findings);
   renderFindings("market-findings", DATA.insurance_market_effects?.findings);
   await MoatEngine.load("../shared/moat_export.json");
   renderPfasCrossRef();
+  await renderOshaTrend();
   renderFindings("precedent-findings", DATA.precedents);
   renderCandidates();
 })();

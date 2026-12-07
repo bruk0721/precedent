@@ -1,0 +1,23 @@
+{
+  "as_of": "2026-12-07",
+  "label": "Real OSHA Injury Tracking Application (ITA) establishment-level data, national illness share of recordable cases, 2016 vs 2024",
+  "source_name": "OSHA Injury Tracking Application (ITA), osha.gov/itadata, bulk CSV downloads directly fetched and aggregated",
+  "source_url": "https://www.osha.gov/itadata",
+  "methodology": "Illness = sum of total_poisonings + total_respiratory_conditions + total_skin_disorders + total_hearing_loss + total_other_illnesses. Injury = total_injuries. Illness share = illnesses / (illnesses + injuries), summed across every establishment record in each year file.",
+  "national": {
+    "2016": {
+      "injuries": 997644,
+      "illnesses": 59495,
+      "establishments": 214978,
+      "illness_share_pct": 5.63
+    },
+    "2024": {
+      "injuries": 1379757,
+      "illnesses": 113431,
+      "establishments": 398620,
+      "illness_share_pct": 7.6
+    }
+  },
+  "critical_confound": "The number of reporting establishments nearly doubled (214,978 to 398,620) over this window because OSHA itself expanded electronic ITA reporting requirements during this period (most notably the 2023 rule change expanding Form 300/301 e-filing to more establishment sizes/industries) -- this is NOT a population-constant trend. A rising illness share among a growing, differently-composed reporting population cannot be read as proof of a real underlying increase in occupational disease incidence without controlling for that composition change, which this first pass does not yet do.",
+  "honest_gap": "This is only the occupational-ILLNESS side of the thesis a domain expert raised (are occupational diseases getting squeezed out of workers comp into general liability). The LIABILITY/tort side has no equivalent free, structured, bulk-downloadable state-by-year filing-volume dataset -- the National Center for State Courts Court Statistics Project publishes real civil filing data but only via Tableau dashboards with no confirmed CSV export, and a privately-published tort analysis notes only 31 of 50 states could even provide usable data for 2020-2024. Until a real liability-side time series exists, this cannot be presented as evidence of the squeeze -- only as evidence that the illness-side data to eventually test it does exist and is free."
+}
