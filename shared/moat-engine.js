@@ -1334,6 +1334,33 @@ const MoatEngine = (() => {
     }));
   }
 
+  // Concept 3 (held for explicit legal review -- see the product page's
+  // own prominent disclaimer): a portfolio-level exposure multiplier
+  // from the SAME real gnomAD pharmacogenomic data above. Deliberately
+  // does NOT ask for or infer any portfolio's real geographic/ancestry
+  // composition (that would require Census-level demographic data this
+  // project has not vetted for this purpose) -- it only computes a
+  // real, disclosed multiplier: each real ancestry group's allele
+  // frequency vs. a real AN-weighted blended average across every
+  // sampled group in gnomAD. The underwriter supplies their own actual
+  // book-composition judgment; this tool supplies only the real
+  // population-genetics input, never a finished portfolio score.
+  function getPharmacogenomicPortfolioMultiplier(rsid) {
+    const variant = getPharmacogenomicVariantFrequencies().find(v => v.rsid === rsid);
+    if (!variant) return null;
+    const totalAN = variant.populations.reduce((s, p) => s + p.alleleNumber, 0);
+    const totalAC = variant.populations.reduce((s, p) => s + p.alleleCount, 0);
+    const blendedFrequency = totalAN ? totalAC / totalAN : null;
+    return {
+      ...variant,
+      blendedFrequency,
+      populations: variant.populations.map(p => ({
+        ...p,
+        multiplierVsBlended: (blendedFrequency && p.alleleFrequency != null) ? (p.alleleFrequency / blendedFrequency) : null,
+      })),
+    };
+  }
+
   // Groundwater monitoring context (USGS NWIS) -- real nearby USGS
   // groundwater monitoring wells per tracked Michigan contamination
   // site, and the real watershed (HUC code) of the nearest one. NOT an
@@ -1533,7 +1560,7 @@ const MoatEngine = (() => {
     getMaterialEvents, getAdverseEvents, getJpmlStats, getFederalRemediationContracts, getCyberIncidentFilings,
     getSettlementStage, getHistoricalScaleComparison, getEmergenceSignal,
     getMomentumBacktest, getSeverityMomentumComparison, getDiscoveryCandidates, getAggregationMap,
-    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getPharmacogenomicVariantFrequencies, getGroundwaterMonitoringContext, getAdverseOutcomePathway, getMechanismStrengthDashboard, getPopulationContextCheck, getSystemicClashIndex, getClaimsMaturityCheck, getCoverageMatrix,
+    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getPharmacogenomicVariantFrequencies, getGroundwaterMonitoringContext, getAdverseOutcomePathway, getMechanismStrengthDashboard, getPopulationContextCheck, getSystemicClashIndex, getClaimsMaturityCheck, getPharmacogenomicPortfolioMultiplier, getCoverageMatrix,
     getSamhsaTreatmentFacilities, getOshaInspections, getEpaTscaNotices, getSec10kRiskFactorMatches,
     get db() { return DB; },
   };
