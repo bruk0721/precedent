@@ -1362,6 +1362,125 @@ const MoatEngine = (() => {
     };
   }
 
+  // ===== Mass-tort reserving signal products (research-driven, see
+  // "Disease genetics casualty insurance gaps" report) -- each combines
+  // only ALREADY-real, already-sourced tables into a new honest view.
+  // None of these compute a single fabricated score -- same discipline
+  // as the rest of this project ("no sibyl_score anywhere on purpose").
+
+  // Concept 1: Mechanism Strength Dashboard. For one of this project's
+  // tracked risk categories, surfaces every real signal this project has
+  // about the strength of its causal/biological evidence side by side:
+  // a documented AOP (if one exists -- only 3 of 11 categories have one,
+  // a real, disclosed gap in AOP-Wiki's own coverage), real registered-
+  // trial momentum, real FDA adverse-event report counts, and real
+  // PubMed publication momentum. Deliberately returns the raw signals,
+  // not a single composite number -- the reader judges "established vs.
+  // plausible vs. insufficient" themselves from real evidence.
+  function getMechanismStrengthDashboard(riskCategory) {
+    const aop = getAdverseOutcomePathway(riskCategory);
+    const trials = (DB.clinical_trial_momentum || []).filter(r => r.risk_category === riskCategory);
+    const adverseEvents = (DB.fda_adverse_events || []).filter(r => r.risk_category === riskCategory);
+    const pubs = (DB.scientific_literature_momentum || []).filter(r => r.risk_category === riskCategory);
+    const totalTrials = trials.reduce((s, r) => s + r.trial_count, 0);
+    const totalAdverseEvents = adverseEvents.reduce((s, r) => s + r.report_count, 0);
+    const totalPubs = pubs.reduce((s, r) => s + r.publication_count, 0);
+    return {
+      riskCategory,
+      hasDocumentedMechanism: !!aop,
+      aop,
+      totalRegisteredTrials: totalTrials,
+      totalFdaAdverseEventReports: totalAdverseEvents,
+      totalPubmedPublications: totalPubs,
+    };
+  }
+
+  // Concept 2: Population Context Check. For a litigation venue (US
+  // state) and year, surfaces the real CDC WONDER baseline cancer case
+  // count and, where on file, the real racial composition -- context
+  // for a causation dispute, NOT a statistical "expected vs. observed"
+  // adjustment (CDC WONDER's own age-adjusted rate measure proved
+  // unsupported at this granularity after 4 confirmed-live attempts --
+  // see cancer_incidence_by_race_pipeline.py -- so this deliberately
+  // does not claim more statistical rigor than raw counts support).
+  function getPopulationContextCheck(stateCode, year) {
+    const overall = (DB.cancer_incidence || []).filter(r => r.state_code === stateCode);
+    if (!overall.length) return null;
+    const sorted = overall.slice().sort((a, b) => a.year - b.year);
+    const atYear = sorted.find(r => r.year === year) || sorted[sorted.length - 1];
+    const idx = sorted.indexOf(atYear);
+    const priorYear = idx > 0 ? sorted[idx - 1] : null;
+    const raceBreakdown = getCancerIncidenceByRaceForState(stateCode);
+    return {
+      stateCode, year: atYear.year, caseCount: atYear.case_count,
+      priorYear: priorYear ? priorYear.year : null, priorCaseCount: priorYear ? priorYear.case_count : null,
+      yearOverYearChangePct: priorYear && priorYear.case_count ? ((atYear.case_count / priorYear.case_count - 1) * 100) : null,
+      raceBreakdown,
+      allYears: sorted.map(r => ({ year: r.year, caseCount: r.case_count })),
+    };
+  }
+
+  // Concept 4: Systemic Clash Exposure Index. Flags real states where
+  // tracked contamination-site density AND cancer-incidence growth are
+  // BOTH elevated -- a real, honest early-warning overlap, not a
+  // predictive model. Reuses getContaminationCancerCorrelation's real
+  // site counts and cancer_incidence's own real year-over-year growth,
+  // no new data pull.
+  function getSystemicClashIndex() {
+    const correlation = getContaminationCancerCorrelation();
+    const byState = {};
+    (DB.cancer_incidence || []).forEach(r => {
+      if (!r.state_code) return;
+      (byState[r.state_code] = byState[r.state_code] || []).push(r);
+    });
+    return correlation.map(row => {
+      const rows = (byState[row.state] || []).slice().sort((a, b) => a.year - b.year);
+      const recent = rows.slice(-3);
+      const prior = rows.slice(-6, -3);
+      const recentAvg = recent.length ? recent.reduce((s, r) => s + r.case_count, 0) / recent.length : null;
+      const priorAvg = prior.length ? prior.reduce((s, r) => s + r.case_count, 0) / prior.length : null;
+      const growthPct = (recentAvg != null && priorAvg) ? ((recentAvg / priorAvg - 1) * 100) : null;
+      return {
+        state: row.state, siteCount: row.siteCount, latestCaseCount: row.latestCount,
+        recentCaseGrowthPct: growthPct,
+        elevated: row.siteCount >= 10 && growthPct != null && growthPct > 0,
+      };
+    }).sort((a, b) => (b.elevated - a.elevated) || (b.siteCount - a.siteCount));
+  }
+
+  // Concept 5: Claims-Plausibility Maturity Check. For each tracked risk
+  // category, compares real PubMed publication growth against real
+  // clinical-trial-registration growth (recent vs. prior window) to
+  // give an honest, rule-based read on whether the underlying science
+  // looks like it's still accelerating (unresolved) or flattening
+  // (maturing toward consensus or resolution) -- never a single
+  // fabricated "maturity score".
+  function _recentVsPriorGrowth(rows, countField) {
+    const sorted = rows.slice().sort((a, b) => a.year - b.year);
+    const recent = sorted.slice(-3);
+    const prior = sorted.slice(-6, -3);
+    const recentAvg = recent.length ? recent.reduce((s, r) => s + r[countField], 0) / recent.length : null;
+    const priorAvg = prior.length ? prior.reduce((s, r) => s + r[countField], 0) / prior.length : null;
+    return { recentAvg, priorAvg, growthPct: (recentAvg != null && priorAvg) ? ((recentAvg / priorAvg - 1) * 100) : null };
+  }
+  function getClaimsMaturityCheck(riskCategory) {
+    const pubs = (DB.scientific_literature_momentum || []).filter(r => r.risk_category === riskCategory);
+    const trials = (DB.clinical_trial_momentum || []).filter(r => r.risk_category === riskCategory);
+    const pubGrowth = _recentVsPriorGrowth(pubs, "publication_count");
+    const trialGrowth = _recentVsPriorGrowth(trials, "trial_count");
+    let label = "Insufficient real data on file to characterize";
+    if (pubGrowth.growthPct != null && trialGrowth.growthPct != null) {
+      const pubUp = pubGrowth.growthPct > 20, trialUp = trialGrowth.growthPct > 20;
+      const pubDown = pubGrowth.growthPct < -10, trialDown = trialGrowth.growthPct < -10;
+      if (pubGrowth.growthPct <= 5 && trialGrowth.growthPct <= 5) label = "Flattening -- science/trial activity not accelerating";
+      else if (pubUp && trialUp) label = "Still accelerating -- real growth in both publications and trials";
+      else if ((pubUp && trialDown) || (trialUp && pubDown)) label = "Diverging -- one real signal rising, the other declining";
+      else if (pubUp || trialUp) label = "Still accelerating -- real growth in publications or trials";
+      else label = "Mixed/moderate -- real growth present but not sharply rising";
+    }
+    return { riskCategory, pubGrowth, trialGrowth, label };
+  }
+
   function getRenewalWindow(quarterStartISO, quarterEndISO) {
     const start = new Date(quarterStartISO);
     const end = new Date(quarterEndISO);
@@ -1414,7 +1533,7 @@ const MoatEngine = (() => {
     getMaterialEvents, getAdverseEvents, getJpmlStats, getFederalRemediationContracts, getCyberIncidentFilings,
     getSettlementStage, getHistoricalScaleComparison, getEmergenceSignal,
     getMomentumBacktest, getSeverityMomentumComparison, getDiscoveryCandidates, getAggregationMap,
-    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getPharmacogenomicVariantFrequencies, getGroundwaterMonitoringContext, getAdverseOutcomePathway, getCoverageMatrix,
+    getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getPharmacogenomicVariantFrequencies, getGroundwaterMonitoringContext, getAdverseOutcomePathway, getMechanismStrengthDashboard, getPopulationContextCheck, getSystemicClashIndex, getClaimsMaturityCheck, getCoverageMatrix,
     getSamhsaTreatmentFacilities, getOshaInspections, getEpaTscaNotices, getSec10kRiskFactorMatches,
     get db() { return DB; },
   };

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nubuye — Mechanism Strength Dashboard</title>
+<meta name="description" content="For a tracked mass-tort category, see every real signal about the strength of its causal evidence side by side -- no fabricated score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-amber: #b8601f; --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9;
+    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --nav-bg: rgba(247, 248, 250, 0.78);
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 16px rgba(14, 17, 22, 0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-amber: #e2974f; --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e;
+    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --nav-bg: rgba(11, 13, 16, 0.78);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 100px; }
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 900px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
+  .brand-mark { height: 26px; padding: 0 9px; border-radius: 8px; flex-shrink: 0; background: var(--accent-blue); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-family: "Noto Sans Ethiopic", sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  :root[data-theme="dark"] .brand-mark { background: var(--accent-blue); color: #0b0d10; }
+  .nav-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .theme-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(14, 17, 22, 0.08); }
+  .theme-toggle:hover { background: var(--chip-bg); }
+  @media (max-width: 640px) {
+    nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
+    .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; order: 3; }
+    .compare-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  }
+  .hero { padding: 44px 24px 30px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; top: -120px; left: 50%; transform: translateX(-50%); width: 640px; height: 320px; border-radius: 50%; pointer-events: none; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 16%, transparent) 0%, transparent 70%); }
+  :root[data-theme="dark"] .hero::before { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 26%, transparent) 0%, transparent 70%); }
+  .hero > * { position: relative; }
+  .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 20px; }
+  .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+  h1 { font-weight: 500; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 26ch; }
+  .hero p.dek { font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 64ch; margin: 0 auto; }
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
+  .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
+  .check-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  select { flex: 1; min-width: 180px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font); font-size: 14.5px; }
+  button.primary { background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 11px 20px; font-family: var(--font); font-weight: 600; font-size: 14px; cursor: pointer; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
+  .tag.green { background: var(--accent-green-bg); color: var(--accent-green); }
+  .tag.gray { background: var(--accent-gray-bg); color: var(--accent-gray); }
+  .tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+  .empty-note { color: var(--ink-faint); font-size: 13.5px; }
+  .src-link { color: var(--accent-blue); font-weight: 600; font-size: 12.5px; }
+  .velocity-box { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 16px; }
+  .velocity-stat { flex: 1; min-width: 130px; background: var(--chip-bg); border-radius: 12px; padding: 14px 16px; }
+  .velocity-stat .num { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  .velocity-stat .label { font-size: 11.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+  .caveat-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
+  .chain-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+  .chain-arrow { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); width: 14px; flex-shrink: 0; padding-top: 3px; }
+</style>
+</head>
+<script>(function(){try{var t=localStorage.getItem("nubuye:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+<nav class="top">
+  <div class="brand"><span class="brand-mark">ነበየ</span> Nubuye</div>
+  <div class="nav-links">
+    <a href="../">&larr; Back to overview</a>
+    <a href="../population-context-check/">Population Context Check</a>
+    <a href="../systemic-clash-index/">Systemic Clash Index</a>
+    <a href="../claims-maturity-check/">Claims Maturity Check</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="eyebrow-pill"><span class="dot"></span>Mass-tort reserving signal</span>
+  <h1>How strong is the documented biological mechanism behind this claim category?</h1>
+  <p class="dek">For one of this project's tracked categories, every real signal about causal/biological evidence this project has, side by side: a documented Adverse Outcome Pathway (if one exists), real clinical-trial momentum, real FDA adverse-event reports, and real PubMed publication momentum. <strong>No single fabricated score</strong> -- you judge "established vs. plausible vs. insufficient evidence" from the real signals, the same discipline as every other tool on this site.</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Check a category</h2>
+    <p class="card-sub">Only 3 of these 11 categories have a documented AOP, and only 2 have PubMed momentum data on file -- both disclosed honestly below, not hidden.</p>
+    <div class="check-row">
+      <select id="category-select"></select>
+      <button class="primary" id="check-btn">Check</button>
+    </div>
+  </div>
+
+  <div class="card" id="result-card" style="display:none;">
+    <h2 id="result-heading"></h2>
+    <div id="result-body"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
+    <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
+    <ul class="caveat-list">
+      <li><strong>Not a single composite score.</strong> This project deliberately never computes one fabricated number from these signals -- see the rest of this site's "no sibyl_score anywhere on purpose" discipline. You see the real evidence and judge strength yourself.</li>
+      <li><strong>AOP coverage is genuinely thin.</strong> Only paraquat, PFAS, and talc (via its asbestos causation theory) have a real documented AOP on file; a full-text search across all 598 real AOP-Wiki pathways found no match for the other 8 tracked categories -- a real gap in AOP-Wiki's current coverage, not a Nubuye omission.</li>
+      <li><strong>PubMed momentum only covers 2 of 11 categories</strong> (PFAS, talc) on file right now -- the other 9 will show "insufficient data" for that signal specifically, honestly, rather than a guessed number.</li>
+      <li>A high trial/publication count is not itself proof of causation -- it shows how much the question is being actively studied, not which way the evidence points.</li>
+      <li>Differentiated from Moody's CoMeta (literature-surveillance NLP with no structured AOP framework) and Verisk (no mechanism layer at all) -- see the research report this was built from.</li>
+    </ul>
+  </div>
+</div>
+
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Nubuye</a>. One of four new reserving-signal products built from direct research into what the casualty industry's existing vendors (Moody's CoMeta, Verisk, Russell Group, Marsh) don't do. See also <a href="../mechanism-lookup/" style="color:var(--accent-blue);">Mechanism Lookup</a> for any chemical name, not just tracked categories.</p>
+
+<script src="../shared/moat-engine.js?v=2"></script>
+<script>
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function srcLink(url, label) { return url ? ` <a href="${esc(url)}" target="_blank" rel="noopener" class="src-link">${esc(label || "View source")} &rarr;</a>` : ""; }
+
+const CATEGORIES = [
+  { key: "talc", label: "Talc" }, { key: "pfas", label: "PFAS/AFFF" }, { key: "glyphosate", label: "Glyphosate/Roundup" },
+  { key: "hair_relaxer_chemicals", label: "Hair Relaxer" }, { key: "turnout_gear", label: "Turnout Gear" },
+  { key: "social_media_mental_health", label: "Social Media/Mental Health" }, { key: "glp1_weight_loss", label: "GLP-1 Weight-Loss" },
+  { key: "paraquat", label: "Paraquat" }, { key: "cpap", label: "Philips CPAP" }, { key: "earplugs", label: "3M Earplugs" }, { key: "opioid", label: "Opioid" },
+];
+const AOP_EVENT_COLOR = { MolecularInitiatingEvent: "var(--accent-red)", KeyEvent: "var(--accent-amber)", AdverseOutcome: "var(--accent-blue)" };
+
+function renderChain(aop) {
+  const byOrder = {};
+  aop.events.forEach(e => (byOrder[e.order] = byOrder[e.order] || []).push(e));
+  const orders = Object.keys(byOrder).map(Number).sort((a, b) => a - b);
+  return `<div style="font-size:12px;color:var(--ink-faint);margin:10px 0">AOP-Wiki #${aop.aopId}: "${esc(aop.aopTitle.trim())}" &mdash; real stressor: ${esc(aop.stressorMatched)}</div>
+    ${orders.map((o, i) => `<div style="display:flex;align-items:flex-start;gap:10px;${i > 0 ? "margin-top:6px" : ""}">
+      <div class="chain-arrow">${i > 0 ? "&darr;" : ""}</div>
+      <div>${byOrder[o].map(e => `<div style="font-size:13px"><span class="chain-dot" style="background:${AOP_EVENT_COLOR[e.type] || "var(--ink-faint)"}"></span>${esc(e.name.trim())} <span style="color:var(--ink-faint);font-size:11px">(${e.type.replace(/([A-Z])/g, " $1").trim()})</span></div>`).join("")}</div>
+    </div>`).join("")}`;
+}
+
+function runCheck(categoryKey, label) {
+  const card = document.getElementById("result-card");
+  const heading = document.getElementById("result-heading");
+  const body = document.getElementById("result-body");
+  card.style.display = "block";
+  const d = MoatEngine.getMechanismStrengthDashboard(categoryKey);
+  heading.innerHTML = `${d.hasDocumentedMechanism ? '<span class="tag green">AOP documented</span>' : '<span class="tag amber">No AOP on file</span>'} ${esc(label)}`;
+  let html = `<div class="velocity-box">
+    <div class="velocity-stat"><div class="num">${d.totalRegisteredTrials}</div><div class="label">Real trials on file</div></div>
+    <div class="velocity-stat"><div class="num">${d.totalFdaAdverseEventReports}</div><div class="label">FDA adverse-event reports</div></div>
+    <div class="velocity-stat"><div class="num">${d.totalPubmedPublications || "&mdash;"}</div><div class="label">PubMed publications</div></div>
+  </div>`;
+  html += d.aop ? renderChain(d.aop) : `<p class="empty-note">No real AOP-Wiki pathway on file for this category -- a genuine gap in AOP-Wiki's current coverage, not evidence against causation.</p>`;
+  body.innerHTML = html;
+}
+
+function setupThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
+  let isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  apply(isDark);
+  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("nubuye:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
+}
+
+(async function() {
+  setupThemeToggle();
+  const select = document.getElementById("category-select");
+  select.innerHTML = CATEGORIES.map(c => `<option value="${c.key}">${esc(c.label)}</option>`).join("");
+  await MoatEngine.load("../shared/moat_export.json");
+  document.getElementById("check-btn").addEventListener("click", () => {
+    const c = CATEGORIES.find(c => c.key === select.value);
+    runCheck(c.key, c.label);
+  });
+  runCheck("pfas", "PFAS/AFFF");
+})();
+</script>
+</html>
