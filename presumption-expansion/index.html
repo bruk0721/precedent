@@ -136,6 +136,7 @@
     <p class="card-sub">Raised directly by a domain expert reviewing this project: if cancer-presumption states pay firefighter cancer claims through workers' comp, do their cities and counties pursue PFAS/AFFF manufacturer litigation differently than non-presumption states? This cross-references real cancer-presumption-state status against the real tracked PFAS-site count per state -- it is a correlation observation only, not a litigation-volume measure, and not a causal claim.</p>
     <table class="compare-table" id="pfas-crossref-table"></table>
     <p class="empty-note" id="pfas-crossref-note" style="margin-top:10px;"></p>
+    <div id="pfas-science-note" style="margin-top:14px;"></div>
   </div>
 
   <div class="card">
@@ -251,6 +252,11 @@ function renderPfasCrossRef() {
     <tr><td>Non-presumption states</td><td>${nonPresumptionGroup.length}</td><td>${sum(nonPresumptionGroup)}</td><td>${avg(nonPresumptionGroup)?.toFixed(1) ?? "&mdash;"}</td></tr>`;
 
   note.innerHTML = `<strong>Read carefully:</strong> "tracked PFAS sites" combines Michigan's own state-reported contamination sites (400, Michigan-only -- a real coverage gap, not a national count) with EPA's national PFAS-Superfund-sites-with-detections layer (480 sites, 45 states/territories). It is a real, if incomplete, exposure-site proxy -- it is <strong>not</strong> a count of PFAS/AFFF lawsuits, settlements, or claims, which this project does not track state-by-state anywhere. A difference between the two groups above says nothing about causation, and Michigan's own site count is structurally overweighted in whichever group Michigan falls into. Treat this as a first, honest look at whether the hypothesis is even worth building real litigation-volume data to test -- not an answer to it.`;
+
+  const sci = DATA.pfas_testicular_cancer_science;
+  if (sci) {
+    document.getElementById("pfas-science-note").innerHTML = `<div class="finding"><div class="flabel">${tierTag(sci.tier)} ${esc(sci.label)}</div><div class="fdetail">${esc(sci.detail)}</div><div class="fsrc">${esc(sci.source_name)}${srcLink(sci.source_url, "Source")}</div></div>`;
+  }
 }
 
 function renderDenialHighlights() {
