@@ -1,0 +1,735 @@
+{
+  "as_of": "2026-12-08",
+  "methodology": "Real, directly-fetched SEC EDGAR full-text search results (efts.sec.gov, free, keyless, confirmed live) for 10-K risk-factor language where a company discloses reliance on a specific cloud service provider. Each entry is a real company, a real filing, independently re-fetchable by its accession number. This is the real building block for cross-portfolio accumulation: if two or more otherwise-unrelated insureds in the same book disclose the same critical cloud dependency, a single provider outage can trigger correlated claims across unrelated policies and lines (property, cyber, E&O, BI) at once -- the exact \"systemic cyber risks, cross-class accumulation, and single points of failure\" problem Lloyd's Lab names.",
+  "disclosed_dependencies": {
+    "Amazon Web Services": {
+      "count": 72,
+      "companies": [
+        {
+          "company": "CHEGG, INC  (CHGG)  (CIK 0001364954)",
+          "cik": "0001364954",
+          "filed": "2026-03-09",
+          "accession": "0001364954-26-000021",
+          "form": "10-K"
+        },
+        {
+          "company": "ROVER GROUP, INC.  (CIK 0001826018)",
+          "cik": "0001826018",
+          "filed": "2022-03-21",
+          "accession": "0001826018-22-000034",
+          "form": "10-K"
+        },
+        {
+          "company": "Sumo Logic, Inc.  (CIK 0001643269)",
+          "cik": "0001643269",
+          "filed": "2022-03-14",
+          "accession": "0001643269-22-000007",
+          "form": "10-K"
+        },
+        {
+          "company": "Xometry, Inc.  (XMTR)  (CIK 0001657573)",
+          "cik": "0001657573",
+          "filed": "2022-03-18",
+          "accession": "0000950170-22-004158",
+          "form": "10-K"
+        },
+        {
+          "company": "Sweetgreen, Inc.  (SG)  (CIK 0001477815)",
+          "cik": "0001477815",
+          "filed": "2026-02-27",
+          "accession": "0001628280-26-012520",
+          "form": "10-K"
+        },
+        {
+          "company": "DraftKings Inc.  (CIK 0001772757)",
+          "cik": "0001772757",
+          "filed": "2021-02-26",
+          "accession": "0001104659-21-028617",
+          "form": "10-K"
+        },
+        {
+          "company": "DraftKings Inc.  (DKNG)  (CIK 0001883685)",
+          "cik": "0001883685",
+          "filed": "2023-02-17",
+          "accession": "0001883685-23-000013",
+          "form": "10-K"
+        },
+        {
+          "company": "Cricut, Inc.  (CRCT)  (CIK 0001828962)",
+          "cik": "0001828962",
+          "filed": "2022-03-09",
+          "accession": "0001828962-22-000018",
+          "form": "10-K"
+        },
+        {
+          "company": "Wag! Group Co.  (PET, PETWW)  (CIK 0001842356)",
+          "cik": "0001842356",
+          "filed": "2023-03-31",
+          "accession": "0001628280-23-009948",
+          "form": "10-K"
+        },
+        {
+          "company": "BitNile Metaverse, Inc.  (ROII)  (CIK 0001437491)",
+          "cik": "0001437491",
+          "filed": "2023-07-14",
+          "accession": "0001213900-23-057011",
+          "form": "10-K"
+        },
+        {
+          "company": "Roblox Corp  (RBLX)  (CIK 0001315098)",
+          "cik": "0001315098",
+          "filed": "2022-02-25",
+          "accession": "0001315098-22-000058",
+          "form": "10-K"
+        },
+        {
+          "company": "Workday, Inc.  (WDAY)  (CIK 0001327811)",
+          "cik": "0001327811",
+          "filed": "2016-03-22",
+          "accession": "0001327811-16-000032",
+          "form": "10-K"
+        },
+        {
+          "company": "Mega Matrix Corp.  (MPU)  (CIK 0001036848)",
+          "cik": "0001036848",
+          "filed": "2023-03-31",
+          "accession": "0001213900-23-025519",
+          "form": "10-K"
+        },
+        {
+          "company": "Aurora Innovation, Inc.  (AUR, AUROW)  (CIK 0001828108)",
+          "cik": "0001828108",
+          "filed": "2026-02-11",
+          "accession": "0001828108-26-000016",
+          "form": "10-K"
+        },
+        {
+          "company": "Our Bond, Inc.  (OBAI)  (CIK 0001756064)",
+          "cik": "0001756064",
+          "filed": "2026-03-31",
+          "accession": "0001493152-26-014133",
+          "form": "10-K"
+        },
+        {
+          "company": "Paya Holdings Inc.  (CIK 0001819881)",
+          "cik": "0001819881",
+          "filed": "2021-03-08",
+          "accession": "0001819881-21-000008",
+          "form": "10-K"
+        },
+        {
+          "company": "HealthLynked Corp  (HLYK)  (CIK 0001680139)",
+          "cik": "0001680139",
+          "filed": "2023-03-31",
+          "accession": "0001213900-23-025432",
+          "form": "10-K"
+        },
+        {
+          "company": "EVERBRIDGE, INC.  (CIK 0001437352)",
+          "cik": "0001437352",
+          "filed": "2017-03-23",
+          "accession": "0001564590-17-005159",
+          "form": "10-K"
+        },
+        {
+          "company": "ZIPRECRUITER, INC.  (ZIP)  (CIK 0001617553)",
+          "cik": "0001617553",
+          "filed": "2022-03-03",
+          "accession": "0001617553-22-000012",
+          "form": "10-K"
+        },
+        {
+          "company": "Coupa Software Inc  (CIK 0001385867)",
+          "cik": "0001385867",
+          "filed": "2020-03-20",
+          "accession": "0001564590-20-011878",
+          "form": "10-K"
+        },
+        {
+          "company": "STEM, INC.  (STEM)  (CIK 0001758766)",
+          "cik": "0001758766",
+          "filed": "2022-02-28",
+          "accession": "0001758766-22-000032",
+          "form": "10-K"
+        },
+        {
+          "company": "GIVBUX, INC.  (GBUX)  (CIK 0001169138)",
+          "cik": "0001169138",
+          "filed": "2025-04-15",
+          "accession": "0001641172-25-004678",
+          "form": "10-K"
+        },
+        {
+          "company": "Doximity, Inc.  (DOCS)  (CIK 0001516513)",
+          "cik": "0001516513",
+          "filed": "2023-05-26",
+          "accession": "0001516513-23-000036",
+          "form": "10-K"
+        },
+        {
+          "company": "Skillz Inc.  (SKLZ)  (CIK 0001801661)",
+          "cik": "0001801661",
+          "filed": "2022-03-01",
+          "accession": "0001628280-22-004552",
+          "form": "10-K"
+        },
+        {
+          "company": "SmartRent, Inc.  (SMRT)  (CIK 0001837014)",
+          "cik": "0001837014",
+          "filed": "2025-03-05",
+          "accession": "0000950170-25-033086",
+          "form": "10-K"
+        },
+        {
+          "company": "1stdibs.com, Inc.  (DIBS)  (CIK 0001600641)",
+          "cik": "0001600641",
+          "filed": "2026-02-27",
+          "accession": "0001600641-26-000007",
+          "form": "10-K"
+        },
+        {
+          "company": "YELP INC  (YELP)  (CIK 0001345016)",
+          "cik": "0001345016",
+          "filed": "2023-02-24",
+          "accession": "0001345016-23-000009",
+          "form": "10-K"
+        },
+        {
+          "company": "Rivian Automotive, Inc. / DE  (RIVN)  (CIK 0001874178)",
+          "cik": "0001874178",
+          "filed": "2023-02-28",
+          "accession": "0001874178-23-000009",
+          "form": "10-K"
+        },
+        {
+          "company": "TrueCar, Inc.  (TRUE)  (CIK 0001327318)",
+          "cik": "0001327318",
+          "filed": "2023-02-24",
+          "accession": "0001327318-23-000006",
+          "form": "10-K"
+        },
+        {
+          "company": "Toast, Inc.  (TOST)  (CIK 0001650164)",
+          "cik": "0001650164",
+          "filed": "2024-02-27",
+          "accession": "0001650164-24-000084",
+          "form": "10-K"
+        },
+        {
+          "company": "Regional Management Corp.  (RM)  (CIK 0001519401)",
+          "cik": "0001519401",
+          "filed": "2023-02-24",
+          "accession": "0001564590-23-002442",
+          "form": "10-K"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2023-02-27",
+          "accession": "0001607939-23-000034",
+          "form": "10-K"
+        },
+        {
+          "company": "Urgent.ly Inc.  (ULY)  (CIK 0001603652)",
+          "cik": "0001603652",
+          "filed": "2024-03-29",
+          "accession": "0000950170-24-038666",
+          "form": "10-K"
+        },
+        {
+          "company": "GoodRx Holdings, Inc.  (GDRX)  (CIK 0001809519)",
+          "cik": "0001809519",
+          "filed": "2026-11-24",
+          "accession": "0001809519-26-000224",
+          "form": "10-K/A"
+        },
+        {
+          "company": "Mobileye Global Inc.  (MBLY)  (CIK 0001910139)",
+          "cik": "0001910139",
+          "filed": "2023-03-09",
+          "accession": "0001104659-23-030588",
+          "form": "10-K"
+        },
+        {
+          "company": "CERNER CORP /MO/  (CIK 0000804753)",
+          "cik": "0000804753",
+          "filed": "2019-02-08",
+          "accession": "0000804753-19-000009",
+          "form": "10-K"
+        },
+        {
+          "company": "True Nature Holding, Inc.  (MITI)  (CIK 0000802257)",
+          "cik": "0000802257",
+          "filed": "2019-04-01",
+          "accession": "0001185185-19-000470",
+          "form": "10-K"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2025-02-06",
+          "accession": "0001506293-25-000022",
+          "form": "10-K"
+        },
+        {
+          "company": "Mobiquity Technologies, Inc.  (MOBQ, MOBQW)  (CIK 0001084267)",
+          "cik": "0001084267",
+          "filed": "2026-04-08",
+          "accession": "0001683168-26-002754",
+          "form": "10-K"
+        },
+        {
+          "company": "SurgePays, Inc.  (SURG)  (CIK 0001392694)",
+          "cik": "0001392694",
+          "filed": "2025-03-25",
+          "accession": "0001641172-25-000608",
+          "form": "10-K"
+        },
+        {
+          "company": "CASTLIGHT HEALTH, INC.  (CIK 0001433714)",
+          "cik": "0001433714",
+          "filed": "2019-03-01",
+          "accession": "0001433714-19-000009",
+          "form": "10-K"
+        },
+        {
+          "company": "Tenable Holdings, Inc.  (TENB)  (CIK 0001660280)",
+          "cik": "0001660280",
+          "filed": "2019-03-01",
+          "accession": "0001660280-19-000012",
+          "form": "10-K"
+        },
+        {
+          "company": "Rapid7, Inc.  (RPD)  (CIK 0001560327)",
+          "cik": "0001560327",
+          "filed": "2018-03-08",
+          "accession": "0001560327-18-000032",
+          "form": "10-K"
+        },
+        {
+          "company": "LOTON, CORP  (LVO)  (CIK 0001491419)",
+          "cik": "0001491419",
+          "filed": "2017-06-14",
+          "accession": "0001213900-17-006483",
+          "form": "10-K"
+        },
+        {
+          "company": "Guidewire Software, Inc.  (GWRE)  (CIK 0001528396)",
+          "cik": "0001528396",
+          "filed": "2022-09-26",
+          "accession": "0001528396-22-000106",
+          "form": "10-K"
+        },
+        {
+          "company": "UPWORK, INC  (UPWK)  (CIK 0001627475)",
+          "cik": "0001627475",
+          "filed": "2025-02-13",
+          "accession": "0001627475-25-000011",
+          "form": "10-K"
+        },
+        {
+          "company": "Liberty TripAdvisor Holdings, Inc.  (LTRPA, LTRPB)  (CIK 0001606745)",
+          "cik": "0001606745",
+          "filed": "2023-02-17",
+          "accession": "0001558370-23-001528",
+          "form": "10-K"
+        },
+        {
+          "company": "Nielsen Holdings plc  (CIK 0001492633)",
+          "cik": "0001492633",
+          "filed": "2022-02-28",
+          "accession": "0001564590-22-007612",
+          "form": "10-K"
+        },
+        {
+          "company": "TripAdvisor, Inc.  (TRIP)  (CIK 0001526520)",
+          "cik": "0001526520",
+          "filed": "2023-02-17",
+          "accession": "0000950170-23-003200",
+          "form": "10-K"
+        },
+        {
+          "company": "Wejo Group Ltd  (CIK 0001864448)",
+          "cik": "0001864448",
+          "filed": "2022-04-11",
+          "accession": "0001864448-22-000019",
+          "form": "10-K/A"
+        },
+        {
+          "company": "MANGOCEUTICALS, INC.  (MGRX)  (CIK 0001938046)",
+          "cik": "0001938046",
+          "filed": "2024-04-01",
+          "accession": "0001493152-24-012508",
+          "form": "10-K"
+        },
+        {
+          "company": "Vacasa, Inc.  (VCSA)  (CIK 0001874944)",
+          "cik": "0001874944",
+          "filed": "2023-03-15",
+          "accession": "0001874944-23-000018",
+          "form": "10-K"
+        },
+        {
+          "company": "Airbnb, Inc.  (ABNB)  (CIK 0001559720)",
+          "cik": "0001559720",
+          "filed": "2022-02-25",
+          "accession": "0001559720-22-000006",
+          "form": "10-K"
+        },
+        {
+          "company": "WORKIVA INC  (WK)  (CIK 0001445305)",
+          "cik": "0001445305",
+          "filed": "2024-02-20",
+          "accession": "0001445305-24-000021",
+          "form": "10-K"
+        },
+        {
+          "company": "HeartSciences Inc.  (HSCS, HSCSW)  (CIK 0001468492)",
+          "cik": "0001468492",
+          "filed": "2026-07-23",
+          "accession": "0001437749-26-024337",
+          "form": "10-K"
+        },
+        {
+          "company": "CUR MEDIA, INC.  (CIK 0001556226)",
+          "cik": "0001556226",
+          "filed": "2015-03-31",
+          "accession": "0001477932-15-002143",
+          "form": "10-K"
+        },
+        {
+          "company": "VEEVA SYSTEMS INC  (VEEV)  (CIK 0001393052)",
+          "cik": "0001393052",
+          "filed": "2016-03-31",
+          "accession": "0001564590-16-015753",
+          "form": "10-K"
+        },
+        {
+          "company": "Outset Medical, Inc.  (OM)  (CIK 0001484612)",
+          "cik": "0001484612",
+          "filed": "2026-02-13",
+          "accession": "0001193125-26-051278",
+          "form": "10-K"
+        },
+        {
+          "company": "Sonos Inc  (SONO)  (CIK 0001314727)",
+          "cik": "0001314727",
+          "filed": "2019-11-26",
+          "accession": "0001314727-19-000038",
+          "form": "10-K"
+        },
+        {
+          "company": "CANTALOUPE, INC.  (CTLP, CTLPP)  (CIK 0000896429)",
+          "cik": "0000896429",
+          "filed": "2023-09-25",
+          "accession": "0001628280-23-032959",
+          "form": "10-K"
+        },
+        {
+          "company": "BRIGHTCOVE INC  (BCOV)  (CIK 0001313275)",
+          "cik": "0001313275",
+          "filed": "2019-02-21",
+          "accession": "0001193125-19-047023",
+          "form": "10-K"
+        },
+        {
+          "company": "CarGurus, Inc.  (CARG)  (CIK 0001494259)",
+          "cik": "0001494259",
+          "filed": "2018-03-01",
+          "accession": "0001564590-18-004127",
+          "form": "10-K"
+        },
+        {
+          "company": "MSP Recovery, Inc.  (LCAP, MSPR, MSPRW, MSPRZ)  (CIK 0001802450)",
+          "cik": "0001802450",
+          "filed": "2025-04-16",
+          "accession": "0000950170-25-054434",
+          "form": "10-K"
+        },
+        {
+          "company": "SendGrid, Inc.  (CIK 0001477425)",
+          "cik": "0001477425",
+          "filed": "2018-02-26",
+          "accession": "0001558370-18-001105",
+          "form": "10-K"
+        },
+        {
+          "company": "Slack Technologies, Inc.  (CIK 0001764925)",
+          "cik": "0001764925",
+          "filed": "2020-03-12",
+          "accession": "0001764925-20-000251",
+          "form": "10-K"
+        },
+        {
+          "company": "Olo Inc.  (OLO)  (CIK 0001431695)",
+          "cik": "0001431695",
+          "filed": "2025-02-25",
+          "accession": "0001431695-25-000010",
+          "form": "10-K"
+        },
+        {
+          "company": "INTEGRAL AD SCIENCE HOLDING CORP.  (IAS)  (CIK 0001842718)",
+          "cik": "0001842718",
+          "filed": "2025-02-28",
+          "accession": "0001842718-25-000023",
+          "form": "10-K"
+        },
+        {
+          "company": "DOMO, INC.  (DOMO)  (CIK 0001505952)",
+          "cik": "0001505952",
+          "filed": "2026-04-16",
+          "accession": "0001628280-26-025356",
+          "form": "10-K"
+        },
+        {
+          "company": "Reddit, Inc.  (RDDT)  (CIK 0001713445)",
+          "cik": "0001713445",
+          "filed": "2026-02-06",
+          "accession": "0001713445-26-000022",
+          "form": "10-K"
+        },
+        {
+          "company": "ETSY INC  (ETSY)  (CIK 0001370637)",
+          "cik": "0001370637",
+          "filed": "2025-02-19",
+          "accession": "0001370637-25-000017",
+          "form": "10-K"
+        },
+        {
+          "company": "Kodiak AI, Inc.  (KDK, KDKRW)  (CIK 0001853138)",
+          "cik": "0001853138",
+          "filed": "2026-03-11",
+          "accession": "0001628280-26-016910",
+          "form": "10-K"
+        },
+        {
+          "company": "SoFi Technologies, Inc.  (SOFI)  (CIK 0001818874)",
+          "cik": "0001818874",
+          "filed": "2022-03-01",
+          "accession": "0001818874-22-000031",
+          "form": "10-K"
+        }
+      ]
+    },
+    "Microsoft Azure": {
+      "count": 11,
+      "companies": [
+        {
+          "company": "EngageSmart, Inc.  (CIK 0001863105)",
+          "cik": "0001863105",
+          "filed": "2023-02-23",
+          "accession": "0000950170-23-003943",
+          "form": "10-K"
+        },
+        {
+          "company": "OLB GROUP, INC.  (OLB)  (CIK 0001314196)",
+          "cik": "0001314196",
+          "filed": "2019-04-18",
+          "accession": "0001213900-19-006667",
+          "form": "10-K"
+        },
+        {
+          "company": "CONX Corp.  (CIK 0001823000)",
+          "cik": "0001823000",
+          "filed": "2025-11-28",
+          "accession": "0001104659-25-116870",
+          "form": "10-K"
+        },
+        {
+          "company": "ACI WORLDWIDE, INC.  (ACIW)  (CIK 0000935036)",
+          "cik": "0000935036",
+          "filed": "2026-02-26",
+          "accession": "0000935036-26-000011",
+          "form": "10-K"
+        },
+        {
+          "company": "Stride, Inc.  (LRN)  (CIK 0001157408)",
+          "cik": "0001157408",
+          "filed": "2026-08-05",
+          "accession": "0001104659-26-090515",
+          "form": "10-K"
+        },
+        {
+          "company": "DOMO, INC.  (DOMO)  (CIK 0001505952)",
+          "cik": "0001505952",
+          "filed": "2020-04-13",
+          "accession": "0001505952-20-000018",
+          "form": "10-K"
+        },
+        {
+          "company": "CITRIX SYSTEMS INC  (CIK 0000877890)",
+          "cik": "0000877890",
+          "filed": "2020-02-14",
+          "accession": "0000877890-20-000051",
+          "form": "10-K"
+        },
+        {
+          "company": "Rubrik, Inc.  (RBRK)  (CIK 0001943896)",
+          "cik": "0001943896",
+          "filed": "2025-03-20",
+          "accession": "0001943896-25-000012",
+          "form": "10-K"
+        },
+        {
+          "company": "Nuance Communications, Inc.  (CIK 0001002517)",
+          "cik": "0001002517",
+          "filed": "2020-11-19",
+          "accession": "0001002517-20-000058",
+          "form": "10-K"
+        },
+        {
+          "company": "BlackRock, Inc.  (BLK)  (CIK 0002012383)",
+          "cik": "0002012383",
+          "filed": "2025-02-25",
+          "accession": "0000950170-25-026584",
+          "form": "10-K"
+        },
+        {
+          "company": "Signing Day Sports, Inc.  (SGN)  (CIK 0001898474)",
+          "cik": "0001898474",
+          "filed": "2025-04-11",
+          "accession": "0001213900-25-031093",
+          "form": "10-K"
+        }
+      ]
+    },
+    "Google Cloud": {
+      "count": 16,
+      "companies": [
+        {
+          "company": "BLACKLINE, INC.  (BL)  (CIK 0001666134)",
+          "cik": "0001666134",
+          "filed": "2021-02-25",
+          "accession": "0001666134-21-000004",
+          "form": "10-K"
+        },
+        {
+          "company": "Wayfair Inc.  (W)  (CIK 0001616707)",
+          "cik": "0001616707",
+          "filed": "2025-02-20",
+          "accession": "0001616707-25-000022",
+          "form": "10-K"
+        },
+        {
+          "company": "ETSY INC  (ETSY)  (CIK 0001370637)",
+          "cik": "0001370637",
+          "filed": "2018-03-01",
+          "accession": "0001370637-18-000020",
+          "form": "10-K"
+        },
+        {
+          "company": "Snap Inc  (SNAP)  (CIK 0001564408)",
+          "cik": "0001564408",
+          "filed": "2019-02-06",
+          "accession": "0001564590-19-002053",
+          "form": "10-K"
+        },
+        {
+          "company": "Unity Software Inc.  (U)  (CIK 0001810806)",
+          "cik": "0001810806",
+          "filed": "2021-03-05",
+          "accession": "0001810806-21-000052",
+          "form": "10-K"
+        },
+        {
+          "company": "Figure Technology Solutions, Inc.  (FGRS, FIGR)  (CIK 0002064124)",
+          "cik": "0002064124",
+          "filed": "2026-03-16",
+          "accession": "0002064124-26-000009",
+          "form": "10-K"
+        },
+        {
+          "company": "HealthWarehouse.com, Inc.  (CIK 0000754813)",
+          "cik": "0000754813",
+          "filed": "2017-03-21",
+          "accession": "0001117768-17-000232",
+          "form": "10-K"
+        },
+        {
+          "company": "Weave Communications, Inc.  (WEAV)  (CIK 0001609151)",
+          "cik": "0001609151",
+          "filed": "2024-03-13",
+          "accession": "0001609151-24-000021",
+          "form": "10-K"
+        },
+        {
+          "company": "Aether Holdings, Inc.  (ATHR)  (CIK 0002026353)",
+          "cik": "0002026353",
+          "filed": "2025-12-17",
+          "accession": "0001493152-25-028195",
+          "form": "10-K"
+        },
+        {
+          "company": "MANHATTAN ASSOCIATES INC  (MANH)  (CIK 0001056696)",
+          "cik": "0001056696",
+          "filed": "2023-02-06",
+          "accession": "0000950170-23-001892",
+          "form": "10-K"
+        },
+        {
+          "company": "Netcapital Inc.  (NCPL, NCPLW)  (CIK 0001414767)",
+          "cik": "0001414767",
+          "filed": "2023-07-26",
+          "accession": "0001903596-23-000560",
+          "form": "10-K"
+        },
+        {
+          "company": "BigCommerce Holdings, Inc.  (BIGC)  (CIK 0001626450)",
+          "cik": "0001626450",
+          "filed": "2021-02-26",
+          "accession": "0001564590-21-009501",
+          "form": "10-K"
+        },
+        {
+          "company": "CME GROUP INC.  (CME)  (CIK 0001156375)",
+          "cik": "0001156375",
+          "filed": "2022-02-25",
+          "accession": "0001156375-22-000076",
+          "form": "10-K"
+        },
+        {
+          "company": "CITRIX SYSTEMS INC  (CIK 0000877890)",
+          "cik": "0000877890",
+          "filed": "2018-02-16",
+          "accession": "0000877890-18-000025",
+          "form": "10-K"
+        },
+        {
+          "company": "Elastic N.V.  (ESTC)  (CIK 0001707753)",
+          "cik": "0001707753",
+          "filed": "2019-06-28",
+          "accession": "0001564590-19-024066",
+          "form": "10-K"
+        },
+        {
+          "company": "Owlet, Inc.  (OWLT, OWLTW)  (CIK 0001816708)",
+          "cik": "0001816708",
+          "filed": "2026-03-09",
+          "accession": "0001816708-26-000018",
+          "form": "10-K"
+        }
+      ]
+    }
+  },
+  "real_precedent_events": [
+    {
+      "event": "Amazon Web Services us-east-1 outage",
+      "date": "2025-10-20",
+      "detail": "A widespread AWS outage on this date caused significant service interruptions across many companies simultaneously. Directly confirmed via Reddit, Inc.'s own real SEC 10-Q (filed 2026-05-01): \"a widespread Amazon Web Services outage on October 20, 2025, caused significant interruptions that rendered our platform temporarily inaccessible to users.\" This is a company disclosing, in its own real SEC filing, that a single shared-vendor event hit its operations directly -- exactly the kind of single point of failure that becomes a correlated claims event if enough affected companies are insured by the same carrier.",
+      "tier": "VERIFIED (company's own SEC filing, directly fetched and read)",
+      "source_name": "Reddit, Inc. Form 10-Q, filed 2026-05-01",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000069/rddt-20260331.htm"
+    },
+    {
+      "event": "CrowdStrike / Microsoft Windows global outage",
+      "date": "2024-07-19",
+      "detail": "A faulty CrowdStrike Falcon sensor update caused a global Windows outage. Real, independently-corroborated estimates: 00M-.5B in standalone cyber insured losses (CyberCube), later narrowed by some estimates to under B; Parametrix estimated 40M-.08B insured vs. .4B total financial loss to Fortune 500 companies alone -- a real, large insurance protection gap. Critically, much of the exposure flowed through \"silent cyber\" in NON-cyber policies (property, E&O, D&O), not just dedicated cyber coverage -- real, cross-class accumulation from a single shared-vendor event, flagged by Aon and Guy Carpenter as the most significant cyber accumulation event since NotPetya (2017).",
+      "tier": "REPORTED (multiple independent industry-analytics firms -- CyberCube, Parametrix -- cross-corroborating; not a single company's own disclosure)",
+      "source_name": "Aon, Guy Carpenter, CyberCube, Parametrix (CrowdStrike/Windows outage briefings, July-August 2024)",
+      "source_url": "https://www.aon.com/en/insights/alerts/crowdstrike-and-windows-event-briefing-implications-and-initial-findings-for-cyber-reinsurers"
+    }
+  ],
+  "honest_limits": "This is a real, narrow v1, not a comprehensive multi-tier supply-chain dependency graph like Interos or Resilinc build for enterprise procurement risk. It only captures what a company has chosen to disclose as a named risk factor in its own 10-K -- a real signal, but an incomplete one (many companies with real cloud dependency simply do not name their provider in risk-factor language). It currently covers only three named hyperscale cloud providers (AWS, Azure, Google Cloud), not the much broader set of shared SaaS/MSP/payment-processor dependencies that also drive real accumulation risk (as the CrowdStrike event shows -- CrowdStrike itself is not a cloud hosting provider, it's an endpoint security vendor, a different and currently untracked category of shared dependency). A company not appearing in this list is NOT confirmed to have no cloud dependency -- it may simply not have named its provider in risk-factor language.",
+  "source_name": "SEC EDGAR full-text search (efts.sec.gov)",
+  "source_url": "https://www.sec.gov/edgar/search/"
+}

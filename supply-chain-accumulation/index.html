@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precedent — Cross-Class Vendor Accumulation Screen</title>
+<meta name="description" content="Checks a portfolio of accounts for shared critical cloud-vendor dependency -- real, SEC-disclosed risk-factor language, not inference -- the single point of failure that turns one outage into correlated claims across unrelated policies and lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-amber: #b8601f; --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9;
+    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --nav-bg: rgba(247, 248, 250, 0.78);
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 16px rgba(14, 17, 22, 0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-amber: #e2974f; --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e;
+    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --nav-bg: rgba(11, 13, 16, 0.78);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px 100px; }
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 920px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
+  .brand-mark { height: 26px; padding: 0 9px; border-radius: 8px; flex-shrink: 0; background: var(--accent-blue); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-family: "Noto Sans Ethiopic", sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  :root[data-theme="dark"] .brand-mark { background: var(--accent-blue); color: #0b0d10; }
+  .nav-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .theme-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(14, 17, 22, 0.08); }
+  .theme-toggle:hover { background: var(--chip-bg); }
+  @media (max-width: 640px) {
+    nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
+    .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; order: 3; }
+    .compare-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  }
+  .legal-banner { background: var(--accent-amber-bg); color: var(--accent-amber); font-size: 13px; font-weight: 600; text-align: center; padding: 10px 20px; line-height: 1.5; }
+  .hero { padding: 44px 24px 30px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; top: -120px; left: 50%; transform: translateX(-50%); width: 640px; height: 320px; border-radius: 50%; pointer-events: none; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 16%, transparent) 0%, transparent 70%); }
+  :root[data-theme="dark"] .hero::before { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 26%, transparent) 0%, transparent 70%); }
+  .hero > * { position: relative; }
+  .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 20px; }
+  .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+  h1 { font-weight: 500; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 32ch; }
+  .hero p.dek { font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 66ch; margin: 0 auto; }
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  h2 .h2-icon { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-blue-bg); color: var(--accent-blue); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  h2 .h2-icon svg { width: 14px; height: 14px; }
+  .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
+  textarea { width: 100%; min-height: 110px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font-mono); font-size: 13.5px; resize: vertical; }
+  button.primary { background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 11px 20px; font-family: var(--font); font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 10px; }
+  .try-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+  .try-chips button { background: var(--chip-bg); border: none; border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; color: var(--ink-muted); cursor: pointer; font-family: var(--font); }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
+  .tag.green { background: var(--accent-green-bg); color: var(--accent-green); }
+  .tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+  .tag.gray { background: var(--accent-gray-bg); color: var(--accent-gray); }
+  .empty-note { color: var(--ink-faint); font-size: 13.5px; line-height: 1.6; }
+  .velocity-box { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .velocity-stat { flex: 1; min-width: 150px; background: var(--chip-bg); border-radius: 12px; padding: 14px 16px; text-align: center; }
+  .velocity-stat .num { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  .velocity-stat .label { font-size: 11.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  .compare-table th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-faint); padding: 0 12px 8px 0; border-bottom: 1px solid var(--chip-bg); }
+  .compare-table td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--chip-bg); color: var(--ink-muted); vertical-align: top; }
+  .compare-table td:first-child { font-weight: 600; color: var(--ink); }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .finding { border-left: 3px solid var(--accent-blue); padding: 4px 0 4px 14px; margin-bottom: 16px; }
+  .finding:last-child { margin-bottom: 0; }
+  .finding .flabel { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .finding .fdetail { font-size: 13.5px; color: var(--ink-muted); line-height: 1.65; margin-bottom: 4px; }
+  .caveat-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
+  details.roster-detail { margin-top: 10px; }
+  details.roster-detail summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent-blue); }
+  details.roster-detail .names { font-size: 12.5px; color: var(--ink-muted); line-height: 1.8; margin-top: 8px; max-height: 240px; overflow-y: auto; }
+</style>
+</head>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+<div class="legal-banner">&#9888; PROTOTYPE. Flags real, disclosed shared-vendor exposure -- it does not model loss severity or price risk. A company absent from the match list is NOT confirmed cloud-independent; see "Honest limits" below.</div>
+
+<nav class="top">
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
+  <div class="nav-links">
+    <a href="../">&larr; Back to overview</a>
+    <a href="../portfolio-accumulation/">Casualty Accumulation Intelligence</a>
+    <a href="../emergence-signal/">Emergence Signal</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="eyebrow-pill"><span class="dot"></span>Cross-class systemic accumulation</span>
+  <h1>One cloud outage. Correlated claims across unrelated policies.</h1>
+  <p class="dek">On October 20, 2025, a widespread AWS outage knocked services offline across the internet -- Reddit's own SEC filing confirms it happened to them directly. The CrowdStrike outage a year earlier cost insurers $400M&ndash;$1.5B, much of it bleeding silently through property, E&amp;O, and D&amp;O policies that were never priced for it. This checks your book for the same real, disclosed single point of failure before the next one hits.</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 7l8 0M8 8l8 9M8 16l8-9"/></svg></span>Check your portfolio</h2>
+    <p class="card-sub">Paste company names (one per line). Each is matched against real, SEC-disclosed 10-K risk-factor language naming a specific cloud provider -- not inference.</p>
+    <textarea id="portfolio-input" placeholder="Xometry
+Sweetgreen
+Rover Group
+Chegg"></textarea>
+    <div class="try-chips" id="try-chips"></div>
+    <button class="primary" id="check-btn">Check portfolio</button>
+  </div>
+
+  <div class="card" id="result-card" style="display:none;">
+    <h2 id="result-heading">Results</h2>
+    <div id="result-body"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>Two real precedent events</h2>
+    <p class="card-sub">The pattern this screen is built to catch, confirmed twice already.</p>
+    <div id="events-body"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.42A12.02 12.02 0 0112 21.5 12.02 12.02 0 015.84 10.58L12 14z"/></svg></span>The real underlying dataset</h2>
+    <p class="card-sub" id="roster-sub"></p>
+    <div class="velocity-box" id="roster-stats"></div>
+    <details class="roster-detail"><summary>Browse AWS-disclosed companies</summary><div class="names" id="aws-names"></div></details>
+    <details class="roster-detail"><summary>Browse Azure-disclosed companies</summary><div class="names" id="azure-names"></div></details>
+    <details class="roster-detail"><summary>Browse Google Cloud-disclosed companies</summary><div class="names" id="gcp-names"></div></details>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
+    <ul class="caveat-list" id="limits-list"></ul>
+  </div>
+</div>
+
+<p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. Same accumulation mechanism as <a href="../portfolio-accumulation/" style="color:var(--accent-blue);">Casualty Accumulation Intelligence</a>, applied to shared cloud-vendor dependency instead of chemical/litigation exposure.</p>
+
+<script>
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+function normalize(name) {
+  let n = name.toLowerCase();
+  n = n.replace(/,/g, " ").replace(/\./g, "");
+  n = n.replace(/\binc\b/g, "").replace(/\bcorp\b/g, "").replace(/\bco\b/g, "").replace(/\bllc\b/g, "").replace(/\bltd\b/g, "");
+  n = n.replace(/[^a-z0-9 ]/g, "");
+  n = n.replace(/\s+/g, " ").trim();
+  return n;
+}
+
+let DATA = null;
+
+function findMatch(query) {
+  const key = normalize(query);
+  const matches = [];
+  for (const [vendor, d] of Object.entries(DATA.disclosed_dependencies)) {
+    for (const c of d.companies) {
+      const cName = normalize(c.company.split("(")[0]);
+      if (cName.includes(key) || key.includes(cName)) {
+        matches.push({ vendor, ...c });
+      }
+    }
+  }
+  return matches;
+}
+
+function runCheck() {
+  const lines = document.getElementById("portfolio-input").value.split("\n").map(l => l.trim()).filter(Boolean);
+  const card = document.getElementById("result-card");
+  const body = document.getElementById("result-body");
+  card.style.display = "block";
+  if (!lines.length) { body.innerHTML = '<p class="empty-note">Enter at least one company name.</p>'; return; }
+
+  const byVendor = {};
+  const unmatched = [];
+  lines.forEach(line => {
+    const m = findMatch(line);
+    if (m.length) {
+      m.forEach(match => {
+        (byVendor[match.vendor] = byVendor[match.vendor] || []).push({ input: line, ...match });
+      });
+    } else {
+      unmatched.push(line);
+    }
+  });
+
+  let html = "";
+  const clusters = Object.entries(byVendor).filter(([v, arr]) => arr.length >= 2);
+  const singles = Object.entries(byVendor).filter(([v, arr]) => arr.length === 1);
+
+  if (clusters.length) {
+    html += `<p><span class="tag red">Accumulation found</span> ${clusters.length} vendor(s) shared by 2+ accounts in this portfolio.</p>`;
+    clusters.forEach(([vendor, arr]) => {
+      html += `<table class="compare-table"><tr><th colspan="3">${esc(vendor)} -- ${arr.length} accounts</th></tr><tr><th>Your input</th><th>Matched real company</th><th>Real 10-K filing</th></tr>` +
+        arr.map(a => `<tr><td>${esc(a.input)}</td><td>${esc(a.company)}</td><td><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${esc(a.cik)}&type=10-K" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">CIK ${esc(a.cik)}, filed ${esc(a.filed)} &rarr;</a></td></tr>`).join("") +
+        `</table>`;
+    });
+  }
+  if (singles.length) {
+    html += `<p style="margin-top:14px;"><span class="tag amber">Single exposure, no cluster yet</span></p>`;
+    singles.forEach(([vendor, arr]) => {
+      html += `<p class="empty-note">${esc(arr[0].input)} &rarr; disclosed ${esc(vendor)} dependency (CIK ${esc(arr[0].cik)}), but no other portfolio match on this vendor.</p>`;
+    });
+  }
+  if (unmatched.length) {
+    html += `<p style="margin-top:14px;"><span class="tag gray">No match on file</span></p><p class="empty-note">${unmatched.map(esc).join(", ")} -- not found in the 99 real disclosed-dependency companies currently tracked. Not confirmed cloud-independent, just not yet in this dataset.</p>`;
+  }
+  body.innerHTML = html;
+}
+
+function renderRoster() {
+  const d = DATA.disclosed_dependencies;
+  document.getElementById("roster-sub").textContent = `${d["Amazon Web Services"].count + d["Microsoft Azure"].count + d["Google Cloud"].count} real companies, each independently confirmed via its own SEC 10-K risk-factor disclosure, directly fetched from EDGAR full-text search.`;
+  document.getElementById("roster-stats").innerHTML = `
+    <div class="velocity-stat"><div class="num">${d["Amazon Web Services"].count}</div><div class="label">AWS-disclosed</div></div>
+    <div class="velocity-stat"><div class="num">${d["Microsoft Azure"].count}</div><div class="label">Azure-disclosed</div></div>
+    <div class="velocity-stat"><div class="num">${d["Google Cloud"].count}</div><div class="label">Google Cloud-disclosed</div></div>
+  `;
+  document.getElementById("aws-names").textContent = d["Amazon Web Services"].companies.map(c => c.company).join(" · ");
+  document.getElementById("azure-names").textContent = d["Microsoft Azure"].companies.map(c => c.company).join(" · ");
+  document.getElementById("gcp-names").textContent = d["Google Cloud"].companies.map(c => c.company).join(" · ");
+}
+
+function renderEvents() {
+  document.getElementById("events-body").innerHTML = DATA.real_precedent_events.map(e => `
+    <div class="finding">
+      <div class="flabel">${esc(e.event)} &mdash; ${esc(e.date)}</div>
+      <div class="fdetail">${esc(e.detail)}</div>
+      <div class="empty-note">${esc(e.source_name)} &middot; <a href="${esc(e.source_url)}" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">Source &rarr;</a></div>
+    </div>
+  `).join("");
+}
+
+function setupThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
+  let isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  apply(isDark);
+  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
+}
+
+(async function() {
+  setupThemeToggle();
+  const resp = await fetch("../shared/supply_chain_accumulation.json");
+  DATA = await resp.json();
+
+  renderRoster();
+  renderEvents();
+  document.getElementById("limits-list").innerHTML = `<li>${esc(DATA.honest_limits)}</li>`;
+
+  document.getElementById("try-chips").innerHTML = ["Xometry", "Sweetgreen", "Rover Group", "Chegg"].map(t => `<button data-q="${esc(t)}">${esc(t)}</button>`).join("");
+  document.querySelectorAll(".try-chips button").forEach(b => b.addEventListener("click", () => {
+    const ta = document.getElementById("portfolio-input");
+    ta.value = ["Xometry", "Sweetgreen", "Rover Group", "Chegg"].join("\n");
+    runCheck();
+  }));
+  document.getElementById("check-btn").addEventListener("click", runCheck);
+})();
+</script>
+</html>
