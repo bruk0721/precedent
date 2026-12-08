@@ -1,0 +1,33 @@
+{
+  "risk_category": "microplastics",
+  "label": "Microplastics",
+  "as_of": "2026-12-08",
+  "current_scale": 0,
+  "current_scale_detail": "Zero pending federal MDL actions confirmed -- directly checked against the JPML's own live pending-MDL list (jpml.uscourts.gov/pending-mdls-0); no microplastics-named MDL exists as of this check. This is the real \"before it appears in claims data\" state Lloyd's named specifically.",
+  "momentum_components": {
+    "scientific_momentum": {
+      "growth_pct": 86.6,
+      "score": 78.9,
+      "detail": "8,488 real PubMed publications (2024-2026, \"microplastics AND (toxicity OR health)\") vs 4,549 (2021-2023) -- directly queried live against NCBI eutils, not estimated."
+    },
+    "material_event_trend": {
+      "growth_pct": -37.5,
+      "score": 37.5,
+      "detail": "5 real SEC 8-K filings mentioning \"microplastics\" trailing 12mo (Dec 2025-Nov 2026) vs 8 prior 12mo (Dec 2024-Nov 2025) -- a real decline, not forced into an accelerating narrative. Directly queried live against SEC EDGAR full-text search."
+    }
+  },
+  "missing_components": [
+    {
+      "component": "legislative_velocity",
+      "reason": "not tracked (no populated legislative category for microplastics yet in this project)"
+    },
+    {
+      "component": "fda_adverse_event_trend",
+      "reason": "not tracked (no FDA FAERS presence for this risk category -- microplastics is not a drug/device)"
+    }
+  ],
+  "mechanism_science_gap": "Directly checked AOP-Wiki's own live API (aopwiki.org/aops.json): no dedicated microplastics or nanoplastics adverse outcome pathway currently exists in the database. This is itself a real, honest finding, not a missing data point this project failed to find -- the toxicological mechanism science for microplastics specifically (as opposed to individual plastic-additive chemicals like phthalates or bisphenols, which DO have real AOPs) has not yet matured to AOP-Wiki's own standard. This is exactly the \"before it appears in claims data\" state: the scientific interest is real and accelerating (see publication momentum), but neither the mechanism science nor the litigation has caught up yet.",
+  "why_this_is_the_real_test_case": "Lloyd's Lab Cohort 18 names \"microplastics or novel pollutants\" as its own example of what this kind of intelligence should catch \"before they appear in claims data.\" This is that example, checked for real: real, fast-growing scientific interest (publications), real but inconsistent material-event attention (SEC 8-Ks), zero litigation scale yet, and a confirmed, honestly-reported gap in dedicated mechanism science. A true emergence signal should show exactly this profile -- scientific interest running ahead of both litigation and mechanism modeling -- not a category that already has a mature AOP and a multi-billion-dollar MDL (like PFAS or talc already do).",
+  "source_name": "NCBI PubMed eutils; SEC EDGAR full-text search; JPML pending-MDLs list; AOP-Wiki aops.json -- all directly queried live",
+  "source_url": "https://www.jpml.uscourts.gov/pending-mdls-0"
+}

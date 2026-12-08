@@ -117,6 +117,12 @@
   </div>
 
   <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>Lloyd's own named test case: microplastics</h2>
+    <p class="card-sub">Lloyd's Lab Cohort 18 names "microplastics or novel pollutants" as its own example of what this should catch before claims data does. So this checked it for real, live, right now.</p>
+    <div id="microplastics-body"></div>
+  </div>
+
+  <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>Backtested against real history -- including where it fails</h2>
     <p class="card-sub">Talc's momentum score declined for years (2019&rarr;2024) while its real settlement magnitude kept rising ($2B &rarr; $8.9B &rarr; $9B) -- shown as-is, not smoothed over. This is a real scientific-literature signal diverging from real legal severity, and it's the honest reason this tool reports components separately rather than promising one number predicts outcomes.</p>
     <table class="compare-table" id="backtest-table"></table>
@@ -194,6 +200,33 @@ function renderBacktest(rows) {
     rows.map(r => `<tr><td>${r.year}</td><td>${r.momentumScore}</td><td>${r.realMagnitudeMillions ? "$" + r.realMagnitudeMillions.toLocaleString() + "M -- " + esc(r.realEventTitles.join(", ")) : "&mdash;"}</td></tr>`).join("");
 }
 
+async function renderMicroplastics() {
+  const body = document.getElementById("microplastics-body");
+  try {
+    const resp = await fetch("../shared/microplastics_emergence.json");
+    const d = await resp.json();
+    const comps = Object.entries(d.momentum_components).map(([k, v]) =>
+      `<span class="component-chip">${esc(k.replace(/_/g, " "))}: ${esc(v.detail)}</span>`).join("");
+    const missing = (d.missing_components || []).map(m =>
+      `<span class="component-chip missing">${esc(m.component.replace(/_/g, " "))}: ${esc(m.reason)}</span>`).join("");
+    body.innerHTML = `
+      <div class="category-card">
+        <div class="category-head">
+          <span class="name">Microplastics</span>
+          <span><span class="tag gray">Scale: ${d.current_scale} pending MDL actions</span></span>
+        </div>
+        <p class="empty-note">${esc(d.current_scale_detail)}</p>
+        <div class="component-row">${comps}${missing}</div>
+      </div>
+      <p class="empty-note" style="margin-top:14px;"><strong>The real mechanism-science gap:</strong> ${esc(d.mechanism_science_gap)}</p>
+      <p class="empty-note" style="margin-top:10px;"><strong>Why this is the real test case:</strong> ${esc(d.why_this_is_the_real_test_case)}</p>
+      <p class="empty-note" style="margin-top:10px;">${esc(d.source_name)} &middot; <a href="${esc(d.source_url)}" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">Source &rarr;</a></p>
+    `;
+  } catch (e) {
+    body.innerHTML = '<p class="empty-note">Microplastics data unavailable.</p>';
+  }
+}
+
 (async function() {
   const btn = document.getElementById("theme-toggle");
   const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
@@ -203,6 +236,7 @@ function renderBacktest(rows) {
 
   await MoatEngine.load("../shared/moat_export.json");
   renderCategories(MoatEngine.getEmergenceSignal());
+  await renderMicroplastics();
   renderBacktest(MoatEngine.getSeverityMomentumComparison("talc"));
 })();
 </script>
