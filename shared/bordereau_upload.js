@@ -67,12 +67,35 @@
     }).filter(r => requiredFields.every(f => r[f]));
   }
 
+  // A real RFC4180-style CSV parser: handles quoted fields, commas and
+  // newlines embedded inside a quoted field, and doubled "" as an escaped
+  // quote. Replaces a earlier naive comma-split that broke on any company
+  // name containing a comma (e.g. "Acme, Inc."). Still line/field based,
+  // not a full dialect-detector -- a real bordereau with unusual
+  // delimiters should still go through the .xlsx path, which uses the
+  // real XLSX library's own parsing.
   function parseDelimited(text) {
-    // Deliberately simple comma-split (no quoted-field/embedded-comma
-    // support) -- same stated limit as every plain-text parser on this
-    // site; a real bordereau should go through the .xlsx path instead,
-    // which uses the real XLSX library's own CSV/sheet parsing.
-    return text.split("\n").map(l => l.trim()).filter(Boolean).map(l => l.split(",").map(c => c.trim()));
+    const rows = [];
+    let field = "", row = [], inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else { inQuotes = false; }
+        } else {
+          field += c;
+        }
+        continue;
+      }
+      if (c === '"') { inQuotes = true; }
+      else if (c === ',') { row.push(field.trim()); field = ""; }
+      else if (c === '\r') { /* ignore -- \n below ends the row */ }
+      else if (c === '\n') { row.push(field.trim()); field = ""; rows.push(row); row = []; }
+      else { field += c; }
+    }
+    if (field.length || row.length) { row.push(field.trim()); rows.push(row); }
+    return rows.filter(r => r.some(cell => cell !== ""));
   }
 
   function wireFileInput(opts) {

@@ -179,7 +179,7 @@
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
     <ul class="caveat-list">
       <li>This is the <strong>same</strong> <code>checkClaimWatchlist</code> logic as the single-claim page, just looped over every row in the book, client-side. No new data source, no new matching logic -- only the delivery shape changes.</li>
-      <li>CSV parsing here is intentionally simple (comma-split, no quoted-field support) -- a real bordereau ingest would need a proper CSV/Excel parser. Stated, not hidden.</li>
+      <li>CSV parsing now uses a real RFC4180-style parser (quoted fields and embedded commas handled correctly), shared with the Accumulation Engine's upload path -- not a naive comma-split anymore.</li>
       <li>The "Subscribed book" panel above reads two files a GitHub Actions workflow publishes daily from the private pipelines repo: the subscription list itself, and an append-only alert log stamped with when Precedent first noticed each match (<code>claim_watchlist_subscriptions.py</code>). A row tagged <b>NEW</b> was newly detected within the last 2 days; everything else was already known as of a prior run -- that's the actual diff, not just "re-run the same check and show it again."</li>
       <li>The subscription list itself is still the illustrative 3-claim placeholder list from that script, not a real bordereau intake form -- subscribing a real book means adding rows to that file (or, eventually, an upload form that writes to it), not something this page can do yet.</li>
       <li>No notification channel is wired to the alert log (no email/Slack credential exists in this environment) -- same disclosed gap as every other subscription engine Precedent runs. You have to come look at this page; it doesn't yet come find you. That's the honest remaining gap between this and a real FloodFlash-style push.</li>
@@ -259,16 +259,15 @@ function wireMemoToggle(root) {
   });
 }
 
-// Deliberately simple: comma-split, no quoted-field support -- see the
-// honest caveat in the page body. A header row is detected by checking
-// whether column 2 looks like a real manufacturer name vs. literally
-// "manufacturer".
+// Reuses the shared BordereauUpload.parseDelimited -- a real RFC4180-style
+// CSV parser (quoted fields, embedded commas/newlines handled), not a
+// naive comma-split, so a manufacturer name containing a comma (e.g.
+// "Acme, Inc.") no longer breaks this. A header row is detected by
+// checking whether column 2 looks like a real manufacturer name vs.
+// literally "manufacturer".
 function parseBookCsv(text) {
   const rows = [];
-  for (const raw of text.split("\n")) {
-    const line = raw.trim();
-    if (!line) continue;
-    const parts = line.split(",").map(s => s.trim());
+  for (const parts of BordereauUpload.parseDelimited(text)) {
     if (parts.length < 2) continue;
     const [claimId, manufacturer, modelOrIdentifier] = parts;
     if (/^claim.?id$/i.test(claimId) && /^manufacturer$/i.test(manufacturer)) continue; // header row
