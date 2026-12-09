@@ -1,0 +1,1209 @@
+{
+  "source": "UK Office for Product Safety and Standards (OPSS), via gov.uk search API (filter_format=product_safety_alert_report_recall)",
+  "source_url": "https://www.gov.uk/product-safety-alerts-reports-recalls",
+  "note": "Real, live UK product safety alerts, reports, and recalls -- the UK analogue to CPSC used elsewhere on this site. Fetched directly from gov.uk, not estimated. Risk level and category come from OPSS's own published taxonomy.",
+  "generated_at": "2026-12-09T03:37:06.191482+00:00",
+  "count": 150,
+  "alerts": [
+    {
+      "title": "Product Recall: Moonlight Manor Multiple Positions 5 Step Ladder sold via Amazon (2611-0217)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-moonlight-manor-multiple-positions-5-step-ladder-sold-via-amazon-2611-0217",
+      "date": "2026-12-08",
+      "alert_type": "product-recall",
+      "risk_level": "high",
+      "category": "hand-tools"
+    },
+    {
+      "title": "Product Safety Report: 24v Cordless Electric Drill Set (2604-0052)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-24v-cordless-electric-drill-set-2604-0052",
+      "date": "2026-12-08",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: Whale Peekaboo Toy sold via Amazon (2611-0182)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-whale-peekaboo-toy-2611-0182",
+      "date": "2026-12-08",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Compo Closet Ltd S1 Dry Flush Sealing Toilet and S1 Adapter Kit (2611-0193)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-compo-closet-ltd-s1-dry-flush-sealing-toilet-and-s1-adapter-kit-2611-0193",
+      "date": "2026-12-04",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Report: Vatos Archery Kit Sport Set sold via Amazon (2611-0223)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-vatos-archery-kit-sport-set-sold-via-amazon-2611-0223",
+      "date": "2026-12-04",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Consignment of UMIQI Electric Scooter Chargers sold via Amazon (2610-0214)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-consignment-of-umiqi-electric-scooter-chargers-sold-via-amazon-2610-0214",
+      "date": "2026-12-04",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Report: Shark Remote Control Toy (2609-0083)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-shark-remote-control-toy-2609-0083",
+      "date": "2026-12-04",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: boom Children\u2019s Bicycle (2612-0005)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-boom-childrens-bicycle-2612-0005",
+      "date": "2026-12-04",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Safety Report: Toy Vampire Fangs sold via Amazon (2610-0021)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-toy-vampire-fangs-sold-via-amazon-2610-0021",
+      "date": "2026-12-04",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Magnecron MAGLEV Fidget Magnetic Bracelets and Necklaces sold via Kickstarter (2609-0072)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-magnecron-maglev-fidget-magnetic-bracelets-and-necklaces-sold-via-kickstarter-2609-0072",
+      "date": "2026-12-03",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "jewellery"
+    },
+    {
+      "title": "Product Recall: JoJo Maman B\u00e9b\u00e9 Floral Jacket (2611-0213)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-jojo-maman-bebe-floral-jacket-2611-0213",
+      "date": "2026-12-02",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "clothing-textiles-fashion"
+    },
+    {
+      "title": "Product Recall: International Safety Components (ISC) Ltd REFLEX Mechanical Hitch (2611-0133)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-international-safety-components-isc-ltd-reflex-mechanical-hitch-2611-0133",
+      "date": "2026-12-01",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "personal-protective-equipment-ppe"
+    },
+    {
+      "title": "Product Safety Report: Yizemay Pocket Bear sold via Amazon (2611-0188)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-yizemay-pocket-bear-sold-via-amazon-2611-0188",
+      "date": "2026-12-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Beva Multifunctional Extension Socket (2611-0136)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-beva-multifunctional-extension-socket-2611-0136",
+      "date": "2026-12-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Report: Xinrongda Weed Plush Toy sold via Amazon (2611-0198)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-xinrongda-weed-plush-toy-sold-via-amazon-2611-0198",
+      "date": "2026-12-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: PEYGRE Angle Grinder Disc sold via Amazon (2611-0219)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-peygre-angle-grinder-disc-sold-via-amazon-2611-0219",
+      "date": "2026-12-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: YAMUZONG Angle Grinder Disc sold via Amazon (2611-0220)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-yamuzong-angle-grinder-disc-sold-via-amazon-2611-0220",
+      "date": "2026-12-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: SUNDELY Angle Grinder Disc sold via Amazon (2611-0221)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-sundely-angle-grinder-disc-sold-via-amazon-2611-0221",
+      "date": "2026-12-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: GIONAR 3 Pcs Angle Grinder Wood Cutting Discs sold via Amazon (2611-0222)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-gionar-3-pcs-angle-grinder-wood-cutting-discs-sold-via-amazon-2611-0222",
+      "date": "2026-12-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Recall: Next Baby Sleep Bags (2611-0216)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-next-baby-sleep-bags-2611-0216",
+      "date": "2026-11-30",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Electric Blender (2611-0126)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-electric-blender-2611-0126",
+      "date": "2026-11-27",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "kitchen-cooking-accessories"
+    },
+    {
+      "title": "Product Safety Report: Qiao Jing Ling Mini-Flight Indoor Micro Air Vehicle sold via Amazon (2611-0161)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-qiao-jing-ling-mini-flight-indoor-micro-air-vehicle-sold-via-amazon-2611-0161",
+      "date": "2026-11-27",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Rattle Box Safe Teethers sold via Amazon (2611-0155)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-rattle-box-safe-teethers-sold-via-amazon-2611-0155",
+      "date": "2026-11-27",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Feytory Angle Grinder (2611-0044)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-feytory-angle-grinder-2611-0044",
+      "date": "2026-11-27",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: WHSCwp Light String Garland (2611-0048)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-whscwp-light-string-garland-2611-0048",
+      "date": "2026-11-27",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "lighting-products"
+    },
+    {
+      "title": "Product Safety Report: Evercross Children\u2019s Electric Motorcycle (2610-0120)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-evercross-childrens-electric-motorcycle-2610-0120",
+      "date": "2026-11-27",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Safety Report: Cordless Chainsaw and AC/DC Adaptor (2610-0250)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-cordless-chainsaw-and-ac-slash-dc-adaptor-2610-0250",
+      "date": "2026-11-27",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Report: Electric Pruning Shears and AC/DC Adaptor sold via Amazon (2610-0253)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-electric-pruning-shears-and-ac-slash-dc-adaptor-2610-0253",
+      "date": "2026-11-27",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Recall: Tesco Witch Hat with Hair Assortment (2611-0192)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-tesco-witch-hat-with-hair-assortment-2611-0192",
+      "date": "2026-11-27",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Hobbycraft Create & Celebrate Warm White LED Curtain Lights (2611-0148)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-hobbycraft-create-and-celebrate-warm-white-led-curtain-lights-2611-0148",
+      "date": "2026-11-27",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "lighting-products"
+    },
+    {
+      "title": "Product Recall: Blue Starfish Shaped Baby Sleeping Bag sold via Joom (2610-0186)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-blue-starfish-shaped-baby-sleeping-bag-sold-via-joom-2610-0186",
+      "date": "2026-11-26",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Girls Makeup Toy Kit (2601-0302)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-girls-makeup-toy-kit-2601-0302",
+      "date": "2026-11-23",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Hoot Christmas Light Up Bouncy Ball (2611-0142)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-hoot-christmas-light-up-bouncy-ball-2611-0142",
+      "date": "2026-11-23",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Honphier Magnetic Board sold via Amazon (2611-0131)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-honphier-magnetic-board-sold-via-amazon-2611-0131",
+      "date": "2026-11-20",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: TOOLPAK 115mm Wood Cutting Blade for Mini Grinders (2611-0128)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-toolpak-115mm-wood-cutting-blade-for-mini-grinders-2611-0128",
+      "date": "2026-11-20",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Recall: LeMieux Ltd Junior Vector Balance Stirrup (2611-0124)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-lemieux-ltd-junior-vector-balance-stirrup-2611-0124",
+      "date": "2026-11-20",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Recall: Piper K Bag Charms sold by TK Maxx (2607-0266)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-piper-k-bag-charms-seal-lifeguard-and-duck-in-dungarees-sold-by-tk-maxx-2607-0266",
+      "date": "2026-11-20",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "household-decorative-articles"
+    },
+    {
+      "title": "Product Recall: Primark Home Storage Books (2611-0074)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-primark-home-storage-books-2611-0074",
+      "date": "2026-11-19",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "household-decorative-articles"
+    },
+    {
+      "title": "Product Recall: Britax R\u00f6mer Baby Safe Pro Infant Carrier (2611-0130)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-britax-romer-baby-safe-pro-infant-carrier-2611-0130",
+      "date": "2026-11-19",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Goose Patting Baby Sleep Pillow sold via AliExpress (2610-0014)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-goose-patting-baby-sleep-pillow-sold-via-aliexpress-2610-0014",
+      "date": "2026-11-19",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Recall: Vuly V1 Seat Swing (2610-0248)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-vuly-v1-seat-swing-2610-0248",
+      "date": "2026-11-19",
+      "alert_type": "product-recall",
+      "risk_level": "medium",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Kingsway SOLO FD30S and FD60S Single Action Doorsets (2611-0072)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-kingsway-solo-fd30s-and-fd60s-single-action-doorsets-2611-0072",
+      "date": "2026-11-18",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "construction-products"
+    },
+    {
+      "title": "Product Recall: Minecraft-licensed Children\u2019s Green Clogs sold via Amazon (2611-0068)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-minecraft-licensed-childrens-green-clogs-sold-via-amazon-2611-0068",
+      "date": "2026-11-17",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "clothing-textiles-fashion"
+    },
+    {
+      "title": "Product Recall: BlueMello Baby Swaddle Blanket sold via Amazon (2610-0066)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-bluemello-baby-swaddle-blanket-sold-via-amazon-2610-0066",
+      "date": "2026-11-17",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Recall: Shark Tail Baby Sleeping Bag sold via Wish (2610-0064)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-shark-tail-baby-sleeping-bag-sold-via-wish-2610-0064",
+      "date": "2026-11-17",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Bottled Glitter Slime (2610-0256)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-bottled-glitter-slime-2610-0256",
+      "date": "2026-11-17",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Fashion Slime Bottle (2610-0257)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-fashion-slime-bottle-2610-0257",
+      "date": "2026-11-17",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Chamrider E-Bike Charger (2609-0062)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-chamrider-e-bike-charger-2609-0062",
+      "date": "2026-11-16",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Recall: Goose Patting Baby Sleep Pillow sold via Wish (2610-0177)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-goose-patting-baby-sleep-pillow-sold-via-wish-2610-0177",
+      "date": "2026-11-16",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Recall: Animal-Shaped Baby Sleep Pillow sold via Wish (2610-0087)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-animal-shaped-baby-sleep-pillow-sold-via-wish-2610-0087",
+      "date": "2026-11-16",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Recall: Mydova Unicorns Sand Play Set sold via Amazon (2611-0045)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-mydova-unicorns-sand-play-set-sold-via-amazon-2611-0045",
+      "date": "2026-11-16",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Palitix Smart Wi-Fi RGB LED Lighting Strip sold via Amazon (2611-0050)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-palitix-smart-wi-fi-rgb-led-lighting-strip-sold-via-amazon-2611-0050",
+      "date": "2026-11-12",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "lighting-products"
+    },
+    {
+      "title": "Product Recall: Britax R\u00f6mer SMILE III, 4 and 5Z Pushchairs (2607-0090)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-britax-romer-smile-iii-4-and-5z-pushchairs-2607-0090",
+      "date": "2026-11-12",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Recall: Jacisk 200Pcs Giant Water Beads sold via Amazon (2607-0101)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-jacisk-200pcs-giant-water-beads-sold-via-amazon-2607-0101",
+      "date": "2026-11-12",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "household-decorative-articles"
+    },
+    {
+      "title": "Product Recall: Jacisk 50,000Pcs and 100Pcs Water Beads sold via Amazon (2607-0112)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-jacisk-50000pcs-and-100pcs-water-beads-sold-via-amazon-2607-0112",
+      "date": "2026-11-12",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "household-decorative-articles"
+    },
+    {
+      "title": "Product Recall: ELKA Rainwear Chemical Coverall with Helmet Hood (2611-0030)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-elka-rainwear-chemical-coverall-with-helmet-hood-2611-0030",
+      "date": "2026-11-12",
+      "alert_type": "product-recall",
+      "risk_level": "medium",
+      "category": "personal-protective-equipment-ppe"
+    },
+    {
+      "title": "Product Safety Report: Cordless Pruning Saw sold via Amazon (2611-0056)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-cordless-pruning-saw-sold-via-amazon-2611-0056",
+      "date": "2026-11-12",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: Zolt Universal Power Adaptor Plug sold via Amazon (2611-0052)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-zolt-universal-power-adaptor-plug-sold-via-amazon-2611-0052",
+      "date": "2026-11-12",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Recall: The Workplace Depot Multi-Purpose Combi Ladder (2610-0236)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-the-workplace-depot-multi-purpose-combi-ladder-2610-0236",
+      "date": "2026-11-12",
+      "alert_type": "product-recall",
+      "risk_level": "high",
+      "category": "hand-tools"
+    },
+    {
+      "title": "Product Safety Report: 36pc Easter Egg Hunt Kit sold via Amazon (2604-0042)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-36pc-easter-egg-hunt-kit-sold-via-amazon-2604-0042",
+      "date": "2026-11-12",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: VTEK Cordless Reciprocating Saw sold via Amazon (2610-0149)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-vtek-cordless-reciprocating-saw-sold-via-amazon-2610-0149",
+      "date": "2026-11-06",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: Yongkang Yongchang Electric Tools Co Ltd Cordless Drill sold via Amazon (2610-0235)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-yongkang-yongchang-electric-tools-co-ltd-cordless-drill-sold-via-amazon-2610-0235",
+      "date": "2026-11-06",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: Urban Arrow Cargo Bikes fitted with Satori Trident Seat Post (2610-0216)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-urban-arrow-cargo-bikes-fitted-with-satori-trident-seat-post-2610-0216",
+      "date": "2026-11-06",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Safety Report: Cube Squeeze Ball sold via Amazon (2609-0078)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-cube-squeeze-ball-2609-0078",
+      "date": "2026-11-06",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: 1000W Bagless Cylinder Vacuum Cleaner sold via eBay (2610-0246)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-1000w-bagless-cylinder-vacuum-cleaner-sold-via-ebay-2610-0246",
+      "date": "2026-11-06",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Recall: Petite Am\u00e9lie Wooden Mobile Holder (2611-0018)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-petite-amelie-wooden-mobile-holder-2611-0018",
+      "date": "2026-11-06",
+      "alert_type": "product-recall",
+      "risk_level": "high",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Recall: Wednesday Addams Costume sold via eBay (2609-0105)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-wednesday-addams-costume-sold-via-ebay-2609-0105",
+      "date": "2026-11-05",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Omani Brothers Umm Khammas Henna Paste (2610-0033)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-omani-brothers-umm-khammas-henna-paste-2610-0033",
+      "date": "2026-11-04",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "cosmetics"
+    },
+    {
+      "title": "Product Safety Report: 2200W Vertical Steam Iron sold via eBay (2610-0199)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-2200w-vertical-steam-iron-sold-via-ebay-2610-0199",
+      "date": "2026-11-04",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Report: LEDSone UK Ltd AC-DC Power Supply Adapter (2610-0165)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-ledsone-uk-ltd-ac-dc-power-supply-adapter-2610-0165",
+      "date": "2026-11-04",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Report: GEARLASSO Vehicle Battery Charger sold via Amazon (2610-0131)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-gearlasso-vehicle-battery-charger-sold-via-amazon-2610-0131",
+      "date": "2026-11-04",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Report: Moon-shaped Baby Sleep Pillow (2610-0055)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-moon-shaped-baby-sleep-pillow-2610-0055",
+      "date": "2026-11-04",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Recall: ASDA Ladies\u2019 Handbags (2609-0009)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-asda-ladies-handbags-2609-0009",
+      "date": "2026-11-02",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "clothing-textiles-fashion"
+    },
+    {
+      "title": "Product Safety Report: Move2Play Baby Gym Deluxe sold via Amazon (2610-0190)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-move2play-baby-gym-deluxe-sold-via-amazon-2610-0190",
+      "date": "2026-11-02",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Move2Play Baby Gym Basic sold via Amazon (2610-0234)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-move2play-baby-gym-basic-sold-via-amazon-2610-0234",
+      "date": "2026-11-02",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Decathlon Electric Assistance for Stand-Up Paddleboard (SUP) and Battery  (2610-0191)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-decathlon-electric-assistance-for-stand-up-paddleboard-sup-and-battery-2610-0191",
+      "date": "2026-11-02",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Recall: Ancient Wisdom Bath Donut (2610-0144)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-ancient-wisdom-bath-donut-2610-0144",
+      "date": "2026-11-02",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "cosmetics"
+    },
+    {
+      "title": "Product Safety Report: 20,000pcs Runfeng Water Beads (2607-0041)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-20000pcs-runfeng-water-beads-2607-0041",
+      "date": "2026-10-26",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "household-decorative-articles"
+    },
+    {
+      "title": "Product Recall: HAMAX Buddy Baby Seat (2610-0181)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-hamax-buddy-baby-seat-2610-0181",
+      "date": "2026-10-26",
+      "alert_type": "product-recall",
+      "risk_level": "high",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Safety Report: Baby Sleeping Bags sold via Etsy (2610-0180)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-baby-sleeping-bags-sold-via-etsy-2610-0180",
+      "date": "2026-10-26",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Crochet Baby Sleeping Bag sold via Vinted (2610-0184)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-crochet-baby-sleeping-bag-sold-via-vinted-2610-0184",
+      "date": "2026-10-26",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Baby Sleeping Bags sold via Wish (2610-0185)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-baby-sleeping-bags-sold-via-wish-2610-0185",
+      "date": "2026-10-26",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Baby Sleeping Bags sold via OnBuy (2610-0183)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-baby-sleeping-bags-sold-via-onbuy-2610-0183",
+      "date": "2026-10-26",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Baby Sleeping Bags sold via AliExpress (2610-0182)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-baby-sleeping-bags-sold-via-aliexpress-2610-0182",
+      "date": "2026-10-26",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Baby Sleeping Bags sold via Amazon (2610-0176)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-baby-sleeping-bags-sold-via-amazon-2610-0176",
+      "date": "2026-10-26",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Rully Children's Bike sold via Amazon (2610-0175)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-rully-childrens-bike-sold-via-amazon-2610-0175",
+      "date": "2026-10-23",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Safety Report: Babymore Space Saver Cot (Grey) (2610-0027)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-babymore-space-saver-cot-grey-2610-0027",
+      "date": "2026-10-23",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Kovar Windproof Camping Stove (2610-0157)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-kovar-windproof-camping-stove-2610-0157",
+      "date": "2026-10-22",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Recall: Axkid MiniKid Core Car Seats (2609-0213)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-axkid-minikid-core-car-seats-2609-0213",
+      "date": "2026-10-22",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Safety Report: Candle Warmer Lamp, TL-167 (2610-0093)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-candle-warmer-lamp-tl-167-2610-0093",
+      "date": "2026-10-22",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "lighting-products"
+    },
+    {
+      "title": "Product Safety Report: Leafless Hair Dryer (2610-0107)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-leafless-hair-dryer-2610-0107",
+      "date": "2026-10-22",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Report: Xin Yue AC PC Power Cable (2610-0158)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-counterfeit-xin-yue-ac-pc-power-cable-2610-0158",
+      "date": "2026-10-22",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Recall: Horace Vetiver Primavera Beard Oil sold via Amazon (2609-0073)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-horace-vetiver-primavera-beard-oil-sold-via-amazon-2609-0073",
+      "date": "2026-10-21",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "cosmetics"
+    },
+    {
+      "title": "Product Safety Report: 2.6M Telescopic Ladder (2610-0102)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-2-dot-6m-telescopic-ladder-2610-0102",
+      "date": "2026-10-21",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "hand-tools"
+    },
+    {
+      "title": "Product Safety Report: SOKANY 4-in-1 Corded Bagless Vacuum Cleaner (2610-0069)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-sokany-4-in-1-corded-bagless-vacuum-cleaner-2610-0069",
+      "date": "2026-10-21",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Report: LED Ceiling Light, JM6001 (2610-0098)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-led-ceiling-light-jm6001-2610-0098",
+      "date": "2026-10-21",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "lighting-products"
+    },
+    {
+      "title": "Product Safety Report: Todimart T1 and T3 Electric Children\u2019s Scooter sold via Amazon (2610-0119)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-todimart-t1-and-t3-electric-childrens-scooter-sold-via-amazon-2610-0119",
+      "date": "2026-10-20",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Recall: Ambiano Ionic Hairdryers sold by Aldi (2610-0111)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-ambiano-ionic-hairdryers-sold-by-aldi-2610-0111",
+      "date": "2026-10-19",
+      "alert_type": "product-recall",
+      "risk_level": "high",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Report: Soft Plastic Alien Mask sold via Amazon (2610-0040)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-soft-plastic-alien-mask-sold-via-amazon-2610-0040",
+      "date": "2026-10-19",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Xuanhua 25m Caravan Extension Lead sold via Amazon (2610-0097)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-xuanhua-25m-caravan-extension-lead-sold-via-amazon-2610-0097",
+      "date": "2026-10-19",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Recall: Pimple Popping Squishes containing needles sold via AliExpress (2610-0049)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-pimple-popping-squishes-containing-needles-sold-via-aliexpress-2610-0049",
+      "date": "2026-10-16",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Toddler Ghost Costume sold via Amazon (2609-0106)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-toddler-ghost-costume-sold-via-amazon-2609-0106",
+      "date": "2026-10-13",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Mint Velvet Raya Espadrille Wedge Sandals sold by Next (2610-0072 and 2610-0192)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-mint-velvet-raya-espadrille-wedge-sandals-sold-by-next-2610-0072",
+      "date": "2026-10-13",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "clothing-textiles-fashion"
+    },
+    {
+      "title": "Product Safety Report: Baby Electric Soothing Palm Sleep Pillow sold via AliExpress (2610-0015)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-baby-electric-soothing-palm-sleep-pillow-sold-via-aliexpress-2610-0015",
+      "date": "2026-10-13",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Recall: Oren Kablo CAT7 S/FTP 300m Ethernet Cable (2510-0089)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-oren-kablo-cat7-s-slash-ftp-300m-ethernet-cable-2510-0089",
+      "date": "2026-10-13",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "construction-products"
+    },
+    {
+      "title": "Product Recall: Aginode LANmark-OF Micro-Bundle Universal 12x Multimode Cable (2507-0172)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-aginode-lanmark-of-micro-bundle-universal-12x-multimode-cable-2507-0172",
+      "date": "2026-10-13",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "construction-products"
+    },
+    {
+      "title": "Product Safety Report: InteDesign Plush Caterpillar Toys sold via Amazon (2609-0224)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-intedesign-plush-caterpillar-toys-sold-via-amazon-2609-0224",
+      "date": "2026-10-13",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Mattressman Comforcel Elite and Supreme Mattresses (2609-0226)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-mattressman-comforcel-elite-and-supreme-mattresses-2609-0226",
+      "date": "2026-10-13",
+      "alert_type": "product-recall",
+      "risk_level": "low",
+      "category": "furniture"
+    },
+    {
+      "title": "Product Safety Report: OOWOLF LED Light sold via Amazon (2609-0221)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-oowolf-led-light-sold-via-amazon-2609-0221",
+      "date": "2026-10-13",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "lighting-products"
+    },
+    {
+      "title": "Product Safety Report: Mini Chainsaw, 4L sold via Amazon (2609-0234)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-mini-chainsaw-4l-2609-0234",
+      "date": "2026-10-13",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: Eskute C100 Plus Electric Bicycle (2610-0010)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-eskute-c100-plus-electric-bicycle-2610-0010",
+      "date": "2026-10-13",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Safety Report: AutoJare Multi-Function Cordless Drill (2609-0230)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-autojare-multi-function-cordless-drill-2609-0230",
+      "date": "2026-10-13",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: Frideko Home LED Floor Lamp sold via Amazon (2610-0006)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-frideko-home-led-floor-lamp-sold-via-amazon-2610-0006",
+      "date": "2026-10-13",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "lighting-products"
+    },
+    {
+      "title": "Product Safety Report: Pimple Popping Squishes containing needles sold via Amazon (2610-0037)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-pimple-popping-squishes-containing-needles-sold-via-amazon-2610-0037",
+      "date": "2026-10-09",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Pimple Popping Squishes containing needles sold via eBay (2610-0032)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-pimple-popping-squishes-containing-needles-sold-via-ebay-2610-0032",
+      "date": "2026-10-09",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Pimple Popping Squishes containing needles sold via Fruugo (2610-0031)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-pimple-popping-squishes-containing-needles-sold-via-fruugo-2610-0031",
+      "date": "2026-10-09",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Pimple Popping Squishes containing needles sold via OnBuy (2610-0030)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-pimple-popping-squishes-containing-needles-sold-via-onbuy-2610-0030",
+      "date": "2026-10-09",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Pimple Popping Squishes containing needles sold via Alibaba (2610-0052)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-pimple-popping-squishes-containing-needles-sold-via-alibaba-2610-0052",
+      "date": "2026-10-09",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Pimple Popping Squishes containing needles sold via Wish (2610-0056)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-pimple-popping-squishes-containing-needles-sold-via-wish-2610-0056",
+      "date": "2026-10-09",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Electronic Guitar Toy (2609-0125)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-electronic-guitar-toy-2609-0125",
+      "date": "2026-10-08",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Y Kall Mini Electric Chainsaw (2607-0053)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-y-kall-mini-electric-chainsaw-2607-0053",
+      "date": "2026-10-08",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: Pop Bubble Fidget Toy Keyrings sold via Amazon (2609-0228)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-pop-bubble-fidget-toy-keyrings-2609-0228",
+      "date": "2026-10-08",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Oakes Leisure Limited Warrior Crossbow Toy (2609-0218)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-oakes-leisure-limited-warrior-crossbow-toy-2609-0218",
+      "date": "2026-10-08",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Flymo SimpliTrim 230 AC Trimmer and Flymo SimpliTrim 230 Plus AC Trimmer (2610-0026)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-flymo-simplitrim-230-ac-trimmer-and-flymo-simplitrim-230-plus-ac-trimmer-2610-0026",
+      "date": "2026-10-07",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Recall: ASDA Men's Hiker Boots and Shoes (2610-0025)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-asda-mens-hiker-boots-and-shoes-2610-0025",
+      "date": "2026-10-06",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "clothing-textiles-fashion"
+    },
+    {
+      "title": "Product Recall: Eskuta SX-250 E-Bikes modified and sold by BR Ebikes Limited (2609-0094)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-eskuta-sx-250-e-bikes-modified-and-sold-by-br-ebikes-limited-2609-0094",
+      "date": "2026-10-06",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Safety Report: Mobility Scooter (2605-0114)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-zecreat-mobility-scooter-2605-0114",
+      "date": "2026-10-06",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Safety Report: GUYISA-branded Safety Shoes (2609-0242)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-guyisa-safety-shoes-2609-0242",
+      "date": "2026-10-06",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "personal-protective-equipment-ppe"
+    },
+    {
+      "title": "Product Recall: Primark HV Pumpkin Plush Gonk and HW Mini Gonk (2610-0004)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-primark-halloween-gonks-2610-0004",
+      "date": "2026-10-06",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "household-decorative-articles"
+    },
+    {
+      "title": "Product Safety Report: InteDesign Knitted Tea Mug Plush Toy sold via Amazon (2609-0227)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-intedesign-knitted-tea-mug-plush-toy-sold-via-amazon-2609-0227",
+      "date": "2026-10-06",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: InteDesign Plush Toys sold via Amazon (2609-0223)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-intedesign-plush-toys-sold-via-amazon-2609-0223",
+      "date": "2026-10-06",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: ASDA Kidz Pop Up Bear Tent (2609-0244)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-asda-kidz-pop-up-bear-tent-2609-0244",
+      "date": "2026-10-05",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Tesco F&F Glass Latte Mug (2610-0017)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-tesco-f-and-f-glass-latte-mug-2610-0017",
+      "date": "2026-10-05",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "kitchen-cooking-accessories"
+    },
+    {
+      "title": "Product Recall: Playworks My First Baby Spinner sold by The Works (2609-0229)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-my-first-baby-spinner-sold-by-the-works-2609-0229",
+      "date": "2026-10-02",
+      "alert_type": "product-recall",
+      "risk_level": "medium",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: hahaland Baby Tissue Box Toy sold via Amazon (2609-0079)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-hahaland-baby-tissue-box-toy-sold-via-amazon-2609-0079",
+      "date": "2026-10-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Safety Report: Loomerig Luxury Double Mattress Topper (2609-0154)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-loomerig-luxury-double-mattress-topper-2609-0154",
+      "date": "2026-10-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "high",
+      "category": "furniture"
+    },
+    {
+      "title": "Product Safety Report: Allegro A1 E-bike (2609-0156)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-allegro-a1-e-bike-2609-0156",
+      "date": "2026-10-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Recall: CHILLZ Crystal Clear Chlorine Tablets for Ice Baths sold via Amazon (2609-0142)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-chillz-crystal-clear-chlorine-tablets-for-ice-baths-sold-via-amazon-2609-0142",
+      "date": "2026-10-01",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "chemical-products"
+    },
+    {
+      "title": "Product Recall: Eurowrap 25pk Blue Party Balloons (2608-0108)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-eurowrap-25pk-blue-party-balloons-2608-0108",
+      "date": "2026-10-01",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Ridgeback Comet, Speed and Motion Bicycles (2609-0070)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-ridgeback-comet-speed-and-motion-bicycles-2609-0070",
+      "date": "2026-10-01",
+      "alert_type": "product-recall",
+      "risk_level": "medium",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Safety Report: CCM Premier 92 HPM Premier 92 M10 Paper Guillotine (2608-0035)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-ccm-premier-92-hpm-premier-92-m10-paper-guillotine-2608-0035",
+      "date": "2026-10-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "machinery"
+    },
+    {
+      "title": "Product Safety Report: Baby Sleep Pillow \u2013 Blue and White Cat sold via Fruugo (2601-0139)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-baby-sleep-pillow-blue-and-white-cat-sold-via-fruugo-2601-0139",
+      "date": "2026-10-01",
+      "alert_type": "product-safety-report",
+      "risk_level": "serious",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Recall: 4-in-1 Handheld Cordless Vacuum sold via eBay (2609-0144)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-4-in-1-handheld-cordless-vacuum-sold-via-ebay-2609-0144",
+      "date": "2026-10-01",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "electrical-appliances-equipment"
+    },
+    {
+      "title": "Product Safety Alert: Baby Sleeping Bags (PSA9)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-alert-baby-sleeping-bags-psa9",
+      "date": "2026-10-01",
+      "alert_type": "product-safety-alert",
+      "risk_level": "not-provided",
+      "category": "childcare-articles-childrens-equipment"
+    },
+    {
+      "title": "Product Recall: YongnKids Theme Scene Sandbox Toy Kit sold via Amazon (2609-0148)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-yongnkids-theme-scene-sandbox-toy-kit-sold-via-amazon-2609-0148",
+      "date": "2026-09-30",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: SHEIN Children\u2019s Wooden Acrylic Rainbow Sensory Blocks (2609-0191)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-shein-childrens-wooden-acrylic-rainbow-sensory-blocks-2609-0191",
+      "date": "2026-09-30",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "toys"
+    },
+    {
+      "title": "Product Recall: Antonia Space Saving Dining Set (2609-0159)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-antonia-space-saving-dining-set-2609-0159",
+      "date": "2026-09-30",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "furniture"
+    },
+    {
+      "title": "Product Recall: TU Tote Shopper Bags (2609-0173)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-tu-tote-shopper-bags-2609-0173",
+      "date": "2026-09-28",
+      "alert_type": "product-recall",
+      "risk_level": "serious",
+      "category": "clothing-textiles-fashion"
+    },
+    {
+      "title": "Product Recall: Habico Ltd 350g Jars of Coloured Sand (2606-0268)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-habico-ltd-350g-jars-of-coloured-sand-2606-0268",
+      "date": "2026-09-28",
+      "alert_type": "product-recall",
+      "risk_level": "not-provided",
+      "category": "hobby-sports-equipment"
+    },
+    {
+      "title": "Product Safety Report: Tesla Powerwall 2 (2609-0219)",
+      "url": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-tesla-powerwall-2-2609-0219",
+      "date": "2026-09-28",
+      "alert_type": "product-safety-report",
+      "risk_level": "not-provided",
+      "category": "other"
+    }
+  ]
+}

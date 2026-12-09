@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precedent — UK Product Safety Signal</title>
+<meta name="description" content="Search real, live UK Office for Product Safety and Standards (OPSS) alerts, reports, and recalls -- the first non-US regulatory layer on Precedent, fetched directly from gov.uk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-amber: #b8601f; --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9;
+    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --nav-bg: rgba(247, 248, 250, 0.78);
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 16px rgba(14, 17, 22, 0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-amber: #e2974f; --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e;
+    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --nav-bg: rgba(11, 13, 16, 0.78);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 100px; }
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 860px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
+  .brand-mark { height: 26px; padding: 0 9px; border-radius: 8px; flex-shrink: 0; background: var(--accent-blue); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-family: "Noto Sans Ethiopic", sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  :root[data-theme="dark"] .brand-mark { background: var(--accent-blue); color: #0b0d10; }
+  .nav-links { display: flex; gap: 10px 18px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 13px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .theme-toggle { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  @media (max-width: 640px) { nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; } .nav-links { gap: 8px 12px; width: 100%; order: 3; } }
+
+  .hero { padding: 44px 24px 24px; text-align: center; }
+  .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 18px; }
+  .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+  h1 { font-weight: 500; font-size: clamp(26px, 5vw, 34px); line-height: 1.2; margin: 0 auto 14px; letter-spacing: -0.02em; max-width: 28ch; }
+  .dek { font-size: 15px; line-height: 1.6; color: var(--ink-muted); max-width: 64ch; margin: 0 auto; }
+
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 24px 26px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+  h2 { font-weight: 600; font-size: 16.5px; margin: 0 0 4px; }
+  .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 14px; line-height: 1.6; }
+  .check-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  input[type=text] { flex: 1; min-width: 140px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font); font-size: 14px; }
+  button.primary { background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 11px 20px; font-family: var(--font); font-weight: 600; font-size: 14px; cursor: pointer; }
+  .try-row { font-size: 12.5px; color: var(--ink-faint); margin-bottom: 4px; }
+  .try-row button { background: none; border: none; color: var(--accent-blue); font-weight: 600; cursor: pointer; font-size: 12.5px; padding: 0; margin-right: 14px; font-family: var(--font); }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
+  .tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+  .tag.gray { background: var(--chip-bg); color: var(--ink-faint); }
+  .result-line { padding: 10px 0; border-top: 1px solid var(--chip-bg); font-size: 13px; line-height: 1.6; }
+  .result-line a { color: var(--accent-blue); font-weight: 600; }
+  .result-note { color: var(--ink-faint); font-size: 12.5px; margin-top: 10px; }
+  .caveat-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+</style>
+</head>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+<nav class="top">
+  <div class="brand"><span class="brand-mark">P</span> Precedent</div>
+  <div class="nav-links">
+    <a href="../">&larr; Back to overview</a>
+    <a href="../explore/">All data layers</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="eyebrow-pill"><span class="dot"></span>UK / non-US regulatory signal</span>
+  <h1>UK Product Safety Signal</h1>
+  <p class="dek">Precedent's other checks read US federal records. This one reads the UK's own regulator directly: the Office for Product Safety and Standards (OPSS), via <code>gov.uk</code>'s real, live, keyless search API. Search a product, brand, or keyword to see matching UK alerts, reports, and recalls &mdash; the first non-US layer on this site.</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2>Search real UK alerts</h2>
+    <p class="card-sub">Matches against the 150 most recent OPSS alerts/reports/recalls (snapshot below), by title keyword.</p>
+    <div class="check-row">
+      <input type="text" id="q-input" placeholder="e.g. chlorine, paint, baby, electrical">
+      <button class="primary" id="q-btn">Search</button>
+    </div>
+    <div class="try-row">Try: <button onclick="document.getElementById('q-input').value='chlorine';document.getElementById('q-btn').click()">chlorine</button><button onclick="document.getElementById('q-input').value='paint';document.getElementById('q-btn').click()">paint</button><button onclick="document.getElementById('q-input').value='electrical';document.getElementById('q-btn').click()">electrical</button></div>
+    <div id="q-result"></div>
+  </div>
+
+  <div class="card">
+    <h2>What this actually is, and isn't</h2>
+    <ul class="caveat-list">
+      <li><b>Real, live UK government data</b> &mdash; OPSS's own published alert/report/recall taxonomy (risk level, product category), fetched from <code>gov.uk</code>'s public search API, the same way Claim Watchlist reads CPSC for the US.</li>
+      <li><b>Not yet wired into the Accumulation Engine's entity matching.</b> OPSS alert titles name the retailer/brand in free text ("Product Recall: X sold via Amazon"), not a clean manufacturer field the way SEC filings do &mdash; matching this automatically against a bordereau's insured names risks false positives, so it's kept as a separate manual check for now, same honesty rule as Claim Watchlist and Disclosure Auditor on the <a href="../portfolio-accumulation/">Accumulation Engine</a> page.</li>
+      <li><b>ECHA's SVHC/REACH candidate list was evaluated and dropped</b>, not silently skipped: it sits behind an Azure bot-detection wall that blocks automated access, and ECHA's own terms of use prohibit systematic copying of the database. No live EU chemical-regulation feed exists on this site as a result &mdash; stated plainly rather than faked.</li>
+      <li>This is a snapshot of the 150 most recent alerts at fetch time, not a live per-query call to <code>gov.uk</code> &mdash; refresh cadence matches this site's other static-export checks.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+let ALERTS = [];
+
+function riskTag(level) {
+  if (level === "serious") return '<span class="tag red">Serious</span>';
+  if (level === "high") return '<span class="tag red">High</span>';
+  if (level === "medium") return '<span class="tag amber">Medium</span>';
+  if (level === "low") return '<span class="tag gray">Low</span>';
+  return '<span class="tag gray">Risk not stated</span>';
+}
+
+function runSearch() {
+  const q = document.getElementById("q-input").value.trim().toLowerCase();
+  const el = document.getElementById("q-result");
+  if (!q) { el.innerHTML = ""; return; }
+  const matches = ALERTS.filter(a => a.title.toLowerCase().includes(q));
+  if (!matches.length) {
+    el.innerHTML = `<p class="result-note">No match for "${esc(q)}" in the current 150-alert snapshot. Not "cleared" -- just not in this snapshot; check <a href="https://www.gov.uk/product-safety-alerts-reports-recalls" target="_blank" rel="noopener">gov.uk directly</a> for the full, current list.</p>`;
+    return;
+  }
+  const rows = matches.slice(0, 10).map(a =>
+    `<div class="result-line">${riskTag(a.risk_level)} <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a><br><span class="result-note" style="margin-top:2px;">${esc(a.category.replace(/-/g, " "))} &middot; ${esc(a.alert_type.replace(/-/g, " "))} &middot; ${esc(a.date)}</span></div>`
+  ).join("");
+  el.innerHTML = `<div style="font-weight:600;margin:8px 0;">${matches.length} match(es)${matches.length > 10 ? ", showing 10" : ""}</div>${rows}`;
+}
+
+function setupThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
+  let isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  apply(isDark);
+  btn.addEventListener("click", () => { isDark = !isDark; try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} apply(isDark); });
+}
+
+async function init() {
+  setupThemeToggle();
+  const data = await fetch("../shared/uk_product_safety_alerts.json").then(r => r.json());
+  ALERTS = data.alerts;
+  document.getElementById("q-btn").addEventListener("click", runSearch);
+  document.getElementById("q-input").addEventListener("keydown", (e) => { if (e.key === "Enter") runSearch(); });
+}
+init();
+</script>
+</html>
