@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Methodology & Backtest Whitepaper — Precedent</title>
-<meta name="description" content="How Emergence Signal's momentum score is computed, backtested against real PFAS and talc history using only data that existed at each point in time, and where the backtest is still thin -- stated plainly.">
+<meta name="description" content="How Emergence Signal's momentum score is computed, backtested against real history across all 6 tracked categories using only data that existed at each point in time, and where the backtest is still thin -- stated plainly.">
 <style>
   :root {
     --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
@@ -59,7 +59,7 @@
   </div>
 
   <div class="card">
-    <span class="tag green">Case 1 of 2 — the backtest worked</span>
+    <span class="tag green">Case 1 of 6 — the backtest worked</span>
     <h2>PFAS/AFFF</h2>
     <p>Recomputing the score "as of" each year from 2015 forward, using only publication counts available through that year:</p>
     <table>
@@ -76,7 +76,7 @@
   </div>
 
   <div class="card">
-    <span class="tag amber">Case 2 of 2 — the backtest diverged, disclosed as a miss</span>
+    <span class="tag amber">Case 2 of 6 — the backtest diverged, disclosed as a miss</span>
     <h2>Talc</h2>
     <table>
       <tr><th>As of</th><th>Score</th><th>Growth</th></tr>
@@ -90,12 +90,34 @@
   </div>
 
   <div class="card">
+    <span class="tag green">Now backtested: all 6 tracked categories</span>
+    <h2>Glyphosate, opioid, hair-relaxer, social media/adolescent mental health</h2>
+    <p>Expanded <code>BACKTEST_CATEGORIES</code> in <code>momentum_backtest_pipeline.py</code> from 2 to all 6, after adding real, causation-scoped PubMed queries for the 4 categories that didn't have one yet (see <code>scientific_momentum_pipeline.py</code>). As-of-2026 result for each, reported without picking and choosing:</p>
+    <table>
+      <tr><th>Category</th><th>Score as of 2026</th><th>Pattern</th></tr>
+      <tr><td>PFAS/AFFF</td><td>75.6</td><td>Still elevated -- see Case 1 above</td></tr>
+      <tr><td>Talc</td><td>46.6</td><td>Cooled from its 2019-2020 peak -- see Case 2 above</td></tr>
+      <tr><td>Social media / adolescent mental health</td><td>80.3</td><td><strong>Cleanest leading-indicator case of all six</strong> -- score was pegged at 100/100 for 2015-2020, years before MDL-3047 was formed (Oct 2022)</td></tr>
+      <tr><td>Glyphosate</td><td>53.0</td><td>Peaked ~2016-2018, now declining -- a mature tort moving toward resolution (Bayer's $7.25B proposed settlement, Feb 2026), not an emerging one</td></tr>
+      <tr><td>Opioid</td><td>47.5</td><td>Peaked 2019-2020, now declining -- most major manufacturer/distributor settlements already landed 2021-2022</td></tr>
+      <tr><td>Hair relaxer</td><td>40.5</td><td><strong>Does not show a clean pattern</strong> -- real PubMed corpus is only 0-9 publications/year, so the score swings wildly year to year (27.8 to 100.0 between adjacent as-of years) on tiny denominators</td></tr>
+    </table>
+    <p>Glyphosate and opioid are a genuinely different, still-informative pattern from PFAS/talc: momentum that peaks and then declines as a tort matures toward resolution, rather than one still building. Hair relaxer is reported as a real limitation of this formula on thin literature, not smoothed over.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag amber">A second, separate signal</span>
+    <h2>OpenAlex citation velocity</h2>
+    <p>Publication <em>count</em> (the formula above) says nothing about whether the existing literature is actually being picked up and built on. <code>openalex_citation_velocity_pipeline.py</code> adds that as a second number: for each category, it takes the top 50 most relevant OpenAlex works (same causation-scoped search terms, relevance-ranked) and sums their real, per-work <code>counts_by_year</code> citation data, then applies the identical growth formula. As of 2026: PFAS 97.1, talc 40.6, social media/mental health 100.0, glyphosate 48.8, opioid 43.0, hair relaxer 77.5 -- shown here as its own clearly-labeled number, never blended into the momentum score above or any other composite.</p>
+  </div>
+
+  <div class="card">
     <span class="tag red">Honestly still missing</span>
     <h2>What this whitepaper does not yet claim</h2>
     <ul>
-      <li><strong>Only 2 categories are backtested this rigorously today</strong> -- PFAS and talc. Glyphosate, opioid, hair-relaxer, and social-media/adolescent-mental-health momentum scores exist (see <a href="../validation/">Methodology Validation</a>) but have not yet had this same as-of-year lead/lag analysis run against them. Expanding <code>BACKTEST_CATEGORIES</code> in <code>momentum_backtest_pipeline.py</code> to cover them is the direct next step, not done yet.</li>
       <li><strong>No false-positive rate is published, because no false-positive test has been run.</strong> That requires backtesting the same formula against chemicals/products that had elevated publication momentum but never became a mass tort -- a different, harder dataset to assemble (it requires a credible negative set, not just more positive examples) that doesn't exist in this pipeline yet. Any number claimed here without that test would be invented, so none is given.</li>
       <li>The 65/100 threshold above is a round, stated choice for this illustration, not a tuned or validated alert cutoff -- changing it moves the "years of lead time" number, which is exactly why the full table is shown rather than just the one headline figure.</li>
+      <li>OpenAlex's own per-work <code>counts_by_year</code> field only retains roughly the last decade of year buckets -- older years are genuinely absent from that signal's series, not zero, which is why its as-of-year range starts later than the PubMed-based backtest above.</li>
     </ul>
   </div>
 </div>

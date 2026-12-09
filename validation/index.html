@@ -153,6 +153,10 @@
     <p class="card-sub">Each bar is the momentum score the <a href="../console/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Emergence Signal</a> would have reported "as of" that year, computed using only publication data through that year &mdash; not hindsight. Real milestones from Precedent's own sourced timeline are marked where they fall.</p>
     <div id="backtest-pfas"></div>
     <div id="backtest-talc" style="margin-top:32px"></div>
+    <div id="backtest-social_media_mental_health" style="margin-top:32px"></div>
+    <div id="backtest-glyphosate" style="margin-top:32px"></div>
+    <div id="backtest-opioid" style="margin-top:32px"></div>
+    <div id="backtest-hair_relaxer" style="margin-top:32px"></div>
   </div>
 
   <div class="section-label">Severity vs. momentum &mdash; the harder question</div>
@@ -272,7 +276,7 @@
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
-const CAT_COLOR = { pfas: "var(--accent-blue)", talc: "var(--accent-amber)" };
+const CAT_COLOR = { pfas: "var(--accent-blue)", talc: "var(--accent-amber)", glyphosate: "var(--accent-red)", opioid: "var(--accent-red)", hair_relaxer: "var(--accent-amber)", social_media_mental_health: "var(--accent-green)" };
 const REAL_EVENTS = {
   pfas: [
     { year: 2018, label: "3M $897M MN settlement" },
@@ -281,6 +285,15 @@ const REAL_EVENTS = {
   talc: [
     { year: 2018, label: "Ingham $4.69B verdict" },
     { year: 2020, label: "Verdict reduced, 69,376 cases" },
+  ],
+  glyphosate: [
+    { year: 2026, label: "Bayer $7.25B proposed settlement" },
+  ],
+  hair_relaxer: [
+    { year: 2023, label: "MDL-3060 formed" },
+  ],
+  social_media_mental_health: [
+    { year: 2022, label: "MDL-3047 formed" },
   ],
 };
 
@@ -710,6 +723,10 @@ async function init() {
   document.getElementById("snapshot-date").textContent = db.generated_at ? `Snapshot as of ${new Date(db.generated_at).toISOString().slice(0, 10)}.` : "";
   renderBacktestChart("backtest-pfas", "pfas", "PFAS/AFFF");
   renderBacktestChart("backtest-talc", "talc", "Talc");
+  renderBacktestChart("backtest-social_media_mental_health", "social_media_mental_health", "Social Media / Adolescent Mental Health");
+  renderBacktestChart("backtest-glyphosate", "glyphosate", "Glyphosate / Roundup");
+  renderBacktestChart("backtest-opioid", "opioid", "Opioid");
+  renderBacktestChart("backtest-hair_relaxer", "hair_relaxer", "Hair Relaxer");
   renderSeverityMomentum("severity-momentum-pfas", "pfas", "PFAS/AFFF", "var(--accent-blue)");
   renderSeverityMomentum("severity-momentum-talc", "talc", "Talc", "var(--accent-amber)");
   renderCorrelationTable();
