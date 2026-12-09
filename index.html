@@ -105,7 +105,7 @@
   .browser-frame-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: var(--page-bg); border-bottom: 1px solid var(--chip-bg); }
   .browser-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
   .browser-frame-url { margin: 0 auto; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); background: var(--chip-bg); padding: 3px 12px; border-radius: 999px; }
-  .browser-frame img { display: block; width: 100%; height: auto; }
+  .browser-frame img, .browser-frame video { display: block; width: 100%; height: auto; }
 
   .story { padding: 10px 0 50px; }
   .story-card { background: var(--card-bg); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 30px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: center; }
@@ -197,7 +197,7 @@
         <span class="browser-dot" style="background:#61c454;"></span>
         <span class="browser-frame-url">bruk0721.github.io/precedent/portfolio-accumulation/</span>
       </div>
-      <img src="./assets/engine-demo.gif" alt="Real screen capture of the Accumulation Engine: upload a bordereau, run it, and find a $78M PFAS cluster across 5 insureds" loading="lazy">
+      <video src="./assets/engine-demo.mp4" controls muted autoplay loop playsinline></video>
     </div>
     <p class="story-foot-note" style="text-align:center">Real screen capture of the deployed site, not staged or scripted. Same sample bordereau, same findings, every time you run it yourself.</p>
   </section>
