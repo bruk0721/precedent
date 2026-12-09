@@ -101,6 +101,11 @@
 
   .video-card { background: var(--card-bg); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; max-width: 760px; margin: 0 auto; }
   .video-card video { display: block; width: 100%; height: auto; background: #0b0d10; }
+  .browser-frame { background: var(--card-bg); border-radius: var(--radius-card); box-shadow: 0 2px 4px rgba(14,17,22,0.08), 0 16px 40px rgba(14,17,22,0.12); overflow: hidden; max-width: 720px; margin: 0 auto; border: 1px solid var(--chip-bg); }
+  .browser-frame-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: var(--page-bg); border-bottom: 1px solid var(--chip-bg); }
+  .browser-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .browser-frame-url { margin: 0 auto; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); background: var(--chip-bg); padding: 3px 12px; border-radius: 999px; }
+  .browser-frame img { display: block; width: 100%; height: auto; }
 
   .story { padding: 10px 0 50px; }
   .story-card { background: var(--card-bg); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 30px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: center; }
@@ -181,14 +186,20 @@
 
   <section class="story">
     <div class="section-head">
-      <span class="eyebrow">ChangeSignal in 20 seconds</span>
-      <h2>One of the mechanisms behind the engine, as a video</h2>
-      <p>The Accumulation Engine above is the headline workflow. This is a 20-second look at ChangeSignal specifically, one of its underlying mechanisms &mdash; a claim-level check, checked so far against 7 real panel decisions, an early signal rather than commercial-scale validation &mdash; if you'd rather watch than click through all eight steps below.</p>
+      <span class="eyebrow">Real output, not a mockup</span>
+      <h2>What the Engine actually finds</h2>
+      <p>A real screenshot from the live Accumulation Engine, run against the site's own sample bordereau just now &mdash; a real $78M PFAS cluster across 5 insureds, each finding linked to its real source. <a href="./portfolio-accumulation/" style="color:var(--accent-blue);font-weight:600;">Run it yourself &rarr;</a></p>
     </div>
-    <div class="video-card">
-      <video src="./assets/precedent-explainer.mp4?v=2" controls muted autoplay loop playsinline></video>
+    <div class="browser-frame">
+      <div class="browser-frame-bar">
+        <span class="browser-dot" style="background:#ec6a5e;"></span>
+        <span class="browser-dot" style="background:#f4bf4f;"></span>
+        <span class="browser-dot" style="background:#61c454;"></span>
+        <span class="browser-frame-url">bruk0721.github.io/precedent/portfolio-accumulation/</span>
+      </div>
+      <img src="./assets/engine-screenshot-2.jpg" alt="Real screenshot of the Accumulation Engine flagging a $78M PFAS cluster across 5 insureds" loading="lazy">
     </div>
-    <p class="story-foot-note" style="text-align:center">Illustrative walkthrough of the mechanism, not a real claim or a specific prediction.</p>
+    <p class="story-foot-note" style="text-align:center">Captured live from the deployed site, not staged. Real sample data, real findings, real source links.</p>
   </section>
 
   <section class="story">
