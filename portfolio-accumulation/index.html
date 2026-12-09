@@ -146,7 +146,7 @@
 <div class="wrap">
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Upload a book of insureds</h2>
-    <p class="card-sub">One insured per line, comma-separated: <code>insured_name,policy_ref</code>. The first line can be a header row (auto-detected) or omitted. Each name is checked against the same real sources <a href="../submission-check/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Submission Auto-Check</a> uses &mdash; see the caveats below for exactly how matching works and where it can miss.</p>
+    <p class="card-sub">One insured per line, comma-separated: <code>insured_name,policy_ref</code>. The first line can be a header row (auto-detected) or omitted. Each name is checked against the same real sources <a href="../submission-check/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Submission Auto-Check</a> uses &mdash; see the caveats below for exactly how matching works and where it can miss. <strong>Nothing you paste here is sent to a server or stored anywhere</strong> &mdash; matching runs entirely in your browser against public data already loaded on the page.</p>
     <textarea id="csv-input" placeholder="insured_name,policy_ref&#10;3M Co,POL-1001&#10;Acme Bakery Co,POL-1002&#10;..."></textarea>
     <div class="upload-row">
       <input type="file" id="csv-file" accept=".csv,.txt">

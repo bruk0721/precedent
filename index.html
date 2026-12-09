@@ -73,6 +73,8 @@
 
   .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   @media (max-width: 760px) { .grid-4 { grid-template-columns: 1fr; } }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 760px) { .grid-3 { grid-template-columns: 1fr; } }
   .product-card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px; box-shadow: var(--shadow-card); display: block; transition: transform 0.15s; }
   .product-card:hover { transform: translateY(-2px); }
   .product-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
@@ -168,7 +170,7 @@
 
 <div class="hero">
   <h1>Spot the next PFAS before it's a $10B MDL.</h1>
-  <p class="dek">By the time a chemical or exposure shows up in claims data, the loss is already underwritten. Emergence Signal tracks real scientific momentum and real litigation analytics separately for scale and acceleration &mdash; backtested against what actually happened, including where it was wrong &mdash; and Portfolio Accumulation finds which of your accounts are already stacked on it.</p>
+  <p class="dek">By the time a chemical or exposure shows up in claims data, the loss is already underwritten. Emergence Signal tracks real scientific momentum and real litigation analytics separately for scale and acceleration &mdash; backtested against what actually happened, including where it was wrong &mdash; and Casualty Accumulation Intelligence finds which of your accounts are already stacked on it. Built on US regulatory and litigation data today &mdash; where Lloyd's syndicates carry the bulk of their casualty and E&amp;S exposure through binding authorities and MGAs.</p>
   <div class="hero-ctas">
     <a class="btn primary" href="./emergence-signal/">See Emergence Signal &rarr;</a>
     <a class="btn secondary" href="./portfolio-accumulation/">See Casualty Accumulation Intelligence</a>
@@ -182,7 +184,7 @@
     <div class="section-head">
       <span class="eyebrow">ChangeSignal in 20 seconds</span>
       <h2>One of the two flagships, as a video</h2>
-      <p>Emergence Signal and Casualty Accumulation Intelligence are the headline capabilities above. This is a 20-second look at ChangeSignal specifically &mdash; the claim-level mechanism, validated against 7 real panel decisions &mdash; if you'd rather watch than click through all eight steps below.</p>
+      <p>Emergence Signal and Casualty Accumulation Intelligence are the headline capabilities above. This is a 20-second look at ChangeSignal specifically &mdash; the claim-level mechanism, checked so far against 7 real panel decisions, an early signal rather than commercial-scale validation &mdash; if you'd rather watch than click through all eight steps below.</p>
     </div>
     <div class="video-card">
       <video src="./assets/precedent-explainer.mp4?v=2" controls muted autoplay loop playsinline></video>
@@ -220,16 +222,16 @@
     </div>
     <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;max-width:900px;margin:0 auto 36px;padding:0 20px;">
       <div style="flex:1;min-width:220px;text-align:center;">
-        <div style="font-size:13px;color:var(--ink-muted);line-height:1.5;">Lloyd's own Lab themes ask for exactly this: forward-looking intelligence that spots emerging casualty drivers before they appear in claims data, and accumulation intelligence across portfolios &mdash; not a problem we invented to fit a pitch.</div>
-      </div>
-      <div style="flex:1;min-width:220px;text-align:center;">
         <div style="font-size:13px;color:var(--ink-muted);line-height:1.5;">Verisk, Moody's CoMeta, Russell Group, and Marsh Blue[i] all do portfolio-level risk modeling. None of them publish a component-level, backtested momentum signal, or read a single claim's own successive reports.</div>
       </div>
       <div style="flex:1;min-width:220px;text-align:center;">
         <div style="font-size:13px;color:var(--ink-muted);line-height:1.5;">Backtested against real history, including where it was wrong &mdash; an honest early read, not a finished validation.</div>
       </div>
+      <div style="flex:1;min-width:220px;text-align:center;">
+        <div style="font-size:13px;color:var(--ink-muted);line-height:1.5;">Built solo, running on real US federal and state data today. Looking for a design-partner syndicate to test Casualty Accumulation Intelligence against a real book next.</div>
+      </div>
     </div>
-    <div class="grid-4">
+    <div class="grid-4" style="max-width:700px;margin:0 auto 14px;">
       <a class="product-card" href="./emergence-signal/" style="border:1.5px solid var(--accent-blue)">
         <div class="product-icon" style="background:var(--accent-blue-bg)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 11-14h-8l1-6z"/></svg>
@@ -246,12 +248,18 @@
         <p>Upload your book of insureds. Finds which of them are independently exposed to the same real, emerging risk category right now &mdash; the concentration no single account's file ever shows.</p>
         <span class="go">See the mechanism &rarr;</span>
       </a>
-      <a class="product-card" href="./change-signal/">
+    </div>
+    <div style="text-align:center;margin:30px 0 16px;">
+      <span style="font-size:11.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-faint);">Supporting evidence tools</span>
+      <p style="font-size:12.5px;color:var(--ink-faint);max-width:52ch;margin:6px auto 0;">Smaller, single-question checks that back up the two capabilities above &mdash; early prototypes, not standalone products.</p>
+    </div>
+    <div class="grid-3">
+      <a class="product-card" href="./change-signal/" style="padding:18px;">
         <div class="product-icon" style="background:var(--accent-red-bg)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
         </div>
         <h3>ChangeSignal</h3>
-        <p>Catch material clinical change between successive claim reports, and draft the finished reserve-review memo itself. Validated against 7 real, public panel decisions &mdash; not synthetic data dressed up.</p>
+        <p>Catch material clinical change between successive claim reports, and draft the finished reserve-review memo itself. Checked so far against 7 real, public panel decisions &mdash; an early signal, not commercial-scale validation yet.</p>
         <span class="go">See the mechanism &rarr;</span>
       </a>
       <a class="product-card" href="./venue-risk/">
@@ -345,7 +353,7 @@
     <div class="trust-sources">
       <span>CPSC</span><span>openFDA</span><span>NHTSA</span><span>EPA</span><span>OSHA</span><span>USAspending</span><span>CMS</span><span>NFIRS</span>
     </div>
-    <p style="font-size:12.5px;color:var(--ink-faint);max-width:52ch;margin:14px auto 0;">ChangeSignal is a different kind of check &mdash; a rule-based mechanism validated against <a href="./change-signal/" style="color:var(--accent-blue);font-weight:600;">7 real, cited California workers' comp cases</a>, not a live government-API lookup. Stated plainly on its own page, not folded into the claim above.</p>
+    <p style="font-size:12.5px;color:var(--ink-faint);max-width:52ch;margin:14px auto 0;">ChangeSignal is a different kind of check &mdash; a rule-based mechanism checked so far against <a href="./change-signal/" style="color:var(--accent-blue);font-weight:600;">7 real, cited California workers' comp cases</a>, an early signal rather than a finished validation, and not a live government-API lookup like the others.</p>
   </div>
 
 </div>
