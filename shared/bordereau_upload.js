@@ -32,6 +32,73 @@
     return -1;
   }
 
+  // Fuzzy fallback for header names not on the caller's exact alias list
+  // (e.g. "Policyholder" or "Co Name" for insuredName, "Juris" for
+  // state) -- tried only after findColumn() above has already failed for
+  // a field. No new dependency: a small in-file Levenshtein distance +
+  // token-overlap blend, real string similarity, not a guess on
+  // unrelated text. Kept deliberately conservative (threshold below) and
+  // restricted to columns not already claimed by an exact match, since
+  // an over-eager fuzzy match here would silently mis-map a real
+  // bordereau column -- worse than falling through to position-based
+  // parsing.
+  function levenshtein(a, b) {
+    const m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    const dp = new Array(n + 1);
+    for (let j = 0; j <= n; j++) dp[j] = j;
+    for (let i = 1; i <= m; i++) {
+      let prev = dp[0];
+      dp[0] = i;
+      for (let j = 1; j <= n; j++) {
+        const tmp = dp[j];
+        dp[j] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j], dp[j - 1]);
+        prev = tmp;
+      }
+    }
+    return dp[n];
+  }
+
+  function tokenize(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
+  }
+
+  // Similarity in [0,1]: the higher of (a) normalized edit-distance
+  // similarity on the whole string, which catches typos/abbreviations of
+  // a single word, and (b) word-level Jaccard overlap, which catches
+  // reordered or partially-matching multi-word headers. Either path
+  // alone misses real cases the other catches, so take the max.
+  function fuzzySimilarity(a, b) {
+    const na = String(a).trim().toLowerCase(), nb = String(b).trim().toLowerCase();
+    if (!na || !nb) return 0;
+    const editSim = 1 - levenshtein(na, nb) / Math.max(na.length, nb.length);
+    const ta = tokenize(na), tb = tokenize(nb);
+    let tokenSim = 0;
+    if (ta.length && tb.length) {
+      const setB = new Set(tb);
+      const overlap = ta.filter(t => setB.has(t)).length;
+      tokenSim = overlap / Math.max(ta.length, tb.length);
+    }
+    return Math.max(editSim, tokenSim);
+  }
+
+  const FUZZY_MATCH_THRESHOLD = 0.75;
+
+  function findColumnFuzzy(headerRow, aliases, usedIndices) {
+    let bestIdx = -1, bestScore = 0;
+    for (let i = 0; i < headerRow.length; i++) {
+      if (usedIndices && usedIndices.has(i)) continue;
+      const cell = String(headerRow[i] || "").trim();
+      if (!cell) continue;
+      for (const alias of aliases) {
+        const score = fuzzySimilarity(cell, alias);
+        if (score > bestScore) { bestScore = score; bestIdx = i; }
+      }
+    }
+    return bestScore >= FUZZY_MATCH_THRESHOLD ? bestIdx : -1;
+  }
+
   // schema: {fieldName: [alias, ...]}. fieldOrder: fallback position order
   // (used only when no header row matches enough of the schema to be
   // confident it's a real header, not a data row).
@@ -44,6 +111,14 @@
     const idxByField = {};
     for (const field of Object.keys(schema)) {
       idxByField[field] = findColumn(header, schema[field]);
+    }
+    // Fuzzy fallback, only for fields the exact alias list above missed,
+    // and only onto columns no field has already exactly claimed.
+    const usedIndices = new Set(Object.values(idxByField).filter(i => i !== -1));
+    for (const field of Object.keys(schema)) {
+      if (idxByField[field] !== -1) continue;
+      const fuzzyIdx = findColumnFuzzy(header, schema[field], usedIndices);
+      if (fuzzyIdx !== -1) { idxByField[field] = fuzzyIdx; usedIndices.add(fuzzyIdx); }
     }
     const headerMatched = requiredFields.every(f => idxByField[f] !== -1);
 
@@ -146,5 +221,5 @@
     });
   }
 
-  global.BordereauUpload = { findColumn, parseRows, parseDelimited, wireFileInput };
+  global.BordereauUpload = { findColumn, findColumnFuzzy, fuzzySimilarity, parseRows, parseDelimited, wireFileInput };
 })(window);
