@@ -1,0 +1,96 @@
+{
+  "as_of": "2026-12-09",
+  "methodology": "All 8 real, currently-active advanced reactor licensing projects directly confirmed on the NRC's own live 'Advanced Reactor Application Projects' page (nrc.gov), each independently opened and read for its real applicant, application type, submission date, reactor technology, and location -- not a secondhand summary.",
+  "projects": [
+    {
+      "name": "Blue Energy Center – Port of Victoria Nuclear, Unit 1",
+      "applicant": "Blue Energy Global, Inc.",
+      "application_type": "Limited Work Authorization",
+      "reactor_tech": "GE Vernova Hitachi BWRX-300 (Small Modular Reactor, 300 MWe)",
+      "submitted": "2026-09-15",
+      "location": "Victoria County, Texas",
+      "website": "https://www.blueenergy.co/",
+      "status": "Under NRC review"
+    },
+    {
+      "name": "Clinch River Nuclear Site Application",
+      "applicant": "Tennessee Valley Authority (TVA)",
+      "application_type": "Construction Permit (after 2019 Early Site Permit)",
+      "reactor_tech": "GE Vernova Hitachi BWRX-300 (Small Modular Reactor)",
+      "submitted": "2025-04-01",
+      "location": "Oak Ridge, Tennessee",
+      "website": "https://www.tva.com/energy/technology-innovation/advanced-nuclear-solutions",
+      "status": "Under NRC review (pre-application 2022-2025, application since April 2025)"
+    },
+    {
+      "name": "Duke Energy's Belews Creek Early Site Permit Application",
+      "applicant": "Duke Energy",
+      "application_type": "Early Site Permit",
+      "reactor_tech": "Not yet design-specific (site permit stage)",
+      "submitted": "2025-12-30",
+      "location": "Stokes County, North Carolina",
+      "website": "https://www.duke-energy.com/stokes",
+      "status": "Application accepted, under review (est. through May 2027)"
+    },
+    {
+      "name": "Eden Radioisotopes, LLC – Eden Isotope Production Complex",
+      "applicant": "Eden Radioisotopes, LLC",
+      "application_type": "Construction Permit (non-power reactor / isotope production)",
+      "reactor_tech": "Medical isotope production reactor",
+      "submitted": "2026-05-05",
+      "location": "Lea County, New Mexico",
+      "website": "https://edenrad.com/",
+      "status": "Under NRC review"
+    },
+    {
+      "name": "Last Energy, Inc. – Caldwell Site",
+      "applicant": "Last Energy, Inc.",
+      "application_type": "Limited Work Authorization",
+      "reactor_tech": "PWR-20 (Pressurized Water Reactor, 20 MWe)",
+      "submitted": "2026-10-20",
+      "location": "Caldwell County, Texas",
+      "website": "https://www.lastenergy.com",
+      "status": "Under NRC review"
+    },
+    {
+      "name": "Long Mott Energy, LLC – Long Mott Generating Station",
+      "applicant": "Long Mott Energy, LLC",
+      "application_type": "Construction Permit",
+      "reactor_tech": "X-energy Xe-100 (High-Temperature Gas-Cooled Reactor, 4-module 320 MWe, TRISO fuel)",
+      "submitted": "2025-03-31",
+      "location": "Calhoun County, Texas",
+      "website": "https://x-energy.com/reactors/xe-100",
+      "status": "Under NRC review -- environmental review milestones concluded through May 2026 (ESA/EFH consultations, Environmental Assessment/FONSI issued)"
+    },
+    {
+      "name": "Pioneer Units 1 and 2 Limited Work Authorization Application",
+      "applicant": "Palisades SMR, LLC (Holtec International)",
+      "application_type": "Phased Construction Permit -- Limited Work Authorization (Part One)",
+      "reactor_tech": "SMR-300, dual-unit",
+      "submitted": "2025-12-31",
+      "location": "Palisades Energy Center, Covert, Michigan",
+      "website": "https://holtecinternational.com/products-and-services/smr/",
+      "status": "Under NRC review"
+    },
+    {
+      "name": "University of Illinois Urbana-Champaign – KRONOS Micro Modular Reactor",
+      "applicant": "University of Illinois Urbana-Champaign",
+      "application_type": "Construction Permit (research reactor)",
+      "reactor_tech": "NANO Nuclear Energy Inc. micro modular reactor technology",
+      "submitted": "2026-03-31",
+      "location": "Champaign County, Illinois",
+      "website": "https://npre.illinois.edu/about/illinois-microreactor-project",
+      "status": "Under NRC review"
+    }
+  ],
+  "real_pain_point": {
+    "label": "Insurers themselves say no pricing/coverage model exists yet for SMRs -- confirmed directly by Beazley and WTW",
+    "detail": "Beazley states explicitly there is \"no fixed model yet for pricing, coverage, or capacity\" for SMRs and that the risk categories are \"yet to be modelled.\" WTW notes that nuclear liability limits (UK €1.2B, US $500M-$16B via the Price-Anderson Act, Canada CAD 1B) are technology-agnostic and do not scale down for small reactors -- meaning the existing legal liability framework was built for large gigawatt-scale plants and has no SMR-specific tier. UK regulators are reportedly (per DWF, Aug 2026) actively reconsidering whether the large-plant framework fits SMRs at all. No dedicated SMR-specific MGA or risk-engineering firm has yet launched a product -- only broker thought-leadership (Aon, WTW, Gallagher, Markel) positioning for a market that does not yet exist in product form.",
+    "tier": "REPORTED (named insurer/broker public statements, not independently re-verified against each firm's internal pricing models)",
+    "source_name": "Beazley; WTW SMR risk commentary",
+    "source_url": "https://www.wtwco.com/en-bm/_site_wtwco/insights/2025/09/building-the-future-navigating-the-challenges-in-small-modular-reactors"
+  },
+  "honest_limits": "This tracks real, public NRC regulatory milestones only -- it does not model engineering/technical risk itself (no AOP-style causal chain exists for reactor safety the way it does for chemical exposure), and it does not price insurance. A project's presence here means it has a real, active NRC application; it does not mean the project will be built, licensed, or ever require commercial risk-transfer capacity. This is a narrow, honest v1: 8 real projects, not a comprehensive global SMR market map.",
+  "source_name": "U.S. Nuclear Regulatory Commission, Advanced Reactor Application Projects",
+  "source_url": "https://www.nrc.gov/licensing-applications/new-reactor-licensing/advanced-reactors/who-were-working-with/advanced-reactor-app-proj"
+}
