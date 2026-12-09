@@ -112,11 +112,29 @@
   </div>
 
   <div class="card">
+    <span class="tag red">The real false-positive rate &mdash; reported even though it's bad</span>
+    <h2>Negative-control backtest</h2>
+    <p>Every case above DID become a mass tort -- that's cherry-picked by definition, and an actuary would catch it immediately. <code>negative_control_backtest_pipeline.py</code> runs the exact same formula against 18 real, named chemicals/substances that had genuine elevated PubMed attention at some point but, confirmed live against JPML's own pending-MDL list, never became a federal MDL. (One originally-considered candidate, phenylephrine, WAS found on that real list -- MDL-3089 -- and correctly dropped rather than miscounted.)</p>
+    <table>
+      <tr><th>Metric</th><th>Value</th></tr>
+      <tr><td>True positives (real mass tort, score crossed 65/100)</td><td>6 / 6</td></tr>
+      <tr><td>False negatives (real mass tort, score never crossed 65/100)</td><td>0 / 6</td></tr>
+      <tr><td>False positives (no mass tort, score crossed 65/100 anyway)</td><td>13 / 18</td></tr>
+      <tr><td>True negatives (no mass tort, score never crossed 65/100)</td><td>5 / 18</td></tr>
+      <tr><td><strong>Precision</strong></td><td><strong>31.6%</strong></td></tr>
+      <tr><td><strong>Recall</strong></td><td><strong>100.0%</strong></td></tr>
+      <tr><td><strong>False-positive rate</strong></td><td><strong>72.2%</strong></td></tr>
+    </table>
+    <p>The 13 real false positives: bisphenol A, 6PPD-quinone, microplastics, titanium dioxide, triclosan, artificial food dyes, acrylamide, 1,4-dioxane, parabens, tianeptine, kratom, cannabidiol, and lead in baby food -- every one of these crossed the same 65/100 threshold PFAS and talc did, without ever becoming a federal MDL. <strong>Stated plainly: this formula has never missed a real mass tort in this sample (100% recall), but most things that cross its alert threshold do NOT become one.</strong> It's a reasonable leading indicator worth watching, not a standalone alert you'd want firing an underwriting action on its own. No threshold was retuned and no case was dropped after seeing this number to make it look better.</p>
+  </div>
+
+  <div class="card">
     <span class="tag red">Honestly still missing</span>
     <h2>What this whitepaper does not yet claim</h2>
     <ul>
-      <li><strong>No false-positive rate is published, because no false-positive test has been run.</strong> That requires backtesting the same formula against chemicals/products that had elevated publication momentum but never became a mass tort -- a different, harder dataset to assemble (it requires a credible negative set, not just more positive examples) that doesn't exist in this pipeline yet. Any number claimed here without that test would be invented, so none is given.</li>
-      <li>The 65/100 threshold above is a round, stated choice for this illustration, not a tuned or validated alert cutoff -- changing it moves the "years of lead time" number, which is exactly why the full table is shown rather than just the one headline figure.</li>
+      <li>The negative-control set above is 18 real cases, not the 30-50 a fully powered test would want -- a real, honestly-smaller sample, not padded with weaker or unverified candidates to hit a round number.</li>
+      <li>JPML's pending-MDL list (used to confirm each negative control never became a federal MDL) only lists currently PENDING dockets -- a chemical whose MDL was created and fully closed/terminated before this snapshot would not appear on it either, and that possibility was not separately ruled out for all 18.</li>
+      <li>The 65/100 threshold above is a round, stated choice for this illustration, not a tuned or validated alert cutoff -- changing it moves both the "years of lead time" and the precision/recall numbers, which is exactly why the full tables are shown rather than just headline figures.</li>
       <li>OpenAlex's own per-work <code>counts_by_year</code> field only retains roughly the last decade of year buckets -- older years are genuinely absent from that signal's series, not zero, which is why its as-of-year range starts later than the PubMed-based backtest above.</li>
     </ul>
   </div>
