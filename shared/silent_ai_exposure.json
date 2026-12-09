@@ -1,0 +1,1025 @@
+{
+  "as_of": "2026-12-09",
+  "methodology": "Real, directly-fetched SEC EDGAR full-text search results (efts.sec.gov, free, keyless) for 10-K risk-factor language where a company discloses reliance on third-party or embedded generative AI. Targets the real, named Lloyd's problem -- \"silent AI\" exposure already sitting inside existing casualty/E&O/D&O/PI portfolios, undisclosed and unpriced, the way \"silent cyber\" existed before explicit cyber exclusions became standard. Confirmed via research that no insurer-facing software product does this specifically for non-cyber P&C lines today -- KYND is cyber-only, Gallagher Re is manual consulting, Exona Lab (Lloyd's Cohort 16) is early-stage.",
+  "ai_dependency_disclosures": {
+    "count": 138,
+    "companies": [
+      {
+        "company": "ServiceNow, Inc.  (NOW)  (CIK 0001373715)",
+        "cik": "0001373715",
+        "filed": "2024-01-25",
+        "accession": "0001373715-24-000030",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "Alteryx, Inc.  (CIK 0001689923)",
+        "cik": "0001689923",
+        "filed": "2024-02-06",
+        "accession": "0001689923-24-000006",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "AEye, Inc.  (LIDR, LIDRW)  (CIK 0001818644)",
+        "cik": "0001818644",
+        "filed": "2022-03-28",
+        "accession": "0001818644-22-000008",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "8X8 INC /DE/  (EGHT)  (CIK 0001023731)",
+        "cik": "0001023731",
+        "filed": "2025-05-22",
+        "accession": "0001023731-25-000039",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "OmniLit Acquisition Corp.  (OPTX, OPTXW)  (CIK 0001866816)",
+        "cik": "0001866816",
+        "filed": "2022-04-01",
+        "accession": "0001493152-22-008787",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "UNION CARBIDE CORP /NEW/  (CIK 0000100790)",
+        "cik": "0000100790",
+        "filed": "2025-02-04",
+        "accession": "0000029915-25-000003",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "CASEYS GENERAL STORES INC  (CASY)  (CIK 0000726958)",
+        "cik": "0000726958",
+        "filed": "2026-06-22",
+        "accession": "0000726958-26-000046",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "SCHLUMBERGER LIMITED/NV  (SLB)  (CIK 0000087347)",
+        "cik": "0000087347",
+        "filed": "2022-01-26",
+        "accession": "0001564590-22-002421",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "Red Violet, Inc.  (RDVT)  (CIK 0001720116)",
+        "cik": "0001720116",
+        "filed": "2026-03-04",
+        "accession": "0001193125-26-091708",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "ASPEN TECHNOLOGY INC /DE/  (CIK 0000929940)",
+        "cik": "0000929940",
+        "filed": "2021-08-18",
+        "accession": "0000929940-21-000060",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "DOLLAR GENERAL CORP  (DG)  (CIK 0000029534)",
+        "cik": "0000029534",
+        "filed": "2026-03-20",
+        "accession": "0001104659-26-032325",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "MINERALS TECHNOLOGIES INC  (MTX)  (CIK 0000891014)",
+        "cik": "0000891014",
+        "filed": "2026-02-20",
+        "accession": "0000891014-26-000067",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "PARSONS CORP  (PSN)  (CIK 0000275880)",
+        "cik": "0000275880",
+        "filed": "2020-03-10",
+        "accession": "0001564590-20-009791",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "MALIBU BOATS, INC.  (MBUU)  (CIK 0001590976)",
+        "cik": "0001590976",
+        "filed": "2026-08-27",
+        "accession": "0001590976-26-000037",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "DOW INC.  (DOW)  (CIK 0001751788)",
+        "cik": "0001751788",
+        "filed": "2025-02-04",
+        "accession": "0001751788-25-000012",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "Delek US Holdings, Inc.  (DK)  (CIK 0001694426)",
+        "cik": "0001694426",
+        "filed": "2026-02-27",
+        "accession": "0001628280-26-012664",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "Delek Logistics Partners, LP  (DKL)  (CIK 0001552797)",
+        "cik": "0001552797",
+        "filed": "2026-02-27",
+        "accession": "0001628280-26-012666",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "OFS Capital Corp  (OFS, OFSSH)  (CIK 0001487918)",
+        "cik": "0001487918",
+        "filed": "2025-03-04",
+        "accession": "0001487918-25-000009",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "Hancock Park Corporate Income, Inc.  (CIK 0001661306)",
+        "cik": "0001661306",
+        "filed": "2025-03-14",
+        "accession": "0001661306-25-000013",
+        "matched_phrase": "embedded artificial intelligence"
+      },
+      {
+        "company": "EXTREME NETWORKS INC  (EXTR)  (CIK 0001078271)",
+        "cik": "0001078271",
+        "filed": "2026-08-17",
+        "accession": "0001193125-26-352872",
+        "matched_phrase": "rely on third-party artificial intelligence"
+      },
+      {
+        "company": "Atlanticus Holdings Corp  (ATLC, ATLCL, ATLCP, ATLCZ)  (CIK 0001464343)",
+        "cik": "0001464343",
+        "filed": "2026-03-12",
+        "accession": "0001437749-26-007972",
+        "matched_phrase": "use of artificial intelligence models developed by third parties"
+      },
+      {
+        "company": "SIMMONS FIRST NATIONAL CORP  (SFNC)  (CIK 0000090498)",
+        "cik": "0000090498",
+        "filed": "2026-02-25",
+        "accession": "0001628280-26-011618",
+        "matched_phrase": "use of artificial intelligence models developed by third parties"
+      },
+      {
+        "company": "Burke & Herbert Financial Services Corp.  (BHRB)  (CIK 0001964333)",
+        "cik": "0001964333",
+        "filed": "2026-02-27",
+        "accession": "0001964333-26-000016",
+        "matched_phrase": "use of artificial intelligence models developed by third parties"
+      },
+      {
+        "company": "Atlantic Union Bankshares Corp  (AUB, AUB-PA)  (CIK 0000883948)",
+        "cik": "0000883948",
+        "filed": "2026-02-26",
+        "accession": "0000883948-26-000021",
+        "matched_phrase": "use of artificial intelligence models developed by third parties"
+      },
+      {
+        "company": "Duolingo, Inc.  (DUOL)  (CIK 0001562088)",
+        "cik": "0001562088",
+        "filed": "2024-02-29",
+        "accession": "0001562088-24-000050",
+        "matched_phrase": "powered by OpenAI"
+      },
+      {
+        "company": "LINDSAY CORP  (LNN)  (CIK 0000836157)",
+        "cik": "0000836157",
+        "filed": "2026-10-22",
+        "accession": "0001193125-26-428926",
+        "matched_phrase": "rely on generative artificial intelligence"
+      },
+      {
+        "company": "PRECISION OPTICS CORPORATION, INC.  (POCI)  (CIK 0000867840)",
+        "cik": "0000867840",
+        "filed": "2024-09-30",
+        "accession": "0001683168-24-006760",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "NeoVolta Inc.  (NEOV, NEOVW)  (CIK 0001748137)",
+        "cik": "0001748137",
+        "filed": "2025-09-29",
+        "accession": "0001683168-25-007304",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "GLOBAL PARTNERS LP  (GLP, GLP-PB)  (CIK 0001323468)",
+        "cik": "0001323468",
+        "filed": "2025-02-28",
+        "accession": "0001558370-25-001925",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "BROADWIND, INC.  (BWEN)  (CIK 0001120370)",
+        "cik": "0001120370",
+        "filed": "2025-03-05",
+        "accession": "0001437749-25-006301",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Autonomix Medical, Inc.  (AMIX)  (CIK 0001617867)",
+        "cik": "0001617867",
+        "filed": "2024-05-31",
+        "accession": "0001437749-24-018932",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "FEDERAL SIGNAL CORP /DE/  (FSS)  (CIK 0000277509)",
+        "cik": "0000277509",
+        "filed": "2025-02-26",
+        "accession": "0000277509-25-000012",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "BRIGHTCOVE INC  (BCOV)  (CIK 0001313275)",
+        "cik": "0001313275",
+        "filed": "2024-02-22",
+        "accession": "0000950170-24-018770",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "DOCUSIGN, INC.  (DOCU)  (CIK 0001261333)",
+        "cik": "0001261333",
+        "filed": "2024-03-21",
+        "accession": "0001261333-24-000045",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Core & Main, Inc.  (CNM)  (CIK 0001856525)",
+        "cik": "0001856525",
+        "filed": "2026-03-24",
+        "accession": "0001856525-26-000031",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Celcuity Inc.  (CELC)  (CIK 0001603454)",
+        "cik": "0001603454",
+        "filed": "2025-03-31",
+        "accession": "0001641172-25-001826",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "COLUMBUS MCKINNON CORP  (CMCO)  (CIK 0001005229)",
+        "cik": "0001005229",
+        "filed": "2025-05-28",
+        "accession": "0001005229-25-000149",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Crocs, Inc.  (CROX)  (CIK 0001334036)",
+        "cik": "0001334036",
+        "filed": "2024-02-15",
+        "accession": "0001334036-24-000025",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "G III APPAREL GROUP LTD /DE/  (GIII)  (CIK 0000821002)",
+        "cik": "0000821002",
+        "filed": "2026-03-24",
+        "accession": "0001104659-26-033891",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "UPWORK, INC  (UPWK)  (CIK 0001627475)",
+        "cik": "0001627475",
+        "filed": "2025-02-13",
+        "accession": "0001627475-25-000011",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Knife River Corp  (KNF)  (CIK 0001955520)",
+        "cik": "0001955520",
+        "filed": "2026-02-20",
+        "accession": "0001955520-26-000003",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Intrepid Potash, Inc.  (IPI)  (CIK 0001421461)",
+        "cik": "0001421461",
+        "filed": "2025-03-04",
+        "accession": "0001421461-25-000005",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "908 Devices Inc.  (MASS)  (CIK 0001555279)",
+        "cik": "0001555279",
+        "filed": "2024-03-08",
+        "accession": "0001558370-24-002818",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Moleculin Biotech, Inc.  (MBRX)  (CIK 0001659617)",
+        "cik": "0001659617",
+        "filed": "2025-03-21",
+        "accession": "0001437749-25-008751",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Viking Therapeutics, Inc.  (VKTX)  (CIK 0001607678)",
+        "cik": "0001607678",
+        "filed": "2025-02-26",
+        "accession": "0000950170-25-027824",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Acurx Pharmaceuticals, Inc.  (ACXP)  (CIK 0001736243)",
+        "cik": "0001736243",
+        "filed": "2026-03-12",
+        "accession": "0001104659-26-027052",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "National Healthcare Properties, Inc.  (HLTC, NHPAP, NHPBP)  (CIK 0001561032)",
+        "cik": "0001561032",
+        "filed": "2026-02-20",
+        "accession": "0001561032-26-000009",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Prelude Therapeutics Inc  (PRLD)  (CIK 0001678660)",
+        "cik": "0001678660",
+        "filed": "2025-03-10",
+        "accession": "0000950170-25-035921",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Indivior Pharmaceuticals, Inc.  (INDV)  (CIK 0001625297)",
+        "cik": "0001625297",
+        "filed": "2026-02-26",
+        "accession": "0001628280-26-012237",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Phreesia, Inc.  (PHR)  (CIK 0001412408)",
+        "cik": "0001412408",
+        "filed": "2024-03-15",
+        "accession": "0001412408-24-000043",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "LAVA Therapeutics NV  (LVTX)  (CIK 0001840748)",
+        "cik": "0001840748",
+        "filed": "2025-03-28",
+        "accession": "0001558370-25-003988",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "2U, Inc.  (TWOUQ)  (CIK 0001459417)",
+        "cik": "0001459417",
+        "filed": "2024-03-06",
+        "accession": "0001459417-24-000011",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Aclaris Therapeutics, Inc.  (ACRS)  (CIK 0001557746)",
+        "cik": "0001557746",
+        "filed": "2025-02-27",
+        "accession": "0001558370-25-001819",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Dianthus Therapeutics, Inc. /DE/  (DNTH)  (CIK 0001690585)",
+        "cik": "0001690585",
+        "filed": "2026-03-09",
+        "accession": "0001690585-26-000006",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Vanda Pharmaceuticals Inc.  (VNDA)  (CIK 0001347178)",
+        "cik": "0001347178",
+        "filed": "2026-02-12",
+        "accession": "0001628280-26-007460",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Microvast Holdings, Inc.  (MVST, MVSTW)  (CIK 0001760689)",
+        "cik": "0001760689",
+        "filed": "2025-03-31",
+        "accession": "0001760689-25-000010",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Ceribell, Inc.  (CBLL)  (CIK 0001861107)",
+        "cik": "0001861107",
+        "filed": "2026-02-24",
+        "accession": "0001193125-26-067238",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Xeris Biopharma Holdings, Inc.  (XERS)  (CIK 0001867096)",
+        "cik": "0001867096",
+        "filed": "2024-03-06",
+        "accession": "0001867096-24-000031",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "CervoMed Inc.  (CRVO)  (CIK 0001053691)",
+        "cik": "0001053691",
+        "filed": "2024-03-29",
+        "accession": "0001437749-24-010064",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "CENTRUS ENERGY CORP  (LEU)  (CIK 0001065059)",
+        "cik": "0001065059",
+        "filed": "2026-02-11",
+        "accession": "0001628280-26-007117",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "MASIMO CORP  (MASI)  (CIK 0000937556)",
+        "cik": "0000937556",
+        "filed": "2026-02-27",
+        "accession": "0000937556-26-000017",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Aura Biosciences, Inc.  (AURA)  (CIK 0001501796)",
+        "cik": "0001501796",
+        "filed": "2025-03-24",
+        "accession": "0000950170-25-043943",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Tango Therapeutics, Inc.  (TNGX)  (CIK 0001819133)",
+        "cik": "0001819133",
+        "filed": "2024-03-18",
+        "accession": "0000950170-24-032516",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Century Therapeutics, Inc.  (IPSC)  (CIK 0001850119)",
+        "cik": "0001850119",
+        "filed": "2025-03-19",
+        "accession": "0001558370-25-003299",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Amylyx Pharmaceuticals, Inc.  (AMLX)  (CIK 0001658551)",
+        "cik": "0001658551",
+        "filed": "2025-03-04",
+        "accession": "0000950170-25-031309",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Akero Therapeutics, Inc.  (AKRO)  (CIK 0001744659)",
+        "cik": "0001744659",
+        "filed": "2024-02-29",
+        "accession": "0000950170-24-022644",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "SERA PROGNOSTICS, INC.  (SERA)  (CIK 0001534969)",
+        "cik": "0001534969",
+        "filed": "2026-03-18",
+        "accession": "0001534969-26-000009",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Adicet Bio, Inc.  (ACET)  (CIK 0001720580)",
+        "cik": "0001720580",
+        "filed": "2024-03-19",
+        "accession": "0000950170-24-033482",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Trevi Therapeutics, Inc.  (TRVI)  (CIK 0001563880)",
+        "cik": "0001563880",
+        "filed": "2026-03-17",
+        "accession": "0001193125-26-110783",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Ikena Oncology, Inc.  (IKNA)  (CIK 0001835579)",
+        "cik": "0001835579",
+        "filed": "2024-03-12",
+        "accession": "0000950170-24-029651",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Esperion Therapeutics, Inc.  (ESPR)  (CIK 0001434868)",
+        "cik": "0001434868",
+        "filed": "2024-02-27",
+        "accession": "0001628280-24-007066",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "G1 Therapeutics, Inc.  (GTHX)  (CIK 0001560241)",
+        "cik": "0001560241",
+        "filed": "2024-02-28",
+        "accession": "0001628280-24-007601",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "GENESIS ENERGY LP  (GEL)  (CIK 0001022321)",
+        "cik": "0001022321",
+        "filed": "2026-02-18",
+        "accession": "0001022321-26-000008",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "PDS Biotechnology Corp  (PDSB)  (CIK 0001472091)",
+        "cik": "0001472091",
+        "filed": "2026-03-30",
+        "accession": "0001140361-26-012030",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "KIMCO REALTY CORP  (KIM, KIM-PL, KIM-PM, KIM-PN)  (CIK 0000879101)",
+        "cik": "0000879101",
+        "filed": "2024-02-26",
+        "accession": "0001437749-24-005407",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "AbCellera Biologics Inc.  (ABCL)  (CIK 0001703057)",
+        "cik": "0001703057",
+        "filed": "2026-02-24",
+        "accession": "0001703057-26-000012",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Pacira BioSciences, Inc.  (PCRX)  (CIK 0001396814)",
+        "cik": "0001396814",
+        "filed": "2024-02-29",
+        "accession": "0001396814-24-000030",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Jasper Therapeutics, Inc.  (JSPR, JSPRW)  (CIK 0001788028)",
+        "cik": "0001788028",
+        "filed": "2026-03-30",
+        "accession": "0001213900-26-036426",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "SELLAS Life Sciences Group, Inc.  (SLS)  (CIK 0001390478)",
+        "cik": "0001390478",
+        "filed": "2024-03-28",
+        "accession": "0001390478-24-000004",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "NGL Energy Partners LP  (NGL, NGL-PB, NGL-PC)  (CIK 0001504461)",
+        "cik": "0001504461",
+        "filed": "2026-05-28",
+        "accession": "0001504461-26-000012",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Astria Therapeutics, Inc.  (ATXS)  (CIK 0001454789)",
+        "cik": "0001454789",
+        "filed": "2024-03-04",
+        "accession": "0001410578-24-000127",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Allovir, Inc.  (ALVR)  (CIK 0001754068)",
+        "cik": "0001754068",
+        "filed": "2024-03-15",
+        "accession": "0000950170-24-031879",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "PROASSURANCE CORP  (PRA)  (CIK 0001127703)",
+        "cik": "0001127703",
+        "filed": "2026-02-23",
+        "accession": "0001127703-26-000008",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Flywire Corp  (FLYW)  (CIK 0001580560)",
+        "cik": "0001580560",
+        "filed": "2024-02-28",
+        "accession": "0000950170-24-021713",
+        "matched_phrase": "incorporate generative artificial intelligence"
+      },
+      {
+        "company": "Sprinklr, Inc.  (CXM)  (CIK 0001569345)",
+        "cik": "0001569345",
+        "filed": "2025-03-21",
+        "accession": "0001569345-25-000019",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Rubrik, Inc.  (RBRK)  (CIK 0001943896)",
+        "cik": "0001943896",
+        "filed": "2025-03-20",
+        "accession": "0001943896-25-000012",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Infleqtion, Inc.  (INFQ, INFQ-WT)  (CIK 0002007825)",
+        "cik": "0002007825",
+        "filed": "2026-03-31",
+        "accession": "0001193125-26-134544",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "MANHATTAN ASSOCIATES INC  (MANH)  (CIK 0001056696)",
+        "cik": "0001056696",
+        "filed": "2025-02-07",
+        "accession": "0000950170-25-016295",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Veritone, Inc.  (VERI)  (CIK 0001615165)",
+        "cik": "0001615165",
+        "filed": "2026-04-15",
+        "accession": "0001628280-26-025214",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Eventbrite, Inc.  (EB)  (CIK 0001475115)",
+        "cik": "0001475115",
+        "filed": "2024-02-27",
+        "accession": "0001475115-24-000042",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Sprout Social, Inc.  (SPT)  (CIK 0001517375)",
+        "cik": "0001517375",
+        "filed": "2026-02-27",
+        "accession": "0001517375-26-000015",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "CARVANA CO.  (CVNA)  (CIK 0001690820)",
+        "cik": "0001690820",
+        "filed": "2025-02-19",
+        "accession": "0001690820-25-000074",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Stagwell Inc  (STGW)  (CIK 0000876883)",
+        "cik": "0000876883",
+        "filed": "2024-03-11",
+        "accession": "0000876883-24-000007",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "PROS Holdings, Inc.  (PRO)  (CIK 0001392972)",
+        "cik": "0001392972",
+        "filed": "2025-02-12",
+        "accession": "0001392972-25-000019",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "AMERICAN EAGLE OUTFITTERS INC  (AEO)  (CIK 0000919012)",
+        "cik": "0000919012",
+        "filed": "2025-03-20",
+        "accession": "0000950170-25-042746",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Brand Engagement Network Inc.  (BNAI, BNAIW)  (CIK 0001838163)",
+        "cik": "0001838163",
+        "filed": "2024-04-01",
+        "accession": "0001193125-24-083577",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Upstart Holdings, Inc.  (UPST)  (CIK 0001647639)",
+        "cik": "0001647639",
+        "filed": "2024-02-15",
+        "accession": "0001647639-24-000009",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Eaton Corp plc  (ETN)  (CIK 0001551182)",
+        "cik": "0001551182",
+        "filed": "2026-02-26",
+        "accession": "0001551182-26-000007",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "MITEK SYSTEMS INC  (MITK)  (CIK 0000807863)",
+        "cik": "0000807863",
+        "filed": "2025-12-11",
+        "accession": "0001628280-25-056520",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Unity Software Inc.  (U)  (CIK 0001810806)",
+        "cik": "0001810806",
+        "filed": "2025-02-21",
+        "accession": "0001810806-25-000026",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Douglas Elliman Inc.  (DOUG)  (CIK 0001878897)",
+        "cik": "0001878897",
+        "filed": "2026-03-16",
+        "accession": "0001878897-26-000007",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "CytoDyn Inc.  (CYDY)  (CIK 0001175680)",
+        "cik": "0001175680",
+        "filed": "2024-08-15",
+        "accession": "0001558370-24-012328",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "NETLIST INC  (NLST)  (CIK 0001282631)",
+        "cik": "0001282631",
+        "filed": "2025-03-28",
+        "accession": "0001558370-25-004010",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "CHEGG, INC  (CHGG)  (CIK 0001364954)",
+        "cik": "0001364954",
+        "filed": "2026-03-09",
+        "accession": "0001364954-26-000021",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Clear Channel Outdoor Holdings, Inc.  (CCO)  (CIK 0001334978)",
+        "cik": "0001334978",
+        "filed": "2025-02-24",
+        "accession": "0001334978-25-000008",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Digital Turbine, Inc.  (APPS)  (CIK 0000317788)",
+        "cik": "0000317788",
+        "filed": "2026-05-26",
+        "accession": "0001628280-26-038115",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "SMARTSHEET INC  (SMAR)  (CIK 0001366561)",
+        "cik": "0001366561",
+        "filed": "2024-03-20",
+        "accession": "0001366561-24-000062",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Tenable Holdings, Inc.  (TENB)  (CIK 0001660280)",
+        "cik": "0001660280",
+        "filed": "2025-02-24",
+        "accession": "0001660280-25-000034",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "CS Disco, Inc.  (LAW)  (CIK 0001625641)",
+        "cik": "0001625641",
+        "filed": "2024-02-22",
+        "accession": "0001625641-24-000043",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "LOGITECH INTERNATIONAL S.A.  (LOGI)  (CIK 0001032975)",
+        "cik": "0001032975",
+        "filed": "2024-05-16",
+        "accession": "0001032975-24-000023",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Janover Inc.  (JNVR)  (CIK 0001805526)",
+        "cik": "0001805526",
+        "filed": "2024-03-28",
+        "accession": "0001575872-24-000295",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "PagerDuty, Inc.  (PD)  (CIK 0001568100)",
+        "cik": "0001568100",
+        "filed": "2024-03-18",
+        "accession": "0001568100-24-000021",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Arlo Technologies, Inc.  (ARLO)  (CIK 0001736946)",
+        "cik": "0001736946",
+        "filed": "2026-02-27",
+        "accession": "0001736946-26-000031",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Curbline Properties Corp.  (CURB)  (CIK 0002027317)",
+        "cik": "0002027317",
+        "filed": "2026-02-10",
+        "accession": "0001193125-26-043647",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Freshworks Inc.  (FRSH)  (CIK 0001544522)",
+        "cik": "0001544522",
+        "filed": "2026-02-26",
+        "accession": "0001544522-26-000036",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Zeta Global Holdings Corp.  (ZETA)  (CIK 0001851003)",
+        "cik": "0001851003",
+        "filed": "2026-02-25",
+        "accession": "0001193125-26-068598",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "TANDEM DIABETES CARE INC  (TNDM)  (CIK 0001438133)",
+        "cik": "0001438133",
+        "filed": "2025-02-26",
+        "accession": "0001438133-25-000036",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "UiPath, Inc.  (PATH)  (CIK 0001734722)",
+        "cik": "0001734722",
+        "filed": "2026-03-25",
+        "accession": "0001734722-26-000012",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Asana, Inc.  (ASAN)  (CIK 0001477720)",
+        "cik": "0001477720",
+        "filed": "2026-03-13",
+        "accession": "0001477720-26-000021",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Xometry, Inc.  (XMTR)  (CIK 0001657573)",
+        "cik": "0001657573",
+        "filed": "2025-02-25",
+        "accession": "0000950170-25-026655",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Peakstone Realty Trust  (PKST)  (CIK 0001600626)",
+        "cik": "0001600626",
+        "filed": "2026-02-18",
+        "accession": "0001628280-26-009056",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Solo Brands, Inc.  (SBDS)  (CIK 0001870600)",
+        "cik": "0001870600",
+        "filed": "2026-03-23",
+        "accession": "0001870600-26-000013",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "MNTN, Inc.  (MNTN)  (CIK 0001891027)",
+        "cik": "0001891027",
+        "filed": "2026-02-19",
+        "accession": "0001891027-26-000019",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "NETGEAR, INC.  (NTGR)  (CIK 0001122904)",
+        "cik": "0001122904",
+        "filed": "2026-02-13",
+        "accession": "0001193125-26-051346",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Lulu's Fashion Lounge Holdings, Inc.  (LVLU)  (CIK 0001780201)",
+        "cik": "0001780201",
+        "filed": "2025-03-27",
+        "accession": "0001558370-25-003845",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "SolarWinds Corp  (SWI)  (CIK 0001739942)",
+        "cik": "0001739942",
+        "filed": "2025-02-19",
+        "accession": "0001739942-25-000013",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "DigitalOcean Holdings, Inc.  (DOCN)  (CIK 0001582961)",
+        "cik": "0001582961",
+        "filed": "2026-02-24",
+        "accession": "0001582961-26-000019",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Arcus Biosciences, Inc.  (RCUS)  (CIK 0001724521)",
+        "cik": "0001724521",
+        "filed": "2024-02-21",
+        "accession": "0001724521-24-000052",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "PROCORE TECHNOLOGIES, INC.  (PCOR)  (CIK 0001611052)",
+        "cik": "0001611052",
+        "filed": "2025-02-26",
+        "accession": "0001628280-25-008121",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "JETBLUE AIRWAYS CORP  (JBLU)  (CIK 0001158463)",
+        "cik": "0001158463",
+        "filed": "2025-02-14",
+        "accession": "0001158463-25-000005",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "D-Wave Quantum Inc.  (QBTS)  (CIK 0001907982)",
+        "cik": "0001907982",
+        "filed": "2026-02-26",
+        "accession": "0001907982-26-000026",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "SI-BONE, Inc.  (SIBN)  (CIK 0001459839)",
+        "cik": "0001459839",
+        "filed": "2026-02-24",
+        "accession": "0001459839-26-000036",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Milestone Pharmaceuticals Inc.  (MIST)  (CIK 0001408443)",
+        "cik": "0001408443",
+        "filed": "2026-03-20",
+        "accession": "0001104659-26-032415",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "INOVIO PHARMACEUTICALS, INC.  (INO)  (CIK 0001055726)",
+        "cik": "0001055726",
+        "filed": "2025-03-18",
+        "accession": "0001055726-25-000012",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Penguin Solutions, Inc.  (PENG)  (CIK 0001616533)",
+        "cik": "0001616533",
+        "filed": "2025-10-21",
+        "accession": "0001616533-25-000061",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Aveanna Healthcare Holdings, Inc.  (AVAH)  (CIK 0001832332)",
+        "cik": "0001832332",
+        "filed": "2025-03-13",
+        "accession": "0000950170-25-038504",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "C3.ai, Inc.  (AI)  (CIK 0001577526)",
+        "cik": "0001577526",
+        "filed": "2025-06-23",
+        "accession": "0001628280-25-032604",
+        "matched_phrase": "third-party generative AI"
+      },
+      {
+        "company": "Frontier Group Holdings, Inc.  (ULCC)  (CIK 0001670076)",
+        "cik": "0001670076",
+        "filed": "2026-02-18",
+        "accession": "0001670076-26-000020",
+        "matched_phrase": "third-party generative AI"
+      }
+    ]
+  },
+  "real_ai_agent_litigation": [
+    {
+      "case_name": "Amazon v. Perplexity AI, Inc.",
+      "court": "US Court of Appeals, 9th Circuit",
+      "court_type": "federal",
+      "date": "2026-08-04",
+      "plaintiff": "Amazon",
+      "defendant": "Perplexity AI, Inc.",
+      "legal_theory": "Computer Fraud and Abuse Act (CFAA) / unauthorized computer access -- Amazon alleged Perplexity's shopping agent accessed Amazon's site on a user's behalf without authorization.",
+      "outcome_summary": "The 9th Circuit's August 4, 2026 opinion held the AI agent 'is a tool, not a person' for statutory purposes, treated the human USER as the actor accessing Amazon (not Perplexity), and vacated the injunction against Perplexity on the preliminary record. Decided under computer-access law, not agency law -- the court explicitly declined to resolve who is liable when an agent acts on its own.",
+      "why_it_matters": "Likely the first federal appellate ruling on a commercially deployed agentic-AI system's legal status. Real, current, and a federal docket (trackable via CourtListener once a real API token is available)."
+    },
+    {
+      "case_name": "Mobley v. Workday, Inc.",
+      "court": "US District Court (N.D. Cal.)",
+      "court_type": "federal",
+      "date": "2026",
+      "plaintiff": "Mobley (job applicant, putative class)",
+      "defendant": "Workday, Inc.",
+      "legal_theory": "Employment discrimination (disparate impact) -- the theory that Workday's AI screening software functioned as an 'agent' of the hiring employers, extending discrimination liability to the AI VENDOR itself, not just the employer.",
+      "outcome_summary": "A federal judge allowed the discrimination claims to proceed against Workday on the 'agent' theory -- a real, if preliminary, signal that AI vendors (not just deployers) can face direct liability for an AI system's outputs.",
+      "why_it_matters": "Real federal precedent-in-progress on AI-VENDOR (not just AI-deployer) liability -- directly relevant to any insurer covering a software/AI company's E&O or tech liability line."
+    },
+    {
+      "case_name": "LASST v. OpenAI",
+      "court": "San Francisco Superior Court",
+      "court_type": "state",
+      "date": "2026",
+      "plaintiff": "LASST (nonprofit)",
+      "defendant": "OpenAI",
+      "legal_theory": "Holding an AI lab liable for harm caused by its own agent's autonomous actions (the 'Hugging Face incident').",
+      "outcome_summary": "Reported as possibly the first publicly reported suit of its kind; OpenAI has called it 'completely without merit.' Sources disagree on whether it seeks damages or only an injunction -- not independently confirmed here.",
+      "why_it_matters": "A real, state-court test of AI-lab liability for agent autonomy -- but STATE court, meaning it sits in the same structural gap as climate litigation: not visible to CourtListener/RECAP, which only covers federal courts."
+    },
+    {
+      "case_name": "Nippon Life v. OpenAI",
+      "court": "Venue not independently confirmed",
+      "court_type": "unconfirmed",
+      "date": "2026-03",
+      "plaintiff": "Nippon Life",
+      "defendant": "OpenAI",
+      "legal_theory": "Reported as alleging ChatGPT gave legal advice (the specific liability theory and venue were not independently confirmed in this round of research).",
+      "outcome_summary": "Reported, not verified.",
+      "why_it_matters": "A real, dated signal of an entirely different AI-liability theory (professional-advice liability) emerging in parallel to the agent-autonomy cases above."
+    }
+  ],
+  "why_this_matters": "A portfolio screen that cross-references (a) which insureds have disclosed real reliance on third-party/generative AI in their own SEC filings, against (b) a real, curated tracker of actual AI-agent litigation (vendor liability, not just deployer liability -- Mobley v. Workday is the clearest real precedent that AI VENDORS can be named directly), gives an underwriter a concrete, checkable signal for exposure that was never explicitly priced into the policy.",
+  "honest_limits": "This is a narrow, real v1: 138 companies that happened to name AI dependency in 10-K risk-factor language (not an exhaustive map of all AI-exposed companies -- many have real AI exposure without naming a specific vendor or using matched phrasing). The litigation tracker is 4 real, curated cases (REPORTED tier -- secondary legal-press coverage, not independently re-pulled from CourtListener's v4 API, which requires an auth token this project does not have). This does not evaluate how well an organization GOVERNS its third-party/embedded AI (the other half of Lloyd's named area) -- it only flags real, disclosed dependency and real, curated litigation precedent.",
+  "source_name": "SEC EDGAR full-text search (efts.sec.gov); curated AI-agent litigation tracker (ai_agent_liability_cases.py)",
+  "source_url": "https://www.sec.gov/edgar/search/"
+}
