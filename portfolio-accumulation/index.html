@@ -202,6 +202,12 @@
       <button class="secondary" id="download-report-btn">&#128190; Download Portfolio Accumulation Report</button>
       <span class="empty-note">Downloads a self-contained HTML file &mdash; open it and print to PDF from your browser.</span>
     </div>
+    <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="stage15-card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Stage 1.5: facility-verified chemical exposure &amp; entity resolution</div>
+      <p class="card-sub" style="margin-bottom:10px;">Runs the whole book (not capped at 25) against a real bulk-ingested local index &mdash; EPA ECHO/TRI/CDR, CPSC, openFDA &mdash; no live call per row, so this answers whether a NAICS-flagged insured's actual facility reports handling the chemical, not just a sector guess. Also runs real GLEIF entity resolution to roll subsidiaries of the same parent into one node, replacing pure name-matching for that question. GLEIF lookups are live (capped at 200 names/request); the chemical screen is a local lookup.</p>
+      <button class="secondary" id="stage15-btn">&#129514; Run facility-verified screen + entity resolution</button>
+      <div id="stage15-result" style="margin-top:10px;"></div>
+    </div>
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="stage2-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Stage 2: live regulatory verification</div>
       <p class="card-sub" style="margin-bottom:10px;">Instant portfolio scan above is free and client-side. This calls the real EPA ECHO / OSHA / USAspending API live, one request per insured &mdash; capped at the top 25 flagged accounts by policy limit, same cost cap <a href="../disclosure-audit/">Disclosure Auditor</a> uses standalone.</p>
@@ -457,6 +463,7 @@ function parseBordereauText(text) {
 
 let DB = null, VENDOR_DATA = null, AI_DATA = null;
 let lastRunResult = null;
+let lastRunRows = null;
 
 // The real engine: per insured, run every automatic layer, then group
 // every finding across the WHOLE book by category. A cluster is only
@@ -525,6 +532,58 @@ function flaggedTop25(result) {
   return result.perInsured.filter(x => !cleanNames.has(x.row.insuredName))
     .sort((a, b) => (b.row.limit || 0) - (a.row.limit || 0))
     .slice(0, 25);
+}
+
+// Stage 1.5: the whole book against the real bulk-ingested local index
+// (no per-row live call, no 25-row cap -- that's the point of it) plus
+// real GLEIF entity resolution. Both are new Render API endpoints built
+// alongside this; see bulk_screen.py / gleif_entity_resolution.py.
+async function runStage15(rows) {
+  const btn = document.getElementById("stage15-btn");
+  const resultEl = document.getElementById("stage15-result");
+  btn.disabled = true;
+  resultEl.innerHTML = `<p class="result-note">Running local bulk-index screen on ${rows.length} insured(s), then live GLEIF entity resolution&hellip;</p>`;
+  const apiBase = "https://precedent-demo-api.onrender.com";
+  try {
+    const [screenResp, entityResp] = await Promise.all([
+      fetch(`${apiBase}/v1/bulk-screen`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rows: rows.map(r => ({ insured_name: r.insuredName, naics: r.naics || "", state: r.state || "" })) }),
+      }).then(r => { if (!r.ok) throw new Error(`bulk-screen ${r.status}`); return r.json(); }),
+      fetch(`${apiBase}/v1/bordereau-entity-resolution`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ insured_names: rows.map(r => r.insuredName) }),
+      }).then(r => { if (!r.ok) throw new Error(`entity-resolution ${r.status}`); return r.json(); }),
+    ]);
+
+    const verifiedRows = screenResp.results.filter(r => r.chemical_exposure_tier === "VERIFIED");
+    const guessRows = screenResp.results.filter(r => r.chemical_exposure_tier === "UNVERIFIED_SECTOR_GUESS");
+
+    let html = `<div class="digest-summary" style="padding:4px 0 10px;">
+      <div class="digest-stat"><div class="n">${esc(screenResp.count)}</div><div class="label">Insureds screened (local)</div></div>
+      <div class="digest-stat"><div class="n red">${esc(screenResp.facility_verified_chemical_exposure_count)}</div><div class="label">Facility-verified chemical exposure</div></div>
+      <div class="digest-stat"><div class="n amber">${esc(guessRows.length)}</div><div class="label">NAICS-only guess, unverified</div></div>
+      <div class="digest-stat"><div class="n gray">${esc(entityResp.accumulation_nodes ? entityResp.accumulation_nodes.length : 0)}</div><div class="label">GLEIF parent-rollup nodes</div></div>
+    </div>`;
+
+    if (verifiedRows.length) {
+      html += `<div style="font-weight:700;font-size:13px;margin:8px 0 6px;">Facility-verified (real TRI/CDR facility record, not a NAICS guess)</div>`;
+      html += verifiedRows.map(r => `<div class="insured-line"><b>${esc(r.insured_name)}</b><br><span class="result-note">${esc(r.chemical_exposure_note)}</span></div>`).join("");
+    }
+    if (guessRows.length) {
+      html += `<p class="result-note" style="margin-top:8px;">NAICS-only guess, unverified at facility level: <span class="plain-list">${guessRows.map(r => esc(r.insured_name)).join(", ")}</span></p>`;
+    }
+    if (entityResp.accumulation_nodes && entityResp.accumulation_nodes.length) {
+      html += `<div style="font-weight:700;font-size:13px;margin:10px 0 6px;">GLEIF parent-rollup (real shared LEI, not name-matching)</div>`;
+      html += entityResp.accumulation_nodes.map(n => `<div class="insured-line"><b>${esc(n.accumulation_node_name)}</b><br><span class="result-note">${n.members.map(m => esc(m.insured_name)).join(" + ")}</span></div>`).join("");
+    } else {
+      html += `<p class="result-note" style="margin-top:8px;">No GLEIF parent-rollup found &mdash; every insured in this book either has no LEI on file or doesn't share a parent with another insured here.</p>`;
+    }
+    resultEl.innerHTML = html;
+  } catch (e) {
+    resultEl.innerHTML = `<p class="result-note">Could not reach the live API (${esc(e.message)}). Nothing in the instant scan above depends on this.</p>`;
+  }
+  btn.disabled = false;
 }
 
 async function runStage2(result) {
@@ -708,8 +767,10 @@ function renderPolicyStructure(ps) {
 function runPortfolioCheck(rows) {
   if (!rows.length) return;
   lastRunResult = runAccumulationEngine(rows);
+  lastRunRows = rows;
   const result = lastRunResult;
   document.getElementById("digest-card").style.display = "block";
+  document.getElementById("stage15-result").innerHTML = "";
 
   document.getElementById("digest-heading").textContent = `Accumulation report: ${result.total} insured(s) checked`;
   document.getElementById("digest-sub").textContent = result.clusters.length
@@ -869,6 +930,9 @@ async function init() {
   });
   document.getElementById("stage2-btn").addEventListener("click", () => {
     if (lastRunResult) runStage2(lastRunResult);
+  });
+  document.getElementById("stage15-btn").addEventListener("click", () => {
+    if (lastRunRows) runStage15(lastRunRows);
   });
 }
 init();
