@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methodology & Backtest Whitepaper — Precedent</title>
+<meta name="description" content="How Emergence Signal's momentum score is computed, backtested against real PFAS and talc history using only data that existed at each point in time, and where the backtest is still thin -- stated plainly.">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9; --accent-amber: #b8601f; --accent-amber-bg: #f5e8da;
+    --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 16px; --shadow-card: 0 1px 2px rgba(14,17,22,0.04), 0 4px 16px rgba(14,17,22,0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e; --accent-amber: #e2974f; --accent-amber-bg: #2b2114;
+    --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 4px 16px rgba(0,0,0,0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-blue); }
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; max-width: 800px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .brand-mark { height: 26px; padding: 0 9px; border-radius: 8px; background: var(--accent-blue); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14.5px; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 20px 24px 80px; }
+  h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .dek { font-size: 15.5px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 24px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+  p, li { font-size: 14.5px; line-height: 1.7; color: var(--ink-muted); }
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; box-shadow: var(--shadow-card); margin-bottom: 16px; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; margin-bottom: 10px; }
+  .tag.green { background: var(--accent-green-bg); color: var(--accent-green); }
+  .tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+  .tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; font-family: var(--font-mono); }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--chip-bg); }
+  th { color: var(--ink-faint); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; font-family: var(--font); }
+  .print-btn { background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 600; font-size: 13.5px; cursor: pointer; font-family: var(--font); }
+  @media print { .no-print { display: none; } }
+</style>
+</head>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<nav class="top no-print"><a href="../" class="brand"><span class="brand-mark">P</span> Precedent</a><button class="print-btn" onclick="window.print()">Save as PDF</button></nav>
+<div class="wrap">
+  <h1>Methodology &amp; backtest whitepaper</h1>
+  <p class="dek">How Emergence Signal's scientific-momentum score is computed, and what happens when you run it backward through real history using only the data that existed at each point in time -- not a single retrospective number computed with hindsight. Full interactive version: <a href="../validation/">Methodology Validation</a>. This page is the condensed, print-to-PDF summary.</p>
+
+  <div class="card">
+    <h2>The formula</h2>
+    <p>For a risk category, as of any given year: <code>recent_avg</code> = mean annual PubMed publication count over the trailing 3 years; <code>prior_avg</code> = mean annual count over the 3 years before that. <code>growth_pct = (recent_avg / prior_avg - 1) × 100</code>, mapped onto a 0-100 scale via <code>score = clamp(50 + growth_pct / 150 × 50, 0, 100)</code>. Litigation analytics (MDL filings, legislation, SEC disclosures) are tracked the same way but kept as a <strong>separate</strong> number -- never blended into one invented composite.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag green">Case 1 of 2 — the backtest worked</span>
+    <h2>PFAS/AFFF</h2>
+    <p>Recomputing the score "as of" each year from 2015 forward, using only publication counts available through that year:</p>
+    <table>
+      <tr><th>As of</th><th>Score</th><th>Growth (trailing 3yr vs prior 3yr)</th></tr>
+      <tr><td>2015</td><td>60.7</td><td>+32.0%</td></tr>
+      <tr><td>2016</td><td>62.4</td><td>+37.1%</td></tr>
+      <tr><td>2017</td><td>67.6</td><td>+52.8%</td></tr>
+      <tr><td>2018</td><td>69.4</td><td>+58.1%</td></tr>
+      <tr><td>2022</td><td>88.2 (peak)</td><td>+114.5%</td></tr>
+      <tr><td>2023</td><td>84.9</td><td>+104.8%</td></tr>
+      <tr><td>2026</td><td>75.6</td><td>+76.7%</td></tr>
+    </table>
+    <p><strong>At a 65/100 alert threshold</strong>, the signal crosses in <strong>2017</strong> -- about <strong>1 year before</strong> AFFF MDL 2873 formed (Dec 2018) and about <strong>6 years before</strong> 3M's $10.3B public-water-system settlement (announced June 2023), the largest PFAS settlement to date. These are the same two milestones already cited in this project's own <code>momentum_backtest_pipeline.py</code> and <code>timeline_milestones.py</code>, not new claims invented for this page.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag amber">Case 2 of 2 — the backtest diverged, disclosed as a miss</span>
+    <h2>Talc</h2>
+    <table>
+      <tr><th>As of</th><th>Score</th><th>Growth</th></tr>
+      <tr><td>2019</td><td>76.7 (peak)</td><td>+80.0%</td></tr>
+      <tr><td>2020</td><td>76.7</td><td>+80.0%</td></tr>
+      <tr><td>2022</td><td>50.7</td><td>+2.1%</td></tr>
+      <tr><td>2024</td><td>39.5</td><td>-31.4%</td></tr>
+      <tr><td>2026</td><td>46.6</td><td>-10.2%</td></tr>
+    </table>
+    <p>Scientific momentum peaked in 2019-2020 and then <strong>declined</strong> through 2024 -- while J&amp;J's real bankruptcy-plan talc settlement activity (LTL's $8.9B refiled plan, April 2023; further filings through Nov 2026) continued well past the point the scientific signal was already cooling. Litigation severity here was driven by legal/causation-theory developments, not accelerating science. Shown here exactly because it's the case where scale and momentum diverged, not hidden because it's inconvenient.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag red">Honestly still missing</span>
+    <h2>What this whitepaper does not yet claim</h2>
+    <ul>
+      <li><strong>Only 2 categories are backtested this rigorously today</strong> -- PFAS and talc. Glyphosate, opioid, hair-relaxer, and social-media/adolescent-mental-health momentum scores exist (see <a href="../validation/">Methodology Validation</a>) but have not yet had this same as-of-year lead/lag analysis run against them. Expanding <code>BACKTEST_CATEGORIES</code> in <code>momentum_backtest_pipeline.py</code> to cover them is the direct next step, not done yet.</li>
+      <li><strong>No false-positive rate is published, because no false-positive test has been run.</strong> That requires backtesting the same formula against chemicals/products that had elevated publication momentum but never became a mass tort -- a different, harder dataset to assemble (it requires a credible negative set, not just more positive examples) that doesn't exist in this pipeline yet. Any number claimed here without that test would be invented, so none is given.</li>
+      <li>The 65/100 threshold above is a round, stated choice for this illustration, not a tuned or validated alert cutoff -- changing it moves the "years of lead time" number, which is exactly why the full table is shown rather than just the one headline figure.</li>
+    </ul>
+  </div>
+</div>
+</html>
