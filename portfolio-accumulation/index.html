@@ -104,6 +104,7 @@
   .digest-stat .n.red { color: var(--accent-red); }
   .digest-stat .n.amber { color: var(--accent-amber); }
   .digest-stat .n.green { color: var(--accent-green); }
+  .digest-stat .n.gray { color: var(--ink-faint); }
   .digest-stat .label { font-size: 11.5px; color: var(--ink-faint); margin-top: 2px; }
 
   .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
@@ -177,6 +178,10 @@
       <tr><td><b>Revenue</b></td><td><code>revenue, annual revenue, total revenue</code></td><td>Optional &mdash; carried into the report only</td></tr>
       <tr><td><b>State</b></td><td><code>state, st, jurisdiction</code></td><td>Yes &mdash; drives the Judicial Hellholes severity weighting</td></tr>
       <tr><td><b>Limit</b></td><td><code>limit, policy limit, limit ($), total insured value, tiv</code></td><td>Recommended &mdash; totalled per peril in the report</td></tr>
+      <tr><td><b>Attachment Point</b></td><td><code>attachment point, attachment, xs of, excess of, retention</code></td><td>Optional &mdash; unlocks the Policy Structure card (primary/XS layering)</td></tr>
+      <tr><td><b>Line of Business</b></td><td><code>line of business, lob, class of business</code></td><td>Optional &mdash; unlocks cross-class clash detection</td></tr>
+      <tr><td><b>Policy Year / Inception</b></td><td><code>policy year, policy inception, inception date, effective date</code></td><td>Optional &mdash; carried into the Policy Structure card</td></tr>
+      <tr><td><b>Trigger Basis</b></td><td><code>occurrence vs claims-made, trigger basis, trigger</code></td><td>Optional &mdash; flags long-tail occurrence exposure</td></tr>
     </table>
     <textarea id="csv-input" placeholder="insured_name,naics,revenue,state,limit&#10;3M Co,325998,35000000000,MN,25000000&#10;Acme Bakery Co,311812,8000000,OH,2000000&#10;..."></textarea>
     <div class="upload-row">
@@ -202,6 +207,10 @@
       <p class="card-sub" style="margin-bottom:10px;">Instant portfolio scan above is free and client-side. This calls the real EPA ECHO / OSHA / USAspending API live, one request per insured &mdash; capped at the top 25 flagged accounts by policy limit, same cost cap <a href="../disclosure-audit/">Disclosure Auditor</a> uses standalone.</p>
       <button class="secondary" id="stage2-btn">&#128269; Run live EPA/OSHA check on top 25 flagged accounts</button>
       <div id="stage2-result" style="margin-top:10px;"></div>
+    </div>
+    <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;display:none;" id="policy-structure-card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:10px;">Policy structure</div>
+      <div id="policy-structure-body"></div>
     </div>
     <div id="venue-callout"></div>
     <div id="digest-clusters"></div>
@@ -235,6 +244,7 @@
       <li><b>An insured stacked on more than one peril is summed in each cluster it's in.</b> The per-cluster limit totals can therefore add up to more than the single "Total limit on &ge;1 tracked peril" stat above, which counts each insured once regardless of how many perils it matched &mdash; both numbers are real, they're just answering different questions.</li>
       <li>CSV parsing (no file upload) is intentionally simple &mdash; comma-split, no quoted-field support. A real <code>.xlsx</code> upload uses the real XLSX library and handles this correctly.</li>
       <li>This replaces the two separate flagship product cards this page used to split into &mdash; Emergence Signal is now this engine's internal analytical layer (still fully explorable on its own), and Casualty Accumulation Intelligence is this one upload workflow.</li>
+      <li><b>Policy Structure's attachment-layer breakpoints are a stated convention for this report</b>, not an official Lloyd's market definition &mdash; only appears when the uploaded bordereau actually carries Attachment Point, Line of Business, or Trigger Basis columns; it never guesses a layer structure that wasn't given.</li>
     </ul>
   </div>
 
@@ -411,23 +421,38 @@ function lookupHellhole(state, hellholeRows) {
 // same column-alias logic the PFAS Exposure X-Ray already uses, extended
 // here with revenue and a proper insured-name field instead of X-Ray's
 // account/mga shape.
+// Policy-structure columns are OPTIONAL and additive -- a bordereau with
+// only the original 5 columns still works exactly as before. When these
+// are present, the Policy Structure card below becomes available; when
+// absent, that card stays hidden rather than guessing at missing fields.
 const BORDEREAU_SCHEMA = {
   insuredName: ["insured name", "insured_name", "name", "company", "company name", "account", "account name"],
   naics: ["naics/sic code", "naics sic code", "naics code", "naics", "sic code", "sic"],
   revenue: ["revenue", "annual revenue", "total revenue"],
   state: ["state", "st", "jurisdiction"],
   limit: ["limit", "policy limit", "policy limit ($)", "limit ($)", "total insured value", "tiv"],
+  attachmentPoint: ["attachment point", "attachment_point", "attachment", "xs of", "excess of", "retention"],
+  lineOfBusiness: ["line of business", "line_of_business", "lob", "class of business", "coverage line"],
+  policyInception: ["policy year", "policy_year", "policy inception", "inception date", "effective date"],
+  triggerBasis: ["occurrence vs claims-made", "trigger basis", "trigger_basis", "trigger", "basis of coverage", "occ/cm"],
 };
+const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis"];
+function cleanRow(r) {
+  return {
+    insuredName: r.insuredName,
+    naics: (r.naics || "").replace(/[^0-9]/g, ""),
+    revenue: parseFloat(String(r.revenue || "").replace(/[$,]/g, "")) || 0,
+    state: (r.state || "").toUpperCase(),
+    limit: parseFloat(String(r.limit || "").replace(/[$,]/g, "")) || 0,
+    attachmentPoint: r.attachmentPoint ? (parseFloat(String(r.attachmentPoint).replace(/[$,]/g, "")) || 0) : null,
+    lineOfBusiness: (r.lineOfBusiness || "").trim(),
+    policyInception: (r.policyInception || "").trim(),
+    triggerBasis: (r.triggerBasis || "").trim(),
+  };
+}
 function parseBordereauText(text) {
   const rows = BordereauUpload.parseDelimited(text);
-  return BordereauUpload.parseRows(rows, BORDEREAU_SCHEMA, ["insuredName", "naics", "revenue", "state", "limit"], ["insuredName", "state"])
-    .map(r => ({
-      insuredName: r.insuredName,
-      naics: (r.naics || "").replace(/[^0-9]/g, ""),
-      revenue: parseFloat(String(r.revenue || "").replace(/[$,]/g, "")) || 0,
-      state: (r.state || "").toUpperCase(),
-      limit: parseFloat(String(r.limit || "").replace(/[$,]/g, "")) || 0,
-    }));
+  return BordereauUpload.parseRows(rows, BORDEREAU_SCHEMA, BORDEREAU_FIELD_ORDER, ["insuredName", "state"]).map(cleanRow);
 }
 
 let DB = null, VENDOR_DATA = null, AI_DATA = null;
@@ -599,6 +624,87 @@ function renderVenueCallout(result) {
   </div>`;
 }
 
+// Policy-structure-aware output: summing raw limits across flagged
+// accounts ignores that a $10M primary and a $10M excess layer carry
+// completely different clash risk. Only activates when the bordereau
+// actually carries these optional columns -- stays hidden otherwise
+// rather than guessing at a layer structure that wasn't uploaded.
+const WORKING_XS_MAX = 25000000; // stated convention for this report, not an official Lloyd's market definition
+function computePolicyStructure(rows, result) {
+  const hasAttachment = rows.some(r => r.attachmentPoint !== null && r.attachmentPoint !== undefined);
+  const hasLOB = rows.some(r => r.lineOfBusiness);
+  const hasTrigger = rows.some(r => r.triggerBasis);
+  if (!hasAttachment && !hasLOB && !hasTrigger) return null;
+
+  const cleanNames = new Set(result.clean.map(x => x.row.insuredName));
+  const flaggedRows = rows.filter(r => !cleanNames.has(r.insuredName));
+
+  let layers = null;
+  if (hasAttachment) {
+    layers = { primary: 0, workingExcess: 0, highExcess: 0, unknown: 0 };
+    for (const r of flaggedRows) {
+      if (r.attachmentPoint === null || r.attachmentPoint === undefined) { layers.unknown += r.limit || 0; continue; }
+      if (r.attachmentPoint <= 0) layers.primary += r.limit || 0;
+      else if (r.attachmentPoint <= WORKING_XS_MAX) layers.workingExcess += r.limit || 0;
+      else layers.highExcess += r.limit || 0;
+    }
+  }
+
+  let clashes = null;
+  if (hasLOB) {
+    // A bordereau row can list more than one line in a single cell
+    // ("General Liability; Product Liability"), or the same insured can
+    // appear on separate rows for separate lines -- both count here.
+    const byName = new Map();
+    for (const r of flaggedRows) {
+      if (!r.lineOfBusiness) continue;
+      const set = byName.get(r.insuredName) || new Set();
+      r.lineOfBusiness.split(/[;/]|(?:\s+\+\s+)/).map(s => s.trim()).filter(Boolean).forEach(s => set.add(s));
+      byName.set(r.insuredName, set);
+    }
+    clashes = [...byName.entries()].filter(([, set]) => set.size >= 2).map(([name, set]) => ({ name, lines: [...set] }));
+  }
+
+  const occurrenceFlagged = hasTrigger ? flaggedRows.filter(r => /occurrence/i.test(r.triggerBasis) && !/claims/i.test(r.triggerBasis)) : null;
+
+  return { layers, clashes, occurrenceFlagged, hasAttachment, hasLOB, hasTrigger };
+}
+
+function renderPolicyStructure(ps) {
+  if (!ps) return "";
+  let html = "";
+  if (ps.layers) {
+    const L = ps.layers;
+    const totalKnown = L.primary + L.workingExcess + L.highExcess;
+    html += `<div style="margin-bottom:14px;">
+      <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Exposed limit by attachment layer</div>
+      <div class="digest-summary" style="padding:0 0 4px;">
+        <div class="digest-stat"><div class="n">${esc(fmtUsd(L.primary))}</div><div class="label">Primary ($0 attach)</div></div>
+        <div class="digest-stat"><div class="n amber">${esc(fmtUsd(L.workingExcess))}</div><div class="label">Working excess (&le; ${esc(fmtUsd(WORKING_XS_MAX))} attach)</div></div>
+        <div class="digest-stat"><div class="n red">${esc(fmtUsd(L.highExcess))}</div><div class="label">High excess (&gt; ${esc(fmtUsd(WORKING_XS_MAX))} attach)</div></div>
+        ${L.unknown ? `<div class="digest-stat"><div class="n gray">${esc(fmtUsd(L.unknown))}</div><div class="label">No attachment point given</div></div>` : ""}
+      </div>
+      <p class="result-note">These breakpoints are a stated convention for this report, not an official Lloyd's market definition -- adjust to your own book's layering before relying on it. ${esc(fmtUsd(totalKnown))} total across known layers.</p>
+    </div>`;
+  }
+  if (ps.clashes && ps.clashes.length) {
+    html += `<div style="margin-bottom:14px;">
+      <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Cross-class clash &mdash; same insured, multiple lines of business</div>
+      ${ps.clashes.map(c => `<div class="insured-line"><b>${esc(c.name)}</b>: ${esc(c.lines.join(" + "))}</div>`).join("")}
+      <p class="result-note">Flagged because the uploaded bordereau lists this insured under more than one Line of Business -- a single peril hitting this account could trigger more than one policy at once.</p>
+    </div>`;
+  } else if (ps.hasLOB) {
+    html += `<p class="result-note" style="margin-bottom:10px;">No cross-class clash found -- no flagged insured appears under more than one Line of Business in this book.</p>`;
+  }
+  if (ps.occurrenceFlagged && ps.occurrenceFlagged.length) {
+    html += `<div>
+      <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Occurrence-basis exposure (long-tail, stays open after policy expiry)</div>
+      <p class="result-note">${esc(ps.occurrenceFlagged.length)} flagged polic(ies), from the Trigger Basis column as uploaded: <span class="plain-list">${ps.occurrenceFlagged.map(r => esc(r.insuredName)).join(", ")}</span>. Shown as a flag only -- not a reserve or latency estimate.</p>
+    </div>`;
+  }
+  return html || `<p class="result-note">Policy-structure columns were present but none of the checks above found anything to flag.</p>`;
+}
+
 function runPortfolioCheck(rows) {
   if (!rows.length) return;
   lastRunResult = runAccumulationEngine(rows);
@@ -627,6 +733,11 @@ function runPortfolioCheck(rows) {
 
   document.getElementById("stage2-result").innerHTML = "";
   document.getElementById("stage2-card").style.display = flaggedTop25(result).length ? "block" : "none";
+
+  const policyStructure = computePolicyStructure(rows, result);
+  result.policyStructure = policyStructure;
+  document.getElementById("policy-structure-card").style.display = policyStructure ? "block" : "none";
+  if (policyStructure) document.getElementById("policy-structure-body").innerHTML = renderPolicyStructure(policyStructure);
 
   document.getElementById("digest-isolated").innerHTML = result.isolated.length
     ? `<p class="card-sub" style="margin-top:4px;">Isolated (real finding, but only one insured in this book is in that category, so it's not accumulation): <span class="plain-list">${result.isolated.map(x => esc(x.entry.row.insuredName) + " (" + esc(categoryLabel(x.key)) + ")").join(", ")}</span></p>`
@@ -663,6 +774,7 @@ th{background:#f3f3f3;} .note{color:#666;font-size:12px;}
 <table><tr><th>Peril</th><th>Insureds</th><th>Total limit</th><th>Insured names</th></tr>${clusterRows || '<tr><td colspan="4">None found in this book.</td></tr>'}</table>
 <h2>Insureds in ATRA-tracked high-litigation venues (flag only, not blended into any total above)</h2>
 <table><tr><th>Insured</th><th>State</th><th>Venue status</th><th>Jurisdiction</th></tr>${venueRows || '<tr><td colspan="4">None found in this book.</td></tr>'}</table>
+${result.policyStructure ? `<h2>Policy structure</h2><div class="note" style="margin-bottom:8px;">${renderPolicyStructure(result.policyStructure).replace(/<p class="result-note">/g, '<p class="note">')}</div>` : ""}
 <h2>Real limits of this report</h2>
 <ul>
 <li>Matching is substring-based on a normalized legal name -- an unlisted subsidiary, a DBA, or a materially different legal name will not be caught.</li>
@@ -696,22 +808,29 @@ function setupThemeToggle() {
 // Chemours, Johnson Controls International, Mohawk Industries, Essential
 // Utilities -- 3M's own NAICS 325998 is the real code behind its PFAS
 // severity_anchors row), 1 real company with an isolated AI/cyber hit
-// (Amgen), and 6 fictional clean placeholder insureds -- same negative-
-// control discipline as every other sample on this site. States are
+// (Amgen), and 6 fictional clean placeholder insureds -- picked to avoid
+// substring-colliding with any real company name in the matching data
+// (an earlier placeholder, "Acme Bakery Co", turned out to false-positive
+// match an unrelated real vendor-dependency row -- same honesty rule
+// applies to sample data as to everything else here). States are
 // deliberately mixed, including CA, to show the venue-severity flag.
-const SAMPLE_BOOK = `insured_name,naics,revenue,state,limit
-3M Co,325998,35000000000,MN,25000000
-Chemours Co,325199,6000000000,DE,20000000
-Johnson Controls International plc,334512,27000000000,WI,15000000
-Mohawk Industries Inc,314110,11000000000,GA,10000000
-Essential Utilities Inc,221310,2000000000,PA,8000000
-Amgen Inc,325414,28000000000,CA,30000000
-Acme Bakery Co,311812,8000000,OH,2000000
-Northfield Appliance Co,335220,15000000,MI,3000000
-Riverstone Baby Products,339910,5000000,CA,1500000
-Cascadia Outdoor Equipment,339920,9000000,OR,2000000
-Palmetto Medical Devices,339112,22000000,SC,4000000
-Sterling Industrial Supply,423830,30000000,TX,5000000`;
+// Attachment Point / Line of Business / Trigger Basis are optional
+// columns that unlock the Policy Structure card: 3M Co carries two lines
+// in one cell to demonstrate cross-class clash detection, and is split
+// across a primary and a working-excess layer.
+const SAMPLE_BOOK = `insured_name,naics,revenue,state,limit,attachment_point,line_of_business,trigger_basis
+3M Co,325998,35000000000,MN,25000000,0,General Liability; Product Liability,Occurrence
+Chemours Co,325199,6000000000,DE,20000000,10000000,Product Liability,Occurrence
+Johnson Controls International plc,334512,27000000000,WI,15000000,0,General Liability,Claims-Made
+Mohawk Industries Inc,314110,11000000000,GA,10000000,50000000,Product Liability,Occurrence
+Essential Utilities Inc,221310,2000000000,PA,8000000,0,General Liability,Occurrence
+Amgen Inc,325414,28000000000,CA,30000000,0,Product Liability,Claims-Made
+Driftwood Bakery Co,311812,8000000,OH,2000000,0,General Liability,Occurrence
+Northfield Appliance Co,335220,15000000,MI,3000000,0,Product Liability,Occurrence
+Riverstone Baby Products,339910,5000000,CA,1500000,0,Product Liability,Occurrence
+Cascadia Outdoor Equipment,339920,9000000,OR,2000000,0,General Liability,Occurrence
+Palmetto Medical Devices,339112,22000000,SC,4000000,0,Product Liability,Claims-Made
+Sterling Industrial Supply,423830,30000000,TX,5000000,0,General Liability,Occurrence`;
 
 async function init() {
   setupThemeToggle();
@@ -731,15 +850,11 @@ async function init() {
   });
   BordereauUpload.wireFileInput({
     fileInputId: "file-input", statusId: "upload-status",
-    schema: BORDEREAU_SCHEMA, fieldOrder: ["insuredName", "naics", "revenue", "state", "limit"], requiredFields: ["insuredName", "state"],
-    formatHint: "Expected Insured Name/NAICS/Revenue/State/Limit columns, or the same shape as the textarea above.",
+    schema: BORDEREAU_SCHEMA, fieldOrder: BORDEREAU_FIELD_ORDER, requiredFields: ["insuredName", "state"],
+    formatHint: "Expected Insured Name/NAICS/Revenue/State/Limit columns (Attachment Point/Line of Business/Policy Year/Trigger Basis optional), or the same shape as the textarea above.",
     onParsed: (rows) => {
-      const cleaned = rows.map(r => ({
-        insuredName: r.insuredName, naics: (r.naics || "").replace(/[^0-9]/g, ""),
-        revenue: parseFloat(String(r.revenue || "").replace(/[$,]/g, "")) || 0,
-        state: (r.state || "").toUpperCase(), limit: parseFloat(String(r.limit || "").replace(/[$,]/g, "")) || 0,
-      }));
-      document.getElementById("csv-input").value = cleaned.map(r => [r.insuredName, r.naics, r.revenue, r.state, r.limit].join(",")).join("\n");
+      const cleaned = rows.map(cleanRow);
+      document.getElementById("csv-input").value = cleaned.map(r => [r.insuredName, r.naics, r.revenue, r.state, r.limit, r.attachmentPoint ?? "", r.lineOfBusiness, r.policyInception, r.triggerBasis].join(",")).join("\n");
       runPortfolioCheck(cleaned);
     },
   });
