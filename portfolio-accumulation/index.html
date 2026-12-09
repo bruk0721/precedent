@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Precedent — Portfolio Accumulation</title>
-<meta name="description" content="Upload your book of insureds. Finds which of them are independently exposed to the same real, emerging risk category right now -- the cross-account concentration a single-account underwriting file never shows.">
-<meta property="og:title" content="Portfolio Accumulation — Precedent">
-<meta property="og:description" content="Ten unrelated-looking accounts, all quietly exposed to the same thing at once. This finds that before the market does.">
+<title>Precedent — Casualty Accumulation &amp; Emerging Liability Engine</title>
+<meta name="description" content="Upload a real bordereau -- Insured Name, NAICS/SIC, Revenue, State, Limit -- and get entity resolution, latent-peril mapping, and geographic severity weighting across the whole book in one pass, with a downloadable Portfolio Accumulation Report. Every number traces to real public data.">
+<meta property="og:title" content="Casualty Accumulation & Emerging Liability Engine — Precedent">
+<meta property="og:description" content="Bordereaux-in, accumulation-out. One workflow for US E&S Casualty, Product Liability, and General Liability binders.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,9 +36,9 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 100px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 100px; }
 
-  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 900px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 960px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
   .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
   .brand-mark {
     height: 26px; padding: 0 9px; border-radius: 8px; flex-shrink: 0;
@@ -48,14 +48,14 @@
     box-shadow: 0 1px 2px rgba(0,0,0,0.15);
   }
   :root[data-theme="dark"] .brand-mark { background: var(--accent-blue); color: #0b0d10; }
-  .nav-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .nav-links { display: flex; gap: 10px 18px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 13px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
   .theme-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(14, 17, 22, 0.08); }
   .theme-toggle:hover { background: var(--chip-bg); }
 
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
     nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
-    .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; order: 3; }
+    .nav-links { flex-wrap: wrap; gap: 8px 12px; width: 100%; order: 3; }
   }
 
   .hero { padding: 44px 24px 30px; text-align: center; position: relative; overflow: hidden; }
@@ -68,9 +68,12 @@
   .hero > * { position: relative; }
   .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 20px; }
   .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
-  h1 { font-weight: 500; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 28ch; }
-  .hero p.dek { font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 66ch; margin: 0 auto; }
+  h1 { font-weight: 500; font-size: clamp(27px, 5.6vw, 38px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 28ch; }
+  .hero p.dek { font-size: 15.5px; line-height: 1.6; color: var(--ink-muted); max-width: 68ch; margin: 0 auto; }
   .hero p.dek strong { color: var(--ink); font-weight: 600; }
+  .flow-strip { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 22px auto 0; max-width: 680px; }
+  .flow-step { background: var(--chip-bg); border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+  .flow-arrow { color: var(--ink-faint); font-size: 13px; }
 
   .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
   h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
@@ -78,7 +81,12 @@
   h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
 
-  textarea { width: 100%; min-height: 150px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font-mono); font-size: 13px; line-height: 1.6; resize: vertical; }
+  table.schema-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 14px; }
+  table.schema-table th, table.schema-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--chip-bg); }
+  table.schema-table th { color: var(--ink-faint); font-weight: 600; text-transform: uppercase; font-size: 10.5px; }
+  table.schema-table td code { font-family: var(--font-mono); font-size: 11.5px; }
+
+  textarea { width: 100%; min-height: 140px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; resize: vertical; }
   textarea:focus { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
   .upload-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
   button.primary { background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 11px 20px; font-family: var(--font); font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 1px 2px rgba(14,17,22,0.08), 0 4px 10px rgba(14,17,22,0.08); transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease; }
@@ -89,15 +97,16 @@
   .try-examples { margin-top: 10px; font-size: 12.5px; color: var(--ink-faint); }
   .try-examples button { background: none; border: none; color: var(--accent-blue); font-weight: 600; cursor: pointer; font-size: 12.5px; padding: 0; margin: 0 14px 6px 0; font-family: var(--font); }
   input[type=file] { font-family: var(--font); font-size: 13px; color: var(--ink-muted); }
+  .upload-status { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; }
 
-  .digest-summary { display: flex; gap: 24px; flex-wrap: wrap; padding: 4px 0 18px; }
-  .digest-stat .n { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+  .digest-summary { display: flex; gap: 22px; flex-wrap: wrap; padding: 4px 0 18px; }
+  .digest-stat .n { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; font-family: var(--font-mono); }
   .digest-stat .n.red { color: var(--accent-red); }
   .digest-stat .n.amber { color: var(--accent-amber); }
   .digest-stat .n.green { color: var(--accent-green); }
-  .digest-stat .label { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
+  .digest-stat .label { font-size: 11.5px; color: var(--ink-faint); margin-top: 2px; }
 
-  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
   .tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
   .tag.green { background: var(--accent-green-bg); color: var(--accent-green); }
   .tag.gray { background: var(--accent-gray-bg); color: var(--accent-gray); }
@@ -106,9 +115,11 @@
   .cluster-card { border: 1px solid var(--accent-red-bg); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
   .cluster-card .cluster-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
   .cluster-card .cluster-head h3 { margin: 0; font-size: 15.5px; }
+  .cluster-head .limit-total { font-family: var(--font-mono); font-weight: 700; font-size: 14px; color: var(--accent-red); }
   .insured-line { padding: 9px 0; border-top: 1px solid var(--chip-bg); font-size: 13px; line-height: 1.6; }
   .insured-line:first-child { border-top: none; }
   .insured-line b { font-weight: 700; }
+  .insured-meta { font-size: 11.5px; color: var(--ink-faint); font-family: var(--font-mono); }
   .memo-toggle { margin-top: 10px; background: var(--accent-blue-bg); color: var(--accent-blue); border: none; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--font); }
   .memo-box { margin-top: 10px; padding: 16px 18px; background: var(--chip-bg); border-radius: 12px; font-size: 13px; line-height: 1.6; }
   .memo-box h3 { font-size: 14px; margin: 0 0 8px; }
@@ -120,6 +131,13 @@
   .empty-note { color: var(--ink-faint); font-size: 13.5px; }
   .plain-list { font-size: 12.5px; color: var(--ink-faint); line-height: 1.8; }
 
+  .venue-card { border-left: 3px solid var(--accent-amber); border-radius: 10px; background: var(--accent-amber-bg); padding: 10px 14px; margin-bottom: 8px; font-size: 12.5px; }
+  .data-layer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px; }
+  @media (max-width: 640px) { .data-layer-grid { grid-template-columns: 1fr; } }
+  .data-layer { border: 1px solid var(--chip-bg); border-radius: 12px; padding: 12px 14px; font-size: 12.5px; }
+  .data-layer .dl-name { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+  .data-layer a { color: var(--accent-blue); font-weight: 600; }
+
   .caveat-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
 </style>
@@ -130,30 +148,45 @@
   <div class="brand"><span class="brand-mark">P</span> Precedent</div>
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
-    <a href="../book-monitor/">Book Monitor</a>
-    <a href="../submission-check/">Submission Auto-Check</a>
-    <a href="../track-record/">Track Record</a>
+    <a href="../emergence-signal/">Emergence Signal (analytical engine)</a>
+    <a href="../explore/">All data layers</a>
     <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
   </div>
 </nav>
 
 <div class="hero">
-  <span class="eyebrow-pill"><span class="dot"></span>Not another dashboard</span>
-  <h1>Ten unrelated accounts, all quietly exposed to the same thing at once.</h1>
-  <p class="dek">No single account's file shows that. <strong>Upload your book of insureds</strong> and this cross-references every one of them, by name, against every real emerging-risk signal Precedent tracks &mdash; SEC 10-K risk-factor language, material 8-K filings, cyber-incident disclosures, real litigation dockets &mdash; and surfaces only the cases where <strong>more than one account in this specific book</strong> is independently exposed to the same category right now. That's the accumulation a market event is made of, found before the market finds it.</p>
+  <span class="eyebrow-pill"><span class="dot"></span>Bordereaux-in, accumulation-out</span>
+  <h1>Casualty Accumulation &amp; Emerging Liability Engine</h1>
+  <p class="dek">For Lloyd's syndicates writing US E&amp;S Casualty, Product Liability, and General Liability binders. <strong>Upload one bordereau</strong> &mdash; Insured Name, NAICS/SIC, Revenue, State, Limit &mdash; and this resolves entities, runs every insured against every real emerging-peril layer Precedent tracks, weights it by venue, and totals policy limits exposed per peril across the whole book. One workflow, not eight tools to visit one at a time.</p>
+  <div class="flow-strip">
+    <span class="flow-step">Bordereau</span><span class="flow-arrow">&rarr;</span>
+    <span class="flow-step">Entity resolution</span><span class="flow-arrow">&rarr;</span>
+    <span class="flow-step">Latent-peril mapping</span><span class="flow-arrow">&rarr;</span>
+    <span class="flow-step">Venue severity</span><span class="flow-arrow">&rarr;</span>
+    <span class="flow-step">Accumulation report</span>
+  </div>
 </div>
 
 <div class="wrap">
   <div class="card">
-    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Upload a book of insureds</h2>
-    <p class="card-sub">One insured per line, comma-separated: <code>insured_name,policy_ref</code>. The first line can be a header row (auto-detected) or omitted. Each name is checked against the same real sources <a href="../submission-check/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Submission Auto-Check</a> uses &mdash; see the caveats below for exactly how matching works and where it can miss. <strong>Nothing you paste here is sent to a server or stored anywhere</strong> &mdash; matching runs entirely in your browser against public data already loaded on the page.</p>
-    <textarea id="csv-input" placeholder="insured_name,policy_ref&#10;3M Co,POL-1001&#10;Acme Bakery Co,POL-1002&#10;..."></textarea>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Upload your bordereau</h2>
+    <p class="card-sub">A real anonymized bordereau, <code>.xlsx</code> or <code>.csv</code>, with columns matched by header name (any order) &mdash; or paste the same shape below. <strong>Nothing you upload is sent to a server</strong> &mdash; matching runs entirely in your browser against public data already loaded on this page.</p>
+    <table class="schema-table">
+      <tr><th>Column</th><th>Recognized header aliases</th><th>Required</th></tr>
+      <tr><td><b>Insured Name</b></td><td><code>insured name, name, company, account, account name</code></td><td>Yes &mdash; entity resolution needs it</td></tr>
+      <tr><td><b>NAICS/SIC Code</b></td><td><code>naics/sic code, naics code, naics, sic code, sic</code></td><td>Recommended &mdash; adds the industry-level PFAS/chemical check</td></tr>
+      <tr><td><b>Revenue</b></td><td><code>revenue, annual revenue, total revenue</code></td><td>Optional &mdash; carried into the report only</td></tr>
+      <tr><td><b>State</b></td><td><code>state, st, jurisdiction</code></td><td>Yes &mdash; drives the Judicial Hellholes severity weighting</td></tr>
+      <tr><td><b>Limit</b></td><td><code>limit, policy limit, limit ($), total insured value, tiv</code></td><td>Recommended &mdash; totalled per peril in the report</td></tr>
+    </table>
+    <textarea id="csv-input" placeholder="insured_name,naics,revenue,state,limit&#10;3M Co,325998,35000000000,MN,25000000&#10;Acme Bakery Co,311812,8000000,OH,2000000&#10;..."></textarea>
     <div class="upload-row">
-      <input type="file" id="csv-file" accept=".csv,.txt">
-      <button class="primary" id="run-btn">Check this book</button>
+      <input type="file" id="file-input" accept=".xlsx,.xls,.csv">
+      <button class="primary" id="run-btn">Run the engine</button>
     </div>
+    <p class="upload-status" id="upload-status"></p>
     <div class="try-examples">
-      <button id="sample-btn">Try: a sample 12-insured book</button>
+      <button id="sample-btn">Try: a sample 12-insured bordereau</button>
     </div>
   </div>
 
@@ -161,69 +194,97 @@
     <h2 id="digest-heading"></h2>
     <p class="card-sub" id="digest-sub"></p>
     <div class="digest-summary" id="digest-summary"></div>
+    <div class="upload-row" style="margin:0 0 18px;">
+      <button class="secondary" id="download-report-btn">&#128190; Download Portfolio Accumulation Report</button>
+      <span class="empty-note">Downloads a self-contained HTML file &mdash; open it and print to PDF from your browser.</span>
+    </div>
+    <div id="venue-callout"></div>
     <div id="digest-clusters"></div>
     <div id="digest-isolated"></div>
     <div id="digest-clean"></div>
   </div>
 
   <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 7l8 0M8 8l8 9M8 16l8-9"/></svg></span>The real data layers this engine reads, automatically</h2>
+    <p class="card-sub">Every insured in your book is checked against all of these in the background &mdash; you never visit them one at a time. Each is still a real, standalone page you can open directly for a deeper look at one insured or one layer.</p>
+    <div class="data-layer-grid">
+      <div class="data-layer"><div class="dl-name">Litigation &amp; SEC disclosure</div>Real plaintiff dockets, SEC 10-K risk-factor language, 8-K material/cyber filings, and curated settlement anchors, by normalized legal name. Same engine as <a href="../submission-check/">Submission Auto-Check</a>.</div>
+      <div class="data-layer"><div class="dl-name">Cloud-vendor accumulation</div>Real SEC-disclosed AWS/Azure/GCP dependency, by name. Same data as the <a href="../supply-chain-accumulation/">Cross-Class Vendor Accumulation Screen</a>.</div>
+      <div class="data-layer"><div class="dl-name">AI dependency</div>Real SEC-disclosed third-party/embedded AI use, cross-referenced against real AI-agent litigation. Same data as the <a href="../silent-ai-exposure/">Silent AI Exposure Screen</a>.</div>
+      <div class="data-layer"><div class="dl-name">Industry (NAICS) chemical exposure</div>Real PFAS defendant/plaintiff-network and legislative-contagion signal keyed off the insured's own NAICS code and state, independent of name matching. Same engine as the <a href="../console/">Underwriter Console</a> / <a href="../xray/">PFAS Exposure X-Ray</a>.</div>
+      <div class="data-layer"><div class="dl-name">Geographic severity</div>ATRA's real published Judicial Hellholes &amp; Watch List ranking, applied by the insured's own state as a venue-severity flag &mdash; not blended into any single score. Full page: <a href="../venue-risk/">Judicial Hellholes Venue Tracker</a>.</div>
+      <div class="data-layer"><div class="dl-name">Momentum, per matched category</div>Real scientific-literature and clinical-trial momentum for whichever categories this book actually matched. Full engine: <a href="../emergence-signal/">Emergence Signal</a>.</div>
+    </div>
+    <p class="card-sub" style="margin-top:14px;margin-bottom:0;">Not auto-run (real limits, stated honestly): <b><a href="../claim-watchlist/">Claim Watchlist</a></b>'s CPSC/FDA/NHTSA product-defect check needs a product manufacturer <em>and</em> model/identifier, which a bordereau of insured names alone doesn't carry &mdash; cross-check a flagged insured there by hand. <b><a href="../disclosure-audit/">Disclosure Auditor</a></b>'s EPA/OSHA/USAspending/GLEIF checks are LIVE external calls per name, capped at 50/batch for cost reasons (see <a href="../api/">/api/</a>) &mdash; run it directly against the insureds this report flags, rather than against a whole 5,000-row book automatically.</p>
+  </div>
+
+  <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually changes, and what it doesn't</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
     <ul class="caveat-list">
-      <li>This is <code>checkSubmission</code> &mdash; the same engine <a href="../submission-check/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Submission Auto-Check</a> already runs one account at a time &mdash; looped over a whole book, client-side, then grouped by risk category across accounts. No new data source, no new matching logic; the new thing is looking ACROSS accounts for where the same category hits more than one of them, which no single-account tool, including Precedent's own, ever surfaces.</li>
-      <li>A cluster only shows here when <b>2 or more</b> insureds in this specific uploaded book independently match the same category. One account alone matching a category is real but isn't accumulation &mdash; it's listed separately, not folded into a cluster.</li>
-      <li>Matching is substring-based on a normalized legal name (same as every other check in this engine) &mdash; an unlisted subsidiary, a DBA, or a materially different legal name won't match. Zero matches means nothing was found under this exact name, not "cleared."</li>
-      <li>CSV parsing here is intentionally simple (comma-split, no quoted-field support) &mdash; a real bordereau ingest would need a proper CSV/Excel parser. Stated, not hidden.</li>
-      <li>This is <b>not</b> wired to the daily automated refresh yet &mdash; that pipeline currently only republishes <code>moat_export.json</code> itself and the <a href="../claim-watchlist/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Claim Watchlist</a> subscription feed (see <a href="../book-monitor/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">Book Monitor</a>). A "subscribed portfolio" that re-checks your book every day, the same way Book Monitor's claim list does, is the obvious next step.</li>
-      <li>A cluster is a concentration signal, not a legal conclusion &mdash; it does not mean these insureds share a common claim, are liable, or are connected to each other in any way beyond independently showing up in the same real, dated disclosure category.</li>
+      <li><b>No fabricated scores.</b> Every number in the report &mdash; a dollar total, an insured count, a venue rank &mdash; is either a sum of the Limit column you uploaded or a count/rank from a real, cited public source. There is no blended composite "risk score" anywhere on this page.</li>
+      <li><b>A cluster only shows when 2 or more</b> insureds in this specific uploaded book independently match the same real category. One insured alone matching a category is real but isn't accumulation &mdash; it's listed separately.</li>
+      <li><b>Matching is substring-based on a normalized legal name</b> (same limitation as every check on this site) &mdash; an unlisted subsidiary, a DBA, or a materially different legal name won't match. Zero matches means nothing was found under that exact name, not "cleared."</li>
+      <li><b>Geographic severity is a flag, not a multiplier applied to any dollar figure.</b> ATRA's ranking reflects editorial judgment about litigation climate, not a statistical verdict-severity model &mdash; see the <a href="../venue-risk/">Judicial Hellholes Venue Tracker</a> for its own real limits, including that only one tracked category (talc, Los Angeles/CA) currently has a confirmed category-level match.</li>
+      <li><b>The NAICS-based chemical check is PFAS-specific today</b> &mdash; it is the same real engine behind the PFAS Exposure X-Ray, not yet generalized to every tracked category by industry code.</li>
+      <li><b>An insured stacked on more than one peril is summed in each cluster it's in.</b> The per-cluster limit totals can therefore add up to more than the single "Total limit on &ge;1 tracked peril" stat above, which counts each insured once regardless of how many perils it matched &mdash; both numbers are real, they're just answering different questions.</li>
+      <li>CSV parsing (no file upload) is intentionally simple &mdash; comma-split, no quoted-field support. A real <code>.xlsx</code> upload uses the real XLSX library and handles this correctly.</li>
+      <li>This replaces the two separate flagship product cards this page used to split into &mdash; Emergence Signal is now this engine's internal analytical layer (still fully explorable on its own), and Casualty Accumulation Intelligence is this one upload workflow.</li>
     </ul>
   </div>
 
   <p class="footer-note" id="snapshot-date"></p>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="../shared/bordereau_upload.js"></script>
 <script src="../shared/moat-engine.js"></script>
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-
+function fmtUsd(n) {
+  if (!n || isNaN(n)) return "$0";
+  const abs = Math.abs(n);
+  if (abs >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+  if (abs >= 1e6) return "$" + (n / 1e6).toFixed(1) + "M";
+  if (abs >= 1e3) return "$" + (n / 1e3).toFixed(0) + "K";
+  return "$" + n.toFixed(0);
+}
 function srcLink(url, label) {
   return url ? ` <a href="${esc(url)}" target="_blank" rel="noopener" class="src-link">${esc(label || "View source")} &rarr;</a>` : "";
 }
 
-// Same category keys/labels this engine already tracks elsewhere (see
-// CATEGORY_LABELS in moat-engine.js) -- kept as a local copy here rather
-// than exported, since this is the only page that needs a human-readable
-// label for an accumulation-cluster heading.
+// Category labels, extended from the same set Emergence Signal and the
+// other checks already use (see CATEGORY_LABELS in moat-engine.js), plus
+// two synthetic keys for the two name-matched layers that aren't a
+// riskCategory on their own (vendor dependency, AI dependency).
 const CATEGORY_LABELS = {
   pfas: "PFAS / AFFF", talc: "Talc", turnout_gear: "Turnout Gear",
   hair_relaxer: "Hair Relaxer", social_media_mental_health: "Social Media / Mental Health", glyphosate: "Glyphosate / Roundup",
   glp1_weight_loss: "GLP-1 Weight-Loss Drugs", paraquat: "Paraquat", cpap: "Philips CPAP", earplugs: "3M Combat Arms Earplugs",
   opioid: "Opioid", insulin_pbm: "Insulin / PBM Pricing", climate_litigation: "Climate-Attribution Litigation",
   ai_agent_liability: "AI Agent Liability", cyber_incident_8k: "Material Cyber Incident (SEC 8-K Item 1.05)",
+  ai_dependency: "AI Dependency (Disclosed Third-Party/Embedded AI)",
   uncategorized: "Other tracked exposure",
 };
-function categoryLabel(key) { return CATEGORY_LABELS[key] || key; }
-
-// A finding from checkSubmission() doesn't always carry a riskCategory --
-// two of its six sources are inherently single-topic (ai_agent_liability_cases,
-// cyber_incident_filings), so they get a synthetic category key here instead
-// of being dropped from clustering entirely.
+function categoryLabel(key) {
+  if (key.startsWith("vendor:")) return "Cloud-Vendor Accumulation — " + key.slice(7);
+  return CATEGORY_LABELS[key] || key;
+}
 function accumulationKey(finding) {
   if (finding.riskCategory) return finding.riskCategory;
   if (finding.source === "ai_agent_liability_cases") return "ai_agent_liability";
   if (finding.source === "cyber_incident_filings") return "cyber_incident_8k";
   return "uncategorized";
 }
-
 const SOURCE_LABEL = {
   ai_agent_liability_cases: "AI agent liability docket", sec_10k_risk_factor_matches: "SEC 10-K risk-factor language",
   cyber_incident_filings: "SEC 8-K Item 1.05 (material cyber incident)", severity_anchors: "Curated defendant 10-K",
   plaintiff_network: "Real litigation docket", material_event_filings: "SEC 8-K (material event)",
+  vendor_dependency: "SEC 10-K cloud-vendor disclosure", ai_dependency: "SEC 10-K AI-dependency disclosure",
+  naics_pfas: "NAICS-based PFAS defendant/plaintiff network",
 };
-
 function findingDate(f) { return f.filingDate || f.date || ""; }
 
-// Same minimal, safe markdown->HTML as every other memo-rendering page.
 function formatMemo(md) {
   const escaped = esc(md);
   const lines = escaped.split("\n");
@@ -240,100 +301,177 @@ function formatMemo(md) {
   html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   return html.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 }
-
 function renderMemoToggle(memo, idPrefix) {
-  return `<button class="memo-toggle" data-memo-id="${idPrefix}">&#128196; View generated accumulation memo</button>
+  return `<button class="memo-toggle" data-memo-id="${idPrefix}">&#128196; View generated accumulation brief</button>
     <div class="memo-box" id="${idPrefix}" style="display:none;">${formatMemo(memo)}</div>`;
 }
-
 function wireMemoToggle(root) {
   root.querySelectorAll(".memo-toggle").forEach(btn => {
     btn.addEventListener("click", () => {
       const box = document.getElementById(btn.dataset.memoId);
       const open = box.style.display !== "none";
       box.style.display = open ? "none" : "block";
-      btn.innerHTML = open ? "&#128196; View generated accumulation memo" : "&#128196; Hide accumulation memo";
+      btn.innerHTML = open ? "&#128196; View generated accumulation brief" : "&#128196; Hide accumulation brief";
     });
   });
 }
 
-// insured_name,policy_ref -- deliberately simple, same caveat as Book
-// Monitor's CSV parsing (no quoted-field support).
-function parseInsuredCsv(text) {
-  const rows = [];
-  for (const raw of text.split("\n")) {
-    const line = raw.trim();
-    if (!line) continue;
-    const parts = line.split(",").map(s => s.trim());
-    if (!parts[0]) continue;
-    const [insuredName, policyRef] = parts;
-    if (/^insured.?name$/i.test(insuredName)) continue; // header row
-    rows.push({ insuredName, policyRef: policyRef || "(no policy ref)" });
-  }
-  return rows;
+// Entity resolution -- same normalize()/findMatch() shape already used by
+// the Cross-Class Vendor Accumulation Screen and Silent AI Exposure
+// Screen, extended here to read from both of those real JSON datasets
+// instead of each page hand-rolling its own copy.
+function normalize(name) {
+  let n = String(name || "").toLowerCase();
+  n = n.replace(/,/g, " ").replace(/\./g, "");
+  n = n.replace(/\binc\b/g, "").replace(/\bcorp\b/g, "").replace(/\bco\b/g, "").replace(/\bllc\b/g, "").replace(/\bltd\b/g, "").replace(/\bgroup\b/g, "").replace(/\bplc\b/g, "");
+  n = n.replace(/[^a-z0-9 ]/g, "");
+  n = n.replace(/\s+/g, " ").trim();
+  return n;
 }
-
-// The real new logic: run checkSubmission() per insured, then group every
-// finding across the WHOLE book by category -- a cluster is only real
-// accumulation when 2+ DISTINCT insureds land in it, not just 2+ findings
-// for one insured.
-function buildAccumulationClusters(rows) {
-  const perInsured = rows.map(r => ({ row: r, result: MoatEngine.checkSubmission(r.insuredName) }));
-  const byCategory = {};
-  for (const { row, result } of perInsured) {
-    if (!result.flagged) continue;
-    const seenInThisInsured = new Set();
-    for (const f of result.findings) {
-      const key = accumulationKey(f);
-      seenInThisInsured.add(key);
-      const bucket = byCategory[key] || (byCategory[key] = { key, insureds: new Map() });
-      const entry = bucket.insureds.get(row.insuredName) || { row, findings: [] };
-      entry.findings.push(f);
-      bucket.insureds.set(row.insuredName, entry);
+function findVendorMatch(query, vendorData) {
+  if (!vendorData) return [];
+  const key = normalize(query);
+  const matches = [];
+  for (const [vendor, d] of Object.entries(vendorData.disclosed_dependencies || {})) {
+    for (const c of d.companies) {
+      const cName = normalize(c.company.split("(")[0]);
+      if (cName.includes(key) || key.includes(cName)) matches.push({ vendor, ...c });
     }
   }
-  const clusters = Object.values(byCategory).filter(c => c.insureds.size >= 2)
-    .sort((a, b) => b.insureds.size - a.insureds.size);
-  const clusteredInsuredNames = new Set();
-  for (const c of clusters) for (const name of c.insureds.keys()) clusteredInsuredNames.add(name);
-
-  const isolated = perInsured.filter(x => x.result.flagged && !clusteredInsuredNames.has(x.row.insuredName));
-  const clean = perInsured.filter(x => !x.result.flagged);
-  return { clusters, isolated, clean, total: rows.length };
+  return matches;
+}
+function findAiMatch(query, aiData) {
+  if (!aiData) return [];
+  const key = normalize(query);
+  return (aiData.ai_dependency_disclosures.companies || []).filter(c => {
+    const cName = normalize(c.company.split("(")[0]);
+    return cName.includes(key) || key.includes(cName);
+  });
 }
 
-function generateAccumulationMemo(cluster, totalBook) {
+// Geographic severity weighting: ATRA's real Judicial Hellholes & Watch
+// List, by the insured's own state -- a flag, never blended into a score.
+function lookupHellhole(state, hellholeRows) {
+  if (!state || !hellholeRows) return null;
+  const st = state.trim().toUpperCase();
+  const hit = hellholeRows.find(r => String(r.states || "").split(/[,/]/).map(s => s.trim().toUpperCase()).includes(st));
+  return hit || null;
+}
+
+// insured_name, naics, revenue, state, limit -- header-name matched via
+// the shared BordereauUpload module (see shared/bordereau_upload.js), the
+// same column-alias logic the PFAS Exposure X-Ray already uses, extended
+// here with revenue and a proper insured-name field instead of X-Ray's
+// account/mga shape.
+const BORDEREAU_SCHEMA = {
+  insuredName: ["insured name", "insured_name", "name", "company", "company name", "account", "account name"],
+  naics: ["naics/sic code", "naics sic code", "naics code", "naics", "sic code", "sic"],
+  revenue: ["revenue", "annual revenue", "total revenue"],
+  state: ["state", "st", "jurisdiction"],
+  limit: ["limit", "policy limit", "policy limit ($)", "limit ($)", "total insured value", "tiv"],
+};
+function parseBordereauText(text) {
+  const rows = BordereauUpload.parseDelimited(text);
+  return BordereauUpload.parseRows(rows, BORDEREAU_SCHEMA, ["insuredName", "naics", "revenue", "state", "limit"], ["insuredName", "state"])
+    .map(r => ({
+      insuredName: r.insuredName,
+      naics: (r.naics || "").replace(/[^0-9]/g, ""),
+      revenue: parseFloat(String(r.revenue || "").replace(/[$,]/g, "")) || 0,
+      state: (r.state || "").toUpperCase(),
+      limit: parseFloat(String(r.limit || "").replace(/[$,]/g, "")) || 0,
+    }));
+}
+
+let DB = null, VENDOR_DATA = null, AI_DATA = null;
+let lastRunResult = null;
+
+// The real engine: per insured, run every automatic layer, then group
+// every finding across the WHOLE book by category. A cluster is only
+// real accumulation when 2+ DISTINCT insureds land in it.
+function runAccumulationEngine(rows) {
+  const hellholeRows = (DB.judicial_hellholes || []);
+  const perInsured = rows.map(row => {
+    const subResult = MoatEngine.checkSubmission(row.insuredName);
+    const vendorMatches = findVendorMatch(row.insuredName, VENDOR_DATA);
+    const aiMatches = findAiMatch(row.insuredName, AI_DATA);
+    const naicsAssess = row.naics ? MoatEngine.assess(row.naics, row.state) : null;
+    const hellhole = lookupHellhole(row.state, hellholeRows);
+    return { row, subResult, vendorMatches, aiMatches, naicsAssess, hellhole };
+  });
+
+  const byCategory = {};
+  function addFinding(key, item, detail) {
+    const bucket = byCategory[key] || (byCategory[key] = { key, insureds: new Map() });
+    const entry = bucket.insureds.get(item.row.insuredName) || { row: item.row, hellhole: item.hellhole, findings: [] };
+    entry.findings.push(detail);
+    bucket.insureds.set(item.row.insuredName, entry);
+  }
+
+  for (const item of perInsured) {
+    if (item.subResult.flagged) {
+      for (const f of item.subResult.findings) {
+        addFinding(accumulationKey(f), item, { source: f.source, sourceUrl: f.sourceUrl, filingDate: findingDate(f) });
+      }
+    }
+    for (const m of item.vendorMatches) {
+      addFinding("vendor:" + m.vendor, item, { source: "vendor_dependency", sourceUrl: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${m.cik}&type=10-K`, filingDate: m.filed, matchedPhrase: m.vendor });
+    }
+    for (const m of item.aiMatches) {
+      addFinding("ai_dependency", item, { source: "ai_dependency", sourceUrl: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${m.cik}&type=10-K`, filingDate: m.filed, matchedPhrase: m.matched_phrase });
+    }
+    if (item.naicsAssess && item.naicsAssess.naicsIsRelevant && (item.naicsAssess.plaintiffRows.length || item.naicsAssess.severityRows.length)) {
+      addFinding("pfas", item, { source: "naics_pfas", sourceUrl: null, filingDate: null, matchedPhrase: `NAICS ${item.row.naics} vs. ${item.naicsAssess.defendants.length} tracked defendant(s)` });
+    }
+  }
+
+  const clusters = Object.values(byCategory).filter(c => c.insureds.size >= 2)
+    .map(c => ({ ...c, totalLimit: [...c.insureds.values()].reduce((n, e) => n + (e.row.limit || 0), 0) }))
+    .sort((a, b) => b.totalLimit - a.totalLimit || b.insureds.size - a.insureds.size);
+  const clusteredNames = new Set();
+  for (const c of clusters) for (const name of c.insureds.keys()) clusteredNames.add(name);
+
+  const flaggedNames = new Set(Object.values(byCategory).flatMap(c => [...c.insureds.keys()]));
+  const isolated = Object.values(byCategory).filter(c => c.insureds.size === 1)
+    .map(c => ({ ...c, entry: [...c.insureds.values()][0] }));
+  const clean = perInsured.filter(x => !flaggedNames.has(x.row.insuredName));
+
+  const hellholeFlagged = perInsured.filter(x => x.hellhole);
+  const hellholeAndPeril = hellholeFlagged.filter(x => flaggedNames.has(x.row.insuredName));
+
+  const totalLimitAnyPeril = perInsured.filter(x => flaggedNames.has(x.row.insuredName)).reduce((n, x) => n + (x.row.limit || 0), 0);
+
+  return { perInsured, clusters, isolated, clean, hellholeFlagged, hellholeAndPeril, totalLimitAnyPeril, total: rows.length };
+}
+
+function generateAccumulationBrief(cluster, totalBook) {
   const label = categoryLabel(cluster.key);
   const now = new Date().toISOString().slice(0, 10);
   const entries = [...cluster.insureds.values()];
   let lines = [
     `# Portfolio Accumulation Signal -- ${label}`,
-    `**Generated:** ${now} (draft -- requires human sign-off before circulating to underwriting or actuarial)`,
+    `**Generated:** ${now} (draft -- requires human sign-off before circulating to underwriting, exposure management, or actuarial)`,
     "",
     "## Summary",
-    `${entries.length} of the ${totalBook} insured(s) checked in this book are independently named in real, dated ${label} disclosures or filings -- a cross-account concentration that no single account's own underwriting file would ever surface on its own.`,
+    `${entries.length} of the ${totalBook} insured(s) in this uploaded bordereau are independently exposed to real, dated ${label} disclosures, filings, or dependencies -- a cross-account concentration no single insured's own file would surface. Total policy limit sitting in this cluster: **${fmtUsd(cluster.totalLimit)}**.`,
     "",
     "## Insureds in this cluster",
   ];
-  for (const { row, findings } of entries) {
-    const dates = findings.map(findingDate).filter(Boolean).sort();
+  for (const { row, findings, hellhole } of entries) {
+    const dates = findings.map(f => f.filingDate).filter(Boolean).sort();
     const mostRecent = dates.length ? dates[dates.length - 1] : "unknown date";
     const sources = [...new Set(findings.map(f => SOURCE_LABEL[f.source] || f.source))];
-    lines.push(`- **${row.insuredName}** (${row.policyRef}): ${findings.length} real finding(s), most recent ${mostRecent}. Sources: ${sources.join("; ")}.`);
-    for (const f of findings.slice(0, 3)) {
-      const url = f.sourceUrl;
-      lines.push(`  - ${SOURCE_LABEL[f.source] || f.source}${findingDate(f) ? ", " + findingDate(f) : ""}${url ? ` ([Source](${url}))` : ""}`);
-    }
+    const venueNote = hellhole ? ` Sits in ATRA ${hellhole.list_type === "watch_list" ? "Watch List" : "Hellhole #" + hellhole.rank} venue (${hellhole.jurisdiction}).` : "";
+    lines.push(`- **${row.insuredName}** (${row.state || "state n/a"}, limit ${fmtUsd(row.limit)}): ${findings.length} real finding(s), most recent ${mostRecent}. Sources: ${sources.join("; ")}.${venueNote}`);
   }
   lines.push(
     "",
     "## What this means",
-    `This is not a legal determination that these insureds share a common claim, or that any one of them is liable for anything -- it is a concentration signal: ${entries.length} accounts in this specific book are independently and currently exposed to the same real, tracked emerging-risk category. That matters for aggregation/clash exposure (the kind of multi-insured loss scenario a clash treaty or an RDS return actually prices) even before any one of them has an open claim.`,
+    `This is not a legal determination that these insureds share a common claim, or that any one of them is liable for anything -- it is a concentration signal, sized by the limits you uploaded, not an invented severity score: ${entries.length} accounts in this specific book are independently and currently exposed to the same real, tracked emerging-risk category.`,
     "",
     "## Caveats",
     "- Matching is substring-based on each insured's normalized legal name -- an unlisted subsidiary, a DBA, or a materially different legal name for the same real entity would not be caught here.",
-    `- "${label}" is one of Precedent's own curated/tracked categories -- a real concentration in an untracked emerging category would not show up in this memo at all.`,
-    "- This reflects the book as uploaded, at the moment it was checked -- it is not yet rechecked automatically (see the caveats on this page for what a standing \"subscribed portfolio\" would need).",
+    `- "${label}" is one of Precedent's own curated/tracked categories -- a real concentration in an untracked emerging category would not show up in this brief at all.`,
+    "- Venue severity is a flag from ATRA's published ranking, never blended into the dollar total above.",
   );
   return lines.join("\n");
 }
@@ -341,72 +479,107 @@ function generateAccumulationMemo(cluster, totalBook) {
 function renderCluster(cluster, idx, totalBook) {
   const label = categoryLabel(cluster.key);
   const entries = [...cluster.insureds.values()];
-  const insuredLines = entries.map(({ row, findings }) => {
-    const dates = findings.map(findingDate).filter(Boolean).sort();
+  const insuredLines = entries.map(({ row, findings, hellhole }) => {
+    const dates = findings.map(f => f.filingDate).filter(Boolean).sort();
     const mostRecent = dates.length ? dates[dates.length - 1] : "unknown date";
     const sources = [...new Set(findings.map(f => SOURCE_LABEL[f.source] || f.source))];
     const firstUrl = findings.find(f => f.sourceUrl);
-    return `<div class="insured-line"><b>${esc(row.insuredName)}</b> (${esc(row.policyRef)}) &mdash;
+    const venueTag = hellhole ? ` <span class="tag amber">${esc(hellhole.list_type === "watch_list" ? "Watch list" : "Hellhole #" + hellhole.rank)}</span>` : "";
+    return `<div class="insured-line"><b>${esc(row.insuredName)}</b>${venueTag} <span class="insured-meta">${esc(row.state || "")} &middot; limit ${esc(fmtUsd(row.limit))}</span><br>
       ${esc(findings.length)} real finding(s), most recent ${esc(mostRecent)}. ${esc(sources.join("; "))}
       ${srcLink(firstUrl && firstUrl.sourceUrl, "View source")}</div>`;
   }).join("");
   return `<div class="cluster-card">
     <div class="cluster-head">
       <span><span class="tag red">Accumulation &mdash; ${esc(entries.length)} insureds</span> <h3 style="display:inline">${esc(label)}</h3></span>
+      <span class="limit-total">${esc(fmtUsd(cluster.totalLimit))} limit exposed</span>
     </div>
     ${insuredLines}
-    ${renderMemoToggle(generateAccumulationMemo(cluster, totalBook), "cluster-memo-" + idx)}
+    ${renderMemoToggle(generateAccumulationBrief(cluster, totalBook), "cluster-memo-" + idx)}
+  </div>`;
+}
+
+function renderVenueCallout(result) {
+  if (!result.hellholeFlagged.length) return "";
+  const rows = result.hellholeAndPeril.length ? result.hellholeAndPeril : result.hellholeFlagged.slice(0, 6);
+  const body = rows.map(x => `<div>${esc(x.row.insuredName)} (${esc(x.row.state)}) &mdash; ${esc(x.hellhole.list_type === "watch_list" ? "Watch List" : "Hellhole #" + x.hellhole.rank)}, ${esc(x.hellhole.jurisdiction)}</div>`).join("");
+  return `<div class="venue-card">
+    <b>${esc(result.hellholeFlagged.length)} insured(s) sit in an ATRA-tracked high-litigation venue</b>${result.hellholeAndPeril.length ? ` &mdash; ${esc(result.hellholeAndPeril.length)} of those also carry a real peril match above` : ""}, a flag applied by state only, not folded into any dollar total.
+    <div style="margin-top:6px;font-family:var(--font-mono);font-size:11.5px;">${body}</div>
   </div>`;
 }
 
 function runPortfolioCheck(rows) {
+  if (!rows.length) return;
+  lastRunResult = runAccumulationEngine(rows);
+  const result = lastRunResult;
   document.getElementById("digest-card").style.display = "block";
-  const { clusters, isolated, clean, total } = buildAccumulationClusters(rows);
 
-  document.getElementById("digest-heading").textContent = `Portfolio digest: ${total} insured(s) checked`;
-  document.getElementById("digest-sub").textContent = clusters.length
-    ? `${clusters.length} real accumulation cluster(s) found -- ${clusters.reduce((n, c) => n + c.insureds.size, 0)} insured(s) total sitting in one, across ${total} checked.`
-    : `No two insureds in this book independently share the same tracked risk category right now -- ${isolated.length} isolated exposure(s) found, none clustered.`;
+  document.getElementById("digest-heading").textContent = `Accumulation report: ${result.total} insured(s) checked`;
+  document.getElementById("digest-sub").textContent = result.clusters.length
+    ? `${result.clusters.length} real accumulation cluster(s) found across ${result.clusters.reduce((n, c) => n + c.insureds.size, 0)} insured(s) -- ${fmtUsd(result.totalLimitAnyPeril)} in total policy limits sitting on at least one tracked peril.`
+    : `No two insureds in this book independently share the same tracked risk category right now -- ${result.isolated.length} isolated exposure(s) found, none clustered.`;
 
   document.getElementById("digest-summary").innerHTML = `
-    <div class="digest-stat"><div class="n">${total}</div><div class="label">Insureds checked</div></div>
-    <div class="digest-stat"><div class="n red">${clusters.reduce((n, c) => n + c.insureds.size, 0)}</div><div class="label">In an accumulation cluster</div></div>
-    <div class="digest-stat"><div class="n amber">${isolated.length}</div><div class="label">Isolated exposure (not clustered)</div></div>
-    <div class="digest-stat"><div class="n green">${clean.length}</div><div class="label">Clean</div></div>
+    <div class="digest-stat"><div class="n">${result.total}</div><div class="label">Insureds checked</div></div>
+    <div class="digest-stat"><div class="n red">${fmtUsd(result.totalLimitAnyPeril)}</div><div class="label">Total limit on ≥1 peril</div></div>
+    <div class="digest-stat"><div class="n red">${result.clusters.length}</div><div class="label">Accumulation clusters</div></div>
+    <div class="digest-stat"><div class="n amber">${result.hellholeFlagged.length}</div><div class="label">In a tracked high-litigation venue</div></div>
+    <div class="digest-stat"><div class="n green">${result.clean.length}</div><div class="label">Clean</div></div>
   `;
 
+  document.getElementById("venue-callout").innerHTML = renderVenueCallout(result);
+
   const clustersEl = document.getElementById("digest-clusters");
-  clustersEl.innerHTML = clusters.map((c, i) => renderCluster(c, i, total)).join("");
+  clustersEl.innerHTML = result.clusters.map((c, i) => renderCluster(c, i, result.total)).join("");
   wireMemoToggle(clustersEl);
 
-  document.getElementById("digest-isolated").innerHTML = isolated.length
-    ? `<p class="card-sub" style="margin-top:4px;">Isolated (real finding, but only one insured in this book is in that category, so it's not accumulation): <span class="plain-list">${isolated.map(x => esc(x.row.insuredName)).join(", ")}</span></p>`
+  document.getElementById("digest-isolated").innerHTML = result.isolated.length
+    ? `<p class="card-sub" style="margin-top:4px;">Isolated (real finding, but only one insured in this book is in that category, so it's not accumulation): <span class="plain-list">${result.isolated.map(x => esc(x.entry.row.insuredName) + " (" + esc(categoryLabel(x.key)) + ")").join(", ")}</span></p>`
     : "";
-  document.getElementById("digest-clean").innerHTML = clean.length
-    ? `<p class="card-sub" style="margin-top:4px;">Clean (${clean.length}): <span class="plain-list">${clean.map(x => esc(x.row.insuredName)).join(", ")}</span></p>`
+  document.getElementById("digest-clean").innerHTML = result.clean.length
+    ? `<p class="card-sub" style="margin-top:4px;">Clean (${result.clean.length}): <span class="plain-list">${result.clean.map(x => esc(x.row.insuredName)).join(", ")}</span></p>`
     : "";
 }
 
-// A real, deliberately mixed sample: 5 real companies that genuinely share
-// a live PFAS 10-K risk-factor signal (confirmed in moat_export.json --
-// 3M, Chemours, Johnson Controls International, Mohawk Industries,
-// Essential Utilities), 1 real company with an isolated, non-clustered
-// hit (Amgen -- a real 8-K Item 1.05 cyber filer, alone in this book), and
-// 6 fictional clean placeholder insureds -- same negative-control
-// discipline as every other sample book on this site.
-const SAMPLE_BOOK = `insured_name,policy_ref
-3M Co,POL-10001
-Chemours Co,POL-10002
-Johnson Controls International plc,POL-10003
-Mohawk Industries Inc,POL-10004
-Essential Utilities Inc,POL-10005
-Amgen Inc,POL-10006
-Acme Bakery Co,POL-10007
-Northfield Appliance Co,POL-10008
-Riverstone Baby Products,POL-10009
-Cascadia Outdoor Equipment,POL-10010
-Palmetto Medical Devices,POL-10011
-Sterling Industrial Supply,POL-10012`;
+// Downloadable Portfolio Accumulation Report -- a self-contained HTML
+// file (open it, Ctrl/Cmd+P to save as PDF -- no server-side PDF
+// generation to fake). Everything in it traces to the same real data
+// rendered on the page; nothing additional is computed for the download.
+function generateReportHtml(result) {
+  const now = new Date().toISOString().slice(0, 10);
+  const clusterRows = result.clusters.map(c => {
+    const entries = [...c.insureds.values()];
+    return `<tr><td>${esc(categoryLabel(c.key))}</td><td>${entries.length}</td><td>${esc(fmtUsd(c.totalLimit))}</td><td>${entries.map(e => esc(e.row.insuredName)).join(", ")}</td></tr>`;
+  }).join("");
+  const venueRows = result.hellholeFlagged.map(x => `<tr><td>${esc(x.row.insuredName)}</td><td>${esc(x.row.state)}</td><td>${esc(x.hellhole.list_type === "watch_list" ? "Watch List" : "Hellhole #" + x.hellhole.rank)}</td><td>${esc(x.hellhole.jurisdiction)}</td></tr>`).join("");
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Portfolio Accumulation Report -- ${now}</title>
+<style>
+body{font-family:Georgia,serif;max-width:860px;margin:40px auto;padding:0 24px;color:#0e1116;line-height:1.5;}
+h1{font-size:24px;} h2{font-size:17px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:32px;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;} td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top;}
+th{background:#f3f3f3;} .note{color:#666;font-size:12px;}
+</style></head><body>
+<h1>Casualty Accumulation &amp; Emerging Liability Engine &mdash; Portfolio Accumulation Report</h1>
+<p class="note">Generated ${now} by Precedent. Draft output -- requires human sign-off before circulating to underwriting, exposure management, or actuarial. Every figure below traces to the Limit column uploaded or a real, cited public source; no fabricated or blended severity score appears anywhere in this report.</p>
+<h2>Summary</h2>
+<table><tr><th>Insureds checked</th><th>Total limit on &ge;1 tracked peril</th><th>Accumulation clusters</th><th>In a tracked high-litigation venue</th><th>Clean</th></tr>
+<tr><td>${result.total}</td><td>${esc(fmtUsd(result.totalLimitAnyPeril))}</td><td>${result.clusters.length}</td><td>${result.hellholeFlagged.length}</td><td>${result.clean.length}</td></tr></table>
+<h2>Accumulation clusters, by total policy limit exposed</h2>
+<table><tr><th>Peril</th><th>Insureds</th><th>Total limit</th><th>Insured names</th></tr>${clusterRows || '<tr><td colspan="4">None found in this book.</td></tr>'}</table>
+<h2>Insureds in ATRA-tracked high-litigation venues (flag only, not blended into any total above)</h2>
+<table><tr><th>Insured</th><th>State</th><th>Venue status</th><th>Jurisdiction</th></tr>${venueRows || '<tr><td colspan="4">None found in this book.</td></tr>'}</table>
+<h2>Real limits of this report</h2>
+<ul>
+<li>Matching is substring-based on a normalized legal name -- an unlisted subsidiary, a DBA, or a materially different legal name will not be caught.</li>
+<li>Venue severity is ATRA's own published editorial ranking, not a statistical verdict-severity model, and is shown as a flag only.</li>
+<li>Claim Watchlist (CPSC/FDA/NHTSA) is not run automatically -- it needs a product model/identifier this bordereau format doesn't carry.</li>
+<li>Disclosure Auditor's live EPA/OSHA/USAspending/GLEIF checks are not run automatically on the whole book -- run them by hand against the insureds this report flags.</li>
+<li>The NAICS-based chemical check covers PFAS only today.</li>
+</ul>
+<p class="note">Generated by Precedent (precedent.github.io) -- see the Accumulation Engine page for the live, interactive version of this report.</p>
+</body></html>`;
+}
 
 function setupThemeToggle() {
   const btn = document.getElementById("theme-toggle");
@@ -424,25 +597,66 @@ function setupThemeToggle() {
   });
 }
 
+// A real, deliberately mixed sample bordereau: 5 real companies confirmed
+// live in moat_export.json under a PFAS 10-K risk-factor signal (3M,
+// Chemours, Johnson Controls International, Mohawk Industries, Essential
+// Utilities -- 3M's own NAICS 325998 is the real code behind its PFAS
+// severity_anchors row), 1 real company with an isolated AI/cyber hit
+// (Amgen), and 6 fictional clean placeholder insureds -- same negative-
+// control discipline as every other sample on this site. States are
+// deliberately mixed, including CA, to show the venue-severity flag.
+const SAMPLE_BOOK = `insured_name,naics,revenue,state,limit
+3M Co,325998,35000000000,MN,25000000
+Chemours Co,325199,6000000000,DE,20000000
+Johnson Controls International plc,334512,27000000000,WI,15000000
+Mohawk Industries Inc,314110,11000000000,GA,10000000
+Essential Utilities Inc,221310,2000000000,PA,8000000
+Amgen Inc,325414,28000000000,CA,30000000
+Acme Bakery Co,311812,8000000,OH,2000000
+Northfield Appliance Co,335220,15000000,MI,3000000
+Riverstone Baby Products,339910,5000000,CA,1500000
+Cascadia Outdoor Equipment,339920,9000000,OR,2000000
+Palmetto Medical Devices,339112,22000000,SC,4000000
+Sterling Industrial Supply,423830,30000000,TX,5000000`;
+
 async function init() {
   setupThemeToggle();
-  const db = await MoatEngine.load("../shared/moat_export.json");
-  document.getElementById("snapshot-date").textContent = db.generated_at ? `Snapshot as of ${new Date(db.generated_at).toISOString().slice(0, 10)}.` : "";
+  [DB, VENDOR_DATA, AI_DATA] = await Promise.all([
+    MoatEngine.load("../shared/moat_export.json"),
+    fetch("../shared/supply_chain_accumulation.json").then(r => r.json()),
+    fetch("../shared/silent_ai_exposure.json").then(r => r.json()),
+  ]);
+  document.getElementById("snapshot-date").textContent = DB.generated_at ? `Snapshot as of ${new Date(DB.generated_at).toISOString().slice(0, 10)}.` : "";
 
   document.getElementById("run-btn").addEventListener("click", () => {
-    const rows = parseInsuredCsv(document.getElementById("csv-input").value);
-    if (rows.length) runPortfolioCheck(rows);
+    runPortfolioCheck(parseBordereauText(document.getElementById("csv-input").value));
   });
   document.getElementById("sample-btn").addEventListener("click", () => {
     document.getElementById("csv-input").value = SAMPLE_BOOK;
-    runPortfolioCheck(parseInsuredCsv(SAMPLE_BOOK));
+    runPortfolioCheck(parseBordereauText(SAMPLE_BOOK));
   });
-  document.getElementById("csv-file").addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => { document.getElementById("csv-input").value = reader.result; };
-    reader.readAsText(file);
+  BordereauUpload.wireFileInput({
+    fileInputId: "file-input", statusId: "upload-status",
+    schema: BORDEREAU_SCHEMA, fieldOrder: ["insuredName", "naics", "revenue", "state", "limit"], requiredFields: ["insuredName", "state"],
+    formatHint: "Expected Insured Name/NAICS/Revenue/State/Limit columns, or the same shape as the textarea above.",
+    onParsed: (rows) => {
+      const cleaned = rows.map(r => ({
+        insuredName: r.insuredName, naics: (r.naics || "").replace(/[^0-9]/g, ""),
+        revenue: parseFloat(String(r.revenue || "").replace(/[$,]/g, "")) || 0,
+        state: (r.state || "").toUpperCase(), limit: parseFloat(String(r.limit || "").replace(/[$,]/g, "")) || 0,
+      }));
+      document.getElementById("csv-input").value = cleaned.map(r => [r.insuredName, r.naics, r.revenue, r.state, r.limit].join(",")).join("\n");
+      runPortfolioCheck(cleaned);
+    },
+  });
+  document.getElementById("download-report-btn").addEventListener("click", () => {
+    if (!lastRunResult) return;
+    const blob = new Blob([generateReportHtml(lastRunResult)], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `portfolio_accumulation_report_${new Date().toISOString().slice(0, 10)}.html`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   });
 }
 init();
