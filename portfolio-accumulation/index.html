@@ -202,6 +202,11 @@
       <button class="secondary" id="download-report-btn">&#128190; Download Portfolio Accumulation Report</button>
       <span class="empty-note">Downloads a self-contained HTML file &mdash; open it and print to PDF from your browser.</span>
     </div>
+    <div class="upload-row" style="margin:0 0 18px;">
+      <button class="secondary" id="download-audit-csv-btn">&#128203; Download Audit Trail (CSV)</button>
+      <button class="secondary" id="download-audit-json-btn">&#128203; Download Audit Trail (JSON)</button>
+      <span class="empty-note">One row per real finding this engine traced for this run &mdash; insured, peril category, finding source, filing date, source URL. Model lineage, not a new data source: everything in it already appears above.</span>
+    </div>
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="stage15-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Stage 1.5: facility-verified chemical exposure &amp; entity resolution</div>
       <p class="card-sub" style="margin-bottom:10px;">Runs the whole book (not capped at 25) against a real bulk-ingested local index &mdash; EPA ECHO/TRI/CDR, CPSC, openFDA &mdash; no live call per row, so this answers whether a NAICS-flagged insured's actual facility reports handling the chemical, not just a sector guess. Also runs real GLEIF entity resolution to roll subsidiaries of the same parent into one node, replacing pure name-matching for that question. GLEIF lookups are live (capped at 200 names/request); the chemical screen is a local lookup.</p>
@@ -848,6 +853,67 @@ ${result.policyStructure ? `<h2>Policy structure</h2><div class="note" style="ma
 </body></html>`;
 }
 
+// Model lineage / audit-trail export -- one row per real finding the
+// engine traced for this run (or one "clean" row per insured with none),
+// so every cluster/isolated/clean classification on the page is
+// independently reconstructable: which insured, which peril category,
+// which specific source (SEC 10-K vendor dependency, AI dependency,
+// NAICS-vs-PFAS-defendant match, etc.), what filing date, what source
+// URL. Pure assembly of fields runAccumulationEngine() already computes
+// above -- no new data sourcing, no new network calls.
+function generateAuditTrailRows(result) {
+  const byName = new Map();
+  for (const c of result.clusters) {
+    for (const [name, entry] of c.insureds) byName.set(name, { entry, category: c.key, accumulationStatus: "clustered" });
+  }
+  for (const iso of result.isolated) {
+    byName.set(iso.entry.row.insuredName, { entry: iso.entry, category: iso.key, accumulationStatus: "isolated" });
+  }
+  const rows = [];
+  for (const p of result.perInsured) {
+    const name = p.row.insuredName;
+    const hellholeVenue = p.hellhole ? `${p.hellhole.list_type === "watch_list" ? "Watch List" : "Hellhole #" + p.hellhole.rank} (${p.hellhole.jurisdiction})` : "";
+    const hit = byName.get(name);
+    if (hit && hit.entry.findings.length) {
+      for (const f of hit.entry.findings) {
+        rows.push({
+          insured_name: name, naics: p.row.naics, state: p.row.state, limit: p.row.limit,
+          peril_category: categoryLabel(hit.category), accumulation_status: hit.accumulationStatus,
+          finding_source: f.source, filing_date: f.filingDate || "", source_url: f.sourceUrl || "",
+          matched_detail: f.matchedPhrase || "", judicial_hellhole_venue: hellholeVenue,
+        });
+      }
+    } else {
+      rows.push({
+        insured_name: name, naics: p.row.naics, state: p.row.state, limit: p.row.limit,
+        peril_category: "", accumulation_status: "clean",
+        finding_source: "", filing_date: "", source_url: "", matched_detail: "", judicial_hellhole_venue: hellholeVenue,
+      });
+    }
+  }
+  return rows;
+}
+const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue"];
+function generateAuditTrailCsv(result) {
+  const rows = generateAuditTrailRows(result);
+  const escCsv = (v) => {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const lines = [AUDIT_TRAIL_COLUMNS.join(",")];
+  for (const r of rows) lines.push(AUDIT_TRAIL_COLUMNS.map(k => escCsv(r[k])).join(","));
+  return lines.join("\n");
+}
+function generateAuditTrailJson(result) {
+  return JSON.stringify({
+    generated_at: new Date().toISOString(),
+    source: "Precedent Casualty Accumulation & Emerging Liability Engine -- Portfolio Accumulation page",
+    note: "Model lineage export: one entry per real finding this run traced (or a clean entry with no findings), reconstructed from the same accumulation-engine output rendered on the page. No fabricated or blended severity score.",
+    insureds_checked: result.total,
+    findings: generateAuditTrailRows(result),
+  }, null, 2);
+}
+
 function setupThemeToggle() {
   const btn = document.getElementById("theme-toggle");
   if (!btn) return;
@@ -925,6 +991,24 @@ async function init() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url; a.download = `portfolio_accumulation_report_${new Date().toISOString().slice(0, 10)}.html`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById("download-audit-csv-btn").addEventListener("click", () => {
+    if (!lastRunResult) return;
+    const blob = new Blob([generateAuditTrailCsv(lastRunResult)], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `portfolio_audit_trail_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById("download-audit-json-btn").addEventListener("click", () => {
+    if (!lastRunResult) return;
+    const blob = new Blob([generateAuditTrailJson(lastRunResult)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `portfolio_audit_trail_${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
   });
