@@ -51,7 +51,7 @@
     <h2>What runs where, today</h2>
     <table>
       <tr><th>Tool type</th><th>Where it runs</th><th>What's retained</th></tr>
-      <tr><td>Portfolio-upload screens (Casualty Accumulation Intelligence, Cross-Class Vendor Accumulation, Silent AI Exposure)</td><td>Entirely in your browser</td><td><strong>Nothing.</strong> The pasted list is matched client-side against public data already loaded on the page. It is never sent to a server, logged, or stored anywhere -- refreshing the page clears it.</td></tr>
+      <tr><td>Portfolio-upload screens (Accumulation Engine, Cross-Class Vendor Accumulation, Silent AI Exposure)</td><td>Entirely in your browser</td><td><strong>Nothing.</strong> The pasted list is matched client-side against public data already loaded on the page. It is never sent to a server, logged, or stored anywhere -- refreshing the page clears it.</td></tr>
       <tr><td>Single-lookup checks (Claim Watchlist, Disclosure Auditor, Hospital Infection Radar, Firefighter Pricing, Venue Tracker)</td><td>Client-side, reading a static exported JSON file</td><td>Nothing. No account, policy, or insured data is submitted to any backend for these.</td></tr>
       <tr><td>ChangeSignal memo generation (demo mode)</td><td>Client-side, same engine, static data</td><td>Nothing.</td></tr>
       <tr><td>Developer API (<a href="../api/">precedent-demo-api.onrender.com</a>)</td><td>A thin, stateless Render-hosted service</td><td>Requests are not persisted to a database. It has no user accounts, no stored customer data, and no logging destination beyond standard host-level request logs used for uptime, not analytics.</td></tr>
