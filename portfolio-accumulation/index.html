@@ -149,7 +149,6 @@
   <div class="nav-links">
     <a href="../">&larr; Back to overview</a>
     <a href="../emergence-signal/">Emergence Signal (analytical engine)</a>
-    <a href="../explore/">All data layers</a>
     <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
   </div>
 </nav>
@@ -198,6 +197,12 @@
       <button class="secondary" id="download-report-btn">&#128190; Download Portfolio Accumulation Report</button>
       <span class="empty-note">Downloads a self-contained HTML file &mdash; open it and print to PDF from your browser.</span>
     </div>
+    <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="stage2-card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Stage 2: live regulatory verification</div>
+      <p class="card-sub" style="margin-bottom:10px;">Instant portfolio scan above is free and client-side. This calls the real EPA ECHO / OSHA / USAspending API live, one request per insured &mdash; capped at the top 25 flagged accounts by policy limit, same cost cap <a href="../disclosure-audit/">Disclosure Auditor</a> uses standalone.</p>
+      <button class="secondary" id="stage2-btn">&#128269; Run live EPA/OSHA check on top 25 flagged accounts</button>
+      <div id="stage2-result" style="margin-top:10px;"></div>
+    </div>
     <div id="venue-callout"></div>
     <div id="digest-clusters"></div>
     <div id="digest-isolated"></div>
@@ -234,6 +239,7 @@
   </div>
 
   <p class="footer-note" id="snapshot-date"></p>
+  <p class="footer-note"><a href="../explore/" style="color:inherit;">Labs: earlier prototypes &amp; the full tool list &rarr;</a></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -312,6 +318,48 @@ function wireMemoToggle(root) {
       const open = box.style.display !== "none";
       box.style.display = open ? "none" : "block";
       btn.innerHTML = open ? "&#128196; View generated accumulation brief" : "&#128196; Hide accumulation brief";
+    });
+  });
+}
+
+// Underwriter drill-down: a bordereau never carries a product model/SKU,
+// so this is deliberately a 1-click, per-insured manual step, not an
+// automatic batch -- same honesty rule as the Stage 2 EPA/OSHA cap below.
+let drilldownSeq = 0;
+function renderDrilldown(insuredName) {
+  const id = "drill-" + (drilldownSeq++);
+  return `<div style="margin-top:6px;">
+    <button class="drill-toggle" data-drill-id="${id}" data-mfr="${esc(insuredName)}" style="background:none;border:none;color:var(--accent-blue);font-weight:600;cursor:pointer;font-size:11.5px;padding:0;font-family:var(--font);">+ Underwriter drill-down: live CPSC/FDA/NHTSA lookup</button>
+    <div class="drill-box" id="${id}" style="display:none;margin-top:6px;">
+      <div class="check-row" style="margin-bottom:0;">
+        <input type="text" class="drill-model" placeholder="product / model, e.g. &quot;Size 4&quot; or a device model number" style="font-size:12.5px;padding:8px 10px;">
+        <button class="secondary drill-run" style="padding:8px 14px;font-size:12.5px;">Check</button>
+      </div>
+      <div class="drill-result" style="font-size:12.5px;margin-top:6px;"></div>
+    </div>
+  </div>`;
+}
+function wireDrilldowns(root) {
+  root.querySelectorAll(".drill-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const box = document.getElementById(btn.dataset.drillId);
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+  });
+  root.querySelectorAll(".drill-run").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const box = btn.closest(".drill-box");
+      const toggle = document.querySelector(`.drill-toggle[data-drill-id="${box.id}"]`);
+      const mfr = toggle.dataset.mfr;
+      const model = box.querySelector(".drill-model").value.trim();
+      const resultEl = box.querySelector(".drill-result");
+      if (!model) { resultEl.innerHTML = `<span class="result-note">Enter a product or model first -- this bordereau didn't carry one.</span>`; return; }
+      const r = MoatEngine.checkClaimWatchlist(mfr, model);
+      if (!r.matches.length) { resultEl.innerHTML = `<span class="result-note">${esc(r.note || "No real CPSC/openFDA/NHTSA match under this exact name/model.")}</span>`; return; }
+      const srcLabel = { cpsc: "CPSC", maude: "openFDA MAUDE", nhtsa_odi: "NHTSA" };
+      resultEl.innerHTML = r.matches.slice(0, 3).map(m =>
+        `<div class="result-line" style="padding:6px 0;"><span class="tag amber">Active</span> ${esc(srcLabel[m.source] || m.source)} &mdash; ${esc(m.countInWindow)} reports in ${esc(m.windowDays)}d, most recent ${esc(m.mostRecentDate)}</div>`
+      ).join("");
     });
   });
 }
@@ -443,6 +491,47 @@ function runAccumulationEngine(rows) {
   return { perInsured, clusters, isolated, clean, hellholeFlagged, hellholeAndPeril, totalLimitAnyPeril, total: rows.length };
 }
 
+// Stage 2 input: the flagged accounts (any real peril match), capped at 25
+// and ranked by policy limit -- the same cost cap Disclosure Auditor uses
+// standalone, applied here to the highest-exposure accounts first rather
+// than the whole book.
+function flaggedTop25(result) {
+  const cleanNames = new Set(result.clean.map(x => x.row.insuredName));
+  return result.perInsured.filter(x => !cleanNames.has(x.row.insuredName))
+    .sort((a, b) => (b.row.limit || 0) - (a.row.limit || 0))
+    .slice(0, 25);
+}
+
+async function runStage2(result) {
+  const btn = document.getElementById("stage2-btn");
+  const resultEl = document.getElementById("stage2-result");
+  const top25 = flaggedTop25(result);
+  if (!top25.length) return;
+  btn.disabled = true;
+  const apiBase = "https://precedent-demo-api.onrender.com";
+  resultEl.innerHTML = `<p class="result-note">Querying EPA ECHO / OSHA / USAspending live for ${top25.length} account(s) -- this runs one at a time and can take a minute.</p>`;
+  const rows = [];
+  for (const item of top25) {
+    resultEl.innerHTML = `<p class="result-note">Checking ${esc(item.row.insuredName)}&hellip; (${rows.length + 1}/${top25.length})</p>` + rows.join("");
+    try {
+      const resp = await fetch(`${apiBase}/v1/disclosure-schedule-audit`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ company_name: item.row.insuredName, city: "", state: item.row.state || "", as_of_date: "", include_subsidiaries: false }),
+      });
+      if (!resp.ok) throw new Error(`${resp.status}`);
+      const r = await resp.json();
+      const real = (r.findings || []).filter(f => !f.skipped && !f.error);
+      rows.push(real.length
+        ? `<div class="result-line"><span class="tag red">${esc(real.length)} real finding(s)</span> <b>${esc(item.row.insuredName)}</b> &mdash; EPA/OSHA/USAspending ${srcLink(real[0].source_url, "View record")}</div>`
+        : `<div class="result-line"><span class="tag gray">Clean</span> ${esc(item.row.insuredName)}</div>`);
+    } catch (e) {
+      rows.push(`<div class="result-line"><span class="tag gray">Could not reach the live API</span> ${esc(item.row.insuredName)}</div>`);
+    }
+  }
+  resultEl.innerHTML = rows.join("");
+  btn.disabled = false;
+}
+
 function generateAccumulationBrief(cluster, totalBook) {
   const label = categoryLabel(cluster.key);
   const now = new Date().toISOString().slice(0, 10);
@@ -487,7 +576,8 @@ function renderCluster(cluster, idx, totalBook) {
     const venueTag = hellhole ? ` <span class="tag amber">${esc(hellhole.list_type === "watch_list" ? "Watch list" : "Hellhole #" + hellhole.rank)}</span>` : "";
     return `<div class="insured-line"><b>${esc(row.insuredName)}</b>${venueTag} <span class="insured-meta">${esc(row.state || "")} &middot; limit ${esc(fmtUsd(row.limit))}</span><br>
       ${esc(findings.length)} real finding(s), most recent ${esc(mostRecent)}. ${esc(sources.join("; "))}
-      ${srcLink(firstUrl && firstUrl.sourceUrl, "View source")}</div>`;
+      ${srcLink(firstUrl && firstUrl.sourceUrl, "View source")}
+      ${renderDrilldown(row.insuredName)}</div>`;
   }).join("");
   return `<div class="cluster-card">
     <div class="cluster-head">
@@ -533,6 +623,10 @@ function runPortfolioCheck(rows) {
   const clustersEl = document.getElementById("digest-clusters");
   clustersEl.innerHTML = result.clusters.map((c, i) => renderCluster(c, i, result.total)).join("");
   wireMemoToggle(clustersEl);
+  wireDrilldowns(clustersEl);
+
+  document.getElementById("stage2-result").innerHTML = "";
+  document.getElementById("stage2-card").style.display = flaggedTop25(result).length ? "block" : "none";
 
   document.getElementById("digest-isolated").innerHTML = result.isolated.length
     ? `<p class="card-sub" style="margin-top:4px;">Isolated (real finding, but only one insured in this book is in that category, so it's not accumulation): <span class="plain-list">${result.isolated.map(x => esc(x.entry.row.insuredName) + " (" + esc(categoryLabel(x.key)) + ")").join(", ")}</span></p>`
@@ -657,6 +751,9 @@ async function init() {
     a.href = url; a.download = `portfolio_accumulation_report_${new Date().toISOString().slice(0, 10)}.html`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
+  });
+  document.getElementById("stage2-btn").addEventListener("click", () => {
+    if (lastRunResult) runStage2(lastRunResult);
   });
 }
 init();
