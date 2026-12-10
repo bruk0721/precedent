@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Methodology & Backtest Whitepaper — Precedent</title>
-<meta name="description" content="How Emergence Signal's momentum score is computed and backtested against real, independently-dated litigation milestones -- 4 categories with a full retrospective closed-wave validation (PFAS, talc, social media, hair relaxer), 2 more (glyphosate, opioid) as live-watch categories not yet checked against a tracked real formation milestone -- stated plainly, never blended into one number.">
+<meta name="description" content="How Emergence Signal's momentum score is computed and backtested against real, independently-dated litigation-formation milestones for all 6 tracked categories -- with honestly varied results: 2 clean leading-indicator wins, 1 divergence, 1 noisy case, and 2 where the real backtest shows no pre-formation lead time at all -- stated plainly, never blended into one number.">
 <style>
   :root {
     --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
@@ -52,18 +52,18 @@
 <nav class="top no-print"><a href="../" class="brand"><span class="brand-mark">P</span> Precedent</a><button class="print-btn" onclick="window.print()">Save as PDF</button></nav>
 <div class="wrap">
   <h1>Methodology &amp; backtest whitepaper</h1>
-  <p class="dek">How Emergence Signal's scientific-momentum score is computed, and what happens when you run it backward through real history using only the data that existed at each point in time -- not a single retrospective number computed with hindsight. Full interactive version: <a href="../validation/">Methodology Validation</a>. This page is the condensed, print-to-PDF summary. <strong>Two distinct things live on this page, kept explicitly separate below:</strong> a <b>Retrospective Closed-Wave Validation</b> (a category backtested AND checked against a real, independently-dated litigation-formation milestone that already happened, so a lead-time claim can be verified) and <b>Prospective Live Watch</b> (the same real momentum formula, run on the same real data, but with no tracked formation milestone yet to check a lead-time claim against). Conflating the two would let a reader assume more validated history exists than actually does.</p>
+  <p class="dek">How Emergence Signal's scientific-momentum score is computed, and what happens when you run it backward through real history using only the data that existed at each point in time -- not a single retrospective number computed with hindsight. Full interactive version: <a href="../validation/">Methodology Validation</a>. This page is the condensed, print-to-PDF summary. Every one of the 6 tracked categories below is now checked against a real, independently-dated litigation-formation milestone (an MDL transfer order in every case) that already occurred, so a "this would have given you N years of lead time" claim can be independently verified against public JPML records rather than just asserted -- <strong>and the results are honestly mixed, not 6 wins</strong>: 2 clean leads, 1 real divergence, 1 noisy case, and 2 where the backtest shows no pre-formation lead time at all.</p>
 
   <div class="card">
     <h2>The formula</h2>
     <p>For a risk category, as of any given year: <code>recent_avg</code> = mean annual PubMed publication count over the trailing 3 years; <code>prior_avg</code> = mean annual count over the 3 years before that. <code>growth_pct = (recent_avg / prior_avg - 1) × 100</code>, mapped onto a 0-100 scale via <code>score = clamp(50 + growth_pct / 150 × 50, 0, 100)</code>. Litigation analytics (MDL filings, legislation, SEC disclosures) are tracked the same way but kept as a <strong>separate</strong> number -- never blended into one invented composite.</p>
   </div>
 
-  <h2 style="font-size:21px;margin:30px 0 2px;">Retrospective closed-wave validation (4 categories)</h2>
-  <p class="dek" style="margin-bottom:16px;">Each of these 4 categories has been run through the as-of-year backtest formula above <em>and</em> checked against a real, independently-dated litigation-formation milestone (an MDL transfer order, in every case so far) that already occurred -- so a "this would have given you N years of lead time" claim can be independently verified against public JPML records, not just asserted.</p>
+  <h2 style="font-size:21px;margin:30px 0 2px;">Retrospective closed-wave validation (6 of 6 tracked categories)</h2>
+  <p class="dek" style="margin-bottom:16px;">Every one of this project's 6 tracked categories has now been run through the as-of-year backtest formula above <em>and</em> checked against a real, independently-dated litigation-formation milestone that already occurred. This used to be 4 of 6 -- glyphosate (MDL-2741) and opioid (MDL-2804) were a live-watch/unvalidated category until their real formation dates were added to <code>timeline_milestones.py</code> (sourced two independent ways: each order's own hosted PDF's embedded creation-date metadata, agreeing with an independent secondary legal-citation source -- neither order's full body text could be decoded in this pass, so both are tagged <code>REPORTED</code>, not <code>VERIFIED</code>, pending a future direct read). <strong>Adding the two real dates did not turn them into 2 more wins</strong> -- see Cases 5 and 6 below.</p>
 
   <div class="card">
-    <span class="tag green">Case 1 of 4 — the backtest worked</span>
+    <span class="tag green">Case 1 of 6 — the backtest worked</span>
     <h2>PFAS/AFFF</h2>
     <p>Recomputing the score "as of" each year from 2015 forward, using only publication counts available through that year:</p>
     <table>
@@ -80,7 +80,7 @@
   </div>
 
   <div class="card">
-    <span class="tag amber">Case 2 of 4 — the backtest diverged, disclosed as a miss</span>
+    <span class="tag amber">Case 2 of 6 — the backtest diverged, disclosed as a miss</span>
     <h2>Talc</h2>
     <table>
       <tr><th>As of</th><th>Score</th><th>Growth</th></tr>
@@ -94,7 +94,7 @@
   </div>
 
   <div class="card">
-    <span class="tag green">Case 3 of 4 — the cleanest leading-indicator case of all four</span>
+    <span class="tag green">Case 3 of 6 — the cleanest leading-indicator case of all six</span>
     <h2>Social media / adolescent mental health</h2>
     <p>Recomputing the score "as of" each year from 2015 forward, using only publication counts available through that year:</p>
     <table>
@@ -110,7 +110,7 @@
   </div>
 
   <div class="card">
-    <span class="tag amber">Case 4 of 4 — real backtest against a real milestone, honestly noisy</span>
+    <span class="tag amber">Case 4 of 6 — real backtest against a real milestone, honestly noisy</span>
     <h2>Hair relaxer</h2>
     <table>
       <tr><th>As of</th><th>Score</th><th>Growth</th></tr>
@@ -121,22 +121,37 @@
       <tr><td>2023</td><td>94.4</td><td>+133.3%</td></tr>
       <tr><td>2026</td><td>40.5</td><td>-28.6%</td></tr>
     </table>
-    <p>A real, independently-dated milestone exists for this category too -- MDL-3060 ("In Re: Hair Relaxer Marketing, Sales Practices, and Products Liability Litigation") formed <strong>Feb 2023</strong>, also from this project's own <code>timeline_milestones.py</code>. But the lead-time story is <strong>not clean</strong>: the score spikes to 100 in 2015, falls as low as 27.8 for 2016-2018, crosses the 65/100 threshold again only in 2020, stays elevated through the MDL's 2023 formation, then falls back below threshold by 2025-2026. The real PubMed corpus behind this category is only 0-9 publications/year (see <code>scientific_momentum_pipeline.py</code>), so a single added publication swings the growth-rate denominator, and the score with it. Included here -- not in the live-watch section below -- because it IS a real backtest against a real milestone; it's included despite being a noisy result, same honesty rule as Talc above, not because the result is clean.</p>
+    <p>A real, independently-dated milestone exists for this category too -- MDL-3060 ("In Re: Hair Relaxer Marketing, Sales Practices, and Products Liability Litigation") formed <strong>Feb 2023</strong>, also from this project's own <code>timeline_milestones.py</code>. But the lead-time story is <strong>not clean</strong>: the score spikes to 100 in 2015, falls as low as 27.8 for 2016-2018, crosses the 65/100 threshold again only in 2020, stays elevated through the MDL's 2023 formation, then falls back below threshold by 2025-2026. The real PubMed corpus behind this category is only 0-9 publications/year (see <code>scientific_momentum_pipeline.py</code>), so a single added publication swings the growth-rate denominator, and the score with it. Included here because it IS a real backtest against a real milestone; it's included despite being a noisy result, same honesty rule as Talc above, not because the result is clean.</p>
   </div>
 
-  <h2 style="font-size:21px;margin:30px 0 2px;">Prospective live-watch categories (2 categories)</h2>
-  <p class="dek" style="margin-bottom:16px;">These 2 categories run the identical scientific-momentum formula on the same real PubMed/OpenAlex data as the 4 above. What's missing is a real, independently-dated litigation-formation milestone tracked in this project to check a lead-time claim against -- <code>timeline_milestones.py</code> currently tracks each one's real current JPML scale and a real settlement event, but not its MDL's formation date. Being watched here is <strong>not</strong> the same as being retrospectively validated above -- that distinction is the entire point of this page's structure.</p>
-
   <div class="card">
-    <span class="tag gray">Live watch — not yet backtested against a tracked formation milestone</span>
+    <span class="tag red">Case 5 of 6 — real backtest, a real miss: no pre-formation lead time</span>
     <h2>Glyphosate / Roundup</h2>
-    <p>As of 2026: score 53.0/100 (growth +9.1%), down from a 2018 peak of 70.7. Real MDL-2741 ("Roundup Products Liability Litigation") scale (916 actions pending of 5,319 total historical, per JPML) and Bayer's real $7.25B proposed settlement (Feb 2026) are already tracked in <code>timeline_milestones.py</code> -- but that file does not currently carry MDL-2741's own formation date, so a lead-time claim can't yet be computed and independently checked the way it can for the 4 categories above. The declining-momentum pattern reads the same as a tort maturing toward resolution; it just isn't a closed-wave validation yet. Adding MDL-2741's real formation date to <code>timeline_milestones.py</code> is a concrete, bounded follow-up, not a new model.</p>
+    <table>
+      <tr><th>As of</th><th>Score</th><th>Growth</th></tr>
+      <tr><td>2015</td><td>62.6 (below)</td><td>+37.9%</td></tr>
+      <tr><td>2016</td><td>65.7</td><td>+47.2%</td></tr>
+      <tr><td>2017</td><td>61.0 (below)</td><td>+33.0%</td></tr>
+      <tr><td>2018</td><td>70.7 (peak)</td><td>+62.1%</td></tr>
+      <tr><td>2022</td><td>65.6</td><td>+46.8%</td></tr>
+      <tr><td>2026</td><td>53.0</td><td>+9.1%</td></tr>
+    </table>
+    <p>MDL-2741 ("Roundup Products Liability Litigation") formed <strong>Oct 3, 2016</strong> -- a real, now-tracked milestone in <code>timeline_milestones.py</code> (<code>REPORTED</code> tier: corroborated by the order's own hosted PDF's creation-date metadata agreeing with an independent secondary citation, not by reading the order's full text directly). Checked against it, this is <strong>not a leading-indicator win</strong>: the as-of-2015 score (62.6, using only publication counts through the year strictly before formation) was still below the 65/100 threshold, and the first year the score crosses 65 is 2016 itself -- the same calendar year the MDL was created, whose full-year count already includes literature published after the Oct 3 order. The score even dips back below threshold the very next year (2017: 61.0). <strong>Reported plainly: this backtest does not show the formula giving real lead time on glyphosate</strong>, unlike PFAS or social media above -- a genuine negative result from adding the real milestone, not softened to look better.</p>
   </div>
 
   <div class="card">
-    <span class="tag gray">Live watch — not yet backtested against a tracked formation milestone</span>
+    <span class="tag red">Case 6 of 6 — real backtest, a real miss: the signal lagged, not led</span>
     <h2>Opioid</h2>
-    <p>As of 2026: score 47.5/100 (growth -7.5%), down from a 2020 peak of 77.7. Real as-of-year scores exist for this category too (computed by the same <code>momentum_backtest_pipeline.py</code> that produced every table above), but <code>timeline_milestones.py</code> does not currently carry any entry for MDL-2804 ("National Prescription Opiate Litigation") at all, formation date included -- so, same as glyphosate, this stays a live-watch category until that milestone is added, rather than being counted as a 5th validated wave.</p>
+    <table>
+      <tr><th>As of</th><th>Score</th><th>Growth</th></tr>
+      <tr><td>2015</td><td>62.3 (below)</td><td>+36.9%</td></tr>
+      <tr><td>2017</td><td>62.6 (below)</td><td>+37.9%</td></tr>
+      <tr><td>2018</td><td>67.9</td><td>+53.7%</td></tr>
+      <tr><td>2020</td><td>77.7 (peak)</td><td>+83.0%</td></tr>
+      <tr><td>2022</td><td>65.6</td><td>+46.9%</td></tr>
+      <tr><td>2026</td><td>47.5</td><td>-7.5%</td></tr>
+    </table>
+    <p>MDL-2804 ("National Prescription Opiate Litigation") formed <strong>Dec 5, 2017</strong> -- also now tracked in <code>timeline_milestones.py</code> (same <code>REPORTED</code>-tier sourcing as glyphosate above: JPML's own hosted PDF's creation-date metadata agreeing with an independent secondary source). The as-of-2017 score (62.6, reflecting publication counts through essentially all of 2017, since the MDL formed on Dec 5) was still below the 65/100 threshold going into formation. The score only crosses 65 as of 2018 -- <strong>the year AFTER</strong> the MDL already existed. Reported plainly: on this real check, the signal <strong>lagged</strong> the mass tort's formation rather than leading it, the clearest "miss" of all 6 categories on this page.</p>
   </div>
 
   <div class="card">
@@ -148,7 +163,7 @@
   <div class="card">
     <span class="tag red">The real false-positive rate &mdash; reported even though it's bad</span>
     <h2>Negative-control backtest</h2>
-    <p>This test's "6/6 true positives" below means all 6 of this project's tracked emerging-risk categories (the 4 with a full retrospective closed-wave validation above, plus the 2 live-watch categories) DID become a real mass tort -- not just the 4 with the full lead-time table above. That's cherry-picked by definition, and an actuary would catch it immediately. <code>negative_control_backtest_pipeline.py</code> runs the exact same formula against 18 real, named chemicals/substances that had genuine elevated PubMed attention at some point but, confirmed live against JPML's own pending-MDL list, never became a federal MDL. (One originally-considered candidate, phenylephrine, WAS found on that real list -- MDL-3089 -- and correctly dropped rather than miscounted.)</p>
+    <p>This test's "6/6 true positives" below means all 6 of this project's tracked emerging-risk categories DID become a real mass tort -- a different claim from "the score gave real lead time," which only holds for 2 of the 6 (see Cases 5 and 6 above). That's cherry-picked by definition, and an actuary would catch it immediately. <code>negative_control_backtest_pipeline.py</code> runs the exact same formula against 18 real, named chemicals/substances that had genuine elevated PubMed attention at some point but, confirmed live against JPML's own pending-MDL list, never became a federal MDL. (One originally-considered candidate, phenylephrine, WAS found on that real list -- MDL-3089 -- and correctly dropped rather than miscounted.)</p>
     <table>
       <tr><th>Metric</th><th>Value</th></tr>
       <tr><td>True positives (real mass tort, score crossed 65/100)</td><td>6 / 6</td></tr>
@@ -166,7 +181,8 @@
     <span class="tag red">Honestly still missing</span>
     <h2>What this whitepaper does not yet claim</h2>
     <ul>
-      <li>Glyphosate (MDL-2741) and opioid (MDL-2804) are real, currently-pending federal MDLs with real tracked scale and settlement data -- but this project's <code>timeline_milestones.py</code> doesn't yet carry either MDL's formation date, so neither can get the same lead-time backtest as the 4 retrospective categories above. That's a concrete, bounded data-entry gap (2 real dates to add and source), not a modeling problem -- stated here rather than quietly counting them as validated.</li>
+      <li>Glyphosate's and opioid's real MDL-formation dates (MDL-2741, MDL-2804) are tagged <code>REPORTED</code>, not <code>VERIFIED</code>, in <code>timeline_milestones.py</code> -- every PDF fetch of the actual orders came back as undecoded binary in this pass, so each date rests on the order's own hosted PDF's creation-date metadata agreeing with an independent secondary legal-citation source, not a direct read of the order's body text. A future session with working PDF text extraction should read both orders directly and upgrade the tier.</li>
+      <li>Now that real formation dates exist for glyphosate and opioid, the backtest shows the model gave <strong>no real pre-formation lead time on either</strong> -- it's checked against real milestones but shouldn't be read as "the model works on 6 of 6 categories." 2 of 6 are genuine misses, stated as such rather than left out.</li>
       <li>The negative-control set above is 18 real cases, not the 30-50 a fully powered test would want -- a real, honestly-smaller sample, not padded with weaker or unverified candidates to hit a round number.</li>
       <li>JPML's pending-MDL list (used to confirm each negative control never became a federal MDL) only lists currently PENDING dockets -- a chemical whose MDL was created and fully closed/terminated before this snapshot would not appear on it either, and that possibility was not separately ruled out for all 18.</li>
       <li>The 65/100 threshold above is a round, stated choice for this illustration, not a tuned or validated alert cutoff -- changing it moves both the "years of lead time" and the precision/recall numbers, which is exactly why the full tables are shown rather than just headline figures.</li>

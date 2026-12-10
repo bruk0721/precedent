@@ -471782,6 +471782,31 @@
       "magnitude_usd_millions": null,
       "case_count": 916
     }
+  ,
+    {
+          "date": "2016-10-03",
+          "date_precision": "day",
+          "category": "glyphosate",
+          "title": "MDL-2741 formed",
+          "description": "IN RE: Roundup Products Liability Litigation -- JPML transfer order centralizing cases in N.D. California before Judge Vince Chhabria, reported at 214 F. Supp. 3d 1346 (J.P.M.L. 2016). Date corroborated by this hosted copy's own PDF CreationDate metadata (D:20161003200653Z) agreeing with an independent secondary legal-citation source naming the same Oct 3, 2016 date -- the order's own body text could not be decoded in this session, so this is REPORTED, not VERIFIED by direct read.",
+          "tier": "REPORTED",
+          "source": "PDF creation-date metadata on the order's own hosted copy, corroborated by an independent secondary legal-citation source (not confirmed by reading the order's body text directly)",
+          "source_url": "https://aglaw.psu.edu/wp-content/uploads/2025/05/Roundup-Transfer-Order.pdf",
+          "magnitude_usd_millions": null,
+          "case_count": null
+    },
+    {
+          "date": "2017-12-05",
+          "date_precision": "day",
+          "category": "opioid",
+          "title": "MDL-2804 formed",
+          "description": "IN RE: National Prescription Opiate Litigation -- JPML transfer order centralizing cases in N.D. Ohio before Judge Dan Aaron Polster, reported at 290 F. Supp. 3d 1375 (J.P.M.L. 2017). Date corroborated by this JPML-hosted copy's own PDF CreationDate metadata (2017-12-05) agreeing with an independent secondary source naming the same date -- the order's own body text could not be decoded in this session, so this is REPORTED, not VERIFIED by direct read.",
+          "tier": "REPORTED",
+          "source": "PDF creation-date metadata on JPML's own hosted copy, corroborated by an independent secondary source (not confirmed by reading the order's body text directly)",
+          "source_url": "https://www.jpml.uscourts.gov/sites/jpml/files/MDL-2804-Initial-Transfer-11-17.pdf",
+          "magnitude_usd_millions": null,
+          "case_count": null
+    }
   ],
   "ai_agent_liability_cases": [
     {
