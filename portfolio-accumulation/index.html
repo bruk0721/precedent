@@ -199,6 +199,19 @@
   </div>
 
   <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg></span>10-second pre-quote check</h2>
+    <p class="card-sub">A minimal, fast version of this site's existing single-account lookup tools (peril-category match, GLEIF/EPA FRS entity resolution, Claim Watchlist) for a front-line underwriter to run on <b>one prospective insured before quoting</b> &mdash; not a new check, just the existing outputs condensed into one verdict with real sources cited. For a whole uploaded book, use the bordereau upload below instead.</p>
+    <div class="upload-row">
+      <input type="text" id="prequote-name" placeholder="Prospective insured name" style="flex:2;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+      <input type="text" id="prequote-naics" placeholder="NAICS/SIC (optional)" style="flex:1;min-width:120px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+      <input type="text" id="prequote-state" placeholder="State (optional)" style="flex:1;min-width:90px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+      <input type="text" id="prequote-model" placeholder="Product/model (optional, for Claim Watchlist)" style="flex:2;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+      <button class="primary" id="prequote-btn">Check</button>
+    </div>
+    <div id="prequote-result" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Cross-class accumulation across multiple bordereaux</h2>
     <p class="card-sub">The question above answers accumulation <em>within</em> one bordereau. This answers the other real ask: the same insured appearing in a General Liability bordereau <em>and</em> a D&amp;O bordereau <em>and</em> a Cyber bordereau &mdash; what's the <b>combined net limit</b> exposed to the same peril across all of them. Run the engine above for one class of business, label it, add it below, then repeat for your other classes. Entity matching reuses the same normalized-name logic as everything else on this page &mdash; still runs entirely in your browser.</p>
     <div class="upload-row">
@@ -216,6 +229,7 @@
   <div class="card" id="digest-card" style="display:none;">
     <h2 id="digest-heading"></h2>
     <p class="card-sub" id="digest-sub"></p>
+    <p class="card-sub" id="digest-index-version" style="font-family:var(--font-mono);font-size:11px;margin-top:-6px;"></p>
     <div class="digest-summary" id="digest-summary"></div>
     <div class="upload-row" style="margin:0 0 18px;">
       <button class="secondary" id="download-report-btn">&#128190; Download Portfolio Accumulation Report</button>
@@ -224,7 +238,12 @@
     <div class="upload-row" style="margin:0 0 18px;">
       <button class="secondary" id="download-audit-csv-btn">&#128203; Download Audit Trail (CSV)</button>
       <button class="secondary" id="download-audit-json-btn">&#128203; Download Audit Trail (JSON)</button>
-      <span class="empty-note">One row per real finding this engine traced for this run &mdash; insured, peril category, finding source, filing date, source URL. Model lineage, not a new data source: everything in it already appears above.</span>
+      <span class="empty-note">One row per real finding this engine traced for this run &mdash; insured, peril category, finding source, filing date, source URL. Model lineage, not a new data source: everything in it already appears above. The filename and JSON body carry this run's real content-hash index version (see footer below).</span>
+    </div>
+    <div class="upload-row" id="client-summary-row" style="margin:0 0 18px;display:none;">
+      <select id="client-summary-select" style="padding:9px 10px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;max-width:280px;"></select>
+      <button class="secondary" id="download-client-summary-btn">&#128100; Download client-facing summary</button>
+      <span class="empty-note">Same real finding as the audit trail above, rewritten in plain, non-technical language for one flagged insured &mdash; for a broker to hand directly to that client to explain a renewal change.</span>
     </div>
     <div class="card" style="background:var(--accent-green-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;display:none;" id="greenlight-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;color:var(--accent-green);">&#128994; Green light: confident growth candidates</div>
@@ -250,12 +269,23 @@
       <button class="secondary" id="hygiene-btn">&#129517; Run GLEIF + EPA FRS entity resolution</button>
       <div id="hygiene-result" style="margin-top:10px;"></div>
     </div>
+    <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="treaty-card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Clash XoL / net-of-treaty retention</div>
+      <p class="card-sub" style="margin-bottom:10px;">A syndicate doesn't retain the raw clash totals above &mdash; it buys Clash Excess-of-Loss reinsurance. Enter <b>your own real treaty terms</b> to see what's actually retained, net of that cover, applied to the real per-category clash totals this engine already computed above. Nothing here is a default or an assumed market term &mdash; leave either field blank and nothing is computed.</p>
+      <div class="upload-row">
+        <input type="number" id="treaty-attachment" placeholder="Your Clash XoL attachment point ($)" style="flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+        <input type="number" id="treaty-limit" placeholder="Your Clash XoL limit ($)" style="flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+        <button class="secondary" id="apply-treaty-btn">Apply treaty terms</button>
+      </div>
+      <div id="treaty-result" style="margin-top:10px;"></div>
+    </div>
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;display:none;" id="policy-structure-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:10px;">Policy structure</div>
       <div id="policy-structure-body"></div>
     </div>
     <div id="venue-callout"></div>
     <div id="mdl-venue-callout"></div>
+    <div id="severity-reference-callout"></div>
     <div id="digest-clusters"></div>
     <div id="digest-isolated"></div>
     <div id="digest-clean"></div>
@@ -272,7 +302,7 @@
       <div class="data-layer"><div class="dl-name">Geographic severity</div>ATRA's real published Judicial Hellholes &amp; Watch List ranking, applied by the insured's own state as a venue-severity flag &mdash; not blended into any single score. Full page: <a href="../venue-risk/">Judicial Hellholes Venue Tracker</a>.</div>
       <div class="data-layer"><div class="dl-name">Momentum, per matched category</div>Real scientific-literature and clinical-trial momentum for whichever categories this book actually matched. Full engine: <a href="../emergence-signal/">Emergence Signal</a>.</div>
     </div>
-    <p class="card-sub" style="margin-top:14px;margin-bottom:0;">Not auto-run (real limits, stated honestly): <b><a href="../claim-watchlist/">Claim Watchlist</a></b>'s CPSC/FDA/NHTSA product-defect check needs a product manufacturer <em>and</em> model/identifier, which a bordereau of insured names alone doesn't carry &mdash; cross-check a flagged insured there by hand. <b><a href="../disclosure-audit/">Disclosure Auditor</a></b>'s EPA/OSHA/USAspending/GLEIF checks are LIVE external calls per name, capped at 50/batch for cost reasons (see <a href="../api/">/api/</a>) &mdash; run it directly against the insureds this report flags, rather than against a whole 5,000-row book automatically.</p>
+    <p class="card-sub" style="margin-top:14px;margin-bottom:0;">Not auto-run (real limits, stated honestly): <b><a href="../claim-watchlist/">Claim Watchlist</a></b>'s CPSC/FDA/NHTSA product-defect check needs a product manufacturer <em>and</em> model/identifier, which a bordereau of insured names alone doesn't carry &mdash; cross-check a flagged insured there by hand. <b><a href="../disclosure-audit/">Disclosure Auditor</a></b>'s EPA/OSHA/USAspending/GLEIF checks are LIVE external calls per name, capped at 50/batch for cost reasons (see <a href="../api/">/api/</a>) &mdash; run it directly against the insureds this report flags, rather than against a whole 5,000-row book automatically. <b><a href="../uk-product-safety/">UK Product Safety Signal</a></b>'s OPSS alert/recall search is also real and live (the first non-US regulatory layer built on this site) but not auto-run here either &mdash; its alert titles carry the retailer/brand in free text, not a clean manufacturer field, so automatic matching against a bordereau's insured names risks false positives; cross-check a flagged insured there by hand, same as Claim Watchlist. An EU-level equivalent (ECHA's SVHC/REACH candidate list) was evaluated and dropped, not silently skipped: it sits behind bot-detection and ECHA's own terms prohibit systematic copying, so no live EU chemical-regulation feed exists on this site.</p>
   </div>
 
   <div class="card">
@@ -296,12 +326,17 @@
       <li><b>The GLEIF data-hygiene check compares the uploaded State to GLEIF's real headquarters address on file, live.</b> It depends on the insured having an LEI at all -- a small private company without one shows as unresolved, not as consistent. An exact legal-name match only.</li>
       <li><b>Signed Line % and Net Syndicate Limit.</b> A Lloyd's syndicate rarely takes 100% of a layer another carrier leads -- summing the raw Limit column overstates the syndicate's actual net exposure. When a bordereau carries a Signed Line % column (accepted as either a whole-number percentage, e.g. 15, or a decimal fraction, e.g. 0.15), this engine computes a real <b>Net Syndicate Limit = Limit &times; Signed Line %</b> and shows it <em>alongside</em>, never instead of, the Gross Ground-Up Limit, everywhere a total limit appears (digest totals, clusters, Policy Structure layers, cross-class accumulation, the downloadable report, and the audit trail export). <b>When a row doesn't carry a Signed Line %, it defaults to 100% (a full line assumed)</b> -- stated here explicitly rather than silently applied. This answers a real participation-accounting question; it does <b>not</b> model stochastic loss severity, a loss-exceedance curve, or anything about how a layer actually pays out in a loss -- that remains out of scope for this page.</li>
       <li><b>Exclusion Wording tagging (Excluded / Affirmative grant / Silent) is a plain-text keyword heuristic, not a legal read of the actual endorsement.</b> It scans an optional Exclusion Wording cell for category-specific keywords (e.g. "PFAS", "talc", "artificial intelligence") and flags whether the match reads like a carve-in ("affirmative(ly) cover...") or a straightforward exclusion. A row with no wording uploaded, or wording that doesn't contain any tracked keyword, is tagged <b>Silent</b> -- the operationally dangerous middle case, since it means nothing on file says whether the policy actually excludes a peril this engine already flagged. This never substitutes for an actual coverage-counsel read of the real endorsement form.</li>
+      <li><b>The client-facing risk-advisory summary and the 10-second pre-quote check are the same real engine outputs, just re-rendered or condensed, not new data sources.</b> The one-pager rewrites one flagged insured's already-computed real finding (source, filing date, URL) in plain language for a broker to hand to that client &mdash; it never invents a new reason or softens the real finding, and still cites the real source. The pre-quote check combines this engine's existing peril-match, GLEIF/EPA FRS entity-resolution, and Claim Watchlist outputs into one pass/flag/unresolved verdict for a single prospective account; "PASS" means those checks found nothing <em>and</em> the entity was positively resolved, never a safety score.</li>
+      <li><b>Clash XoL / net-of-treaty retention uses only the treaty terms you enter &mdash; there is no default or assumed market attachment/limit.</b> Net Retained Tail Loss = min(clash total, your attachment) + max(0, clash total &minus; your attachment &minus; your limit), applied to the real per-category clash totals this engine already computes. It does not model multi-year tort aggregation or an "hours clause" &mdash; that requires reading your actual treaty wording, which is out of scope for this page.</li>
+      <li><b>"What actually happened in this real case" is a historical reference, never a severity prediction.</b> This engine deliberately does not build a predictive severity-tier or loss-payout model for a new matter &mdash; no calibrated loss-development data exists in this project to fit one, the same fabrication risk already refused for a stochastic loss-exceedance (OEP/AEP) curve. When no real, well-sourced aggregate settlement figure exists yet for a matched category (today: social media, hair relaxer), this says so plainly rather than estimating one; where a figure exists but is a proposed/conditional settlement rather than a closed resolution (today: talc), that status is stated too.</li>
+      <li><b>Index version is a real content hash of this run's own data, not a marketing version number.</b> A real SHA-256 hash (computed client-side via the Web Crypto API) of <code>moat_export.json</code>, <code>supply_chain_accumulation.json</code>, and <code>silent_ai_exposure.json</code>, paired with the real pipeline-run timestamp already in the data, stamped on the results view, the downloadable report, and both audit-trail exports (and appended to each export's filename). This proves which exact bytes a given run used &mdash; it does <b>not</b> mean the underlying source APIs (SEC, EPA, GLEIF, JPML, etc.) are themselves point-in-time queryable; re-running a live check (Stage 2, Stage 1.5, the hygiene check, or this pre-quote check) against those APIs today can return different results than an earlier run's snapshot, even at the same index version.</li>
       <li><b>Second-order supply-chain reach uses one real, curated, narrow dataset (<code>downstream_adjacency</code> in <code>timeline_milestones.py</code>'s sibling pipeline) -- 2 upstream PFAS-producer NAICS codes mapped to 6 real, documented downstream user-industry NAICS codes</b> (e.g. petroleum refineries that ran AFFF fire-training; textile/carpet mills using PFAS stain treatments). An insured whose own NAICS matches one of those downstream codes is flagged as <b>second-order</b> -- a documented use-case risk, explicitly <em>not</em> a direct curated-defendant match, and visually tagged apart from one. This is a real but deliberately narrow start, not a full BEA input-output supply-chain model; most NAICS codes have no downstream-adjacency entry at all today.</li>
       <li><b>The 600-insured E&amp;S benchmark book is a synthetic demonstration book, not a real client submission.</b> 120 of its rows reuse real company names that already carry a real, sourced exposure flag elsewhere on this site (PFAS/talc, SEC-disclosed AI/cloud-vendor dependency, or a real CPSC/openFDA MAUDE/NHTSA ODI complaint cluster) -- every policy-level number attached to them here (limit, attachment point, state, line of business, signed line %, revenue) is invented for this demo. The other 480 rows are entirely fictional companies, generated and checked so none collides with a real company name in this project's data. It exists to prove this page has no row cap, to show a real measured batch runtime at that scale, and to exercise the GLEIF + EPA FRS resolution-rate breakdown (exact LEI match / EPA facility match / unresolved) on more than a 12-row toy book -- that check still caps at 200 live lookups/run, same as any other book, so at 600 rows the "unresolved" count includes everyone past that cap, not just genuine no-match insureds.</li>
     </ul>
   </div>
 
   <p class="footer-note" id="snapshot-date"></p>
+  <p class="footer-note" id="index-version-note" style="font-family:var(--font-mono);font-size:11px;"></p>
   <p class="footer-note"><a href="../explore/" style="color:inherit;">Labs: earlier prototypes &amp; the full tool list &rarr;</a></p>
 </div>
 
@@ -569,6 +604,7 @@ function hasSignedLineColumn(rows) {
 }
 
 let DB = null, VENDOR_DATA = null, AI_DATA = null;
+let INDEX_VERSION = null; // { combinedHash, files: [{name, hash}], generatedAt } -- see computeIndexVersion()
 let lastRunResult = null;
 let lastRunRows = null;
 let lastHygieneByName = null; // Map<insuredName, {resolved: bool, mismatch: bool, resolvedVia?: "epa_frs"}> once the GLEIF + EPA FRS hygiene check has actually run
@@ -907,6 +943,64 @@ async function runHygieneCheck(rows) {
   if (lastRunResult) renderGreenLight(lastRunResult);
 }
 
+// Broker/underwriter-facing output 1b (item 1): a 10-second pre-quote
+// single-account check. Not a new data source -- combines this
+// engine's existing per-row peril match (computeRowFindings), the same
+// live GLEIF/EPA FRS entity-resolution fallback chain the hygiene check
+// above uses, and Claim Watchlist (when a product/model is given) into
+// one condensed pass/flag/unresolved verdict for ONE prospective
+// insured, before quoting, with the real sources already cited above.
+async function runPreQuoteCheck() {
+  const nameInput = document.getElementById("prequote-name").value.trim();
+  const naicsInput = document.getElementById("prequote-naics").value.trim();
+  const stateInput = document.getElementById("prequote-state").value.trim().toUpperCase();
+  const modelInput = document.getElementById("prequote-model").value.trim();
+  const resultEl = document.getElementById("prequote-result");
+  if (!nameInput) { resultEl.innerHTML = `<p class="result-note">Enter a prospective insured name first.</p>`; return; }
+  const btn = document.getElementById("prequote-btn");
+  btn.disabled = true;
+  resultEl.innerHTML = `<p class="result-note">Checking ${esc(nameInput)}&hellip;</p>`;
+  const row = cleanRow({ insuredName: nameInput, naics: naicsInput, state: stateInput });
+  const item = computeRowFindings(row);
+  const watchlist = modelInput ? MoatEngine.checkClaimWatchlist(nameInput, modelInput) : null;
+  const watchlistHits = watchlist && watchlist.matches.length ? watchlist.matches : [];
+
+  const gleif = await gleifLookupForHygiene(nameInput);
+  let entityNote, entityResolved;
+  if (gleif.found) {
+    entityResolved = true;
+    entityNote = `Entity resolved via GLEIF (LEI ${esc(gleif.lei)})${srcLink(gleif.sourceUrl, "View GLEIF record")}`;
+  } else {
+    const frs = await frsFallbackForHygiene(nameInput, stateInput);
+    entityResolved = frs.found;
+    entityNote = frs.found
+      ? `Entity resolved via EPA FRS (no LEI on file) &mdash; "${esc(frs.detail.primary_name)}"${srcLink(frs.detail.source_url, "View FRS record")}`
+      : "No GLEIF or EPA FRS record found under this exact name -- not confirmed clean, just not findable under either source.";
+  }
+
+  const findings = item.findings;
+  let verdictTag;
+  if (findings.length || watchlistHits.length) verdictTag = '<span class="tag red">FLAG</span>';
+  else if (entityResolved) verdictTag = '<span class="tag green">PASS &mdash; checked, nothing found</span>';
+  else verdictTag = '<span class="tag gray">UNRESOLVED &mdash; nothing checkable found</span>';
+
+  let html = `<div style="margin-bottom:8px;">${verdictTag} <b>${esc(nameInput)}</b></div>`;
+  if (item.hellhole) html += `<div class="result-line"><span class="tag amber">${esc(item.hellhole.list_type === "watch_list" ? "Watch list" : "Hellhole #" + item.hellhole.rank)}</span> ${esc(item.hellhole.jurisdiction)} (venue flag only)</div>`;
+  if (findings.length) {
+    html += findings.map(f => `<div class="result-line"><span class="tag amber">${esc(categoryLabel(f.key))}</span> ${esc(SOURCE_LABEL[f.source] || f.source)}${f.filingDate ? `, ${esc(f.filingDate)}` : ""}${srcLink(f.sourceUrl, "View source")}</div>`).join("");
+  }
+  if (watchlistHits.length) {
+    const srcLabel = { cpsc: "CPSC", maude: "openFDA MAUDE", nhtsa_odi: "NHTSA" };
+    html += watchlistHits.slice(0, 3).map(m => `<div class="result-line"><span class="tag amber">Claim Watchlist</span> ${esc(srcLabel[m.source] || m.source)} &mdash; ${esc(m.countInWindow)} reports in ${esc(m.windowDays)}d, most recent ${esc(m.mostRecentDate)}</div>`).join("");
+  } else if (modelInput) {
+    html += `<div class="result-line">${esc((watchlist && watchlist.note) || "No real CPSC/openFDA/NHTSA match under this exact name/model.")}</div>`;
+  }
+  html += `<div class="result-line" style="color:var(--ink-faint);">${entityNote}</div>`;
+  html += `<p class="result-note" style="margin-top:8px;">Combines this page's existing checks (peril-category match, GLEIF/EPA FRS entity resolution${modelInput ? ", Claim Watchlist" : ""}) into one verdict for a single prospective account &mdash; no new data source. "PASS" means these checks found nothing <i>and</i> the entity was positively resolved to a real record; it is not a safety score, same honesty rule as "Clean" and "Green light" elsewhere on this page.</p>`;
+  resultEl.innerHTML = html;
+  btn.disabled = false;
+}
+
 // Cross-class accumulation across multiple bordereaux (item 2): real
 // summation across real uploaded files, not a new model. Each "book" is
 // one bordereau the user ran above and labeled with its own Line of
@@ -1005,6 +1099,51 @@ function runCrossClassCheck() {
   }).join("");
   html += `<p class="result-note" style="margin-top:10px;">Real summation of the Limit column across the labeled bordereaux you added, grouped by the same normalized-legal-name matching used everywhere else on this page -- not a new model, and not a blended severity score. An unlisted subsidiary or a materially different legal name for the same real entity across books will not be caught.${anySignedLine ? " Net figures apply each book's own Signed Line % (100% assumed where a book didn't carry that column)." : ""}</p>`;
   resultEl.innerHTML = html;
+}
+
+// Broker/underwriter-facing output 1a (item 1): a client-facing
+// risk-advisory one-pager for a SINGLE flagged insured, reusing the
+// exact same already-computed real finding data as the audit trail
+// above -- just a different, non-technical render target a broker could
+// hand directly to that client, not a new check or a new number.
+let lastClientSummaryData = null;
+function buildFlaggedInsuredMap(result) {
+  const byName = new Map();
+  for (const c of result.clusters) {
+    for (const [name, entry] of c.insureds) byName.set(name, { row: entry.row, hellhole: entry.hellhole, findings: entry.findings, category: c.key });
+  }
+  for (const iso of result.isolated) {
+    byName.set(iso.entry.row.insuredName, { row: iso.entry.row, hellhole: iso.entry.hellhole, findings: iso.entry.findings, category: iso.key });
+  }
+  return byName;
+}
+function populateClientSummarySelect(result) {
+  lastClientSummaryData = buildFlaggedInsuredMap(result);
+  const row = document.getElementById("client-summary-row");
+  const select = document.getElementById("client-summary-select");
+  if (!lastClientSummaryData.size) { row.style.display = "none"; select.innerHTML = ""; return; }
+  row.style.display = "flex";
+  select.innerHTML = [...lastClientSummaryData.keys()].map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join("");
+}
+function generateClientFacingSummaryHtml(name, data) {
+  const { row, hellhole, findings, category } = data;
+  const label = categoryLabel(category);
+  const dates = findings.map(f => f.filingDate).filter(Boolean).sort();
+  const mostRecent = dates.length ? dates[dates.length - 1] : null;
+  const sourceNote = [...new Set(findings.map(f => SOURCE_LABEL[f.source] || f.source))].join("; ");
+  const firstUrl = findings.find(f => f.sourceUrl);
+  const now = new Date().toISOString().slice(0, 10);
+  const venueSentence = hellhole ? ` We also noted that ${esc(name)}'s home state (${esc(row.state)}) is one that litigation-climate trackers flag as having an unusually high volume of this type of lawsuit, which is a separate, publicly published ranking (ATRA's Judicial Hellholes &amp; Watch List) and not something specific to ${esc(name)}.` : "";
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Risk Advisory Summary -- ${esc(name)}</title>
+<style>body{font-family:Georgia,serif;max-width:680px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.7;font-size:15px;} h1{font-size:21px;} .meta{color:#666;font-size:13px;margin-bottom:24px;} .src{font-size:12.5px;color:#444;margin-top:28px;border-top:1px solid #ddd;padding-top:12px;}</style>
+</head><body>
+<h1>Risk advisory summary: ${esc(name)}</h1>
+<p class="meta">Prepared ${now} by Precedent, for your broker's use in explaining this renewal.</p>
+<p>During a routine portfolio review, we identified a real, publicly documented connection between <b>${esc(name)}</b> and an emerging liability category we track called <b>${esc(label)}</b>.${venueSentence}</p>
+<p>This is based on a real public record: ${esc(sourceNote)}${mostRecent ? `, most recently dated ${esc(mostRecent)}` : ""}. ${firstUrl ? `You're welcome to review the source document yourself here: ${esc(firstUrl.sourceUrl)}` : "The specific source document behind this finding did not carry a public URL in our dataset."}</p>
+<p>This finding is one factor your carrier weighed in setting this renewal's terms. It is <b>not</b> a claim that ${esc(name)} has done anything wrong, and it is not a claim that a lawsuit has been filed against ${esc(name)} specifically &mdash; it means ${esc(name)}'s industry or activity now appears in a real, independently-sourced public record connected to this liability category, which your carrier is required to account for across its whole book.</p>
+<p class="src">Source: ${esc(sourceNote)}${firstUrl ? ` &mdash; ${esc(firstUrl.sourceUrl)}` : ""}${INDEX_VERSION ? `<br>${esc(indexVersionLabel().replace(/&middot;/, "·"))}` : ""}</p>
+</body></html>`;
 }
 
 function generateAccumulationBrief(cluster, totalBook) {
@@ -1117,6 +1256,112 @@ function renderMdlVenueCrossReference(result) {
     ${rows}
     <p class="result-note" style="margin-top:8px;">Honest limit, checked directly against this dataset before shipping this callout: JPML's own published report names each MDL's transferee judge, and a district/circuit code appears in the raw report text, but the pipeline that ingests it does not currently parse a transferee-district field into this tracked dataset &mdash; every MDL row's <code>district</code> field is null today. This callout cites the real MDL docket number, title, and real pending-case count instead; it does not invent a transferee district.</p>
   </div>`;
+}
+
+// Severity reference (item 3): NOT a predictive severity-tier or
+// loss-payout model -- this project has no calibrated loss-development
+// data to fit one, the same fabrication risk already refused for a
+// stochastic loss-exceedance (OEP/AEP) curve. Instead, for each of the
+// 6 categories methodology/index.html actually backtests, this states
+// what REALLY happened in that category's real historical MDL, when a
+// real, publicly reported aggregate settlement figure and a real
+// reported timeline exist -- explicitly framed as a past-case reference,
+// never a forecast for a new matter or for any insured in this book.
+// Checked directly against live news coverage before shipping this
+// (dated citations below); when no real, well-sourced aggregate figure
+// exists yet for a category, that is stated plainly rather than
+// estimating one -- see NO_SEVERITY_REFERENCE_NOTE for social media and
+// hair relaxer, both real MDLs with no global settlement figure yet.
+const SEVERITY_REFERENCE = {
+  pfas: {
+    event: "3M's real public-water-system PFAS settlement",
+    amount: "$10.3B present value (reported range up to $12.5B depending on later water-system testing)",
+    years: "~4.5 years from real MDL formation to settlement: MDL-2873 formed Dec 2018 &rarr; settlement announced June 22, 2023",
+    sourceUrl: "https://news.3m.com/2023-06-22-3M-Resolves-Claims-by-Public-Water-Suppliers,-Supports-Drinking-Water-Solutions-for-Vast-Majority-of-Americans",
+    sourceLabel: "3M press release, June 22, 2023",
+  },
+  glyphosate: {
+    event: "Bayer/Monsanto's real Roundup settlement",
+    amount: "up to $10.9B (covering ~75% of the ~125,000 claims filed/unfiled at the time; $1.25B of that reserved for future claims)",
+    years: "~3.7 years from real MDL formation to settlement: MDL-2741 formed Oct 3, 2016 &rarr; settlement announced June 24, 2020",
+    sourceUrl: "https://www.cbsnews.com/news/bayer-roundup-monsanto-settle-lawsuits",
+    sourceLabel: "CBS News, June 24, 2020",
+  },
+  opioid: {
+    event: "The real national opioid settlement (3 distributors + Johnson &amp; Johnson)",
+    amount: "up to $26B (distributors up to $21B over 18 years; J&amp;J up to $5B over 9 years), scaled in practice by actual state/local government participation",
+    years: "~3.6 years from real MDL formation to settlement: MDL-2804 formed Dec 5, 2017 &rarr; settlement announced July 21, 2021",
+    sourceUrl: "https://www.mass.gov/news/ag-healey-announces-26-billion-resolution-with-opioid-distributors-and-manufacturer",
+    sourceLabel: "Massachusetts AG press release, July 21, 2021",
+  },
+  talc: {
+    event: "Johnson &amp; Johnson's proposed ovarian-talc settlement -- real, but not yet a closed resolution",
+    amount: "up to $5.5B covering ~76,000 claims, announced July 27, 2026, conditional on 95% claimant participation",
+    years: "~15 years of litigation (first talc suits filed ~2011); two prior LTL Management bankruptcy-plan attempts, including an $8.9B plan, were rejected by the bankruptcy courts before this settlement was proposed",
+    sourceUrl: "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-a-proposed-resolution-of-ovarian-talc-litigation",
+    sourceLabel: "Johnson & Johnson press release, July 27, 2026",
+    pending: true,
+  },
+  social_media_mental_health: null,
+  hair_relaxer: null,
+};
+const NO_SEVERITY_REFERENCE_NOTE = {
+  social_media_mental_health: "MDL-3047 formed Oct 2022. Individual bellwethers have settled -- Meta, Snap, TikTok, and YouTube settled the first school-district bellwether weeks before its scheduled June 2026 trial, and TikTok/Snap separately settled individual-plaintiff bellwethers ahead of a January 2026 trial -- but no global aggregate settlement figure has been disclosed in reporting this project could corroborate against a primary source as of this writing. A reported $16B state-AG settlement figure could not be confirmed and is not included here.",
+  hair_relaxer: "MDL-3060 formed Feb 2023. As of October 2026 there is no global settlement, payout program, or established compensation framework for the federal MDL -- only a handful of individual state-court cases (e.g. four Cook County, IL actions) have settled, and those don't set a value for the MDL as a whole. Summary-judgment motions were due Nov 16, 2026; the first bellwether trial isn't scheduled until Sep 2027.",
+};
+function renderSeverityReferenceCards(result) {
+  const categoryKeys = new Set([...result.clusters.map(c => c.key), ...result.isolated.map(x => x.key)]);
+  const present = [...categoryKeys].filter(k => k in SEVERITY_REFERENCE);
+  if (!present.length) return "";
+  const cards = present.map(key => {
+    const ref = SEVERITY_REFERENCE[key];
+    if (!ref) {
+      return `<div class="insured-line"><b>${esc(categoryLabel(key))}</b> <span class="tag gray">No real aggregate figure yet</span><br><span class="result-note">${esc(NO_SEVERITY_REFERENCE_NOTE[key] || "No real, well-sourced aggregate settlement figure exists yet for this category -- stated plainly rather than estimated.")}</span></div>`;
+    }
+    return `<div class="insured-line"><b>${esc(categoryLabel(key))}</b> ${ref.pending ? '<span class="tag amber">Proposed, not yet finalized</span>' : '<span class="tag gray">Real past case, not a prediction</span>'}<br>
+      <span class="result-note"><b>${ref.event}:</b> ${ref.amount}. ${ref.years}.${srcLink(ref.sourceUrl, ref.sourceLabel)}</span></div>`;
+  }).join("");
+  return `<div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;">
+    <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">What actually happened in this real case (not a prediction)</div>
+    <p class="card-sub" style="margin-bottom:10px;">"This signal crossed a threshold -- does that mean $50M or $50B, over 4 years or 25?" For each matched category with a real, publicly reported aggregate settlement figure and a real reported timeline, this shows what that REAL past case actually looked like &mdash; not a severity model, not a forecast for a new matter, and not an estimate for any insured in this book specifically. This engine deliberately does not build a predictive severity-tier or loss-payout model: no calibrated loss-development data exists in this project to fit one, the same fabrication risk already refused for a stochastic loss-exceedance (OEP/AEP) curve.</p>
+    ${cards}
+  </div>`;
+}
+
+// Clash XoL / net-of-treaty retention (item 2): a syndicate doesn't
+// retain the raw gross or net-direct clash total this engine already
+// computes per cluster -- it buys Clash Excess-of-Loss reinsurance.
+// Applies Net Retained Tail Loss = min(clash total, attachment) +
+// max(0, clash total - attachment - limit), against the REAL clash
+// totals already computed in result.clusters -- attachment/limit are
+// the USER'S OWN entered treaty terms, never invented or defaulted to
+// an industry number (there is no default; blank fields compute nothing).
+function computeNetRetainedTailLoss(clashTotal, attach, limit) {
+  const retained = Math.min(clashTotal, attach) + Math.max(0, clashTotal - attach - limit);
+  return { retained, ceded: clashTotal - retained };
+}
+function renderTreatyApplication(result) {
+  const resultEl = document.getElementById("treaty-result");
+  if (!resultEl) return;
+  const attach = parseFloat(document.getElementById("treaty-attachment").value);
+  const limit = parseFloat(document.getElementById("treaty-limit").value);
+  if (!result || !result.clusters.length) { resultEl.innerHTML = `<p class="empty-note">Run the engine on a bordereau with at least one accumulation cluster first.</p>`; return; }
+  if (isNaN(attach) || isNaN(limit) || attach < 0 || limit <= 0) { resultEl.innerHTML = `<p class="result-note">Enter both a real attachment point and a real limit for your own Clash XoL treaty (both &gt; 0, your actual terms) to compute this.</p>`; return; }
+  let totalClash = 0, totalRetained = 0, totalCeded = 0;
+  const rows = result.clusters.map(c => {
+    const clashTotal = result.signedLinePresent ? c.netTotalLimit : c.totalLimit;
+    const { retained, ceded } = computeNetRetainedTailLoss(clashTotal, attach, limit);
+    totalClash += clashTotal; totalRetained += retained; totalCeded += ceded;
+    return { label: categoryLabel(c.key), clashTotal, retained, ceded };
+  });
+  let html = `<div class="digest-summary" style="padding:4px 0 10px;">
+    <div class="digest-stat"><div class="n">${esc(fmtUsd(totalClash))}</div><div class="label">Computed clash total, all clusters${result.signedLinePresent ? " (net syndicate)" : ""}</div></div>
+    <div class="digest-stat"><div class="n red">${esc(fmtUsd(totalRetained))}</div><div class="label">Net retained tail loss, based on the treaty terms you entered</div></div>
+    <div class="digest-stat"><div class="n green">${esc(fmtUsd(totalCeded))}</div><div class="label">Ceded to this Clash XoL treaty</div></div>
+  </div>`;
+  html += rows.map(r => `<div class="insured-line"><b>${esc(r.label)}</b> <span class="insured-meta">${esc(fmtUsd(r.clashTotal))} clash total &rarr; ${esc(fmtUsd(r.retained))} retained / ${esc(fmtUsd(r.ceded))} ceded</span></div>`).join("");
+  html += `<p class="result-note" style="margin-top:8px;">Net Retained Tail Loss = min(clash total, your attachment) + max(0, clash total &minus; your attachment &minus; your limit), applied per category to the real clash totals this engine already computed &mdash; <b>based on the treaty terms you entered</b>, never an assumed or defaulted market term. Does not model multi-year tort aggregation or "hours clause" wording &mdash; that requires reading your actual treaty's text, out of scope here.</p>`;
+  resultEl.innerHTML = html;
 }
 
 // Policy-structure-aware output: summing raw limits across flagged
@@ -1359,6 +1604,8 @@ function runPortfolioCheck(rows) {
   document.getElementById("digest-card").style.display = "block";
   document.getElementById("stage15-result").innerHTML = "";
 
+  renderIndexVersionStamp();
+  populateClientSummarySelect(result);
   document.getElementById("digest-heading").textContent = `Accumulation report: ${result.total} insured(s) checked`;
   document.getElementById("digest-sub").textContent = result.clusters.length
     ? `${result.clusters.length} real accumulation cluster(s) found across ${result.clusters.reduce((n, c) => n + c.insureds.size, 0)} insured(s) -- ${fmtUsd(result.totalLimitAnyPeril)} in total policy limits sitting on at least one tracked peril.`
@@ -1376,6 +1623,7 @@ function runPortfolioCheck(rows) {
 
   document.getElementById("venue-callout").innerHTML = renderVenueCallout(result);
   document.getElementById("mdl-venue-callout").innerHTML = renderMdlVenueCrossReference(result);
+  document.getElementById("severity-reference-callout").innerHTML = renderSeverityReferenceCards(result);
 
   const clustersEl = document.getElementById("digest-clusters");
   clustersEl.innerHTML = result.clusters.map((c, i) => renderCluster(c, i, result.total)).join("");
@@ -1385,6 +1633,7 @@ function runPortfolioCheck(rows) {
   document.getElementById("stage2-result").innerHTML = "";
   document.getElementById("stage2-card").style.display = flaggedTop25(result).length ? "block" : "none";
   document.getElementById("hygiene-result").innerHTML = "";
+  document.getElementById("treaty-result").innerHTML = result.clusters.length ? "" : `<p class="empty-note">No accumulation cluster in this book to apply treaty terms to.</p>`;
 
   const policyStructure = computePolicyStructure(rows, result);
   result.policyStructure = policyStructure;
@@ -1423,6 +1672,7 @@ th{background:#f3f3f3;} .note{color:#666;font-size:12px;}
 </style></head><body>
 <h1>Casualty Accumulation &amp; Emerging Liability Engine &mdash; Portfolio Accumulation Report</h1>
 <p class="note">Generated ${now} by Precedent. Draft output -- requires human sign-off before circulating to underwriting, exposure management, or actuarial. Every figure below traces to the Limit column uploaded or a real, cited public source; no fabricated or blended severity score appears anywhere in this report.</p>
+<p class="note">${INDEX_VERSION ? esc(indexVersionLabel().replace(/&middot;/, "·")) : "Index version: not computed for this run."}</p>
 <h2>Summary</h2>
 <table><tr><th>Insureds checked</th><th>Gross limit on &ge;1 tracked peril</th>${result.signedLinePresent ? "<th>Net syndicate limit on &ge;1 tracked peril</th>" : ""}<th>Accumulation clusters</th><th>In a tracked high-litigation venue</th><th>Clean</th><th>Batch runtime</th></tr>
 <tr><td>${result.total}</td><td>${esc(fmtUsd(result.totalLimitAnyPeril))}</td>${result.signedLinePresent ? `<td>${esc(fmtUsd(result.netLimitAnyPeril))}</td>` : ""}<td>${result.clusters.length}</td><td>${result.hellholeFlagged.length}</td><td>${result.clean.length}</td><td>${esc(result.engineRuntimeMs)}ms (this browser, this run)</td></tr></table>
@@ -1508,9 +1758,16 @@ function generateAuditTrailJson(result) {
     generated_at: new Date().toISOString(),
     source: "Precedent Casualty Accumulation & Emerging Liability Engine -- Portfolio Accumulation page",
     note: "Model lineage export: one entry per real finding this run traced (or a clean entry with no findings), reconstructed from the same accumulation-engine output rendered on the page. No fabricated or blended severity score.",
+    index_version: INDEX_VERSION ? {
+      combined_hash: INDEX_VERSION.combinedHash, files: INDEX_VERSION.files, data_generated_at: INDEX_VERSION.generatedAt,
+      note: "Real SHA-256 content hash of this run's own data files, computed client-side via the Web Crypto API -- proves which exact data this run used, not that the underlying source APIs are themselves point-in-time queryable.",
+    } : null,
     insureds_checked: result.total,
     findings: generateAuditTrailRows(result),
   }, null, 2);
+}
+function indexVersionFileSuffix() {
+  return INDEX_VERSION ? `_idx-${INDEX_VERSION.combinedHash}` : "";
 }
 
 function setupThemeToggle() {
@@ -1562,6 +1819,51 @@ Palmetto Medical Devices,339112,22000000,SC,4000000,0,Product Liability,Claims-M
 Sterling Industrial Supply,423830,30000000,TX,5000000,0,General Liability,Occurrence,,
 Cascade Regional Airlines,481111,900000000,TX,6000000,0,General Liability,Occurrence,,`;
 
+// Index versioning (item 4, PRA SS1/23-relevant point-in-time
+// reproducibility): a real SHA-256 content hash of each data file this
+// engine actually reads, computed client-side via the Web Crypto API --
+// not an invented semantic version number. Paired with the real
+// pipeline-run timestamp already in the data (DB.generated_at), already
+// shown as "Snapshot as of" above. Proves which exact bytes a given run
+// used; see the caveat list for what it does NOT prove (the underlying
+// source APIs are not themselves point-in-time queryable).
+const INDEX_VERSION_FILES = [
+  { name: "moat_export.json", path: "../shared/moat_export.json" },
+  { name: "supply_chain_accumulation.json", path: "../shared/supply_chain_accumulation.json" },
+  { name: "silent_ai_exposure.json", path: "../shared/silent_ai_exposure.json" },
+];
+async function sha256Hex(buf) {
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function computeIndexVersion() {
+  const hashed = [];
+  for (const f of INDEX_VERSION_FILES) {
+    try {
+      const resp = await fetch(f.path);
+      const buf = await resp.arrayBuffer();
+      hashed.push({ name: f.name, hash: (await sha256Hex(buf)).slice(0, 12) });
+    } catch (e) {
+      hashed.push({ name: f.name, hash: "unavailable" });
+    }
+  }
+  const combinedHash = (await sha256Hex(new TextEncoder().encode(hashed.map(h => h.hash).join(":")))).slice(0, 12);
+  return { combinedHash, files: hashed, generatedAt: (DB && DB.generated_at) || null };
+}
+function indexVersionLabel() {
+  if (!INDEX_VERSION) return "";
+  const dateStr = INDEX_VERSION.generatedAt ? new Date(INDEX_VERSION.generatedAt).toISOString().slice(0, 10) : "unknown pipeline-run date";
+  return `Index version ${INDEX_VERSION.combinedHash} (real SHA-256 of ${INDEX_VERSION.files.length} data files: ${INDEX_VERSION.files.map(f => f.name).join(", ")}) &middot; data generated ${dateStr}`;
+}
+function renderIndexVersionFooter() {
+  const el = document.getElementById("index-version-note");
+  if (el) el.textContent = INDEX_VERSION ? indexVersionLabel().replace(/&middot;/, "·") : "";
+}
+function renderIndexVersionStamp() {
+  const el = document.getElementById("digest-index-version");
+  if (el) el.innerHTML = INDEX_VERSION ? indexVersionLabel() : `<span style="color:var(--ink-faint);">Index version: computing content hash&hellip;</span>`;
+}
+
 async function init() {
   setupThemeToggle();
   [DB, VENDOR_DATA, AI_DATA] = await Promise.all([
@@ -1570,10 +1872,12 @@ async function init() {
     fetch("../shared/silent_ai_exposure.json").then(r => r.json()),
   ]);
   document.getElementById("snapshot-date").textContent = DB.generated_at ? `Snapshot as of ${new Date(DB.generated_at).toISOString().slice(0, 10)}.` : "";
+  computeIndexVersion().then(v => { INDEX_VERSION = v; renderIndexVersionFooter(); if (lastRunResult) renderIndexVersionStamp(); });
 
   document.getElementById("run-btn").addEventListener("click", () => {
     runPortfolioCheck(parseBordereauText(document.getElementById("csv-input").value));
   });
+  document.getElementById("prequote-btn").addEventListener("click", runPreQuoteCheck);
   document.getElementById("sample-btn").addEventListener("click", () => {
     document.getElementById("csv-input").value = SAMPLE_BOOK;
     runPortfolioCheck(parseBordereauText(SAMPLE_BOOK));
@@ -1612,7 +1916,7 @@ async function init() {
     const blob = new Blob([generateReportHtml(lastRunResult)], { type: "text/html" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = `portfolio_accumulation_report_${new Date().toISOString().slice(0, 10)}.html`;
+    a.href = url; a.download = `portfolio_accumulation_report_${new Date().toISOString().slice(0, 10)}${indexVersionFileSuffix()}.html`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
   });
@@ -1621,7 +1925,7 @@ async function init() {
     const blob = new Blob([generateAuditTrailCsv(lastRunResult)], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = `portfolio_audit_trail_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.href = url; a.download = `portfolio_audit_trail_${new Date().toISOString().slice(0, 10)}${indexVersionFileSuffix()}.csv`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
   });
@@ -1630,7 +1934,7 @@ async function init() {
     const blob = new Blob([generateAuditTrailJson(lastRunResult)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = `portfolio_audit_trail_${new Date().toISOString().slice(0, 10)}.json`;
+    a.href = url; a.download = `portfolio_audit_trail_${new Date().toISOString().slice(0, 10)}${indexVersionFileSuffix()}.json`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
   });
@@ -1639,6 +1943,19 @@ async function init() {
   });
   document.getElementById("hygiene-btn").addEventListener("click", () => {
     if (lastRunRows) runHygieneCheck(lastRunRows);
+  });
+  document.getElementById("apply-treaty-btn").addEventListener("click", () => renderTreatyApplication(lastRunResult));
+  document.getElementById("download-client-summary-btn").addEventListener("click", () => {
+    if (!lastClientSummaryData || !lastClientSummaryData.size) return;
+    const name = document.getElementById("client-summary-select").value;
+    const data = lastClientSummaryData.get(name);
+    if (!data) return;
+    const blob = new Blob([generateClientFacingSummaryHtml(name, data)], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `risk_advisory_summary_${name.replace(/[^a-z0-9]+/gi, "_")}_${new Date().toISOString().slice(0, 10)}.html`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   });
   renderCrossClassBooksList();
   document.getElementById("add-cross-class-btn").addEventListener("click", () => {
