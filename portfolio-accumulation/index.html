@@ -207,6 +207,12 @@
       <button class="secondary" id="download-audit-json-btn">&#128203; Download Audit Trail (JSON)</button>
       <span class="empty-note">One row per real finding this engine traced for this run &mdash; insured, peril category, finding source, filing date, source URL. Model lineage, not a new data source: everything in it already appears above.</span>
     </div>
+    <div class="card" style="background:var(--accent-green-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;display:none;" id="greenlight-card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;color:var(--accent-green);">&#128994; Green light: confident growth candidates</div>
+      <p class="card-sub" id="greenlight-sub" style="margin-bottom:10px;"></p>
+      <div id="greenlight-body"></div>
+      <p style="font-size:11.5px;color:var(--ink-faint);margin:10px 0 0;border-top:1px solid rgba(0,0,0,0.08);padding-top:8px;">Not a safety verdict &mdash; "cleared every automated check" means nothing tracked was found, same honesty rule as every red flag on this site. A real, checkable starting point for where to confidently grow line size, not proof an account is risk-free.</p>
+    </div>
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="stage15-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Stage 1.5: facility-verified chemical exposure &amp; entity resolution</div>
       <p class="card-sub" style="margin-bottom:10px;">Runs the whole book (not capped at 25) against a real bulk-ingested local index &mdash; EPA ECHO/TRI/CDR, CPSC, openFDA &mdash; no live call per row, so this answers whether a NAICS-flagged insured's actual facility reports handling the chemical, not just a sector guess. Also runs real GLEIF entity resolution to roll subsidiaries of the same parent into one node, replacing pure name-matching for that question. GLEIF lookups are live (capped at 200 names/request); the chemical screen is a local lookup.</p>
@@ -256,6 +262,7 @@
       <li>The pasted-text and <code>.csv</code> paths now handle quoted fields (a company name containing a comma, e.g. "Acme, Inc.") correctly via a real RFC4180-style parser &mdash; not a naive comma-split anymore. An <code>.xlsx</code> upload still goes through the real XLSX library's own parsing.</li>
       <li>This replaces the two separate flagship product cards this page used to split into &mdash; Emergence Signal is now this engine's internal analytical layer (still fully explorable on its own), and Casualty Accumulation Intelligence is this one upload workflow.</li>
       <li><b>Policy Structure's attachment-layer breakpoints are a stated convention for this report</b>, not an official Lloyd's market definition &mdash; only appears when the uploaded bordereau actually carries Attachment Point, Line of Business, or Trigger Basis columns; it never guesses a layer structure that wasn't given.</li>
+      <li><b>"Green light" is the same "Clean" fact as everything else here, just surfaced on purpose.</b> It is not a safety score, not underwriting advice, and not a claim that an account is risk-free &mdash; it means this engine's real automated checks found nothing, which is useful to know but is never proof of absence.</li>
     </ul>
   </div>
 
@@ -769,6 +776,28 @@ function renderPolicyStructure(ps) {
   return html || `<p class="result-note">Policy-structure columns were present but none of the checks above found anything to flag.</p>`;
 }
 
+// Green light: the honest positive signal alongside the red flags --
+// real insureds that cleared every automated peril check AND don't sit
+// in an ATRA-tracked high-litigation venue. Deliberately never phrased
+// as "safe" or "low risk" -- it's the same "nothing tracked was found"
+// fact as the existing "Clean" bucket, just surfaced as an actionable
+// growth candidate instead of a byproduct line at the bottom.
+function computeGreenLight(result) {
+  const candidates = result.clean.filter(x => !x.hellhole);
+  const totalLimit = candidates.reduce((n, x) => n + (x.row.limit || 0), 0);
+  return { candidates, totalLimit };
+}
+function renderGreenLight(result) {
+  const { candidates, totalLimit } = computeGreenLight(result);
+  const card = document.getElementById("greenlight-card");
+  if (!candidates.length) { card.style.display = "none"; return; }
+  card.style.display = "block";
+  document.getElementById("greenlight-sub").textContent =
+    `${candidates.length} of ${result.total} insured(s) cleared every real peril check this engine ran and aren't in a tracked high-litigation venue -- ${fmtUsd(totalLimit)} in limit on accounts with no automated flag at all.`;
+  document.getElementById("greenlight-body").innerHTML =
+    `<span class="plain-list">${candidates.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(x.row.limit))})`).join(", ")}</span>`;
+}
+
 function runPortfolioCheck(rows) {
   if (!rows.length) return;
   lastRunResult = runAccumulationEngine(rows);
@@ -805,6 +834,8 @@ function runPortfolioCheck(rows) {
   document.getElementById("policy-structure-card").style.display = policyStructure ? "block" : "none";
   if (policyStructure) document.getElementById("policy-structure-body").innerHTML = renderPolicyStructure(policyStructure);
 
+  renderGreenLight(result);
+
   document.getElementById("digest-isolated").innerHTML = result.isolated.length
     ? `<p class="card-sub" style="margin-top:4px;">Isolated (real finding, but only one insured in this book is in that category, so it's not accumulation): <span class="plain-list">${result.isolated.map(x => esc(x.entry.row.insuredName) + " (" + esc(categoryLabel(x.key)) + ")").join(", ")}</span></p>`
     : "";
@@ -824,6 +855,8 @@ function generateReportHtml(result) {
     return `<tr><td>${esc(categoryLabel(c.key))}</td><td>${entries.length}</td><td>${esc(fmtUsd(c.totalLimit))}</td><td>${entries.map(e => esc(e.row.insuredName)).join(", ")}</td></tr>`;
   }).join("");
   const venueRows = result.hellholeFlagged.map(x => `<tr><td>${esc(x.row.insuredName)}</td><td>${esc(x.row.state)}</td><td>${esc(x.hellhole.list_type === "watch_list" ? "Watch List" : "Hellhole #" + x.hellhole.rank)}</td><td>${esc(x.hellhole.jurisdiction)}</td></tr>`).join("");
+  const { candidates: greenLightRows, totalLimit: greenLightLimit } = computeGreenLight(result);
+  const greenLightTableRows = greenLightRows.map(x => `<tr><td>${esc(x.row.insuredName)}</td><td>${esc(x.row.state)}</td><td>${esc(fmtUsd(x.row.limit))}</td></tr>`).join("");
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Portfolio Accumulation Report -- ${now}</title>
 <style>
 body{font-family:Georgia,serif;max-width:860px;margin:40px auto;padding:0 24px;color:#0e1116;line-height:1.5;}
@@ -840,6 +873,9 @@ th{background:#f3f3f3;} .note{color:#666;font-size:12px;}
 <table><tr><th>Peril</th><th>Insureds</th><th>Total limit</th><th>Insured names</th></tr>${clusterRows || '<tr><td colspan="4">None found in this book.</td></tr>'}</table>
 <h2>Insureds in ATRA-tracked high-litigation venues (flag only, not blended into any total above)</h2>
 <table><tr><th>Insured</th><th>State</th><th>Venue status</th><th>Jurisdiction</th></tr>${venueRows || '<tr><td colspan="4">None found in this book.</td></tr>'}</table>
+<h2>Green light: confident growth candidates (${greenLightRows.length}, ${esc(fmtUsd(greenLightLimit))} total limit)</h2>
+<p class="note">Cleared every automated peril check and not in a tracked venue -- nothing tracked was found, not a safety verdict. A real starting point for growth, not proof of zero risk.</p>
+<table><tr><th>Insured</th><th>State</th><th>Limit</th></tr>${greenLightTableRows || '<tr><td colspan="3">None found in this book.</td></tr>'}</table>
 ${result.policyStructure ? `<h2>Policy structure</h2><div class="note" style="margin-bottom:8px;">${renderPolicyStructure(result.policyStructure).replace(/<p class="result-note">/g, '<p class="note">')}</div>` : ""}
 <h2>Real limits of this report</h2>
 <ul>
