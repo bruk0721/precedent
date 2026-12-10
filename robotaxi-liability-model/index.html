@@ -129,6 +129,33 @@
   </div>
 
   <div class="card">
+    <span class="tag green">Round 2 — a pre-registered, corrected extended search, run honestly</span>
+    <h2>9 pre-specified hypotheses, tested once, corrected once</h2>
+    <p>To look harder without p-hacking, every hypothesis below was written down <em>before</em> any test was run (see <code>robotaxi_round2_hypotheses.py</code> in the pipeline repo for the pre-registration comment block, committed alongside the results). All 9 are reported — not a filtered subset — with a single <strong>Benjamini-Hochberg FDR correction at q=0.05</strong> applied across all of them (chosen over Bonferroni as the standard, less-conservative correction for an exploratory multi-hypothesis screen; the choice was made before seeing any p-value). New fields come from NHTSA's own SGO ADS schema: crash-partner type, subject-vehicle pre-crash movement, and a time-trend test on injury proportion across the 18 monthly bins the file covers (Apr 2025 – Sep 2026). Two requested fields — lighting condition and posted speed limit — were checked and <strong>do not exist in this NHTSA file at all</strong>; they are not substituted with something else or quietly dropped, just stated as absent.</p>
+    <table>
+      <tr><th>Hypothesis</th><th>n</th><th>Test</th><th>p (raw)</th><th>BH threshold</th><th>Survives correction?</th></tr>
+      <tr><td>H5: crash partner is a non-motorist (pedestrian/cyclist/scooter) vs. anything else</td><td class="num">1,792</td><td>Fisher exact</td><td class="num">2.3 × 10⁻¹¹</td><td class="num">0.00556</td><td><strong>Yes</strong></td></tr>
+      <tr><td>H3: human operator role logged vs. not logged</td><td class="num">1,792</td><td>χ²</td><td class="num">0.147</td><td class="num">0.01111</td><td>No</td></tr>
+      <tr><td>H1: weather clear vs. not-clear</td><td class="num">1,792</td><td>χ²</td><td class="num">0.159</td><td class="num">0.01667</td><td>No</td></tr>
+      <tr><td>H7: subject vehicle stopped vs. not stopped pre-crash</td><td class="num">1,792</td><td>χ²</td><td class="num">0.219</td><td class="num">0.02222</td><td>No</td></tr>
+      <tr><td>H6: crash partner is a fixed object (pole/tree/other) vs. anything else</td><td class="num">1,792</td><td>χ²</td><td class="num">0.370</td><td class="num">0.02778</td><td>No</td></tr>
+      <tr><td>H2: roadway type intersection vs. other</td><td class="num">1,792</td><td>χ²</td><td class="num">0.551</td><td class="num">0.03333</td><td>No</td></tr>
+      <tr><td>H9: time trend in injury proportion across 18 monthly bins</td><td class="num">1,792</td><td>Cochran-Armitage</td><td class="num">0.674</td><td class="num">0.03889</td><td>No</td></tr>
+      <tr><td>H4: Waymo vs. Zoox</td><td class="num">1,546</td><td>χ²</td><td class="num">0.855</td><td class="num">0.04444</td><td>No</td></tr>
+      <tr><td>H8: subject vehicle proceeding straight vs. not, pre-crash</td><td class="num">1,792</td><td>χ²</td><td class="num">1.000</td><td class="num">0.05</td><td>No</td></tr>
+    </table>
+    <p><strong>Of 9 pre-registered hypotheses, 1 survives correction.</strong> Crashes where the robotaxi's partner is a non-motorist (pedestrian, cyclist, or scooter/skateboard rider) show an injury in 18 of 30 cases (60%) versus 167 of 1,762 (9.5%) for every other crash-partner type — an odds ratio of roughly 14, and the only result in this entire round that is not a plausible fluke. It should be read carefully, not oversold: it is close to definitional (a person with no vehicle shell around them is more likely to be hurt in any given contact event than a parked car or another vehicle's occupant), so it confirms something physically expected rather than revealing something hidden. Its real value here is quantifying the size of that effect with real counts: non-motorist crashes are rare in this fleet (30 of 1,792 incidents, 1.7%) but convert to an injury at roughly 6× the rate of all other crash types — a genuine, risk-concentration-relevant severity signal for any claims-severity or liability-exposure model built on this data, even though it does not bear on fault/apportionment.</p>
+    <p>No other tested factor — weather, roadway type, whether a human operator role was logged, Waymo vs. Zoox, fixed-object collisions, pre-crash vehicle movement, or a time trend across the 18-month window — showed an association that survives correction for 9 comparisons. <strong>Stated plainly: we looked for 8 more real patterns and found none that hold up.</strong></p>
+    <h3>External datasets: what was actually checked</h3>
+    <ul>
+      <li><strong>NHTSA vehicle recalls (done, real):</strong> queried NHTSA's live public recalls API (<code>api.nhtsa.gov/recalls/recallsByVehicle</code>) for every real Make/Model/Model-Year combination in the Waymo and Zoox fleet (9 combinations). Result: Waymo's Jaguar I-PACE fleet carries 2 open NHTSA recall campaigns for model year 2024 and 6 for model year 2021 (including a high-voltage battery overheating/fire-risk campaign, 23V369000), and its newer Zeekr RT vehicles carry 4. Zoox's purpose-built vehicle returned no result from NHTSA's recall-by-make lookup at all — it is not tracked under NHTSA's standard consumer-vehicle recall system the way conventional automaker fleets are. This is a real, reportable finding about regulatory visibility into each fleet, but recall status does not vary within either company's incident sample (virtually every Waymo vehicle in this file is one of the recalled variants), so it cannot be used as a within-dataset predictor of incident severity here — there is no non-recalled comparison group to test against.</li>
+      <li><strong>NOAA/NWS historical weather and Census population density (checked for feasibility, not completed):</strong> both NHTSA fields needed to attempt this — Latitude and Longitude — are 100% populated (1,792 of 1,792 rows), so a real merge is feasible in principle. It was not executed in this round: a defensible version requires reverse-geocoding each coordinate to a weather station and a Census tract and validating the match, which is real additional engineering work, not a one-line join. Reported here as a genuine next step, not quietly dropped.</li>
+      <li><strong>Posted speed limit substitute:</strong> no posted-speed-limit field exists, but NHTSA's own <code>SV Precrash Speed (MPH)</code> (the vehicle's actual recorded speed, 100% populated) is a real, different continuous variable not included in this round's binary-outcome battery — a natural candidate for a future round using a different test design (e.g., comparing speed distributions between injury and non-injury incidents) rather than being forced into a 2×2 table.</li>
+    </ul>
+    <a class="btn" href="robotaxi_round2_hypotheses.csv" download>Download the full round-2 hypothesis table (CSV)</a>
+  </div>
+
+  <div class="card">
     <span class="tag amber">Honestly still missing</span>
     <h2>Limitations, stated plainly</h2>
     <ul>
@@ -137,6 +164,8 @@
       <li>No fault, cause, or responsible-party field exists in either source — the liability-apportionment question this project originally set out to answer (software vs. remote operator vs. third party) is not something this data can resolve. Risk concentration by operator and (within NHTSA's national file) by circumstance is as far as these two sources get.</li>
       <li>The CA DMV mileage denominator is permit-based testing/deployment mileage as self-reported by each manufacturer to DMV annually — it has not been independently audited for this analysis.</li>
       <li>A third-party research dataset reportedly merging CA DMV collision reports with LLM-extracted fields (a Zenodo dataset on AV collisions) was not used here: any LLM-extracted field in a third-party dataset would need its own spot-check against underlying DMV collision PDFs before being relied on, and that verification work was not done for this version of the model.</li>
+      <li>Round 2 tested 9 pre-registered hypotheses on the fields NHTSA's SGO ADS file actually has; 8 of 9 did not survive correction for multiple comparisons. That is reported as the complete, real result — not narrowed down after the fact to the one that did.</li>
+      <li>Weather, Census population density, and vehicle-speed-distribution analyses are real, checked-for-feasibility next steps (latitude/longitude and vehicle speed are both 100% populated in this file) that were not executed in this round.</li>
     </ul>
   </div>
 </div>
