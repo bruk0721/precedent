@@ -249,7 +249,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 7l8 0M8 8l8 9M8 16l8-9"/></svg>
         </div>
         <h3>Casualty Accumulation &amp; Emerging Liability Engine <span style="font-size:10.5px;font-weight:700;letter-spacing:0.02em;padding:2px 8px;border-radius:999px;background:var(--accent-blue-bg);color:var(--accent-blue);vertical-align:1px;">Flagship</span></h3>
-        <p>Upload your bordereau. Finds which insureds are independently exposed to the same real, emerging risk category right now, weighted by litigation venue &mdash; the concentration no single account's file ever shows. Flags growth candidates too: every account that clears every real check, not just the ones that don't.</p>
+        <p>Upload your bordereau. Finds which insureds are independently exposed to the same real, emerging risk category right now, weighted by litigation venue &mdash; the concentration no single account's file ever shows. Flags growth candidates too, split into <b>Verified Clear</b> (a real record was found, no flag) vs. <b>Unresolved Footprint</b> (no public record could be found at all) &mdash; "no match" isn't the same as "confirmed clean."</p>
         <span class="go">See the engine &rarr;</span>
       </a>
     </div>
@@ -272,6 +272,22 @@
         </div>
         <h3>Judicial Hellholes Venue Tracker</h3>
         <p>Applied automatically as a venue-severity flag on every insured, by state &mdash; ATRA's own published ranking, never blended into a dollar figure. One real tracked-category match confirmed so far, stated honestly.</p>
+        <span class="go">Try it &rarr;</span>
+      </a>
+      <a class="product-card" href="./silent-ai-exposure/" style="padding:18px;">
+        <div class="product-icon" style="background:var(--accent-blue-bg)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3m10-10h-3M5 12H2m15.5-7.5l-2.1 2.1M8.6 15.4l-2.1 2.1m0-11l2.1 2.1m8.8 8.8l-2.1-2.1"/></svg>
+        </div>
+        <h3>Silent AI Exposure</h3>
+        <p>Cohort 18 Theme 3: real SEC 10-K AI-dependency disclosures and real AI-agent liability dockets, checked automatically against every insured &mdash; the same "Flags growth candidates" engine above, extended past chemical/product exposure to algorithmic governance.</p>
+        <span class="go">Try it &rarr;</span>
+      </a>
+      <a class="product-card" href="./supply-chain-accumulation/" style="padding:18px;">
+        <div class="product-icon" style="background:var(--accent-amber-bg)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l3 9M16 7l-3 9"/></svg>
+        </div>
+        <h3>Cross-Class Vendor Accumulation</h3>
+        <p>Real, SEC-disclosed shared cloud-vendor dependency across unrelated accounts &mdash; the single point of failure that turns one outage into correlated claims across lines. Checked automatically on every upload, same as the vendor-dependency flag above.</p>
         <span class="go">Try it &rarr;</span>
       </a>
     </div>
@@ -330,9 +346,17 @@
       <h2>No dashboards to dig through</h2>
     </div>
     <div class="steps">
-      <div class="step"><div class="step-num">1</div><h3>Upload your bordereau</h3><p>Insured Name, NAICS/SIC, State, Limit &mdash; a real bordereau already has these. Runs entirely in your browser, local index, no row cap.</p></div>
+      <div class="step"><div class="step-num">1</div><h3>Upload your bordereau</h3><p>Insured Name, NAICS/SIC, State, Limit &mdash; a real bordereau already has these. Runs entirely in your browser, local index, no row cap. Optional columns (Attachment Point, Signed Line %, Trigger Basis, Exclusion Wording) unlock deeper layers below when present.</p></div>
       <div class="step"><div class="step-num">2</div><h3>Resolve entities &amp; venues</h3><p>Real GLEIF-based entity resolution rolls up subsidiaries; every insured gets a real venue-severity flag by state.</p></div>
       <div class="step"><div class="step-num">3</div><h3>Quantify concentration &amp; export</h3><p>Real accumulation clusters, policy-limit totals per peril, and a downloadable report with an audit trail &mdash; not just a flag.</p></div>
+    </div>
+    <div style="max-width:640px;margin:22px auto 0;background:var(--card-bg);border-radius:14px;padding:18px 22px;box-shadow:var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04));">
+      <div style="font-size:11.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px;">What the export actually contains</div>
+      <ul style="font-size:13.5px;line-height:1.65;color:var(--ink-muted);margin:0;padding-left:20px;">
+        <li><b>Underwriter renewal-action queue</b> &mdash; every accumulation cluster as a standalone brief (who's in it, real finding sources, most-recent filing date, venue flag), ranked by policy limit, so renewal action goes to the biggest exposure first.</li>
+        <li><b>Clash / concentration summary</b> &mdash; gross and net (Signed Line %-adjusted) totals per peril, by attachment layer when the bordereau carries one, plus the cross-class clash flag for any insured on more than one line of business.</li>
+        <li><b>Row-level audit trail for sign-off</b> &mdash; a CSV with one row per insured/peril match: NAICS, state, limit, net syndicate limit, finding source, filing date, source URL, and matched detail &mdash; so every flag in the report traces back to a real, independently re-checkable record.</li>
+      </ul>
     </div>
   </section>
 
