@@ -1721,6 +1721,7 @@ function generateAuditTrailRows(result) {
     const hit = byName.get(name);
     const signedLinePct = p.row.signedLinePct == null ? 100 : Math.round(p.row.signedLinePct * 100) / 100;
     const netLimit = Math.round(netLimitOf(p.row) * 100) / 100;
+    const triggerBasis = p.row.triggerBasis || "";
     if (hit && hit.entry.findings.length) {
       for (const f of hit.entry.findings) {
         rows.push({
@@ -1729,6 +1730,7 @@ function generateAuditTrailRows(result) {
           peril_category: categoryLabel(hit.category), accumulation_status: hit.accumulationStatus,
           finding_source: f.source, filing_date: f.filingDate || "", source_url: f.sourceUrl || "",
           matched_detail: f.matchedPhrase || "", judicial_hellhole_venue: hellholeVenue,
+          trigger_basis: triggerBasis, exclusion_status: f.exclusionStatus || "",
         });
       }
     } else {
@@ -1737,12 +1739,13 @@ function generateAuditTrailRows(result) {
         signed_line_pct: signedLinePct, net_syndicate_limit: netLimit,
         peril_category: "", accumulation_status: "clean",
         finding_source: "", filing_date: "", source_url: "", matched_detail: "", judicial_hellhole_venue: hellholeVenue,
+        trigger_basis: triggerBasis, exclusion_status: "",
       });
     }
   }
   return rows;
 }
-const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue"];
+const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue", "trigger_basis", "exclusion_status"];
 function generateAuditTrailCsv(result) {
   const rows = generateAuditTrailRows(result);
   const escCsv = (v) => {
