@@ -83,6 +83,13 @@
   .section-head h2 { font-size: 26px; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.01em; }
   .section-head p { font-size: 15px; color: var(--ink-muted); line-height: 1.6; margin: 0; }
   .eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 10px; }
+  .hero .eyebrow { color: #cdd6f2; }
+  .hero-stat-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 7px 16px; margin: 0 auto 28px; backdrop-filter: blur(6px); }
+  .hero-stat-pill a { color: #fff; font-weight: 700; text-decoration: underline; }
+  .stat-strip { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; max-width: 900px; margin: 0 auto 36px; padding: 0 20px; }
+  .stat-strip > div { flex: 1; min-width: 220px; text-align: center; }
+  .stat-strip .stat-label { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 6px; }
+  .stat-strip .stat-body { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
 
   .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   @media (max-width: 760px) { .grid-4 { grid-template-columns: 1fr; } }
@@ -188,13 +195,15 @@
 <div class="hero">
   <video class="hero-bg-video" src="./assets/hero-bg.mp4" autoplay muted loop playsinline></video>
   <div class="hero-overlay"></div>
+  <span class="eyebrow">2027 renewal pricing, not a 2030 hypothetical</span>
   <h1>Price this renewal with the accumulation already sitting in your book.</h1>
-  <p class="dek">Rates are softening, social-inflation verdicts keep climbing, and PFAS/AI exclusions are leaking silently into active renewals &mdash; that's the 2027 pricing problem, not a hypothetical 2030 one. Precedent is the peril-intelligence layer that sits downstream of your binder and bordereaux tools: the Accumulation Engine finds which insureds in your book already share the same real, emerging exposure, right now, so you can structure and price this renewal with it instead of discovering it at a clash. Emergence Signal is the detection engine underneath, backtested across <a href="./methodology/" style="color:#fff;text-decoration:underline;">6 real categories plus 18 real negative controls, false-positive rate included &rarr;</a>. Built on US data, where Lloyd's syndicates carry most of their E&amp;S exposure.</p>
+  <p class="dek">Upload a bordereau. Precedent finds which insureds already share the same real, emerging risk &mdash; before it shows up as a clash.</p>
+  <div class="hero-stat-pill">&#128202; <a href="./methodology/">6 real backtested categories + 18 negative controls &rarr;</a></div>
   <div class="hero-ctas">
     <a class="btn primary" href="./portfolio-accumulation/">See the Accumulation Engine &rarr;</a>
-    <a class="btn secondary" href="./emergence-signal/">See Emergence Signal</a>
     <a class="btn secondary" href="#products">See everything we check</a>
   </div>
+  <p style="font-size:12.5px;color:rgba(255,255,255,0.55);margin:18px 0 0;max-width:46ch;">The peril-intelligence layer downstream of your binder &amp; bordereaux tools &mdash; built on US data, where Lloyd's syndicates carry most of their E&amp;S exposure.</p>
 </div>
 
 <div class="wrap">
@@ -225,22 +234,26 @@
     <div class="section-head">
       <span class="eyebrow">What we do</span>
       <h2>One real workflow. Everything else is a data layer feeding it.</h2>
-      <p>Upload a bordereau. The Accumulation Engine resolves every insured's identity, checks it against every real emerging-peril signal below, weights it by venue, and totals policy limits exposed per peril &mdash; the thing a syndicate's CUO or Exposure Management team would actually read. Everything below either is one of those real data layers, or is part of the evidence proving they aren't invented. Two different deployments, stated plainly: the Engine above is a public, client-side demo &mdash; zero upload, nothing kept between visits. <a href="./book-monitor/" style="color:var(--accent-blue);font-weight:600;">Book Monitor</a> is the separate, server-side piece that re-checks a subscribed book daily (a row tagged <b>NEW</b> is a real change within the last 2 days) &mdash; today it runs on an illustrative placeholder list, not yet on a book you upload here; a real design-partner deployment would subscribe a syndicate's actual book to it.</p>
+      <p>Upload a bordereau. The Accumulation Engine resolves every insured, checks it against every real signal below, and totals exposure per peril &mdash; the one page a CUO or Exposure Management team actually needs.</p>
+      <p style="font-size:12.5px;color:var(--ink-faint);margin-top:10px;">This demo runs entirely in your browser, zero upload. <a href="./book-monitor/" style="color:var(--accent-blue);font-weight:600;">Book Monitor &rarr;</a> is the separate server-side version for a subscribed book.</p>
     </div>
     <div class="steps" style="max-width:900px;margin:0 auto 36px;">
       <div class="step"><div class="step-num">1</div><h3>Structure, don't just decline</h3><p>A flag is a starting point for a targeted peril endorsement, a sub-limit, or shifting attachment on renewal &mdash; not an instruction to walk the account.</p></div>
       <div class="step"><div class="step-num">2</div><h3>Deploy capacity with confidence</h3><p>The same run surfaces clean accounts inside a noisy NAICS sector &mdash; where a competitor pulls back on the whole code, you can write with real evidence for why one account is different.</p></div>
       <div class="step"><div class="step-num">3</div><h3>Act on in-arrears binders</h3><p>Mass-tort waves build over 18&ndash;48 months. Catching drift 60 days after a binder is already bound still leaves a 1&ndash;3 year window to tighten renewal terms, adjust IBNR, or buy clash XoL while it's still cheap.</p></div>
     </div>
-    <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;max-width:900px;margin:0 auto 36px;padding:0 20px;">
-      <div style="flex:1;min-width:220px;text-align:center;">
-        <div style="font-size:13px;color:var(--ink-muted);line-height:1.5;">Verisk, Moody's CoMeta, Russell Group, and Marsh Blue[i] all do portfolio-level risk modeling. None of them publish a component-level, backtested momentum signal with a disclosed false-positive rate.</div>
+    <div class="stat-strip">
+      <div>
+        <div class="stat-label">vs. Verisk / Moody's CoMeta / Russell Group</div>
+        <div class="stat-body">None publish a component-level, backtested momentum signal with a disclosed false-positive rate.</div>
       </div>
-      <div style="flex:1;min-width:220px;text-align:center;">
-        <div style="font-size:13px;color:var(--ink-muted);line-height:1.5;">Backtested against real history, including where it was wrong &mdash; an honest early read, not a finished validation. <a href="./methodology/" style="color:var(--accent-blue);font-weight:600;">Read the whitepaper &rarr;</a></div>
+      <div>
+        <div class="stat-label">Validation</div>
+        <div class="stat-body">Backtested against real history, including where it was wrong. <a href="./methodology/" style="color:var(--accent-blue);font-weight:600;">Read the whitepaper &rarr;</a></div>
       </div>
-      <div style="flex:1;min-width:220px;text-align:center;">
-        <div style="font-size:13px;color:var(--ink-muted);line-height:1.5;">Built solo, running on real US federal and state data today. Looking for a design-partner syndicate to test the Accumulation Engine against a real book next. <a href="./security/" style="color:var(--accent-blue);font-weight:600;">How your data is handled &rarr;</a></div>
+      <div>
+        <div class="stat-label">Status</div>
+        <div class="stat-body">Built solo, running on real US data today. Looking for a design-partner syndicate. <a href="./security/" style="color:var(--accent-blue);font-weight:600;">Data handling &rarr;</a></div>
       </div>
     </div>
     <div style="max-width:420px;margin:0 auto 14px;">
@@ -255,7 +268,7 @@
     </div>
     <div style="text-align:center;margin:30px 0 16px;">
       <span style="font-size:11.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-faint);">Automated in every bordereau run</span>
-      <p style="font-size:12.5px;color:var(--ink-faint);max-width:56ch;margin:6px auto 0;">The Engine reads both of these for you, automatically, per insured &mdash; you never visit them one at a time.</p>
+      <p style="font-size:12.5px;color:var(--ink-faint);max-width:56ch;margin:6px auto 0;">The Engine reads all four of these for you, automatically, per insured &mdash; you never visit them one at a time.</p>
     </div>
     <div class="grid-4" style="max-width:700px;margin:0 auto 14px;">
       <a class="product-card" href="./emergence-signal/" style="padding:18px;">
