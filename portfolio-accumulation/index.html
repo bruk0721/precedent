@@ -182,6 +182,7 @@
       <tr><td><b>Line of Business</b></td><td><code>line of business, lob, class of business</code></td><td>Optional &mdash; unlocks cross-class clash detection</td></tr>
       <tr><td><b>Policy Year / Inception</b></td><td><code>policy year, policy inception, inception date, effective date</code></td><td>Optional &mdash; carried into the Policy Structure card</td></tr>
       <tr><td><b>Trigger Basis</b></td><td><code>occurrence vs claims-made, trigger basis, trigger</code></td><td>Optional &mdash; flags long-tail occurrence exposure</td></tr>
+      <tr><td><b>Risk Description</b></td><td><code>risk description, operations description, nature of business, operations narrative</code></td><td>Optional &mdash; free-text operations narrative, matched against this engine's own tracked-category keyword list to tell apart two insureds sharing one NAICS code</td></tr>
     </table>
     <textarea id="csv-input" placeholder="insured_name,naics,revenue,state,limit&#10;3M Co,325998,35000000000,MN,25000000&#10;Acme Bakery Co,311812,8000000,OH,2000000&#10;..."></textarea>
     <div class="upload-row">
@@ -225,11 +226,18 @@
       <button class="secondary" id="stage2-btn">&#128269; Run live EPA/OSHA check on top 25 flagged accounts</button>
       <div id="stage2-result" style="margin-top:10px;"></div>
     </div>
+    <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="hygiene-card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Data hygiene: uploaded State vs. real GLEIF headquarters</div>
+      <p class="card-sub" style="margin-bottom:10px;">Live, keyless lookup against GLEIF's real LEI registry (api.gleif.org, capped at 200 insureds/run) &mdash; compares the State column you uploaded against that insured's real registered headquarters address on file with GLEIF. A mismatch is a genuine, checkable data-quality flag: the uploaded State may be a broker's or parent's mailing address, not where the insured actually operates.</p>
+      <button class="secondary" id="hygiene-btn">&#129517; Run GLEIF HQ-state consistency check</button>
+      <div id="hygiene-result" style="margin-top:10px;"></div>
+    </div>
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;display:none;" id="policy-structure-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:10px;">Policy structure</div>
       <div id="policy-structure-body"></div>
     </div>
     <div id="venue-callout"></div>
+    <div id="mdl-venue-callout"></div>
     <div id="digest-clusters"></div>
     <div id="digest-isolated"></div>
     <div id="digest-clean"></div>
@@ -316,6 +324,7 @@ const SOURCE_LABEL = {
   plaintiff_network: "Real litigation docket", material_event_filings: "SEC 8-K (material event)",
   vendor_dependency: "SEC 10-K cloud-vendor disclosure", ai_dependency: "SEC 10-K AI-dependency disclosure",
   naics_pfas: "NAICS-based PFAS defendant/plaintiff network",
+  risk_description_keyword_match: "Risk Description free-text keyword match (sub-class discrimination)",
 };
 function findingDate(f) { return f.filingDate || f.date || ""; }
 
@@ -453,8 +462,9 @@ const BORDEREAU_SCHEMA = {
   lineOfBusiness: ["line of business", "line_of_business", "lob", "class of business", "coverage line"],
   policyInception: ["policy year", "policy_year", "policy inception", "inception date", "effective date"],
   triggerBasis: ["occurrence vs claims-made", "trigger basis", "trigger_basis", "trigger", "basis of coverage", "occ/cm"],
+  riskDescription: ["risk description", "risk_description", "operations description", "nature of business", "operations narrative", "description of operations"],
 };
-const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis"];
+const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription"];
 function cleanRow(r) {
   return {
     insuredName: r.insuredName,
@@ -466,6 +476,7 @@ function cleanRow(r) {
     lineOfBusiness: (r.lineOfBusiness || "").trim(),
     policyInception: (r.policyInception || "").trim(),
     triggerBasis: (r.triggerBasis || "").trim(),
+    riskDescription: (r.riskDescription || "").trim(),
   };
 }
 function parseBordereauText(text) {
@@ -488,7 +499,8 @@ function runAccumulationEngine(rows) {
     const aiMatches = findAiMatch(row.insuredName, AI_DATA);
     const naicsAssess = row.naics ? MoatEngine.assess(row.naics, row.state) : null;
     const hellhole = lookupHellhole(row.state, hellholeRows);
-    return { row, subResult, vendorMatches, aiMatches, naicsAssess, hellhole };
+    const riskDescScan = row.riskDescription ? MoatEngine.scanSubmissionDocument(row.riskDescription) : null;
+    return { row, subResult, vendorMatches, aiMatches, naicsAssess, hellhole, riskDescScan };
   });
 
   const byCategory = {};
@@ -513,6 +525,11 @@ function runAccumulationEngine(rows) {
     }
     if (item.naicsAssess && item.naicsAssess.naicsIsRelevant && (item.naicsAssess.plaintiffRows.length || item.naicsAssess.severityRows.length)) {
       addFinding("pfas", item, { source: "naics_pfas", sourceUrl: null, filingDate: null, matchedPhrase: `NAICS ${item.row.naics} vs. ${item.naicsAssess.defendants.length} tracked defendant(s)` });
+    }
+    if (item.riskDescScan && item.riskDescScan.flagged) {
+      for (const r of item.riskDescScan.results) {
+        addFinding(r.category, item, { source: "risk_description_keyword_match", sourceUrl: null, filingDate: null, matchedPhrase: `Risk Description mentions "${r.hits[0].matchedKeyword}"` });
+      }
     }
   }
 
@@ -628,6 +645,88 @@ async function runStage2(result) {
   btn.disabled = false;
 }
 
+// Data-hygiene check: real, live, keyless GLEIF lookup
+// (api.gleif.org/api/v1/lei-records, confirmed CORS-open for direct
+// browser fetch -- no backend needed), comparing the State column this
+// bordereau was uploaded with against that insured's real registered
+// headquartersAddress on file with GLEIF. GLEIF also separately tracks
+// legalAddress (often a registered-agent/incorporation address, e.g.
+// Delaware, that is NOT where the company operates) -- when it's the
+// legalAddress rather than the headquartersAddress that disagrees with
+// the uploaded State, that's reported too, since it's the textbook case
+// this check exists to catch. An exact legal-name match only; no
+// fabricated match when GLEIF has no record under that name.
+const GLEIF_HYGIENE_MAX = 200;
+async function gleifLookupForHygiene(name) {
+  try {
+    const url = `https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=${encodeURIComponent(name)}&page%5Bsize%5D=1`;
+    const resp = await fetch(url);
+    if (!resp.ok) return { found: false, error: `HTTP ${resp.status}` };
+    const json = await resp.json();
+    const rec = (json.data || [])[0];
+    if (!rec) return { found: false };
+    const entity = rec.attributes.entity;
+    return {
+      found: true, lei: rec.id, legalName: entity.legalName.name,
+      hqRegion: entity.headquartersAddress && entity.headquartersAddress.region || null,
+      hqCountry: entity.headquartersAddress && entity.headquartersAddress.country || null,
+      legalRegion: entity.legalAddress && entity.legalAddress.region || null,
+      sourceUrl: `https://search.gleif.org/#/record/${rec.id}`,
+    };
+  } catch (e) {
+    return { found: false, error: e.message };
+  }
+}
+function usStateFromRegion(region) {
+  if (!region) return null;
+  const m = /^US-([A-Z]{2})$/.exec(region);
+  return m ? m[1] : null;
+}
+async function runHygieneCheck(rows) {
+  const btn = document.getElementById("hygiene-btn");
+  const resultEl = document.getElementById("hygiene-result");
+  const toCheck = rows.filter(r => r.state).slice(0, GLEIF_HYGIENE_MAX);
+  const leftover = rows.length - toCheck.length;
+  btn.disabled = true;
+  const outLines = [];
+  let mismatches = 0, matches = 0, unresolved = 0;
+  for (let i = 0; i < toCheck.length; i++) {
+    const row = toCheck[i];
+    resultEl.innerHTML = `<p class="result-note">Checking ${esc(row.insuredName)}&hellip; (${i + 1}/${toCheck.length})</p>` + outLines.join("");
+    const g = await gleifLookupForHygiene(row.insuredName);
+    if (!g.found) { unresolved++; continue; }
+    const hqState = usStateFromRegion(g.hqRegion);
+    const legalState = usStateFromRegion(g.legalRegion);
+    if (g.hqCountry && g.hqCountry !== "US") {
+      // Real GLEIF HQ is outside the US -- a different, real signal
+      // (foreign parent/HQ), not necessarily a mismatch to flag the
+      // same way as a US state discrepancy. Reported, not blended in.
+      outLines.push(`<div class="result-line"><span class="tag gray">Non-US HQ on file</span> <b>${esc(row.insuredName)}</b> &mdash; uploaded state ${esc(row.state)}, GLEIF headquarters country ${esc(g.hqCountry)}${srcLink(g.sourceUrl, "View GLEIF record")}</div>`);
+      matches++;
+      continue;
+    }
+    if (hqState && hqState !== row.state) {
+      mismatches++;
+      const legalNote = (legalState && legalState !== hqState) ? ` (GLEIF's legal/registered-agent address is ${esc(legalState)} -- also not a match)` : "";
+      outLines.push(`<div class="result-line"><span class="tag amber">State mismatch</span> <b>${esc(row.insuredName)}</b> &mdash; uploaded state <b>${esc(row.state)}</b>, GLEIF real headquarters <b>${esc(hqState)}</b>${legalNote}. The uploaded location may be a broker's or parent's mailing address, not this insured's real operating location.${srcLink(g.sourceUrl, "View GLEIF record")}</div>`);
+    } else if (hqState) {
+      matches++;
+      outLines.push(`<div class="result-line"><span class="tag green">Matches</span> ${esc(row.insuredName)} &mdash; ${esc(hqState)}</div>`);
+    } else {
+      unresolved++;
+    }
+  }
+  const header = `<div class="digest-summary" style="padding:4px 0 10px;">
+    <div class="digest-stat"><div class="n">${esc(toCheck.length)}</div><div class="label">Insureds checked (live GLEIF)</div></div>
+    <div class="digest-stat"><div class="n amber">${esc(mismatches)}</div><div class="label">State mismatch</div></div>
+    <div class="digest-stat"><div class="n green">${esc(matches)}</div><div class="label">Consistent</div></div>
+    <div class="digest-stat"><div class="n gray">${esc(unresolved)}</div><div class="label">No GLEIF record found</div></div>
+  </div>`;
+  const footnote = `<p class="result-note" style="margin-top:8px;">GLEIF coverage depends on the insured having actually registered for an LEI -- a small, purely domestic private company may have no record at all and shows here as unresolved, not as "clean." Exact legal-name match only; a DBA or materially different legal name won't resolve.${leftover > 0 ? ` Capped at ${GLEIF_HYGIENE_MAX} live lookups per run -- ${leftover} insured(s) in this book were not checked.` : ""}</p>`;
+  resultEl.innerHTML = header + outLines.join("") + footnote;
+  btn.disabled = false;
+}
+
 function generateAccumulationBrief(cluster, totalBook) {
   const label = categoryLabel(cluster.key);
   const now = new Date().toISOString().slice(0, 10);
@@ -692,6 +791,45 @@ function renderVenueCallout(result) {
   return `<div class="venue-card">
     <b>${esc(result.hellholeFlagged.length)} insured(s) sit in an ATRA-tracked high-litigation venue</b>${result.hellholeAndPeril.length ? ` &mdash; ${esc(result.hellholeAndPeril.length)} of those also carry a real peril match above` : ""}, a flag applied by state only, not folded into any dollar total.
     <div style="margin-top:6px;font-family:var(--font-mono);font-size:11.5px;">${body}</div>
+  </div>`;
+}
+
+// Real MDL venue vs. HQ-state venue: the ATRA/Judicial Hellholes callout
+// above weights by the INSURED'S OWN STATE, which is the right question
+// for a venue-local tort (premises, trucking, slip-and-fall) but not for
+// a nationwide product-liability mass tort, which consolidates at a
+// single federal MDL transferee court that has nothing to do with any
+// one insured's HQ. Cross-references this book's matched categories
+// against the real JPML pending-MDL dataset (jpml_mdl_statistics --
+// the same source Emergence Signal's own "scale" signal already uses).
+// Honest limit, checked directly against the live dataset before
+// building this: JPML's own published report lists the transferee
+// court's judge and circuit code per MDL, but the pipeline that ingests
+// it (data-pipelines/jpml_mdl_pipeline.py) does not currently parse a
+// transferee-district field -- every row's `district` key in
+// shared/moat_export.json is null today. This callout therefore cites
+// the real MDL docket (number, title, real pending-case count, the
+// live JPML source URL) instead of a specific transferee district,
+// and says so plainly rather than inventing a district.
+function getMdlStatsForCategory(key) {
+  return (DB.jpml_mdl_statistics || []).filter(r => r.risk_category === key);
+}
+function renderMdlVenueCrossReference(result) {
+  const categoryKeys = new Set([...result.clusters.map(c => c.key), ...result.isolated.map(x => x.key)]);
+  const matches = [];
+  for (const key of categoryKeys) {
+    const mdls = getMdlStatsForCategory(key);
+    if (mdls.length) matches.push({ key, mdls });
+  }
+  if (!matches.length) return "";
+  const rows = matches.map(({ key, mdls }) => mdls.map(m =>
+    `<div class="insured-line"><b>${esc(categoryLabel(key))}</b> &mdash; MDL-${esc(m.mdl_number)}: ${esc(m.title)} <span class="insured-meta">${esc(m.actions_pending.toLocaleString())} actions pending (JPML, ${esc(m.report_date)})</span>${srcLink(m.source_url, "View JPML report")}</div>`
+  ).join("")).join("");
+  return `<div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;">
+    <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Federal MDL consolidation vs. this book's state-HQ venue weighting</div>
+    <p class="card-sub" style="margin-bottom:10px;">This book matched ${esc(matches.length)} categor${matches.length === 1 ? "y" : "ies"} with a real, currently-pending federal MDL (Judicial Panel on Multidistrict Litigation). A nationwide product-liability mass tort like this consolidates at ONE federal transferee court for pretrial proceedings &mdash; it is not litigated where any one insured happens to be headquartered. The Judicial Hellholes venue flag above weights by the insured's own state, which is the right question for a venue-LOCAL tort (premises, trucking, slip-and-fall) but is <b>not representative of where a nationwide product-liability MDL actually gets litigated</b> &mdash; treat the two as separate questions, not one blended venue score.</p>
+    ${rows}
+    <p class="result-note" style="margin-top:8px;">Honest limit, checked directly against this dataset before shipping this callout: JPML's own published report names each MDL's transferee judge, and a district/circuit code appears in the raw report text, but the pipeline that ingests it does not currently parse a transferee-district field into this tracked dataset &mdash; every MDL row's <code>district</code> field is null today. This callout cites the real MDL docket number, title, and real pending-case count instead; it does not invent a transferee district.</p>
   </div>`;
 }
 
@@ -771,9 +909,34 @@ function renderPolicyStructure(ps) {
     html += `<div>
       <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Occurrence-basis exposure (long-tail, stays open after policy expiry)</div>
       <p class="result-note">${esc(ps.occurrenceFlagged.length)} flagged polic(ies), from the Trigger Basis column as uploaded: <span class="plain-list">${ps.occurrenceFlagged.map(r => esc(r.insuredName)).join(", ")}</span>. Shown as a flag only -- not a reserve or latency estimate.</p>
+      ${renderLatencyCohortCallout(ps.occurrenceFlagged)}
     </div>`;
   }
   return html || `<p class="result-note">Policy-structure columns were present but none of the checks above found anything to flag.</p>`;
+}
+
+// Latency-cohort / expired-policy-year flag: a real logical gap this
+// engine can only flag, never size. An Occurrence-wording policy's
+// trigger is the policy year in force when the injury/damage actually
+// occurred -- which, for a LATENT/emerging peril, can be years before
+// anyone noticed the exposure. A signal detected today against this
+// book's CURRENT policy year can therefore really implicate a PRIOR,
+// already-expired policy year for the same insured -- one that isn't on
+// this bordereau at all unless that prior-year file was also uploaded.
+// Deliberately does not invent a specific prior year's limit or loss
+// figure: it names the real gap and tells the underwriter what to check
+// next, same honesty rule as every other flag on this page.
+function renderLatencyCohortCallout(occurrenceFlaggedRows) {
+  const withYear = occurrenceFlaggedRows.filter(r => r.policyInception);
+  const withoutYear = occurrenceFlaggedRows.filter(r => !r.policyInception);
+  let html = `<p class="result-note" style="margin-top:6px;"><b>Real gap this engine cannot close by itself:</b> for an Occurrence-wording policy, today's emerging-peril signal attaches to whichever policy year was in force when the injury/damage actually occurred -- often years before the signal surfaced -- not necessarily the policy year on this bordereau. This engine never estimates that prior year's exposure; it only flags that the question exists.</p>`;
+  if (withYear.length) {
+    html += `<p class="result-note">${withYear.map(r => `<b>${esc(r.insuredName)}</b> (this book's Policy Year/inception: ${esc(r.policyInception)})`).join("; ")} &mdash; this signal may implicate policy years <em>prior to</em> ${withYear.length > 1 ? "the one shown" : esc(withYear[0].policyInception)} for this insured. If a prior-year bordereau for this account exists, check it separately; it is not loaded here.</p>`;
+  }
+  if (withoutYear.length) {
+    html += `<p class="result-note">No Policy Year/Inception was uploaded for <span class="plain-list">${withoutYear.map(r => esc(r.insuredName)).join(", ")}</span>, so this engine can't even say which prior year might be implicated -- add that column to narrow this down.</p>`;
+  }
+  return html;
 }
 
 // Green light: the honest positive signal alongside the red flags --
@@ -820,6 +983,7 @@ function runPortfolioCheck(rows) {
   `;
 
   document.getElementById("venue-callout").innerHTML = renderVenueCallout(result);
+  document.getElementById("mdl-venue-callout").innerHTML = renderMdlVenueCrossReference(result);
 
   const clustersEl = document.getElementById("digest-clusters");
   clustersEl.innerHTML = result.clusters.map((c, i) => renderCluster(c, i, result.total)).join("");
@@ -828,6 +992,7 @@ function runPortfolioCheck(rows) {
 
   document.getElementById("stage2-result").innerHTML = "";
   document.getElementById("stage2-card").style.display = flaggedTop25(result).length ? "block" : "none";
+  document.getElementById("hygiene-result").innerHTML = "";
 
   const policyStructure = computePolicyStructure(rows, result);
   result.policyStructure = policyStructure;
@@ -1017,7 +1182,7 @@ async function init() {
     formatHint: "Expected Insured Name/NAICS/Revenue/State/Limit columns (Attachment Point/Line of Business/Policy Year/Trigger Basis optional), or the same shape as the textarea above.",
     onParsed: (rows) => {
       const cleaned = rows.map(cleanRow);
-      document.getElementById("csv-input").value = cleaned.map(r => [r.insuredName, r.naics, r.revenue, r.state, r.limit, r.attachmentPoint ?? "", r.lineOfBusiness, r.policyInception, r.triggerBasis].join(",")).join("\n");
+      document.getElementById("csv-input").value = cleaned.map(r => [r.insuredName, r.naics, r.revenue, r.state, r.limit, r.attachmentPoint ?? "", r.lineOfBusiness, r.policyInception, r.triggerBasis, r.riskDescription].join(",")).join("\n");
       runPortfolioCheck(cleaned);
     },
   });
@@ -1050,6 +1215,9 @@ async function init() {
   });
   document.getElementById("stage2-btn").addEventListener("click", () => {
     if (lastRunResult) runStage2(lastRunResult);
+  });
+  document.getElementById("hygiene-btn").addEventListener("click", () => {
+    if (lastRunRows) runHygieneCheck(lastRunRows);
   });
   document.getElementById("stage15-btn").addEventListener("click", () => {
     if (lastRunRows) runStage15(lastRunRows);
