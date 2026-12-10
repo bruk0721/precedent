@@ -195,6 +195,21 @@
     </div>
   </div>
 
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Cross-class accumulation across multiple bordereaux</h2>
+    <p class="card-sub">The question above answers accumulation <em>within</em> one bordereau. This answers the other real ask: the same insured appearing in a General Liability bordereau <em>and</em> a D&amp;O bordereau <em>and</em> a Cyber bordereau &mdash; what's the <b>combined net limit</b> exposed to the same peril across all of them. Run the engine above for one class of business, label it, add it below, then repeat for your other classes. Entity matching reuses the same normalized-name logic as everything else on this page &mdash; still runs entirely in your browser.</p>
+    <div class="upload-row">
+      <input type="text" id="cross-class-label" placeholder="Label this book's line of business, e.g. &quot;D&amp;O&quot; or &quot;Cyber&quot;" style="flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+      <button class="secondary" id="add-cross-class-btn">+ Add the book currently run above</button>
+    </div>
+    <p class="upload-status" id="cross-class-add-status"></p>
+    <div id="cross-class-books-list" style="margin-top:10px;"></div>
+    <div class="upload-row" style="margin-top:4px;">
+      <button class="primary" id="run-cross-class-btn" style="display:none;">Run cross-class clash check</button>
+    </div>
+    <div id="cross-class-result" style="margin-top:14px;"></div>
+  </div>
+
   <div class="card" id="digest-card" style="display:none;">
     <h2 id="digest-heading"></h2>
     <p class="card-sub" id="digest-sub"></p>
@@ -271,6 +286,11 @@
       <li>This replaces the two separate flagship product cards this page used to split into &mdash; Emergence Signal is now this engine's internal analytical layer (still fully explorable on its own), and Casualty Accumulation Intelligence is this one upload workflow.</li>
       <li><b>Policy Structure's attachment-layer breakpoints are a stated convention for this report</b>, not an official Lloyd's market definition &mdash; only appears when the uploaded bordereau actually carries Attachment Point, Line of Business, or Trigger Basis columns; it never guesses a layer structure that wasn't given.</li>
       <li><b>"Green light" is the same "Clean" fact as everything else here, just surfaced on purpose.</b> It is not a safety score, not underwriting advice, and not a claim that an account is risk-free &mdash; it means this engine's real automated checks found nothing, which is useful to know but is never proof of absence.</li>
+      <li><b>The occurrence-basis latency-cohort flag names a real gap; it never sizes it.</b> An Occurrence-wording policy's trigger is whichever policy year was in force when the injury/damage actually occurred -- for a latent peril, that can be years before this signal surfaced, and the implicated prior policy year may not be on this bordereau at all. This engine flags that the question exists; it does not invent a prior year's exposure number.</li>
+      <li><b>Cross-class accumulation is real summation across bordereaux you add yourself, not a new model.</b> It needs you to run the engine once per line of business and label each run -- it never infers a Line of Business that wasn't given, and entity matching across books uses the same normalized-legal-name substring logic (and the same real limitation) as every other check on this page.</li>
+      <li><b>The MDL venue cross-reference and the Judicial Hellholes state flag answer two different questions, deliberately kept separate.</b> A nationwide product-liability mass tort consolidates at one federal MDL transferee court unrelated to any insured's HQ state; the ATRA state ranking is the right signal only for a venue-local tort. This dataset's own transferee-district field is not currently populated (checked directly before shipping this) &mdash; the cross-reference cites the real MDL docket number, title, and pending-case count instead of guessing at a district.</li>
+      <li><b>Risk Description matching is plain substring keyword matching against this engine's own curated category list, not NLP.</b> A differently-worded operations narrative that doesn't contain one of the tracked keywords won't match, same as every other name/text match on this page.</li>
+      <li><b>The GLEIF data-hygiene check compares the uploaded State to GLEIF's real headquarters address on file, live.</b> It depends on the insured having an LEI at all -- a small private company without one shows as unresolved, not as consistent. An exact legal-name match only.</li>
     </ul>
   </div>
 
@@ -487,21 +507,49 @@ function parseBordereauText(text) {
 let DB = null, VENDOR_DATA = null, AI_DATA = null;
 let lastRunResult = null;
 let lastRunRows = null;
+let CROSS_CLASS_BOOKS = []; // [{ label, rows }], one entry per bordereau added to the cross-class comparison
 
 // The real engine: per insured, run every automatic layer, then group
 // every finding across the WHOLE book by category. A cluster is only
 // real accumulation when 2+ DISTINCT insureds land in it.
+// Per-row real-finding computation, factored out of runAccumulationEngine
+// so the same logic also drives the cross-bordereau clash check below
+// (item 2) without re-implementing it -- one real engine, two places
+// that read its output.
+function computeRowFindings(row, hellholeRows) {
+  const subResult = MoatEngine.checkSubmission(row.insuredName);
+  const vendorMatches = findVendorMatch(row.insuredName, VENDOR_DATA);
+  const aiMatches = findAiMatch(row.insuredName, AI_DATA);
+  const naicsAssess = row.naics ? MoatEngine.assess(row.naics, row.state) : null;
+  const hellhole = lookupHellhole(row.state, hellholeRows || DB.judicial_hellholes || []);
+  const riskDescScan = row.riskDescription ? MoatEngine.scanSubmissionDocument(row.riskDescription) : null;
+
+  const findings = [];
+  if (subResult.flagged) {
+    for (const f of subResult.findings) {
+      findings.push({ key: accumulationKey(f), source: f.source, sourceUrl: f.sourceUrl, filingDate: findingDate(f) });
+    }
+  }
+  for (const m of vendorMatches) {
+    findings.push({ key: "vendor:" + m.vendor, source: "vendor_dependency", sourceUrl: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${m.cik}&type=10-K`, filingDate: m.filed, matchedPhrase: m.vendor });
+  }
+  for (const m of aiMatches) {
+    findings.push({ key: "ai_dependency", source: "ai_dependency", sourceUrl: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${m.cik}&type=10-K`, filingDate: m.filed, matchedPhrase: m.matched_phrase });
+  }
+  if (naicsAssess && naicsAssess.naicsIsRelevant && (naicsAssess.plaintiffRows.length || naicsAssess.severityRows.length)) {
+    findings.push({ key: "pfas", source: "naics_pfas", sourceUrl: null, filingDate: null, matchedPhrase: `NAICS ${row.naics} vs. ${naicsAssess.defendants.length} tracked defendant(s)` });
+  }
+  if (riskDescScan && riskDescScan.flagged) {
+    for (const r of riskDescScan.results) {
+      findings.push({ key: r.category, source: "risk_description_keyword_match", sourceUrl: null, filingDate: null, matchedPhrase: `Risk Description mentions "${r.hits[0].matchedKeyword}"` });
+    }
+  }
+  return { row, hellhole, findings, subResult, vendorMatches, aiMatches, naicsAssess, riskDescScan };
+}
+
 function runAccumulationEngine(rows) {
   const hellholeRows = (DB.judicial_hellholes || []);
-  const perInsured = rows.map(row => {
-    const subResult = MoatEngine.checkSubmission(row.insuredName);
-    const vendorMatches = findVendorMatch(row.insuredName, VENDOR_DATA);
-    const aiMatches = findAiMatch(row.insuredName, AI_DATA);
-    const naicsAssess = row.naics ? MoatEngine.assess(row.naics, row.state) : null;
-    const hellhole = lookupHellhole(row.state, hellholeRows);
-    const riskDescScan = row.riskDescription ? MoatEngine.scanSubmissionDocument(row.riskDescription) : null;
-    return { row, subResult, vendorMatches, aiMatches, naicsAssess, hellhole, riskDescScan };
-  });
+  const perInsured = rows.map(row => computeRowFindings(row, hellholeRows));
 
   const byCategory = {};
   function addFinding(key, item, detail) {
@@ -512,25 +560,7 @@ function runAccumulationEngine(rows) {
   }
 
   for (const item of perInsured) {
-    if (item.subResult.flagged) {
-      for (const f of item.subResult.findings) {
-        addFinding(accumulationKey(f), item, { source: f.source, sourceUrl: f.sourceUrl, filingDate: findingDate(f) });
-      }
-    }
-    for (const m of item.vendorMatches) {
-      addFinding("vendor:" + m.vendor, item, { source: "vendor_dependency", sourceUrl: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${m.cik}&type=10-K`, filingDate: m.filed, matchedPhrase: m.vendor });
-    }
-    for (const m of item.aiMatches) {
-      addFinding("ai_dependency", item, { source: "ai_dependency", sourceUrl: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${m.cik}&type=10-K`, filingDate: m.filed, matchedPhrase: m.matched_phrase });
-    }
-    if (item.naicsAssess && item.naicsAssess.naicsIsRelevant && (item.naicsAssess.plaintiffRows.length || item.naicsAssess.severityRows.length)) {
-      addFinding("pfas", item, { source: "naics_pfas", sourceUrl: null, filingDate: null, matchedPhrase: `NAICS ${item.row.naics} vs. ${item.naicsAssess.defendants.length} tracked defendant(s)` });
-    }
-    if (item.riskDescScan && item.riskDescScan.flagged) {
-      for (const r of item.riskDescScan.results) {
-        addFinding(r.category, item, { source: "risk_description_keyword_match", sourceUrl: null, filingDate: null, matchedPhrase: `Risk Description mentions "${r.hits[0].matchedKeyword}"` });
-      }
-    }
+    for (const f of item.findings) addFinding(f.key, item, f);
   }
 
   const clusters = Object.values(byCategory).filter(c => c.insureds.size >= 2)
@@ -725,6 +755,96 @@ async function runHygieneCheck(rows) {
   const footnote = `<p class="result-note" style="margin-top:8px;">GLEIF coverage depends on the insured having actually registered for an LEI -- a small, purely domestic private company may have no record at all and shows here as unresolved, not as "clean." Exact legal-name match only; a DBA or materially different legal name won't resolve.${leftover > 0 ? ` Capped at ${GLEIF_HYGIENE_MAX} live lookups per run -- ${leftover} insured(s) in this book were not checked.` : ""}</p>`;
   resultEl.innerHTML = header + outLines.join("") + footnote;
   btn.disabled = false;
+}
+
+// Cross-class accumulation across multiple bordereaux (item 2): real
+// summation across real uploaded files, not a new model. Each "book" is
+// one bordereau the user ran above and labeled with its own Line of
+// Business. Entity matching across books reuses the exact same
+// normalize() substring logic already used everywhere else on this page
+// (same real limitation disclosed everywhere else too: an unlisted
+// subsidiary or a materially different legal name across books won't
+// match). A real cross-class clash requires the SAME normalized name to
+// appear in 2+ DIFFERENT labeled books -- the same insured listed twice
+// within one book isn't a cross-class finding.
+function addCrossClassBook(label, rows) {
+  CROSS_CLASS_BOOKS.push({ label, rows, insuredCount: rows.length, totalLimit: rows.reduce((n, r) => n + (r.limit || 0), 0) });
+  renderCrossClassBooksList();
+}
+function removeCrossClassBook(idx) {
+  CROSS_CLASS_BOOKS.splice(idx, 1);
+  renderCrossClassBooksList();
+  if (CROSS_CLASS_BOOKS.length < 2) document.getElementById("cross-class-result").innerHTML = "";
+}
+function renderCrossClassBooksList() {
+  const el = document.getElementById("cross-class-books-list");
+  const runBtn = document.getElementById("run-cross-class-btn");
+  if (!CROSS_CLASS_BOOKS.length) {
+    el.innerHTML = `<p class="empty-note">No bordereaux added yet.</p>`;
+    runBtn.style.display = "none";
+    return;
+  }
+  el.innerHTML = CROSS_CLASS_BOOKS.map((b, i) =>
+    `<div class="insured-line"><b>${esc(b.label)}</b> <span class="insured-meta">${esc(b.insuredCount)} insured(s), ${esc(fmtUsd(b.totalLimit))} total limit</span>
+      <button class="remove-cross-class-btn" data-idx="${i}" style="margin-left:10px;background:none;border:none;color:var(--accent-red);font-weight:700;cursor:pointer;font-size:12px;">Remove</button></div>`
+  ).join("");
+  el.querySelectorAll(".remove-cross-class-btn").forEach(btn => {
+    btn.addEventListener("click", () => removeCrossClassBook(parseInt(btn.dataset.idx, 10)));
+  });
+  runBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
+}
+function runCrossClassCheck() {
+  const resultEl = document.getElementById("cross-class-result");
+  if (CROSS_CLASS_BOOKS.length < 2) { resultEl.innerHTML = `<p class="empty-note">Add at least 2 bordereaux (different lines of business) to check for cross-class clash.</p>`; return; }
+
+  const byEntity = new Map(); // normalized name -> { displayName, books: Map<label, {row, findingKeys:Set}>, }
+  for (const book of CROSS_CLASS_BOOKS) {
+    for (const row of book.rows) {
+      const norm = normalize(row.insuredName);
+      if (!norm) continue;
+      const item = computeRowFindings(row);
+      const entity = byEntity.get(norm) || { displayName: row.insuredName, books: new Map() };
+      const existing = entity.books.get(book.label);
+      const findingKeys = new Set(item.findings.map(f => f.key));
+      if (existing) {
+        existing.limit += row.limit || 0;
+        for (const k of findingKeys) existing.findingKeys.add(k);
+      } else {
+        entity.books.set(book.label, { limit: row.limit || 0, findingKeys });
+      }
+      byEntity.set(norm, entity);
+    }
+  }
+
+  const crossClassEntities = [...byEntity.values()].filter(e => e.books.size >= 2);
+  if (!crossClassEntities.length) {
+    resultEl.innerHTML = `<p class="empty-note">No insured (by normalized legal name) appears in 2 or more of the ${CROSS_CLASS_BOOKS.length} labeled bordereaux added. Nothing to combine across classes in this set.</p>`;
+    return;
+  }
+
+  const rows = crossClassEntities.map(e => {
+    const totalLimit = [...e.books.values()].reduce((n, b) => n + b.limit, 0);
+    const allKeys = new Set();
+    for (const b of e.books.values()) for (const k of b.findingKeys) allKeys.add(k);
+    return { ...e, totalLimit, allKeys };
+  }).sort((a, b) => b.totalLimit - a.totalLimit);
+
+  const totalCombined = rows.reduce((n, r) => n + r.totalLimit, 0);
+  const withPeril = rows.filter(r => r.allKeys.size > 0);
+
+  let html = `<div class="digest-summary" style="padding:4px 0 10px;">
+    <div class="digest-stat"><div class="n">${esc(rows.length)}</div><div class="label">Insureds in 2+ labeled bordereaux</div></div>
+    <div class="digest-stat"><div class="n red">${esc(fmtUsd(totalCombined))}</div><div class="label">Combined net limit across classes</div></div>
+    <div class="digest-stat"><div class="n amber">${esc(withPeril.length)}</div><div class="label">...with a real peril match in ≥1 class</div></div>
+  </div>`;
+  html += rows.map(e => {
+    const bookLines = [...e.books.entries()].map(([label, b]) => `${esc(label)}: ${esc(fmtUsd(b.limit))}`).join(" + ");
+    const perilNote = e.allKeys.size ? `<span class="tag amber">${esc([...e.allKeys].map(categoryLabel).join(", "))}</span>` : `<span class="tag gray">No tracked peril match</span>`;
+    return `<div class="insured-line"><b>${esc(e.displayName)}</b> <span class="insured-meta">${esc(fmtUsd(e.totalLimit))} combined</span><br>
+      ${esc(bookLines)}<br>${perilNote}</div>`;
+  }).join("");
+  html += `<p class="result-note" style="margin-top:10px;">Real summation of the Limit column across the labeled bordereaux you added, grouped by the same normalized-legal-name matching used everywhere else on this page -- not a new model, and not a blended severity score. An unlisted subsidiary or a materially different legal name for the same real entity across books will not be caught.</p>`;
+  resultEl.innerHTML = html;
 }
 
 function generateAccumulationBrief(cluster, totalBook) {
@@ -1219,6 +1339,17 @@ async function init() {
   document.getElementById("hygiene-btn").addEventListener("click", () => {
     if (lastRunRows) runHygieneCheck(lastRunRows);
   });
+  renderCrossClassBooksList();
+  document.getElementById("add-cross-class-btn").addEventListener("click", () => {
+    const statusEl = document.getElementById("cross-class-add-status");
+    if (!lastRunRows || !lastRunRows.length) { statusEl.textContent = "Run the engine above on a bordereau first, then add it here."; return; }
+    const labelInput = document.getElementById("cross-class-label");
+    const label = labelInput.value.trim() || `Book ${CROSS_CLASS_BOOKS.length + 1}`;
+    addCrossClassBook(label, lastRunRows);
+    statusEl.textContent = `Added "${label}" (${lastRunRows.length} insured(s)). Run the engine on your next bordereau and add it too.`;
+    labelInput.value = "";
+  });
+  document.getElementById("run-cross-class-btn").addEventListener("click", runCrossClassCheck);
   document.getElementById("stage15-btn").addEventListener("click", () => {
     if (lastRunRows) runStage15(lastRunRows);
   });
