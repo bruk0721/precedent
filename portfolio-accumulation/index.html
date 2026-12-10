@@ -183,6 +183,7 @@
       <tr><td><b>Policy Year / Inception</b></td><td><code>policy year, policy inception, inception date, effective date</code></td><td>Optional &mdash; carried into the Policy Structure card</td></tr>
       <tr><td><b>Trigger Basis</b></td><td><code>occurrence vs claims-made, trigger basis, trigger</code></td><td>Optional &mdash; flags long-tail occurrence exposure</td></tr>
       <tr><td><b>Risk Description</b></td><td><code>risk description, operations description, nature of business, operations narrative</code></td><td>Optional &mdash; free-text operations narrative, matched against this engine's own tracked-category keyword list to tell apart two insureds sharing one NAICS code</td></tr>
+      <tr><td><b>Signed Line %</b></td><td><code>signed line %, signed line, line share, participation %, participation, signed %, line %</code></td><td>Optional &mdash; a Lloyd's syndicate's actual share of the layer (e.g. 15 or 0.15 for 15%). Computes <b>Net Syndicate Limit</b> (Limit &times; Signed Line %) alongside the Gross Ground-Up Limit everywhere a total limit is shown. Defaults to 100% (full line) per row when absent, disclosed below.</td></tr>
     </table>
     <textarea id="csv-input" placeholder="insured_name,naics,revenue,state,limit&#10;3M Co,325998,35000000000,MN,25000000&#10;Acme Bakery Co,311812,8000000,OH,2000000&#10;..."></textarea>
     <div class="upload-row">
@@ -291,6 +292,7 @@
       <li><b>The MDL venue cross-reference and the Judicial Hellholes state flag answer two different questions, deliberately kept separate.</b> A nationwide product-liability mass tort consolidates at one federal MDL transferee court unrelated to any insured's HQ state; the ATRA state ranking is the right signal only for a venue-local tort. This dataset's own transferee-district field is not currently populated (checked directly before shipping this) &mdash; the cross-reference cites the real MDL docket number, title, and pending-case count instead of guessing at a district.</li>
       <li><b>Risk Description matching is plain substring keyword matching against this engine's own curated category list, not NLP.</b> A differently-worded operations narrative that doesn't contain one of the tracked keywords won't match, same as every other name/text match on this page.</li>
       <li><b>The GLEIF data-hygiene check compares the uploaded State to GLEIF's real headquarters address on file, live.</b> It depends on the insured having an LEI at all -- a small private company without one shows as unresolved, not as consistent. An exact legal-name match only.</li>
+      <li><b>Signed Line % and Net Syndicate Limit.</b> A Lloyd's syndicate rarely takes 100% of a layer another carrier leads -- summing the raw Limit column overstates the syndicate's actual net exposure. When a bordereau carries a Signed Line % column (accepted as either a whole-number percentage, e.g. 15, or a decimal fraction, e.g. 0.15), this engine computes a real <b>Net Syndicate Limit = Limit &times; Signed Line %</b> and shows it <em>alongside</em>, never instead of, the Gross Ground-Up Limit, everywhere a total limit appears (digest totals, clusters, Policy Structure layers, cross-class accumulation, the downloadable report, and the audit trail export). <b>When a row doesn't carry a Signed Line %, it defaults to 100% (a full line assumed)</b> -- stated here explicitly rather than silently applied. This answers a real participation-accounting question; it does <b>not</b> model stochastic loss severity, a loss-exceedance curve, or anything about how a layer actually pays out in a loss -- that remains out of scope for this page.</li>
     </ul>
   </div>
 
@@ -483,8 +485,25 @@ const BORDEREAU_SCHEMA = {
   policyInception: ["policy year", "policy_year", "policy inception", "inception date", "effective date"],
   triggerBasis: ["occurrence vs claims-made", "trigger basis", "trigger_basis", "trigger", "basis of coverage", "occ/cm"],
   riskDescription: ["risk description", "risk_description", "operations description", "nature of business", "operations narrative", "description of operations"],
+  signedLinePct: ["signed line %", "signed line percent", "signed line", "signed_line", "line share", "line_share", "participation %", "participation", "signed %", "line %"],
 };
-const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription"];
+const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription", "signedLinePct"];
+// Signed Line % can be uploaded as a whole-number percentage (15, or
+// "15%") or a decimal fraction (0.15) -- real bordereaux use both
+// conventions. Heuristic: a value <= 1 is treated as a fraction (so "1"
+// means a 100% full line, "0.15" means 15%); anything above 1 is already
+// a percentage. Returns null (not 100) when the cell is blank, so callers
+// can tell "not provided, default to 100%" apart from "explicitly 100%" --
+// both end up at the same number, but only the former needs the caveat
+// disclosure that a default was assumed.
+function parseSignedLinePct(raw) {
+  if (raw === undefined || raw === null) return null;
+  const cleaned = String(raw).replace(/%/g, "").trim();
+  if (cleaned === "") return null;
+  const v = parseFloat(cleaned);
+  if (isNaN(v)) return null;
+  return v <= 1 ? v * 100 : v;
+}
 function cleanRow(r) {
   return {
     insuredName: r.insuredName,
@@ -497,11 +516,21 @@ function cleanRow(r) {
     policyInception: (r.policyInception || "").trim(),
     triggerBasis: (r.triggerBasis || "").trim(),
     riskDescription: (r.riskDescription || "").trim(),
+    signedLinePct: parseSignedLinePct(r.signedLinePct),
   };
 }
 function parseBordereauText(text) {
   const rows = BordereauUpload.parseDelimited(text);
   return BordereauUpload.parseRows(rows, BORDEREAU_SCHEMA, BORDEREAU_FIELD_ORDER, ["insuredName", "state"]).map(cleanRow);
+}
+// Net Syndicate Limit = Gross Limit x (Signed Line % / 100). Missing
+// Signed Line % defaults to 100% (full line assumed), explicitly, per
+// row -- disclosed in the caveat list, never silently applied.
+function netLimitOf(row) {
+  return (row.limit || 0) * ((row.signedLinePct == null ? 100 : row.signedLinePct) / 100);
+}
+function hasSignedLineColumn(rows) {
+  return rows.some(r => r.signedLinePct != null);
 }
 
 let DB = null, VENDOR_DATA = null, AI_DATA = null;
@@ -565,7 +594,10 @@ function runAccumulationEngine(rows) {
   }
 
   const clusters = Object.values(byCategory).filter(c => c.insureds.size >= 2)
-    .map(c => ({ ...c, totalLimit: [...c.insureds.values()].reduce((n, e) => n + (e.row.limit || 0), 0) }))
+    .map(c => ({ ...c,
+      totalLimit: [...c.insureds.values()].reduce((n, e) => n + (e.row.limit || 0), 0),
+      netTotalLimit: [...c.insureds.values()].reduce((n, e) => n + netLimitOf(e.row), 0),
+    }))
     .sort((a, b) => b.totalLimit - a.totalLimit || b.insureds.size - a.insureds.size);
   const clusteredNames = new Set();
   for (const c of clusters) for (const name of c.insureds.keys()) clusteredNames.add(name);
@@ -579,8 +611,10 @@ function runAccumulationEngine(rows) {
   const hellholeAndPeril = hellholeFlagged.filter(x => flaggedNames.has(x.row.insuredName));
 
   const totalLimitAnyPeril = perInsured.filter(x => flaggedNames.has(x.row.insuredName)).reduce((n, x) => n + (x.row.limit || 0), 0);
+  const netLimitAnyPeril = perInsured.filter(x => flaggedNames.has(x.row.insuredName)).reduce((n, x) => n + netLimitOf(x.row), 0);
+  const signedLinePresent = hasSignedLineColumn(rows);
 
-  return { perInsured, clusters, isolated, clean, hellholeFlagged, hellholeAndPeril, totalLimitAnyPeril, total: rows.length };
+  return { perInsured, clusters, isolated, clean, hellholeFlagged, hellholeAndPeril, totalLimitAnyPeril, netLimitAnyPeril, signedLinePresent, total: rows.length };
 }
 
 // Stage 2 input: the flagged accounts (any real peril match), capped at 25
@@ -776,7 +810,11 @@ async function runHygieneCheck(rows) {
 // appear in 2+ DIFFERENT labeled books -- the same insured listed twice
 // within one book isn't a cross-class finding.
 function addCrossClassBook(label, rows) {
-  CROSS_CLASS_BOOKS.push({ label, rows, insuredCount: rows.length, totalLimit: rows.reduce((n, r) => n + (r.limit || 0), 0) });
+  CROSS_CLASS_BOOKS.push({
+    label, rows, insuredCount: rows.length,
+    totalLimit: rows.reduce((n, r) => n + (r.limit || 0), 0),
+    netTotalLimit: rows.reduce((n, r) => n + netLimitOf(r), 0),
+  });
   renderCrossClassBooksList();
 }
 function removeCrossClassBook(idx) {
@@ -792,10 +830,11 @@ function renderCrossClassBooksList() {
     runBtn.style.display = "none";
     return;
   }
-  el.innerHTML = CROSS_CLASS_BOOKS.map((b, i) =>
-    `<div class="insured-line"><b>${esc(b.label)}</b> <span class="insured-meta">${esc(b.insuredCount)} insured(s), ${esc(fmtUsd(b.totalLimit))} total limit</span>
-      <button class="remove-cross-class-btn" data-idx="${i}" style="margin-left:10px;background:none;border:none;color:var(--accent-red);font-weight:700;cursor:pointer;font-size:12px;">Remove</button></div>`
-  ).join("");
+  el.innerHTML = CROSS_CLASS_BOOKS.map((b, i) => {
+    const hasSL = hasSignedLineColumn(b.rows);
+    return `<div class="insured-line"><b>${esc(b.label)}</b> <span class="insured-meta">${esc(b.insuredCount)} insured(s), ${esc(fmtUsd(b.totalLimit))} gross${hasSL ? ` / ${esc(fmtUsd(b.netTotalLimit))} net` : ""} limit</span>
+      <button class="remove-cross-class-btn" data-idx="${i}" style="margin-left:10px;background:none;border:none;color:var(--accent-red);font-weight:700;cursor:pointer;font-size:12px;">Remove</button></div>`;
+  }).join("");
   el.querySelectorAll(".remove-cross-class-btn").forEach(btn => {
     btn.addEventListener("click", () => removeCrossClassBook(parseInt(btn.dataset.idx, 10)));
   });
@@ -816,9 +855,10 @@ function runCrossClassCheck() {
       const findingKeys = new Set(item.findings.map(f => f.key));
       if (existing) {
         existing.limit += row.limit || 0;
+        existing.netLimit += netLimitOf(row);
         for (const k of findingKeys) existing.findingKeys.add(k);
       } else {
-        entity.books.set(book.label, { limit: row.limit || 0, findingKeys });
+        entity.books.set(book.label, { limit: row.limit || 0, netLimit: netLimitOf(row), findingKeys });
       }
       byEntity.set(norm, entity);
     }
@@ -830,28 +870,32 @@ function runCrossClassCheck() {
     return;
   }
 
+  const anySignedLine = CROSS_CLASS_BOOKS.some(b => hasSignedLineColumn(b.rows));
   const rows = crossClassEntities.map(e => {
     const totalLimit = [...e.books.values()].reduce((n, b) => n + b.limit, 0);
+    const netTotalLimit = [...e.books.values()].reduce((n, b) => n + b.netLimit, 0);
     const allKeys = new Set();
     for (const b of e.books.values()) for (const k of b.findingKeys) allKeys.add(k);
-    return { ...e, totalLimit, allKeys };
+    return { ...e, totalLimit, netTotalLimit, allKeys };
   }).sort((a, b) => b.totalLimit - a.totalLimit);
 
   const totalCombined = rows.reduce((n, r) => n + r.totalLimit, 0);
+  const netTotalCombined = rows.reduce((n, r) => n + r.netTotalLimit, 0);
   const withPeril = rows.filter(r => r.allKeys.size > 0);
 
   let html = `<div class="digest-summary" style="padding:4px 0 10px;">
     <div class="digest-stat"><div class="n">${esc(rows.length)}</div><div class="label">Insureds in 2+ labeled bordereaux</div></div>
-    <div class="digest-stat"><div class="n red">${esc(fmtUsd(totalCombined))}</div><div class="label">Combined net limit across classes</div></div>
+    <div class="digest-stat"><div class="n red">${esc(fmtUsd(totalCombined))}</div><div class="label">Combined gross limit across classes</div></div>
+    ${anySignedLine ? `<div class="digest-stat"><div class="n red">${esc(fmtUsd(netTotalCombined))}</div><div class="label">Combined net syndicate limit across classes</div></div>` : ""}
     <div class="digest-stat"><div class="n amber">${esc(withPeril.length)}</div><div class="label">...with a real peril match in ≥1 class</div></div>
   </div>`;
   html += rows.map(e => {
-    const bookLines = [...e.books.entries()].map(([label, b]) => `${esc(label)}: ${esc(fmtUsd(b.limit))}`).join(" + ");
+    const bookLines = [...e.books.entries()].map(([label, b]) => `${esc(label)}: ${esc(fmtUsd(b.limit))}${anySignedLine ? ` (net ${esc(fmtUsd(b.netLimit))})` : ""}`).join(" + ");
     const perilNote = e.allKeys.size ? `<span class="tag amber">${esc([...e.allKeys].map(categoryLabel).join(", "))}</span>` : `<span class="tag gray">No tracked peril match</span>`;
-    return `<div class="insured-line"><b>${esc(e.displayName)}</b> <span class="insured-meta">${esc(fmtUsd(e.totalLimit))} combined</span><br>
+    return `<div class="insured-line"><b>${esc(e.displayName)}</b> <span class="insured-meta">${esc(fmtUsd(e.totalLimit))} combined gross${anySignedLine ? `, ${esc(fmtUsd(e.netTotalLimit))} net` : ""}</span><br>
       ${esc(bookLines)}<br>${perilNote}</div>`;
   }).join("");
-  html += `<p class="result-note" style="margin-top:10px;">Real summation of the Limit column across the labeled bordereaux you added, grouped by the same normalized-legal-name matching used everywhere else on this page -- not a new model, and not a blended severity score. An unlisted subsidiary or a materially different legal name for the same real entity across books will not be caught.</p>`;
+  html += `<p class="result-note" style="margin-top:10px;">Real summation of the Limit column across the labeled bordereaux you added, grouped by the same normalized-legal-name matching used everywhere else on this page -- not a new model, and not a blended severity score. An unlisted subsidiary or a materially different legal name for the same real entity across books will not be caught.${anySignedLine ? " Net figures apply each book's own Signed Line % (100% assumed where a book didn't carry that column)." : ""}</p>`;
   resultEl.innerHTML = html;
 }
 
@@ -864,7 +908,7 @@ function generateAccumulationBrief(cluster, totalBook) {
     `**Generated:** ${now} (draft -- requires human sign-off before circulating to underwriting, exposure management, or actuarial)`,
     "",
     "## Summary",
-    `${entries.length} of the ${totalBook} insured(s) in this uploaded bordereau are independently exposed to real, dated ${label} disclosures, filings, or dependencies -- a cross-account concentration no single insured's own file would surface. Total policy limit sitting in this cluster: **${fmtUsd(cluster.totalLimit)}**.`,
+    `${entries.length} of the ${totalBook} insured(s) in this uploaded bordereau are independently exposed to real, dated ${label} disclosures, filings, or dependencies -- a cross-account concentration no single insured's own file would surface. Total policy limit sitting in this cluster: **${fmtUsd(cluster.totalLimit)} gross**${hasSignedLineColumn([...cluster.insureds.values()].map(e => e.row)) ? ` (**${fmtUsd(cluster.netTotalLimit)} net syndicate limit**, after each insured's own Signed Line %)` : ""}.`,
     "",
     "## Insureds in this cluster",
   ];
@@ -897,15 +941,17 @@ function renderCluster(cluster, idx, totalBook) {
     const sources = [...new Set(findings.map(f => SOURCE_LABEL[f.source] || f.source))];
     const firstUrl = findings.find(f => f.sourceUrl);
     const venueTag = hellhole ? ` <span class="tag amber">${esc(hellhole.list_type === "watch_list" ? "Watch list" : "Hellhole #" + hellhole.rank)}</span>` : "";
-    return `<div class="insured-line"><b>${esc(row.insuredName)}</b>${venueTag} <span class="insured-meta">${esc(row.state || "")} &middot; limit ${esc(fmtUsd(row.limit))}</span><br>
+    const limitNote = row.signedLinePct != null ? `limit ${esc(fmtUsd(row.limit))} gross / ${esc(fmtUsd(netLimitOf(row)))} net (${esc(row.signedLinePct)}% signed line)` : `limit ${esc(fmtUsd(row.limit))}`;
+    return `<div class="insured-line"><b>${esc(row.insuredName)}</b>${venueTag} <span class="insured-meta">${esc(row.state || "")} &middot; ${limitNote}</span><br>
       ${esc(findings.length)} real finding(s), most recent ${esc(mostRecent)}. ${esc(sources.join("; "))}
       ${srcLink(firstUrl && firstUrl.sourceUrl, "View source")}
       ${renderDrilldown(row.insuredName)}</div>`;
   }).join("");
+  const clusterHasSignedLine = entries.some(({ row }) => row.signedLinePct != null);
   return `<div class="cluster-card">
     <div class="cluster-head">
       <span><span class="tag red">Accumulation &mdash; ${esc(entries.length)} insureds</span> <h3 style="display:inline">${esc(label)}</h3></span>
-      <span class="limit-total">${esc(fmtUsd(cluster.totalLimit))} limit exposed</span>
+      <span class="limit-total">${esc(fmtUsd(cluster.totalLimit))} gross${clusterHasSignedLine ? ` / ${esc(fmtUsd(cluster.netTotalLimit))} net` : ""} limit exposed</span>
     </div>
     ${insuredLines}
     ${renderMemoToggle(generateAccumulationBrief(cluster, totalBook), "cluster-memo-" + idx)}
@@ -976,14 +1022,16 @@ function computePolicyStructure(rows, result) {
   const cleanNames = new Set(result.clean.map(x => x.row.insuredName));
   const flaggedRows = rows.filter(r => !cleanNames.has(r.insuredName));
 
-  let layers = null;
+  let layers = null, netLayers = null;
   if (hasAttachment) {
     layers = { primary: 0, workingExcess: 0, highExcess: 0, unknown: 0 };
+    netLayers = { primary: 0, workingExcess: 0, highExcess: 0, unknown: 0 };
     for (const r of flaggedRows) {
-      if (r.attachmentPoint === null || r.attachmentPoint === undefined) { layers.unknown += r.limit || 0; continue; }
-      if (r.attachmentPoint <= 0) layers.primary += r.limit || 0;
-      else if (r.attachmentPoint <= WORKING_XS_MAX) layers.workingExcess += r.limit || 0;
-      else layers.highExcess += r.limit || 0;
+      const net = netLimitOf(r);
+      if (r.attachmentPoint === null || r.attachmentPoint === undefined) { layers.unknown += r.limit || 0; netLayers.unknown += net; continue; }
+      if (r.attachmentPoint <= 0) { layers.primary += r.limit || 0; netLayers.primary += net; }
+      else if (r.attachmentPoint <= WORKING_XS_MAX) { layers.workingExcess += r.limit || 0; netLayers.workingExcess += net; }
+      else { layers.highExcess += r.limit || 0; netLayers.highExcess += net; }
     }
   }
 
@@ -1004,7 +1052,7 @@ function computePolicyStructure(rows, result) {
 
   const occurrenceFlagged = hasTrigger ? flaggedRows.filter(r => /occurrence/i.test(r.triggerBasis) && !/claims/i.test(r.triggerBasis)) : null;
 
-  return { layers, clashes, occurrenceFlagged, hasAttachment, hasLOB, hasTrigger };
+  return { layers, netLayers, clashes, occurrenceFlagged, hasAttachment, hasLOB, hasTrigger, hasSignedLine: hasSignedLineColumn(flaggedRows) };
 }
 
 function renderPolicyStructure(ps) {
@@ -1014,15 +1062,29 @@ function renderPolicyStructure(ps) {
     const L = ps.layers;
     const totalKnown = L.primary + L.workingExcess + L.highExcess;
     html += `<div style="margin-bottom:14px;">
-      <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Exposed limit by attachment layer</div>
+      <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Gross ground-up limit by attachment layer</div>
       <div class="digest-summary" style="padding:0 0 4px;">
         <div class="digest-stat"><div class="n">${esc(fmtUsd(L.primary))}</div><div class="label">Primary ($0 attach)</div></div>
         <div class="digest-stat"><div class="n amber">${esc(fmtUsd(L.workingExcess))}</div><div class="label">Working excess (&le; ${esc(fmtUsd(WORKING_XS_MAX))} attach)</div></div>
         <div class="digest-stat"><div class="n red">${esc(fmtUsd(L.highExcess))}</div><div class="label">High excess (&gt; ${esc(fmtUsd(WORKING_XS_MAX))} attach)</div></div>
         ${L.unknown ? `<div class="digest-stat"><div class="n gray">${esc(fmtUsd(L.unknown))}</div><div class="label">No attachment point given</div></div>` : ""}
       </div>
-      <p class="result-note">These breakpoints are a stated convention for this report, not an official Lloyd's market definition -- adjust to your own book's layering before relying on it. ${esc(fmtUsd(totalKnown))} total across known layers.</p>
+      <p class="result-note">These breakpoints are a stated convention for this report, not an official Lloyd's market definition -- adjust to your own book's layering before relying on it. ${esc(fmtUsd(totalKnown))} gross total across known layers.</p>
     </div>`;
+    if (ps.hasSignedLine) {
+      const NL = ps.netLayers;
+      const netTotalKnown = NL.primary + NL.workingExcess + NL.highExcess;
+      html += `<div style="margin-bottom:14px;">
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Net syndicate limit by attachment layer (Signed Line %-adjusted)</div>
+        <div class="digest-summary" style="padding:0 0 4px;">
+          <div class="digest-stat"><div class="n">${esc(fmtUsd(NL.primary))}</div><div class="label">Primary ($0 attach)</div></div>
+          <div class="digest-stat"><div class="n amber">${esc(fmtUsd(NL.workingExcess))}</div><div class="label">Working excess (&le; ${esc(fmtUsd(WORKING_XS_MAX))} attach)</div></div>
+          <div class="digest-stat"><div class="n red">${esc(fmtUsd(NL.highExcess))}</div><div class="label">High excess (&gt; ${esc(fmtUsd(WORKING_XS_MAX))} attach)</div></div>
+          ${NL.unknown ? `<div class="digest-stat"><div class="n gray">${esc(fmtUsd(NL.unknown))}</div><div class="label">No attachment point given</div></div>` : ""}
+        </div>
+        <p class="result-note">Net = each row's Limit &times; its own Signed Line % (100% assumed where a row didn't carry that column). ${esc(fmtUsd(netTotalKnown))} net total across known layers -- this does not model stochastic loss severity, only the syndicate's actual share of the stated limit.</p>
+      </div>`;
+    }
   }
   if (ps.clashes && ps.clashes.length) {
     html += `<div style="margin-bottom:14px;">
@@ -1088,21 +1150,23 @@ function renderLatencyCohortCallout(occurrenceFlaggedRows) {
 function computeGreenLight(result) {
   const candidates = result.clean.filter(x => !x.hellhole);
   const totalLimit = candidates.reduce((n, x) => n + (x.row.limit || 0), 0);
+  const netTotalLimit = candidates.reduce((n, x) => n + netLimitOf(x.row), 0);
   if (!lastHygieneByName) {
-    return { candidates, totalLimit, verified: null, unresolved: null };
+    return { candidates, totalLimit, netTotalLimit, verified: null, unresolved: null };
   }
   const verified = candidates.filter(x => lastHygieneByName.get(x.row.insuredName)?.resolved && !lastHygieneByName.get(x.row.insuredName)?.mismatch);
   const unresolved = candidates.filter(x => !lastHygieneByName.has(x.row.insuredName) || !lastHygieneByName.get(x.row.insuredName).resolved);
   return { candidates, totalLimit, verified, unresolved };
 }
 function renderGreenLight(result) {
-  const { candidates, totalLimit, verified, unresolved } = computeGreenLight(result);
+  const { candidates, totalLimit, netTotalLimit, verified, unresolved } = computeGreenLight(result);
   const card = document.getElementById("greenlight-card");
   if (!candidates.length) { card.style.display = "none"; return; }
   card.style.display = "block";
+  const limitNote = result.signedLinePresent ? `${fmtUsd(totalLimit)} gross / ${fmtUsd(netTotalLimit)} net syndicate limit` : `${fmtUsd(totalLimit)} in limit`;
   if (verified === null) {
     document.getElementById("greenlight-sub").innerHTML =
-      `${candidates.length} of ${result.total} insured(s) triggered no automated peril flag and aren't in a tracked high-litigation venue -- ${fmtUsd(totalLimit)} in limit. <b>Not yet entity-verified:</b> "no flag" can mean a real clean record, or just an obscure entity no check could find anything about. Run the GLEIF hygiene check below before treating any of these as confirmed.`;
+      `${candidates.length} of ${result.total} insured(s) triggered no automated peril flag and aren't in a tracked high-litigation venue -- ${limitNote}. <b>Not yet entity-verified:</b> "no flag" can mean a real clean record, or just an obscure entity no check could find anything about. Run the GLEIF hygiene check below before treating any of these as confirmed.`;
     document.getElementById("greenlight-body").innerHTML =
       `<span class="plain-list">${candidates.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(x.row.limit))})`).join(", ")}</span>`;
     return;
@@ -1131,7 +1195,8 @@ function runPortfolioCheck(rows) {
 
   document.getElementById("digest-summary").innerHTML = `
     <div class="digest-stat"><div class="n">${result.total}</div><div class="label">Insureds checked</div></div>
-    <div class="digest-stat"><div class="n red">${fmtUsd(result.totalLimitAnyPeril)}</div><div class="label">Total limit on ≥1 peril</div></div>
+    <div class="digest-stat"><div class="n red">${fmtUsd(result.totalLimitAnyPeril)}</div><div class="label">${result.signedLinePresent ? "Gross ground-up limit on &ge;1 peril" : "Total limit on &ge;1 peril"}</div></div>
+    ${result.signedLinePresent ? `<div class="digest-stat"><div class="n red">${fmtUsd(result.netLimitAnyPeril)}</div><div class="label">Net syndicate limit on &ge;1 peril</div></div>` : ""}
     <div class="digest-stat"><div class="n red">${result.clusters.length}</div><div class="label">Accumulation clusters</div></div>
     <div class="digest-stat"><div class="n amber">${result.hellholeFlagged.length}</div><div class="label">In a tracked high-litigation venue</div></div>
     <div class="digest-stat"><div class="n green">${result.clean.length}</div><div class="label">Clean</div></div>
@@ -1172,11 +1237,11 @@ function generateReportHtml(result) {
   const now = new Date().toISOString().slice(0, 10);
   const clusterRows = result.clusters.map(c => {
     const entries = [...c.insureds.values()];
-    return `<tr><td>${esc(categoryLabel(c.key))}</td><td>${entries.length}</td><td>${esc(fmtUsd(c.totalLimit))}</td><td>${entries.map(e => esc(e.row.insuredName)).join(", ")}</td></tr>`;
+    return `<tr><td>${esc(categoryLabel(c.key))}</td><td>${entries.length}</td><td>${esc(fmtUsd(c.totalLimit))}</td><td>${result.signedLinePresent ? esc(fmtUsd(c.netTotalLimit)) : "&mdash;"}</td><td>${entries.map(e => esc(e.row.insuredName)).join(", ")}</td></tr>`;
   }).join("");
   const venueRows = result.hellholeFlagged.map(x => `<tr><td>${esc(x.row.insuredName)}</td><td>${esc(x.row.state)}</td><td>${esc(x.hellhole.list_type === "watch_list" ? "Watch List" : "Hellhole #" + x.hellhole.rank)}</td><td>${esc(x.hellhole.jurisdiction)}</td></tr>`).join("");
-  const { candidates: greenLightRows, totalLimit: greenLightLimit } = computeGreenLight(result);
-  const greenLightTableRows = greenLightRows.map(x => `<tr><td>${esc(x.row.insuredName)}</td><td>${esc(x.row.state)}</td><td>${esc(fmtUsd(x.row.limit))}</td></tr>`).join("");
+  const { candidates: greenLightRows, totalLimit: greenLightLimit, netTotalLimit: greenLightNetLimit } = computeGreenLight(result);
+  const greenLightTableRows = greenLightRows.map(x => `<tr><td>${esc(x.row.insuredName)}</td><td>${esc(x.row.state)}</td><td>${esc(fmtUsd(x.row.limit))}</td>${result.signedLinePresent ? `<td>${esc(fmtUsd(netLimitOf(x.row)))}</td>` : ""}</tr>`).join("");
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Portfolio Accumulation Report -- ${now}</title>
 <style>
 body{font-family:Georgia,serif;max-width:860px;margin:40px auto;padding:0 24px;color:#0e1116;line-height:1.5;}
@@ -1187,15 +1252,16 @@ th{background:#f3f3f3;} .note{color:#666;font-size:12px;}
 <h1>Casualty Accumulation &amp; Emerging Liability Engine &mdash; Portfolio Accumulation Report</h1>
 <p class="note">Generated ${now} by Precedent. Draft output -- requires human sign-off before circulating to underwriting, exposure management, or actuarial. Every figure below traces to the Limit column uploaded or a real, cited public source; no fabricated or blended severity score appears anywhere in this report.</p>
 <h2>Summary</h2>
-<table><tr><th>Insureds checked</th><th>Total limit on &ge;1 tracked peril</th><th>Accumulation clusters</th><th>In a tracked high-litigation venue</th><th>Clean</th></tr>
-<tr><td>${result.total}</td><td>${esc(fmtUsd(result.totalLimitAnyPeril))}</td><td>${result.clusters.length}</td><td>${result.hellholeFlagged.length}</td><td>${result.clean.length}</td></tr></table>
+<table><tr><th>Insureds checked</th><th>Gross limit on &ge;1 tracked peril</th>${result.signedLinePresent ? "<th>Net syndicate limit on &ge;1 tracked peril</th>" : ""}<th>Accumulation clusters</th><th>In a tracked high-litigation venue</th><th>Clean</th></tr>
+<tr><td>${result.total}</td><td>${esc(fmtUsd(result.totalLimitAnyPeril))}</td>${result.signedLinePresent ? `<td>${esc(fmtUsd(result.netLimitAnyPeril))}</td>` : ""}<td>${result.clusters.length}</td><td>${result.hellholeFlagged.length}</td><td>${result.clean.length}</td></tr></table>
+${result.signedLinePresent ? '<p class="note">Net = Gross Limit &times; Signed Line % (100% assumed for any row that did not carry a Signed Line % column). Both figures are real; they answer different questions and neither models stochastic loss severity.</p>' : ""}
 <h2>Accumulation clusters, by total policy limit exposed</h2>
-<table><tr><th>Peril</th><th>Insureds</th><th>Total limit</th><th>Insured names</th></tr>${clusterRows || '<tr><td colspan="4">None found in this book.</td></tr>'}</table>
+<table><tr><th>Peril</th><th>Insureds</th><th>Gross limit</th>${result.signedLinePresent ? "<th>Net syndicate limit</th>" : ""}<th>Insured names</th></tr>${clusterRows || `<tr><td colspan="${result.signedLinePresent ? 5 : 4}">None found in this book.</td></tr>`}</table>
 <h2>Insureds in ATRA-tracked high-litigation venues (flag only, not blended into any total above)</h2>
 <table><tr><th>Insured</th><th>State</th><th>Venue status</th><th>Jurisdiction</th></tr>${venueRows || '<tr><td colspan="4">None found in this book.</td></tr>'}</table>
-<h2>Green light: confident growth candidates (${greenLightRows.length}, ${esc(fmtUsd(greenLightLimit))} total limit)</h2>
+<h2>Green light: confident growth candidates (${greenLightRows.length}, ${esc(fmtUsd(greenLightLimit))} gross${result.signedLinePresent ? ` / ${esc(fmtUsd(greenLightNetLimit))} net` : ""} limit)</h2>
 <p class="note">Cleared every automated peril check and not in a tracked venue -- nothing tracked was found, not a safety verdict. A real starting point for growth, not proof of zero risk.</p>
-<table><tr><th>Insured</th><th>State</th><th>Limit</th></tr>${greenLightTableRows || '<tr><td colspan="3">None found in this book.</td></tr>'}</table>
+<table><tr><th>Insured</th><th>State</th><th>Gross limit</th>${result.signedLinePresent ? "<th>Net syndicate limit</th>" : ""}</tr>${greenLightTableRows || `<tr><td colspan="${result.signedLinePresent ? 4 : 3}">None found in this book.</td></tr>`}</table>
 ${result.policyStructure ? `<h2>Policy structure</h2><div class="note" style="margin-bottom:8px;">${renderPolicyStructure(result.policyStructure).replace(/<p class="result-note">/g, '<p class="note">')}</div>` : ""}
 <h2>Real limits of this report</h2>
 <ul>
@@ -1204,6 +1270,7 @@ ${result.policyStructure ? `<h2>Policy structure</h2><div class="note" style="ma
 <li>Claim Watchlist (CPSC/FDA/NHTSA) is not run automatically -- it needs a product model/identifier this bordereau format doesn't carry.</li>
 <li>Disclosure Auditor's live EPA/OSHA/USAspending/GLEIF checks are not run automatically on the whole book -- run them by hand against the insureds this report flags.</li>
 <li>The NAICS-based chemical check covers PFAS only today.</li>
+<li>Net Syndicate Limit = Limit &times; Signed Line % (100% assumed where a row didn't carry that column) -- a real participation-accounting adjustment, not a severity model. It does not model stochastic loss severity or loss-exceedance curves.</li>
 </ul>
 <p class="note">Generated by Precedent (precedent.github.io) -- see the Accumulation Engine page for the live, interactive version of this report.</p>
 </body></html>`;
@@ -1230,10 +1297,13 @@ function generateAuditTrailRows(result) {
     const name = p.row.insuredName;
     const hellholeVenue = p.hellhole ? `${p.hellhole.list_type === "watch_list" ? "Watch List" : "Hellhole #" + p.hellhole.rank} (${p.hellhole.jurisdiction})` : "";
     const hit = byName.get(name);
+    const signedLinePct = p.row.signedLinePct == null ? 100 : Math.round(p.row.signedLinePct * 100) / 100;
+    const netLimit = Math.round(netLimitOf(p.row) * 100) / 100;
     if (hit && hit.entry.findings.length) {
       for (const f of hit.entry.findings) {
         rows.push({
           insured_name: name, naics: p.row.naics, state: p.row.state, limit: p.row.limit,
+          signed_line_pct: signedLinePct, net_syndicate_limit: netLimit,
           peril_category: categoryLabel(hit.category), accumulation_status: hit.accumulationStatus,
           finding_source: f.source, filing_date: f.filingDate || "", source_url: f.sourceUrl || "",
           matched_detail: f.matchedPhrase || "", judicial_hellhole_venue: hellholeVenue,
@@ -1242,6 +1312,7 @@ function generateAuditTrailRows(result) {
     } else {
       rows.push({
         insured_name: name, naics: p.row.naics, state: p.row.state, limit: p.row.limit,
+        signed_line_pct: signedLinePct, net_syndicate_limit: netLimit,
         peril_category: "", accumulation_status: "clean",
         finding_source: "", filing_date: "", source_url: "", matched_detail: "", judicial_hellhole_venue: hellholeVenue,
       });
@@ -1249,7 +1320,7 @@ function generateAuditTrailRows(result) {
   }
   return rows;
 }
-const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue"];
+const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue"];
 function generateAuditTrailCsv(result) {
   const rows = generateAuditTrailRows(result);
   const escCsv = (v) => {
@@ -1300,20 +1371,23 @@ function setupThemeToggle() {
 // Attachment Point / Line of Business / Trigger Basis are optional
 // columns that unlock the Policy Structure card: 3M Co carries two lines
 // in one cell to demonstrate cross-class clash detection, and is split
-// across a primary and a working-excess layer.
-const SAMPLE_BOOK = `insured_name,naics,revenue,state,limit,attachment_point,line_of_business,trigger_basis
-3M Co,325998,35000000000,MN,25000000,0,General Liability; Product Liability,Occurrence
-Chemours Co,325199,6000000000,DE,20000000,10000000,Product Liability,Occurrence
-Johnson Controls International plc,334512,27000000000,WI,15000000,0,General Liability,Claims-Made
-Mohawk Industries Inc,314110,11000000000,GA,10000000,50000000,Product Liability,Occurrence
-Essential Utilities Inc,221310,2000000000,PA,8000000,0,General Liability,Occurrence
-Amgen Inc,325414,28000000000,CA,30000000,0,Product Liability,Claims-Made
-Driftwood Bakery Co,311812,8000000,OH,2000000,0,General Liability,Occurrence
-Northfield Appliance Co,335220,15000000,MI,3000000,0,Product Liability,Occurrence
-Riverstone Baby Products,339910,5000000,CA,1500000,0,Product Liability,Occurrence
-Cascadia Outdoor Equipment,339920,9000000,OR,2000000,0,General Liability,Occurrence
-Palmetto Medical Devices,339112,22000000,SC,4000000,0,Product Liability,Claims-Made
-Sterling Industrial Supply,423830,30000000,TX,5000000,0,General Liability,Occurrence`;
+// across a primary and a working-excess layer. Signed Line % is mixed
+// deliberately -- some rows use a whole-number percentage, some a
+// decimal fraction, some omit it entirely (defaults to 100%) -- to
+// exercise both input conventions and the disclosed default together.
+const SAMPLE_BOOK = `insured_name,naics,revenue,state,limit,attachment_point,line_of_business,trigger_basis,signed_line_pct
+3M Co,325998,35000000000,MN,25000000,0,General Liability; Product Liability,Occurrence,15
+Chemours Co,325199,6000000000,DE,20000000,10000000,Product Liability,Occurrence,0.2
+Johnson Controls International plc,334512,27000000000,WI,15000000,0,General Liability,Claims-Made,
+Mohawk Industries Inc,314110,11000000000,GA,10000000,50000000,Product Liability,Occurrence,25
+Essential Utilities Inc,221310,2000000000,PA,8000000,0,General Liability,Occurrence,
+Amgen Inc,325414,28000000000,CA,30000000,0,Product Liability,Claims-Made,10
+Driftwood Bakery Co,311812,8000000,OH,2000000,0,General Liability,Occurrence,
+Northfield Appliance Co,335220,15000000,MI,3000000,0,Product Liability,Occurrence,
+Riverstone Baby Products,339910,5000000,CA,1500000,0,Product Liability,Occurrence,
+Cascadia Outdoor Equipment,339920,9000000,OR,2000000,0,General Liability,Occurrence,
+Palmetto Medical Devices,339112,22000000,SC,4000000,0,Product Liability,Claims-Made,
+Sterling Industrial Supply,423830,30000000,TX,5000000,0,General Liability,Occurrence,`;
 
 async function init() {
   setupThemeToggle();
@@ -1337,7 +1411,7 @@ async function init() {
     formatHint: "Expected Insured Name/NAICS/Revenue/State/Limit columns (Attachment Point/Line of Business/Policy Year/Trigger Basis optional), or the same shape as the textarea above.",
     onParsed: (rows) => {
       const cleaned = rows.map(cleanRow);
-      document.getElementById("csv-input").value = cleaned.map(r => [r.insuredName, r.naics, r.revenue, r.state, r.limit, r.attachmentPoint ?? "", r.lineOfBusiness, r.policyInception, r.triggerBasis, r.riskDescription].join(",")).join("\n");
+      document.getElementById("csv-input").value = cleaned.map(r => [r.insuredName, r.naics, r.revenue, r.state, r.limit, r.attachmentPoint ?? "", r.lineOfBusiness, r.policyInception, r.triggerBasis, r.riskDescription, r.signedLinePct ?? ""].join(",")).join("\n");
       runPortfolioCheck(cleaned);
     },
   });
