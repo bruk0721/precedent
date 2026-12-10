@@ -193,7 +193,9 @@
     <p class="upload-status" id="upload-status"></p>
     <div class="try-examples">
       <button id="sample-btn">Try: a sample 12-insured bordereau</button>
+      <button id="benchmark-btn">Try: a 600-insured E&amp;S benchmark book</button>
     </div>
+    <p class="upload-status" id="benchmark-status" style="margin-top:4px;"></p>
   </div>
 
   <div class="card">
@@ -295,6 +297,7 @@
       <li><b>Signed Line % and Net Syndicate Limit.</b> A Lloyd's syndicate rarely takes 100% of a layer another carrier leads -- summing the raw Limit column overstates the syndicate's actual net exposure. When a bordereau carries a Signed Line % column (accepted as either a whole-number percentage, e.g. 15, or a decimal fraction, e.g. 0.15), this engine computes a real <b>Net Syndicate Limit = Limit &times; Signed Line %</b> and shows it <em>alongside</em>, never instead of, the Gross Ground-Up Limit, everywhere a total limit appears (digest totals, clusters, Policy Structure layers, cross-class accumulation, the downloadable report, and the audit trail export). <b>When a row doesn't carry a Signed Line %, it defaults to 100% (a full line assumed)</b> -- stated here explicitly rather than silently applied. This answers a real participation-accounting question; it does <b>not</b> model stochastic loss severity, a loss-exceedance curve, or anything about how a layer actually pays out in a loss -- that remains out of scope for this page.</li>
       <li><b>Exclusion Wording tagging (Excluded / Affirmative grant / Silent) is a plain-text keyword heuristic, not a legal read of the actual endorsement.</b> It scans an optional Exclusion Wording cell for category-specific keywords (e.g. "PFAS", "talc", "artificial intelligence") and flags whether the match reads like a carve-in ("affirmative(ly) cover...") or a straightforward exclusion. A row with no wording uploaded, or wording that doesn't contain any tracked keyword, is tagged <b>Silent</b> -- the operationally dangerous middle case, since it means nothing on file says whether the policy actually excludes a peril this engine already flagged. This never substitutes for an actual coverage-counsel read of the real endorsement form.</li>
       <li><b>Second-order supply-chain reach uses one real, curated, narrow dataset (<code>downstream_adjacency</code> in <code>timeline_milestones.py</code>'s sibling pipeline) -- 2 upstream PFAS-producer NAICS codes mapped to 6 real, documented downstream user-industry NAICS codes</b> (e.g. petroleum refineries that ran AFFF fire-training; textile/carpet mills using PFAS stain treatments). An insured whose own NAICS matches one of those downstream codes is flagged as <b>second-order</b> -- a documented use-case risk, explicitly <em>not</em> a direct curated-defendant match, and visually tagged apart from one. This is a real but deliberately narrow start, not a full BEA input-output supply-chain model; most NAICS codes have no downstream-adjacency entry at all today.</li>
+      <li><b>The 600-insured E&amp;S benchmark book is a synthetic demonstration book, not a real client submission.</b> 120 of its rows reuse real company names that already carry a real, sourced exposure flag elsewhere on this site (PFAS/talc, SEC-disclosed AI/cloud-vendor dependency, or a real CPSC/openFDA MAUDE/NHTSA ODI complaint cluster) -- every policy-level number attached to them here (limit, attachment point, state, line of business, signed line %, revenue) is invented for this demo. The other 480 rows are entirely fictional companies, generated and checked so none collides with a real company name in this project's data. It exists to prove this page has no row cap, to show a real measured batch runtime at that scale, and to exercise the GLEIF + EPA FRS resolution-rate breakdown (exact LEI match / EPA facility match / unresolved) on more than a 12-row toy book -- that check still caps at 200 live lookups/run, same as any other book, so at 600 rows the "unresolved" count includes everyone past that cap, not just genuine no-match insureds.</li>
     </ul>
   </div>
 
@@ -1347,7 +1350,9 @@ function renderGreenLight(result) {
 
 function runPortfolioCheck(rows) {
   if (!rows.length) return;
+  const engineStart = performance.now();
   lastRunResult = runAccumulationEngine(rows);
+  lastRunResult.engineRuntimeMs = Math.round(performance.now() - engineStart);
   lastRunRows = rows;
   lastHygieneByName = null; // a new book's entity resolution hasn't been checked yet
   const result = lastRunResult;
@@ -1366,6 +1371,7 @@ function runPortfolioCheck(rows) {
     <div class="digest-stat"><div class="n red">${result.clusters.length}</div><div class="label">Accumulation clusters</div></div>
     <div class="digest-stat"><div class="n amber">${result.hellholeFlagged.length}</div><div class="label">In a tracked high-litigation venue</div></div>
     <div class="digest-stat"><div class="n green">${result.clean.length}</div><div class="label">Clean</div></div>
+    <div class="digest-stat"><div class="n gray">${result.engineRuntimeMs}ms</div><div class="label">Batch runtime (this browser, this run)</div></div>
   `;
 
   document.getElementById("venue-callout").innerHTML = renderVenueCallout(result);
@@ -1418,8 +1424,8 @@ th{background:#f3f3f3;} .note{color:#666;font-size:12px;}
 <h1>Casualty Accumulation &amp; Emerging Liability Engine &mdash; Portfolio Accumulation Report</h1>
 <p class="note">Generated ${now} by Precedent. Draft output -- requires human sign-off before circulating to underwriting, exposure management, or actuarial. Every figure below traces to the Limit column uploaded or a real, cited public source; no fabricated or blended severity score appears anywhere in this report.</p>
 <h2>Summary</h2>
-<table><tr><th>Insureds checked</th><th>Gross limit on &ge;1 tracked peril</th>${result.signedLinePresent ? "<th>Net syndicate limit on &ge;1 tracked peril</th>" : ""}<th>Accumulation clusters</th><th>In a tracked high-litigation venue</th><th>Clean</th></tr>
-<tr><td>${result.total}</td><td>${esc(fmtUsd(result.totalLimitAnyPeril))}</td>${result.signedLinePresent ? `<td>${esc(fmtUsd(result.netLimitAnyPeril))}</td>` : ""}<td>${result.clusters.length}</td><td>${result.hellholeFlagged.length}</td><td>${result.clean.length}</td></tr></table>
+<table><tr><th>Insureds checked</th><th>Gross limit on &ge;1 tracked peril</th>${result.signedLinePresent ? "<th>Net syndicate limit on &ge;1 tracked peril</th>" : ""}<th>Accumulation clusters</th><th>In a tracked high-litigation venue</th><th>Clean</th><th>Batch runtime</th></tr>
+<tr><td>${result.total}</td><td>${esc(fmtUsd(result.totalLimitAnyPeril))}</td>${result.signedLinePresent ? `<td>${esc(fmtUsd(result.netLimitAnyPeril))}</td>` : ""}<td>${result.clusters.length}</td><td>${result.hellholeFlagged.length}</td><td>${result.clean.length}</td><td>${esc(result.engineRuntimeMs)}ms (this browser, this run)</td></tr></table>
 ${result.signedLinePresent ? '<p class="note">Net = Gross Limit &times; Signed Line % (100% assumed for any row that did not carry a Signed Line % column). Both figures are real; they answer different questions and neither models stochastic loss severity.</p>' : ""}
 <h2>Accumulation clusters, by total policy limit exposed</h2>
 <table><tr><th>Peril</th><th>Insureds</th><th>Gross limit</th>${result.signedLinePresent ? "<th>Net syndicate limit</th>" : ""}<th>Insured names</th></tr>${clusterRows || `<tr><td colspan="${result.signedLinePresent ? 5 : 4}">None found in this book.</td></tr>`}</table>
@@ -1571,6 +1577,25 @@ async function init() {
   document.getElementById("sample-btn").addEventListener("click", () => {
     document.getElementById("csv-input").value = SAMPLE_BOOK;
     runPortfolioCheck(parseBordereauText(SAMPLE_BOOK));
+  });
+  document.getElementById("benchmark-btn").addEventListener("click", async () => {
+    const btn = document.getElementById("benchmark-btn");
+    const statusEl = document.getElementById("benchmark-status");
+    btn.disabled = true;
+    statusEl.textContent = "Loading the 600-insured benchmark book…";
+    try {
+      const text = await fetch("benchmark_bordereau_600.csv").then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.text();
+      });
+      document.getElementById("csv-input").value = text;
+      const rows = parseBordereauText(text);
+      runPortfolioCheck(rows);
+      statusEl.innerHTML = `Loaded ${rows.length} insured(s) -- 120 are real company names already carrying a real, sourced exposure flag elsewhere on this site (invented policy terms layered on top, same as every row); the other 480 are entirely fictional companies, checked so none collides with a real name in this project's data. Not a real client submission. Run <b>Data hygiene &amp; entity resolution</b> below for the real GLEIF/EPA FRS resolution-rate breakdown at this scale (capped at ${GLEIF_HYGIENE_MAX} live lookups/run, same cap as any other book).`;
+    } catch (e) {
+      statusEl.textContent = `Could not load the benchmark book: ${e.message}`;
+    }
+    btn.disabled = false;
   });
   BordereauUpload.wireFileInput({
     fileInputId: "file-input", statusId: "upload-status",
