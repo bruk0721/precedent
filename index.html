@@ -189,7 +189,7 @@
   <video class="hero-bg-video" src="./assets/hero-bg.mp4" autoplay muted loop playsinline></video>
   <div class="hero-overlay"></div>
   <h1>Catch the next PFAS before it's a $10B mess.</h1>
-  <p class="dek">Upload a bordereau and the Engine finds which insureds share the same chemical, AI/vendor, or litigation exposure &mdash; across the whole book. Powered by Emergence Signal, backtested across <a href="./methodology/" style="color:#fff;text-decoration:underline;">6 real categories plus 18 real negative controls, false-positive rate included &rarr;</a>. Built on US data, where Lloyd's syndicates carry most of their E&amp;S exposure.</p>
+  <p class="dek">Precedent is the peril-intelligence layer that sits downstream of your binder and bordereaux tools &mdash; Emergence Signal spots which emerging risk is about to hit your book, backtested across <a href="./methodology/" style="color:#fff;text-decoration:underline;">6 real categories plus 18 real negative controls, false-positive rate included &rarr;</a>, and the Accumulation Engine finds which insureds already share it. Built on US data, where Lloyd's syndicates carry most of their E&amp;S exposure.</p>
   <div class="hero-ctas">
     <a class="btn primary" href="./portfolio-accumulation/">See the Accumulation Engine &rarr;</a>
     <a class="btn secondary" href="./emergence-signal/">See Emergence Signal</a>
@@ -225,7 +225,7 @@
     <div class="section-head">
       <span class="eyebrow">What we do</span>
       <h2>One real workflow. Everything else is a data layer feeding it.</h2>
-      <p>Upload a bordereau. The Accumulation Engine resolves every insured's identity, checks it against every real emerging-peril signal below, weights it by venue, and totals policy limits exposed per peril &mdash; the thing a syndicate's CUO or Exposure Management team would actually read. Everything below either is one of those real data layers, or is part of the evidence proving they aren't invented.</p>
+      <p>Upload a bordereau. The Accumulation Engine resolves every insured's identity, checks it against every real emerging-peril signal below, weights it by venue, and totals policy limits exposed per peril &mdash; the thing a syndicate's CUO or Exposure Management team would actually read. Everything below either is one of those real data layers, or is part of the evidence proving they aren't invented. Once a book is loaded, <a href="./book-monitor/" style="color:var(--accent-blue);font-weight:600;">Book Monitor</a> re-checks it daily, not twice a year &mdash; a row tagged <b>NEW</b> is a real change detected within the last 2 days, not a re-run of the same report.</p>
     </div>
     <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;max-width:900px;margin:0 auto 36px;padding:0 20px;">
       <div style="flex:1;min-width:220px;text-align:center;">
@@ -307,14 +307,15 @@
     </div>
     <div class="card">
       <h3 style="margin:0 0 4px;">Claim Watchlist, on its own</h3>
-      <p style="font-size:12.5px;color:var(--ink-faint);margin:0 0 14px;">A single manufacturer/model, checked live against real CPSC/openFDA/NHTSA data.</p>
+      <p style="font-size:12.5px;color:var(--ink-faint);margin:0 0 14px;">A single manufacturer/model, checked live against real CPSC/openFDA/NHTSA data. Type any real manufacturer and model to check it yourself.</p>
       <div class="check-row">
-        <input type="text" id="cw-mfr" placeholder="Manufacturer, e.g. Zuru Inc.">
-        <input type="text" id="cw-model" placeholder="Model, e.g. Size 4">
+        <input type="text" id="cw-mfr" placeholder="Manufacturer">
+        <input type="text" id="cw-model" placeholder="Model">
         <button class="btn primary" id="cw-btn">Check</button>
       </div>
-      <div class="try-row">Try: <button onclick="document.getElementById('cw-mfr').value='Zuru Inc.';document.getElementById('cw-model').value='Size 4';document.getElementById('cw-btn').click()">Zuru diapers</button><button onclick="document.getElementById('cw-mfr').value='Insulet Corporation';document.getElementById('cw-model').value='PT-000435';document.getElementById('cw-btn').click()">Insulet pump</button></div>
+      <div class="try-row">Try: <button onclick="document.getElementById('cw-mfr').value='Example Manufacturer Co.';document.getElementById('cw-model').value='Model X-1';document.getElementById('cw-btn').click()">A placeholder name (example query)</button></div>
       <div id="cw-result"></div>
+      <p style="font-size:11.5px;color:var(--ink-faint);margin:12px 0 0;border-top:1px solid var(--chip-bg);padding-top:10px;">Precedent surfaces public federal regulatory filings, verbatim, by name. It makes no determination of product defect, fault, or legal liability, and a match is not itself a legal or editorial verdict on the named company.</p>
     </div>
   </section>
 
@@ -461,15 +462,15 @@ function wireMemoToggle(root) {
 function renderClaimWatchlist(result) {
   const el = document.getElementById("cw-result");
   const heading = result.flagged
-    ? `<span class="tag red">On a real cluster</span> ${esc(result.manufacturer)}${result.modelOrIdentifier ? " / " + esc(result.modelOrIdentifier) : ""}`
-    : `<span class="tag gray">No active cluster</span> ${esc(result.manufacturer)}`;
+    ? `<span class="tag amber">Matches a tracked federal filing</span> ${esc(result.manufacturer)}${result.modelOrIdentifier ? " / " + esc(result.modelOrIdentifier) : ""}`
+    : `<span class="tag gray">No tracked filing match</span> ${esc(result.manufacturer)}`;
   if (!result.matches.length) {
     el.innerHTML = `<div style="font-weight:600;margin-bottom:6px;">${heading}</div><p class="result-note">${esc(result.note)}</p>`;
     return;
   }
   const srcLabel = { cpsc: "CPSC", maude: "openFDA MAUDE", nhtsa_odi: "NHTSA" };
   const rows = result.matches.slice(0, 3).map(m =>
-    `<div class="result-line"><span class="tag amber">Active</span> ${esc(srcLabel[m.source] || m.source)} &mdash; ${esc(m.countInWindow)} reports in ${esc(m.windowDays)}d, most recent ${esc(m.mostRecentDate)}</div>`
+    `<div class="result-line"><span class="tag amber">Reported</span> ${esc(srcLabel[m.source] || m.source)} &mdash; ${esc(m.countInWindow)} reports in ${esc(m.windowDays)}d, most recent ${esc(m.mostRecentDate)}</div>`
   ).join("");
   el.innerHTML = `<div style="font-weight:600;margin-bottom:6px;">${heading}</div>${rows}${renderMemoToggle(result.fnolEscalationBrief, "cw-memo")}`;
   wireMemoToggle(el);
