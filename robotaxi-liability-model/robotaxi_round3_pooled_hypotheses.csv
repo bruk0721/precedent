@@ -1,0 +1,12 @@
+hypothesis,n,test,p_raw,bh_rank,bh_threshold,bh_significant
+H1 weather clear vs not-clear,1792,chi2,0.1589991876514035,4,0.01818,False
+H2 roadway intersection vs other,1792,chi2,0.550613448364407,7,0.03182,False
+H3 operator role logged vs not,1792,chi2,0.14667147720483711,3,0.01364,False
+H4 Waymo vs Zoox,1546,chi2,0.8550779483850828,10,0.04545,False
+H5 crash partner non-motorist vs other,1792,fisher_exact,2.315217766837727e-11,1,0.00455,True
+H6 crash partner fixed object vs other,1792,chi2,0.36964367939601217,6,0.02727,False
+H7 subject vehicle stopped vs not,1792,chi2,0.21861308131152457,5,0.02273,False
+H8 subject vehicle proceeding straight vs not,1792,chi2,1.0,11,0.05,False
+H9 time trend in injury proportion across 18 monthly bins (Cochran-Armitage),1792,cochran_armitage_trend,0.6743453554934324,8,0.03636,False
+H10 above-median vs below-median city population density,1616,chi2,0.08882891371121678,2,0.00909,False
+H11 log(city population density) trend vs any injury (Cochran-Armitage style),1616,cochran_armitage_trend_continuous,0.7149798937897172,9,0.04091,False
