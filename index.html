@@ -225,7 +225,7 @@
     <div class="section-head">
       <span class="eyebrow">What we do</span>
       <h2>One real workflow. Everything else is a data layer feeding it.</h2>
-      <p>Upload a bordereau. The Accumulation Engine resolves every insured's identity, checks it against every real emerging-peril signal below, weights it by venue, and totals policy limits exposed per peril &mdash; the thing a syndicate's CUO or Exposure Management team would actually read. Everything below either is one of those real data layers, or is part of the evidence proving they aren't invented. Once a book is loaded, <a href="./book-monitor/" style="color:var(--accent-blue);font-weight:600;">Book Monitor</a> re-checks it daily, not twice a year &mdash; a row tagged <b>NEW</b> is a real change detected within the last 2 days, not a re-run of the same report.</p>
+      <p>Upload a bordereau. The Accumulation Engine resolves every insured's identity, checks it against every real emerging-peril signal below, weights it by venue, and totals policy limits exposed per peril &mdash; the thing a syndicate's CUO or Exposure Management team would actually read. Everything below either is one of those real data layers, or is part of the evidence proving they aren't invented. Two different deployments, stated plainly: the Engine above is a public, client-side demo &mdash; zero upload, nothing kept between visits. <a href="./book-monitor/" style="color:var(--accent-blue);font-weight:600;">Book Monitor</a> is the separate, server-side piece that re-checks a subscribed book daily (a row tagged <b>NEW</b> is a real change within the last 2 days) &mdash; today it runs on an illustrative placeholder list, not yet on a book you upload here; a real design-partner deployment would subscribe a syndicate's actual book to it.</p>
     </div>
     <div class="steps" style="max-width:900px;margin:0 auto 36px;">
       <div class="step"><div class="step-num">1</div><h3>Structure, don't just decline</h3><p>A flag is a starting point for a targeted peril endorsement, a sub-limit, or shifting attachment on renewal &mdash; not an instruction to walk the account.</p></div>
@@ -307,7 +307,7 @@
     </div>
     <div class="card" style="max-width:520px;margin:0 auto 18px;text-align:center;">
       <h3 style="margin:0 0 8px;">See the whole-book version</h3>
-      <p style="font-size:13.5px;color:var(--ink-muted);margin:0 0 16px;">The check below is one product, one row at a time. The Engine runs this and four other real data layers across your <strong>entire bordereau</strong> at once.</p>
+      <p style="font-size:13.5px;color:var(--ink-muted);margin:0 0 16px;">The check below is Claim Watchlist, one product/model at a time &mdash; it stays manual (see why above). The Engine automatically runs entity resolution, litigation/SEC disclosure, chemical exposure, and venue severity across your <strong>entire bordereau</strong> at once, from a local index, no row cap.</p>
       <a class="btn primary" href="./portfolio-accumulation/">Run the sample 12-insured bordereau &rarr;</a>
     </div>
     <div class="card">
@@ -336,23 +336,6 @@
     </div>
   </section>
 
-  <section id="research">
-    <div class="section-head">
-      <span class="eyebrow">Frontier research, not yet a product</span>
-      <h2>A different theme, a different real question</h2>
-      <p>Lloyd's Cohort 18 also names Autonomous Liability Apportionment. We built a real, honest first look &mdash; what it can and can't support yet.</p>
-    </div>
-    <div style="max-width:560px;margin:0 auto;">
-      <a class="product-card" href="./robotaxi-liability-model/">
-        <div class="product-icon" style="background:var(--accent-gray-bg)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gray)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="7" rx="2"/><circle cx="7.5" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/><path d="M5 11l2-5h10l2 5"/></svg>
-        </div>
-        <h3>Robotaxi Liability Concentration Model</h3>
-        <p>Real NHTSA crash data + real California mileage data, merged to compute actual exposure-adjusted incident rates (with confidence intervals and sample sizes shown) for driverless fleets &mdash; not Tesla-style driver-assist, where manufacturers redact the key fields 85&ndash;88% of the time. Honest about its real null results, and explicit that this is risk concentration, not yet liability apportionment.</p>
-        <span class="go">See the real findings &rarr;</span>
-      </a>
-    </div>
-  </section>
 
   <div class="trust-bar">
     <div class="trust-label">The Accumulation Engine's data layers &mdash; Claim Watchlist, Disclosure Auditor, and others in <a href="./explore/" style="color:inherit;text-decoration:underline;">the full list</a> &mdash; read directly from</div>
