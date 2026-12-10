@@ -183,7 +183,7 @@
       <tr><td><b>Policy Year / Inception</b></td><td><code>policy year, policy inception, inception date, effective date</code></td><td>Optional &mdash; carried into the Policy Structure card</td></tr>
       <tr><td><b>Trigger Basis</b></td><td><code>occurrence vs claims-made, trigger basis, trigger</code></td><td>Optional &mdash; flags long-tail occurrence exposure</td></tr>
       <tr><td><b>Risk Description</b></td><td><code>risk description, operations description, nature of business, operations narrative</code></td><td>Optional &mdash; free-text operations narrative, matched against this engine's own tracked-category keyword list to tell apart two insureds sharing one NAICS code</td></tr>
-      <tr><td><b>Signed Line %</b></td><td><code>signed line %, signed line, line share, participation %, participation, signed %, line %</code></td><td>Optional &mdash; a Lloyd's syndicate's actual share of the layer (e.g. 15 or 0.15 for 15%). Computes <b>Net Syndicate Limit</b> (Limit &times; Signed Line %) alongside the Gross Ground-Up Limit everywhere a total limit is shown. Defaults to 100% (full line) per row when absent, disclosed below.</td></tr>
+      <tr><td><b>Signed Line %</b></td><td><code>signed line %, signed line, signed_line_pct, line share, participation %, participation, signed %, line %</code></td><td>Optional &mdash; a Lloyd's syndicate's actual share of the layer (e.g. 15 or 0.15 for 15%). Computes <b>Net Syndicate Limit</b> (Limit &times; Signed Line %) alongside the Gross Ground-Up Limit everywhere a total limit is shown. Defaults to 100% (full line) per row when absent, disclosed below.</td></tr>
     </table>
     <textarea id="csv-input" placeholder="insured_name,naics,revenue,state,limit&#10;3M Co,325998,35000000000,MN,25000000&#10;Acme Bakery Co,311812,8000000,OH,2000000&#10;..."></textarea>
     <div class="upload-row">
@@ -485,7 +485,7 @@ const BORDEREAU_SCHEMA = {
   policyInception: ["policy year", "policy_year", "policy inception", "inception date", "effective date"],
   triggerBasis: ["occurrence vs claims-made", "trigger basis", "trigger_basis", "trigger", "basis of coverage", "occ/cm"],
   riskDescription: ["risk description", "risk_description", "operations description", "nature of business", "operations narrative", "description of operations"],
-  signedLinePct: ["signed line %", "signed line percent", "signed line", "signed_line", "line share", "line_share", "participation %", "participation", "signed %", "line %"],
+  signedLinePct: ["signed line %", "signed line percent", "signed line pct", "signed line", "signed_line_pct", "signed_line_percent", "signed_line", "line share", "line share %", "line_share", "line_share_pct", "participation %", "participation", "signed %", "line %"],
 };
 const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription", "signedLinePct"];
 // Signed Line % can be uploaded as a whole-number percentage (15, or
