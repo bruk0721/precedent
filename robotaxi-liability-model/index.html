@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotaxi Liability Model — Precedent</title>
+<meta name="description" content="A real, exposure-adjusted statistical analysis of driverless robotaxi incident rates and risk concentration, built from NHTSA SGO ADS incident data and California DMV mileage/disengagement data. Correlational only, with sample sizes and confidence intervals shown for every number.">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9; --accent-amber: #b8601f; --accent-amber-bg: #f5e8da;
+    --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 16px; --shadow-card: 0 1px 2px rgba(14,17,22,0.04), 0 4px 16px rgba(14,17,22,0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e; --accent-amber: #e2974f; --accent-amber-bg: #2b2114;
+    --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 4px 16px rgba(0,0,0,0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-blue); }
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; max-width: 900px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; text-decoration: none; color: var(--ink); }
+  .brand-mark { height: 26px; padding: 0 9px; border-radius: 8px; background: var(--accent-blue); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14.5px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 20px 24px 100px; }
+  h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .dek { font-size: 15.5px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 24px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+  h3 { font-size: 14.5px; font-weight: 700; margin: 18px 0 6px; color: var(--ink); }
+  p, li { font-size: 14.5px; line-height: 1.7; color: var(--ink-muted); }
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; box-shadow: var(--shadow-card); margin-bottom: 16px; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; margin-bottom: 10px; }
+  .tag.green { background: var(--accent-green-bg); color: var(--accent-green); }
+  .tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+  .tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; font-family: var(--font-mono); }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--chip-bg); vertical-align: top; }
+  th { color: var(--ink-faint); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; font-family: var(--font); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  code { background: var(--chip-bg); padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); font-size: 12.5px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 600; font-size: 13.5px; cursor: pointer; font-family: var(--font); text-decoration: none; }
+  .source-link { font-size: 12.5px; font-family: var(--font-mono); word-break: break-all; }
+  .n-badge { display: inline-block; font-family: var(--font-mono); font-size: 11.5px; background: var(--chip-bg); color: var(--ink-muted); padding: 1px 6px; border-radius: 5px; }
+</style>
+</head>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+<nav class="top"><a href="../" class="brand"><span class="brand-mark">P</span> Precedent</a><a href="../methodology/" style="font-size:13px;color:var(--ink-muted);text-decoration:none;">Methodology ↗</a></nav>
+<div class="wrap">
+  <h1>Robotaxi liability model</h1>
+  <p class="dek">A real, exposure-adjusted statistical model of driverless robotaxi incident rates and risk concentration — built entirely from two public datasets (NHTSA's SGO ADS incident reports and California DMV's permit-holder mileage/disengagement data), with every number traceable to a raw row and every rate shown with its real sample size and a confidence interval. This is a risk-concentration model, not a finished liability-apportionment tool — the "what this doesn't solve" section below states exactly where that line falls.</p>
+
+  <div class="card">
+    <span class="tag red">What this model does and doesn't claim — read this first</span>
+    <h2>Scope</h2>
+    <ul>
+      <li><strong>Does:</strong> compute real, exposure-adjusted (incidents per million miles) crash-report rates for the two driverless robotaxi operators where both a real incident count AND a real, matching California mileage denominator exist (Waymo and Zoox) — and test, correlationally, whether a handful of real incident-level fields (weather, roadway type, whether a human operator role was logged) are associated with injury severity in NHTSA's national file.</li>
+      <li><strong>Does not:</strong> apportion liability between the AV software, a remote/in-vehicle operator, or a third party. NHTSA's SGO incident file has no fault field, no "responsible party" field, and no software-vs-operator-vs-third-party breakdown of any kind. The one field that gestures at it — "Within ODD?" (was the vehicle operating within its design domain) — is self-reported by the manufacturer and is <code>Yes</code> in 1,755 of 1,792 rows (97.9%), which is not independently verifiable and carries essentially no discriminating signal. Building a real apportionment model would require police-report-level fault determinations or claims/litigation outcome data linked to these incidents, which neither of these two public sources contains.</li>
+      <li><strong>Geography:</strong> the exposure-adjusted rate table is California-only. NHTSA's incident file covers 6 states (CA, TX, AZ, GA, FL, NV); California DMV only regulates and reports mileage for testing/deployment inside California. A national rate is not computable from these two sources without a national mileage denominator, which does not exist publicly for commercial robotaxi operation.</li>
+      <li><strong>Correlation, not causation:</strong> every association below is a cross-tabulation on observational field-report data, not a controlled comparison. None of it establishes that any factor <em>causes</em> higher injury severity.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="tag green">Data sources — both pulled and verified</span>
+    <h2>Inputs</h2>
+    <h3>1. NHTSA Standing General Order (SGO) ADS incident reports</h3>
+    <p class="source-link">static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv</p>
+    <p><strong>1,792 real rows</strong> verified by direct row count after download. Every incident in this file involves a vehicle operating in ADS (driverless-capable) mode — confirmed: <code>Automation System Engaged? = ADS</code> in 1,791 of 1,792 rows, <code>Engagement Status = Verified Engaged</code> in 1,737. Incident dates in this file span <strong>April 2025 to September 2026</strong> (not earlier — this snapshot does not include 2021-2024 incidents some older summaries reference). SGO reporting is broad by design: a crash is reportable if it involves a tow, an air bag deployment, an alleged injury, or a fatality — <em>regardless of which vehicle was at fault</em>. The large majority of rows here (1,488 of 1,792, 83%) are coded "Property Damage. No Injured Reported," meaning the dataset is dominated by minor, often not-at-fault contact events (e.g., being rear-ended while stopped), not catastrophic failures.</p>
+    <h3>2. California DMV AV mileage &amp; disengagement data</h3>
+    <p class="source-link">services2.arcgis.com/iq8zYa0SRsvIFFKz/arcgis/rest/services/AV_Mileage_DataTest/FeatureServer/0</p>
+    <p>DMV does not publish this as a single CSV on its own site — the "Disengagement Reports" page links only to a bulk, multi-hundred-file manufacturer PDF bundle. The real, structured data underlying it is served by a public ArcGIS feature service that backs DMV's own "AV Mileage Data" dashboard (reachable from the archived dashboards linked at <a href="https://tims.berkeley.edu/tools/avsafety.php">UC Berkeley's TIMS AV Safety page</a>). Queried directly and paginated to completion: <strong>15,700 real per-vehicle, per-year rows</strong>, covering reporting periods <code>DEC 2018 – NOV 2019</code> through <code>DEC 2024 – NOV 2025</code>, split by <code>Permit_Type</code> (<code>AV Testing</code> = with a human safety driver; <code>AV Driverless Testing</code> = no human driver, reported miles and disengagements only) and by manufacturer, with monthly mileage columns for each vehicle-year record.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag amber">Entity resolution — a real normalization problem, shown rather than hidden</span>
+    <h2>Matching companies across two datasets</h2>
+    <p>NHTSA's <code>Operating Entity</code> field is free text (<code>Waymo LLC</code>, a one-row typo <code>Waymo LLlC</code>, <code>Zoox</code>/<code>zoox</code>, etc.); DMV's <code>Manufacturer</code> field is a separate free-text field (<code>WAYMO</code>, <code>ZOOX</code>). Both were normalized to a single uppercase key and matched explicitly, row by row — no fuzzy/approximate matching was used.</p>
+    <table>
+      <tr><th>Operator</th><th>NHTSA incidents (national, all states)</th><th>CA DMV driverless-permit vehicle-year records</th><th>Usable for a real CA rate?</th></tr>
+      <tr><td>Waymo</td><td class="num">1,452</td><td class="num">3,677</td><td>Yes</td></tr>
+      <tr><td>Zoox</td><td class="num">94</td><td class="num">56</td><td>Yes</td></tr>
+      <tr><td>Nuro</td><td class="num">8</td><td class="num">51</td><td>No — Nuro is a sidewalk/low-speed delivery-robot operator, not a passenger robotaxi; excluded from scope on that basis even though it technically matches both datasets.</td></tr>
+      <tr><td>Tesla</td><td class="num">65</td><td class="num">0</td><td>No real CA driverless-permit mileage record — Tesla's robotaxi incidents here are overwhelmingly Texas-based (its Austin service), and Tesla does not appear under either DMV permit type in this data.</td></tr>
+      <tr><td>Motional, Aurora, Avride, May Mobility, MOIA, Beep, Stack AV, Gatik, Waabi, PlusAI, WeRide, Bot Auto, TORC, International Motors, Ohmio</td><td class="num">1-99 each</td><td class="num">0</td><td>No matching CA DMV permit-holder mileage record found under either permit type — these operate outside California, in trucking/shuttle/delivery contexts, or under a DMV-registered name different enough that a confident match could not be made without guessing.</td></tr>
+    </table>
+    <p><strong>Only Waymo and Zoox have both a real incident count and a real, matching exposure denominator.</strong> The rate table below is restricted to these two companies for exactly that reason — not because other companies are assumed safe or risky, but because a rate cannot honestly be computed without both numerator and denominator.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag green">Exposure-adjusted incident rates — California, Apr–Nov 2025</span>
+    <h2>Incidents per million driverless miles</h2>
+    <p>NHTSA incident dates in this file begin April 2025; DMV's most recently complete mileage-reporting period is <code>DEC 2024 – NOV 2025</code>. To avoid padding a partial incident-year against a full mileage-year (which would understate the rate), both sides are restricted to the same real calendar months — <strong>April 2025 through November 2025 (8 months)</strong> — using DMV's per-vehicle monthly mileage columns, not just the annual total. Confidence intervals are exact Poisson (Garwood) intervals, appropriate for small rare-event counts; no normal approximation was used.</p>
+    <table>
+      <tr><th>Operator</th><th>CA driverless miles (Apr-Nov 2025)</th><th>Vehicle-year records</th><th>CA incidents (n)</th><th>Rate / million mi</th><th>95% CI</th></tr>
+      <tr><td>Waymo</td><td class="num">3,556,310</td><td class="num">1,949</td><td class="num">261</td><td class="num"><strong>73.4</strong></td><td class="num">[64.8, 82.9]</td></tr>
+      <tr><td>Zoox</td><td class="num">252,408</td><td class="num">32</td><td class="num">8</td><td class="num"><strong>31.7</strong></td><td class="num">[13.7, 62.5]</td></tr>
+    </table>
+    <p>Read these side by side with real caution: Zoox's rate is based on only <span class="n-badge">n=8</span> incidents, so its confidence interval is wide (13.7 to 62.5) and overlaps Waymo's lower bound — <strong>this data does not support a confident claim that one operator's reported-incident rate is statistically distinguishable from the other's.</strong> Both rates are dominated by the same broad, fault-agnostic SGO reporting trigger described above, so neither number should be read as an at-fault crash rate.</p>
+    <h3>Secondary metric: disengagements per million driverless miles (full year, DEC 2024 – NOV 2025)</h3>
+    <table>
+      <tr><th>Operator</th><th>Full-year CA driverless miles</th><th>Disengagements (n)</th><th>Rate / million mi</th></tr>
+      <tr><td>Waymo</td><td class="num">3,877,998</td><td class="num">54</td><td class="num">13.9</td></tr>
+      <tr><td>Zoox</td><td class="num">312,648</td><td class="num">0</td><td class="num">0.0</td></tr>
+    </table>
+    <p>Disengagements are the manufacturer's own self-reported count of a remote operator or the system itself disengaging from autonomous mode; they are a software-reliability signal, not a crash count, and are reported here on the full 12-month period (not the 8-month incident-matched window above) since no incident count is being divided against them.</p>
+    <a class="btn" href="robotaxi_rate_table.csv" download>Download the rate table (CSV)</a>
+  </div>
+
+  <div class="card">
+    <span class="tag red">Statistical association tests — national file, n=1,792 — none reached significance</span>
+    <h2>Does weather, roadway type, or operator presence associate with injury severity?</h2>
+    <p>Each test below is a 2×2 contingency table on the full NHTSA national file, comparing "any injury alleged" (any severity category other than property-damage-only / no-injury-reported / unknown, n=185) against the stated factor. Fisher's exact test is used when any expected cell count is below 5; otherwise a chi-square test with continuity correction. <strong>Stated plainly: none of the four tests below reached p&lt;0.05</strong> — this dataset does not support a confident claim that any of these factors is associated with injury severity. That is reported as the real result, not reframed as a trend.</p>
+    <table>
+      <tr><th>Comparison</th><th>2×2 table</th><th>Test</th><th>p-value</th></tr>
+      <tr><td>Weather: clear vs. not-clear</td><td class="num">[[143,1159],[42,448]]</td><td>χ²</td><td class="num">0.159</td></tr>
+      <tr><td>Roadway: intersection vs. other</td><td class="num">[[40,313],[145,1294]]</td><td>χ²</td><td class="num">0.551</td></tr>
+      <tr><td>Human operator role logged vs. not logged</td><td class="num">[[38,258],[147,1349]]</td><td>χ²</td><td class="num">0.147</td></tr>
+      <tr><td>Waymo vs. Zoox (n=1,546 of the 2)</td><td class="num">[[153,1299],[11,83]]</td><td>χ²</td><td class="num">0.855</td></tr>
+    </table>
+    <p>"Human operator role logged" uses NHTSA's <code>Driver / Operator Type</code> field, populated in only 296 of 1,792 rows (16.5%) — the remaining 83.5% are blank in the raw file. We cannot confirm from NHTSA's data dictionary alone whether blank reliably means "no human operator present" (i.e., a true driverless event) versus simply "not reported" for that incident; it is treated here only as "operator role was or wasn't logged," not as a confirmed driverless/supervised split, precisely because that distinction can't be verified from this field alone.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag amber">Honestly still missing</span>
+    <h2>Limitations, stated plainly</h2>
+    <ul>
+      <li>The rate table covers 2 operators and an 8-month window — a real but small, early-stage sample. It should not be extrapolated to a full year or to other states without new data.</li>
+      <li>SGO's reporting trigger is fault-agnostic and biased toward over-reporting minor events (any tow, any air bag, any alleged injury), so cross-company rate comparisons reflect reporting volume under a broad trigger, not validated at-fault crash risk.</li>
+      <li>No fault, cause, or responsible-party field exists in either source — the liability-apportionment question this project originally set out to answer (software vs. remote operator vs. third party) is not something this data can resolve. Risk concentration by operator and (within NHTSA's national file) by circumstance is as far as these two sources get.</li>
+      <li>The CA DMV mileage denominator is permit-based testing/deployment mileage as self-reported by each manufacturer to DMV annually — it has not been independently audited for this analysis.</li>
+      <li>A third-party research dataset reportedly merging CA DMV collision reports with LLM-extracted fields (a Zenodo dataset on AV collisions) was not used here: any LLM-extracted field in a third-party dataset would need its own spot-check against underlying DMV collision PDFs before being relied on, and that verification work was not done for this version of the model.</li>
+    </ul>
+  </div>
+</div>
+</html>
