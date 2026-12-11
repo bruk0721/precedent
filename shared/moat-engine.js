@@ -1566,6 +1566,73 @@ const MoatEngine = (() => {
     return DB;
   }
 
+  // Shared private-entity resolution fallback chain, originally built
+  // for portfolio-accumulation's data-hygiene check and extended here so
+  // every page that only matches against SEC 10-K disclosure (which
+  // structurally only covers public companies) can also check whether a
+  // no-match insured is a real, independently-confirmed private entity
+  // rather than reimplementing this per page. GLEIF (api.gleif.org,
+  // confirmed CORS-open for direct browser fetch) covers entities that
+  // registered for an LEI; EPA FRS (routed through the existing
+  // precedent-demo-api Render backend, same as footprint_resolution.py)
+  // covers any entity with a physical facility reported to an EPA
+  // program, closing the "private US middle-market LLC with no LEI"
+  // gap GLEIF alone cannot. Neither source finding a record is reported
+  // honestly as unresolved, never as "clean" or "AI/vendor-exposure
+  // confirmed absent" -- see each caller's own caveat text.
+  async function gleifLookupEntity(name) {
+    try {
+      const url = `https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=${encodeURIComponent(name)}&page%5Bsize%5D=1`;
+      const resp = await fetch(url);
+      if (!resp.ok) return { found: false, error: `HTTP ${resp.status}` };
+      const json = await resp.json();
+      const rec = (json.data || [])[0];
+      if (!rec) return { found: false };
+      const entity = rec.attributes.entity;
+      return {
+        found: true, lei: rec.id, legalName: entity.legalName.name,
+        hqRegion: entity.headquartersAddress && entity.headquartersAddress.region || null,
+        hqCountry: entity.headquartersAddress && entity.headquartersAddress.country || null,
+        legalRegion: entity.legalAddress && entity.legalAddress.region || null,
+        sourceUrl: `https://search.gleif.org/#/record/${rec.id}`,
+      };
+    } catch (e) {
+      return { found: false, error: e.message };
+    }
+  }
+  function usStateFromRegion(region) {
+    if (!region) return null;
+    const m = /^US-([A-Z]{2})$/.exec(region);
+    return m ? m[1] : null;
+  }
+  async function epaFrsLookup(name, state) {
+    try {
+      const apiBase = "https://precedent-demo-api.onrender.com";
+      const resp = await fetch(`${apiBase}/v1/bordereau-footprint-resolution`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rows: [{ insured_name: name, state: state || "" }] }),
+      });
+      if (!resp.ok) return { found: false, error: `HTTP ${resp.status}` };
+      const json = await resp.json();
+      const r = (json.results || [])[0];
+      if (!r || !r.resolved || r.resolved_via === "gleif") return { found: false }; // gleif already failed client-side; only a non-GLEIF resolution is new information here
+      return { found: true, resolvedVia: r.resolved_via, detail: r.detail };
+    } catch (e) {
+      return { found: false, error: e.message };
+    }
+  }
+  // Combined resolver for callers that only need a yes/no "does a real
+  // entity record exist anywhere" answer (not the GLEIF state-mismatch
+  // comparison, which stays specific to portfolio-accumulation's own
+  // hygiene check since it alone carries an uploaded State column).
+  async function resolveEntityExistence(name, state) {
+    const gleif = await gleifLookupEntity(name);
+    if (gleif.found) return { found: true, via: "gleif", gleif };
+    const frs = await epaFrsLookup(name, state);
+    if (frs.found) return { found: true, via: "epa_frs", frs };
+    return { found: false };
+  }
+
   return {
     load, assess, getDefendantsForNaics, queryPlaintiffRadar, queryLegislativeContagion,
     querySeverityAnchor, parseDollarToMillions, computeThreatLevel, getFilingVelocity,
@@ -1577,6 +1644,7 @@ const MoatEngine = (() => {
     getMomentumBacktest, getSeverityMomentumComparison, getDiscoveryCandidates, getAggregationMap,
     getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getPfasSiteCountByState, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getPharmacogenomicVariantFrequencies, getGroundwaterMonitoringContext, getAdverseOutcomePathway, getMechanismStrengthDashboard, getPopulationContextCheck, getSystemicClashIndex, getClaimsMaturityCheck, getPharmacogenomicPortfolioMultiplier, getCoverageMatrix,
     getSamhsaTreatmentFacilities, getOshaInspections, getEpaTscaNotices, getSec10kRiskFactorMatches,
+    gleifLookupEntity, usStateFromRegion, epaFrsLookup, resolveEntityExistence,
     get db() { return DB; },
   };
 })();

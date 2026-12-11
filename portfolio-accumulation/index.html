@@ -224,6 +224,13 @@
       <button class="primary" id="run-cross-class-btn" style="display:none;">Run cross-class clash check</button>
     </div>
     <div id="cross-class-result" style="margin-top:14px;"></div>
+
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--chip-bg);">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Back-year Occurrence &ldquo;Reserve Radar&rdquo;</div>
+      <p class="card-sub" style="margin-bottom:10px;">Uses the SAME labeled bordereaux added above &mdash; no separate upload. If you've added 2+ real historical bordereaux (label each by its real Policy Year, e.g. &quot;2019&quot; and &quot;2024&quot;), this checks whether any insured's OLDER, expired policy year was Occurrence-basis and also shows a real peril match (in that year's bordereau, or a later one) &mdash; a real "back-year exposure still open" question worth a human look. Only covers insureds and years you've actually uploaded; never infers a year you haven't given it, and never estimates a reserve or IBNR dollar figure.</p>
+      <button class="secondary" id="run-back-year-btn" style="display:none;">Run back-year Occurrence reserve radar</button>
+      <div id="back-year-result" style="margin-top:14px;"></div>
+    </div>
   </div>
 
   <div class="card" id="digest-card" style="display:none;">
@@ -321,6 +328,7 @@
       <li><b>"Green light" is the same "Clean" fact as everything else here, just surfaced on purpose.</b> It is not a safety score, not underwriting advice, and not a claim that an account is risk-free &mdash; it means this engine's real automated checks found nothing, which is useful to know but is never proof of absence. Critically: "no match" by name/NAICS is not the same as "positively resolved and confirmed clean" &mdash; an obscure private LLC with no public footprint clears every check for the same reason a genuinely clean public company does. Run the GLEIF + EPA FRS check to split candidates into <b>Verified Clear</b> (a real record was found under either source, no flag) vs. <b>Unresolved Footprint</b> (no record could be found under either) before recommending capacity deployment on either basis.</li>
       <li><b>The occurrence-basis latency-cohort flag names a real gap; it never sizes it.</b> An Occurrence-wording policy's trigger is whichever policy year was in force when the injury/damage actually occurred -- for a latent peril, that can be years before this signal surfaced, and the implicated prior policy year may not be on this bordereau at all. This engine flags that the question exists; it does not invent a prior year's exposure number.</li>
       <li><b>Cross-class accumulation is real summation across bordereaux you add yourself, not a new model.</b> It needs you to run the engine once per line of business and label each run -- it never infers a Line of Business that wasn't given, and entity matching across books uses the same normalized-legal-name substring logic (and the same real limitation) as every other check on this page.</li>
+      <li><b>The back-year Occurrence "Reserve Radar" is the latency-cohort flag and cross-bordereau accumulation combined, nothing more.</b> It only compares real Policy Year/Inception and Trigger Basis values you've actually uploaded across 2+ labeled bordereaux you added to the cross-class list above -- it never infers a policy year or peril finding for a bordereau you haven't given it. <b>It does not calculate an IBNR figure, a loss development factor, or any reserve dollar amount</b> -- the exact same fabrication line this site refuses to cross everywhere else (no calibrated loss-development data exists in this project to do that honestly). It only tells you which already-uploaded back year has a real open question worth a human look.</li>
       <li><b>The MDL venue cross-reference and the Judicial Hellholes state flag answer two different questions, deliberately kept separate.</b> A nationwide product-liability mass tort consolidates at one federal MDL transferee court unrelated to any insured's HQ state; the ATRA state ranking is the right signal only for a venue-local tort. This dataset's own transferee-district field is not currently populated (checked directly before shipping this) &mdash; the cross-reference cites the real MDL docket number, title, and pending-case count instead of guessing at a district.</li>
       <li><b>Risk Description matching is plain substring keyword matching against this engine's own curated category list, not NLP.</b> A differently-worded operations narrative that doesn't contain one of the tracked keywords won't match, same as every other name/text match on this page.</li>
       <li><b>The GLEIF data-hygiene check compares the uploaded State to GLEIF's real headquarters address on file, live.</b> It depends on the insured having an LEI at all -- a small private company without one shows as unresolved, not as consistent. An exact legal-name match only.</li>
@@ -813,70 +821,17 @@ async function runStage2(result) {
   btn.disabled = false;
 }
 
-// Data-hygiene check: real, live, keyless GLEIF lookup
-// (api.gleif.org/api/v1/lei-records, confirmed CORS-open for direct
-// browser fetch -- no backend needed), comparing the State column this
-// bordereau was uploaded with against that insured's real registered
-// headquartersAddress on file with GLEIF. GLEIF also separately tracks
-// legalAddress (often a registered-agent/incorporation address, e.g.
-// Delaware, that is NOT where the company operates) -- when it's the
-// legalAddress rather than the headquartersAddress that disagrees with
-// the uploaded State, that's reported too, since it's the textbook case
-// this check exists to catch. An exact legal-name match only; no
-// fabricated match when GLEIF has no record under that name.
+// Data-hygiene check: real, live, keyless GLEIF lookup, comparing the
+// State column this bordereau was uploaded with against that insured's
+// real registered headquartersAddress on file with GLEIF, plus a real
+// EPA FRS fallback for insureds GLEIF can't resolve. Both lookups now
+// live in shared/moat-engine.js (gleifLookupEntity / usStateFromRegion /
+// epaFrsLookup) so silent-ai-exposure and supply-chain-accumulation
+// reuse the exact same functions instead of a second implementation.
 const GLEIF_HYGIENE_MAX = 200;
-async function gleifLookupForHygiene(name) {
-  try {
-    const url = `https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=${encodeURIComponent(name)}&page%5Bsize%5D=1`;
-    const resp = await fetch(url);
-    if (!resp.ok) return { found: false, error: `HTTP ${resp.status}` };
-    const json = await resp.json();
-    const rec = (json.data || [])[0];
-    if (!rec) return { found: false };
-    const entity = rec.attributes.entity;
-    return {
-      found: true, lei: rec.id, legalName: entity.legalName.name,
-      hqRegion: entity.headquartersAddress && entity.headquartersAddress.region || null,
-      hqCountry: entity.headquartersAddress && entity.headquartersAddress.country || null,
-      legalRegion: entity.legalAddress && entity.legalAddress.region || null,
-      sourceUrl: `https://search.gleif.org/#/record/${rec.id}`,
-    };
-  } catch (e) {
-    return { found: false, error: e.message };
-  }
-}
-function usStateFromRegion(region) {
-  if (!region) return null;
-  const m = /^US-([A-Z]{2})$/.exec(region);
-  return m ? m[1] : null;
-}
-
-// EPA FRS fallback for the insureds GLEIF can't resolve: a real, live,
-// keyless lookup (envirofacts FRS_PROGRAM_FACILITY, same source
-// footprint_resolution.py already proved live server-side) against the
-// EPA Facility Registry Service, which covers any entity that registered
-// a physical facility under an EPA program -- not just LEI holders. This
-// closes the specific "private US middle-market LLC with no LEI defaults
-// to Unresolved Footprint" gap GLEIF alone cannot. Routed through the
-// Render API (not a direct browser fetch) because this one real fallback
-// chain also covers OSHA establishment search the moment a DOL_API_KEY
-// secret exists -- see footprint_resolution.py's module docstring.
-async function frsFallbackForHygiene(name, state) {
-  try {
-    const apiBase = "https://precedent-demo-api.onrender.com";
-    const resp = await fetch(`${apiBase}/v1/bordereau-footprint-resolution`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ rows: [{ insured_name: name, state: state || "" }] }),
-    });
-    if (!resp.ok) return { found: false, error: `HTTP ${resp.status}` };
-    const json = await resp.json();
-    const r = (json.results || [])[0];
-    if (!r || !r.resolved || r.resolved_via === "gleif") return { found: false }; // gleif already failed client-side; only a non-GLEIF resolution is new information here
-    return { found: true, resolvedVia: r.resolved_via, detail: r.detail };
-  } catch (e) {
-    return { found: false, error: e.message };
-  }
-}
+const gleifLookupForHygiene = MoatEngine.gleifLookupEntity;
+const usStateFromRegion = MoatEngine.usStateFromRegion;
+const frsFallbackForHygiene = MoatEngine.epaFrsLookup;
 
 async function runHygieneCheck(rows) {
   const btn = document.getElementById("hygiene-btn");
@@ -1022,14 +977,19 @@ function addCrossClassBook(label, rows) {
 function removeCrossClassBook(idx) {
   CROSS_CLASS_BOOKS.splice(idx, 1);
   renderCrossClassBooksList();
-  if (CROSS_CLASS_BOOKS.length < 2) document.getElementById("cross-class-result").innerHTML = "";
+  if (CROSS_CLASS_BOOKS.length < 2) {
+    document.getElementById("cross-class-result").innerHTML = "";
+    document.getElementById("back-year-result").innerHTML = "";
+  }
 }
 function renderCrossClassBooksList() {
   const el = document.getElementById("cross-class-books-list");
   const runBtn = document.getElementById("run-cross-class-btn");
+  const backYearBtn = document.getElementById("run-back-year-btn");
   if (!CROSS_CLASS_BOOKS.length) {
     el.innerHTML = `<p class="empty-note">No bordereaux added yet.</p>`;
     runBtn.style.display = "none";
+    backYearBtn.style.display = "none";
     return;
   }
   el.innerHTML = CROSS_CLASS_BOOKS.map((b, i) => {
@@ -1041,6 +1001,7 @@ function renderCrossClassBooksList() {
     btn.addEventListener("click", () => removeCrossClassBook(parseInt(btn.dataset.idx, 10)));
   });
   runBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
+  backYearBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
 }
 function runCrossClassCheck() {
   const resultEl = document.getElementById("cross-class-result");
@@ -1098,6 +1059,105 @@ function runCrossClassCheck() {
       ${esc(bookLines)}<br>${perilNote}</div>`;
   }).join("");
   html += `<p class="result-note" style="margin-top:10px;">Real summation of the Limit column across the labeled bordereaux you added, grouped by the same normalized-legal-name matching used everywhere else on this page -- not a new model, and not a blended severity score. An unlisted subsidiary or a materially different legal name for the same real entity across books will not be caught.${anySignedLine ? " Net figures apply each book's own Signed Line % (100% assumed where a book didn't carry that column)." : ""}</p>`;
+  resultEl.innerHTML = html;
+}
+
+// Back-year Occurrence "Reserve Radar" -- pure recombination of two
+// already-real, already-built capabilities: the latency-cohort flag
+// (an Occurrence-wording policy's trigger year may be a PRIOR, expired
+// year not on the current bordereau -- see renderLatencyCohortCallout
+// above) and cross-bordereau accumulation across multiple user-uploaded
+// books (CROSS_CLASS_BOOKS, same array the cross-class clash check
+// uses). Reuses the real uploaded Policy Year/Inception column and
+// real Trigger Basis column per row -- never a free-text book label --
+// so "older" and "expired" are read directly off what the user actually
+// uploaded, never inferred. For the same normalized insured appearing
+// in 2+ of the added books, if the earlier-year book's row is
+// Occurrence-basis AND a real peril match exists (via the exact same
+// computeRowFindings() every other check on this page uses) either in
+// that older book's own row or in a later book's row for the same
+// insured, this surfaces as "back-year exposure still open" -- citing
+// the real policy year, the real book label, and the real finding.
+// Deliberately invents no reserve dollar figure, loss development
+// factor, or IBNR estimate; see the caveat list.
+function parsePolicyYear(s) {
+  if (!s) return null;
+  const m = /(\d{4})/.exec(String(s));
+  if (!m) return null;
+  const y = parseInt(m[1], 10);
+  if (y < 1900 || y > 2100) return null;
+  return y;
+}
+function isOccurrenceBasis(triggerBasis) {
+  return !!triggerBasis && /occurrence/i.test(triggerBasis) && !/claims/i.test(triggerBasis);
+}
+function runBackYearRadar() {
+  const resultEl = document.getElementById("back-year-result");
+  if (CROSS_CLASS_BOOKS.length < 2) { resultEl.innerHTML = `<p class="empty-note">Add at least 2 labeled bordereaux above, each from a different real policy year, to check for back-year exposure.</p>`; return; }
+
+  const perBook = CROSS_CLASS_BOOKS.map(book => {
+    const byEntity = new Map(); // normalized name -> { displayName, year, isOccurrence, findingKeys: Set }
+    for (const row of book.rows) {
+      const norm = normalize(row.insuredName);
+      if (!norm || byEntity.has(norm)) continue; // first row per insured within a book is enough for this flag
+      const item = computeRowFindings(row);
+      byEntity.set(norm, {
+        displayName: row.insuredName,
+        year: parsePolicyYear(row.policyInception),
+        isOccurrence: isOccurrenceBasis(row.triggerBasis),
+        findingKeys: new Set(item.findings.map(f => f.key)),
+      });
+    }
+    return { label: book.label, byEntity };
+  });
+
+  const booksWithYears = perBook.filter(b => [...b.byEntity.values()].some(e => e.year != null));
+  if (booksWithYears.length < 2) {
+    resultEl.innerHTML = `<p class="empty-note">This check needs a real Policy Year/Inception value on at least 2 of the labeled bordereaux you added (upload or edit that column, then re-add the book) -- without it there's no real "older" year to compare against, and this engine won't guess one.</p>`;
+    return;
+  }
+
+  const flagged = [];
+  for (let i = 0; i < perBook.length; i++) {
+    const older = perBook[i];
+    for (const [norm, oldEntry] of older.byEntity) {
+      if (!oldEntry.isOccurrence || oldEntry.year == null) continue;
+      for (let j = 0; j < perBook.length; j++) {
+        if (i === j) continue;
+        const other = perBook[j];
+        const otherEntry = other.byEntity.get(norm);
+        if (!otherEntry || otherEntry.year == null || otherEntry.year <= oldEntry.year) continue;
+        const perilInOldBook = oldEntry.findingKeys.size > 0;
+        const perilInOtherBook = otherEntry.findingKeys.size > 0;
+        if (!perilInOldBook && !perilInOtherBook) continue;
+        const allKeys = new Set([...oldEntry.findingKeys, ...otherEntry.findingKeys]);
+        flagged.push({
+          name: oldEntry.displayName, oldYear: oldEntry.year, oldBook: older.label,
+          newYear: otherEntry.year, newBook: other.label,
+          perilInOldBook, perilInOtherBook, keys: [...allKeys],
+        });
+        break; // one flag per (insured, older book) is enough -- avoid duplicate flags against multiple later books
+      }
+    }
+  }
+
+  if (!flagged.length) {
+    resultEl.innerHTML = `<p class="empty-note">No insured in the labeled bordereaux you added has both an older Occurrence-basis policy year and a real peril match in that year or a later one. Nothing to flag.</p>`;
+    return;
+  }
+
+  let html = `<div class="digest-summary" style="padding:4px 0 10px;">
+    <div class="digest-stat"><div class="n red">${esc(flagged.length)}</div><div class="label">Back-year exposure(s) still open</div></div>
+  </div>`;
+  html += flagged.map(f => {
+    const perilNote = f.perilInOldBook
+      ? `real peril match found directly in the ${esc(f.oldYear)} (${esc(f.oldBook)}) row`
+      : `real peril match found in the ${esc(f.newYear)} (${esc(f.newBook)}) row for the same insured -- not yet confirmed as present back in ${esc(f.oldYear)} itself`;
+    return `<div class="insured-line"><b>${esc(f.name)}</b> <span class="tag red">Back-year exposure still open</span>
+      <div class="result-note" style="margin-top:4px;">Policy Year <b>${esc(f.oldYear)}</b> (${esc(f.oldBook)}) was uploaded as <b>Occurrence</b>-basis and is now expired/not the current bordereau -- also appears in the later-dated ${esc(f.newBook)} book (Policy Year ${esc(f.newYear)}). ${esc(perilNote)}: <span class="tag amber">${esc(f.keys.map(categoryLabel).join(", "))}</span>.</div>
+    </div>`;
+  }).join("");
+  html += `<p class="result-note" style="margin-top:10px;"><b>This flags that the question exists; it does not calculate an IBNR figure, a loss development factor, or any reserve dollar amount.</b> It only tells you that an Occurrence-basis policy year you've <em>already uploaded</em> is both expired and tied to a real, tracked peril -- worth a human underwriting/claims look at that specific back year. It never infers anything about a policy year you have not uploaded a bordereau for.</p>`;
   resultEl.innerHTML = html;
 }
 
@@ -1971,6 +2031,7 @@ async function init() {
     labelInput.value = "";
   });
   document.getElementById("run-cross-class-btn").addEventListener("click", runCrossClassCheck);
+  document.getElementById("run-back-year-btn").addEventListener("click", runBackYearRadar);
   document.getElementById("stage15-btn").addEventListener("click", () => {
     if (lastRunRows) runStage15(lastRunRows);
   });

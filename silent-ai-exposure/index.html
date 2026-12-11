@@ -147,6 +147,7 @@ ServiceNow"></textarea>
 
 <p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also the <a href="../supply-chain-accumulation/" style="color:var(--accent-blue);">Cross-Class Vendor Accumulation Screen</a> for the same mechanism applied to cloud-vendor dependency.</p>
 
+<script src="../shared/moat-engine.js"></script>
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
@@ -169,6 +170,7 @@ function findMatch(query) {
   });
 }
 
+let lastUnmatchedNames = [];
 function runCheck() {
   const lines = document.getElementById("portfolio-input").value.split("\n").map(l => l.trim()).filter(Boolean);
   const card = document.getElementById("result-card");
@@ -178,6 +180,7 @@ function runCheck() {
 
   let html = `<table class="compare-table"><tr><th>Your input</th><th>Status</th><th>Real 10-K filing</th></tr>`;
   let matchCount = 0;
+  const unmatched = [];
   lines.forEach(line => {
     const m = findMatch(line);
     if (m.length) {
@@ -186,14 +189,71 @@ function runCheck() {
         html += `<tr><td>${esc(line)}</td><td><span class="tag amber">AI dependency disclosed</span> (${esc(match.matched_phrase)})</td><td><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${esc(match.cik)}&type=10-K" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">CIK ${esc(match.cik)}, filed ${esc(match.filed)} &rarr;</a></td></tr>`;
       });
     } else {
-      html += `<tr><td>${esc(line)}</td><td><span class="tag gray">No match on file</span></td><td class="empty-note">Not found in the 138 real disclosed-dependency companies tracked. Not confirmed AI-free.</td></tr>`;
+      unmatched.push(line);
+      html += `<tr><td>${esc(line)}</td><td><span class="tag gray">No SEC disclosure on file</span></td><td class="empty-note">Not found in the 138 real disclosed-dependency companies tracked. Not confirmed AI-free -- and not yet checked for whether this is even a real, identifiable entity.</td></tr>`;
     }
   });
   html += `</table>`;
   if (matchCount) {
     html += `<p class="empty-note" style="margin-top:10px;"><strong>${matchCount} of ${lines.length}</strong> accounts in this portfolio have real, disclosed third-party AI dependency -- cross-reference against the real litigation tracker below for the kind of claim that could emerge.</p>`;
   }
+  lastUnmatchedNames = unmatched;
+  if (unmatched.length) {
+    html += `<div id="entity-resolution-area" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--chip-bg);">
+      <p class="empty-note" style="margin-bottom:8px;">SEC 10-K AI/vendor disclosure only exists for public companies. For the ${unmatched.length} name(s) above with no SEC match, check whether a real GLEIF or EPA FRS record confirms the entity itself exists -- this does <b>not</b> give AI/vendor exposure visibility into a private company, it only independently confirms identity/existence.</p>
+      <button class="primary" id="resolve-entities-btn" style="margin-top:0;">Check entity existence (GLEIF + EPA FRS)</button>
+      <div id="entity-resolution-result" style="margin-top:10px;"></div>
+    </div>`;
+  }
   body.innerHTML = html;
+  const resolveBtn = document.getElementById("resolve-entities-btn");
+  if (resolveBtn) resolveBtn.addEventListener("click", runEntityResolution);
+}
+
+// Private-LLC entity-resolution fallback (extends the same real GLEIF +
+// EPA FRS lookup chain portfolio-accumulation's data-hygiene check
+// already uses -- see MoatEngine.resolveEntityExistence in
+// shared/moat-engine.js, not reimplemented here). SEC 10-K disclosure
+// matching above only covers public companies; for a no-match name,
+// this checks whether GLEIF or EPA FRS independently confirms the
+// entity is real, giving an honest 3-way result instead of leaving every
+// private company indistinguishable from a nonexistent one: SEC/AI
+// disclosure found (above) / no disclosure but entity confirmed real via
+// GLEIF or EPA FRS / no SEC disclosure AND no GLEIF or EPA FRS record
+// (true unresolved footprint). Confirming an entity exists is NOT the
+// same as confirming it has no AI dependency -- see the caveat list.
+const ENTITY_RESOLUTION_MAX = 50;
+async function runEntityResolution() {
+  const btn = document.getElementById("resolve-entities-btn");
+  const resultEl = document.getElementById("entity-resolution-result");
+  const toCheck = lastUnmatchedNames.slice(0, ENTITY_RESOLUTION_MAX);
+  const leftover = lastUnmatchedNames.length - toCheck.length;
+  btn.disabled = true;
+  const lines = [];
+  let confirmedReal = 0, trueUnresolved = 0;
+  for (let i = 0; i < toCheck.length; i++) {
+    const name = toCheck[i];
+    resultEl.innerHTML = `<p class="result-note">Checking ${esc(name)}&hellip; (${i + 1}/${toCheck.length})</p>` + lines.join("");
+    const r = await MoatEngine.resolveEntityExistence(name, "");
+    if (r.found && r.via === "gleif") {
+      confirmedReal++;
+      lines.push(`<div class="finding"><div class="fdetail"><span class="tag green">Entity confirmed real (GLEIF, LEI ${esc(r.gleif.lei)})</span> <b>${esc(name)}</b> -- no SEC AI/vendor disclosure on file, but this is a real, independently identified legal entity.<br><a href="${esc(r.gleif.sourceUrl)}" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">View GLEIF record &rarr;</a></div></div>`);
+    } else if (r.found && r.via === "epa_frs") {
+      confirmedReal++;
+      const d = r.frs.detail;
+      lines.push(`<div class="finding"><div class="fdetail"><span class="tag green">Entity confirmed real (EPA FRS, no LEI)</span> <b>${esc(name)}</b> -- real EPA facility record "${esc(d.primary_name)}" (${esc(d.reporting_program || "")}${d.state_code ? ", " + esc(d.state_code) : ""}) on file, but no SEC AI/vendor disclosure.<br><a href="${esc(d.source_url)}" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">View FRS record &rarr;</a></div></div>`);
+    } else {
+      trueUnresolved++;
+      lines.push(`<div class="finding"><div class="fdetail"><span class="tag gray">No SEC disclosure AND no GLEIF/EPA FRS record</span> <b>${esc(name)}</b> -- a true unresolved footprint. This could be a real private company with no LEI and no EPA-reportable facility, a materially different legal name, or not a real entity; this check alone can't tell which.</div></div>`);
+    }
+  }
+  const header = `<div class="digest-summary" style="padding:4px 0 10px;display:flex;gap:16px;flex-wrap:wrap;">
+    <div class="velocity-stat"><div class="num" style="color:var(--accent-green);">${esc(confirmedReal)}</div><div class="label">Entity confirmed real, no AI/vendor disclosure</div></div>
+    <div class="velocity-stat"><div class="num">${esc(trueUnresolved)}</div><div class="label">Unresolved (neither source)</div></div>
+  </div>`;
+  const footnote = `<p class="empty-note" style="margin-top:8px;">"Entity confirmed real" is <b>not</b> a clean bill on AI/cloud-vendor exposure -- it only means a real GLEIF or EPA FRS record exists under this exact name. SEC 10-K AI/vendor disclosure coverage is inherently limited to public companies; this check cannot see AI/vendor dependency a private company doesn't publicly disclose.${leftover > 0 ? ` Capped at ${ENTITY_RESOLUTION_MAX} live lookups per run -- ${leftover} name(s) were not checked.` : ""}</p>`;
+  resultEl.innerHTML = header + lines.join("") + footnote;
+  btn.disabled = false;
 }
 
 function renderCases() {
@@ -225,7 +285,8 @@ function setupThemeToggle() {
   document.getElementById("all-names").textContent = DATA.ai_dependency_disclosures.companies.map(c => c.company).join(" · ");
 
   renderCases();
-  document.getElementById("limits-list").innerHTML = `<li>${esc(DATA.honest_limits)}</li>`;
+  document.getElementById("limits-list").innerHTML = `<li>${esc(DATA.honest_limits)}</li>
+    <li><b>SEC 10-K AI-dependency disclosure is inherently limited to public companies.</b> A private company that doesn't file a 10-K will never show up as "AI dependency disclosed" here, no matter what it actually runs. For a no-match name, the entity-existence check (GLEIF + EPA FRS) can confirm the entity itself is real and independently identified -- it does <b>not</b> give you AI/vendor exposure visibility into that private company; it only narrows "no SEC match" down to "a real entity with no public AI disclosure" vs. "no record found anywhere," which is a narrower, real thing.</li>`;
 
   const tries = ["Chegg", "DocuSign", "ServiceNow"];
   document.getElementById("try-chips").innerHTML = tries.map(t => `<button data-q="${esc(t)}">${esc(t)}</button>`).join("");
