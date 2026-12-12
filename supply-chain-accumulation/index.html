@@ -85,6 +85,8 @@
   .finding .flabel { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
   .finding .fdetail { font-size: 13.5px; color: var(--ink-muted); line-height: 1.65; margin-bottom: 4px; }
   .caveat-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+  .api-url-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .api-url-row input[type=text] { font-family: var(--font-mono); font-size: 12.5px; }
   .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
   details.roster-detail { margin-top: 10px; }
   details.roster-detail summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent-blue); }
@@ -126,6 +128,23 @@ Chegg"></textarea>
   <div class="card" id="result-card" style="display:none;">
     <h2 id="result-heading">Results</h2>
     <div id="result-body"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>Passive tech-stack dependency, by domain</h2>
+    <p class="card-sub">Beyond SEC 10-K self-disclosure above: real passive DNS (MX/NS/SPF) + Certificate Transparency fingerprinting of an insured's own domain, live, via this project's API backend. Catches cloud/email/DNS vendor dependency that was never written down in any filing -- including private insureds with no 10-K at all. Needs a real domain (e.g. "example.com"), not a company name.</p>
+    <div class="api-url-row">
+      <label for="dns-api-url" style="font-size:12.5px;color:var(--ink-faint);white-space:nowrap;">API base:</label>
+      <input type="text" id="dns-api-url" value="https://precedent-demo-api.onrender.com">
+    </div>
+    <textarea id="domain-input" placeholder="github.com
+stripe.com"></textarea>
+    <button class="primary" id="dns-check-btn">Check domains</button>
+  </div>
+
+  <div class="card" id="dns-result-card" style="display:none;">
+    <h2 id="dns-result-heading">Results</h2>
+    <div id="dns-result-body"></div>
   </div>
 
   <div class="card">
@@ -232,6 +251,54 @@ function runCheck() {
   if (resolveBtn) resolveBtn.addEventListener("click", runEntityResolution);
 }
 
+async function runDnsCheck() {
+  const domains = document.getElementById("domain-input").value.split("\n").map(l => l.trim()).filter(Boolean);
+  const card = document.getElementById("dns-result-card");
+  const heading = document.getElementById("dns-result-heading");
+  const body = document.getElementById("dns-result-body");
+  const btn = document.getElementById("dns-check-btn");
+  card.style.display = "block";
+  if (!domains.length) { heading.textContent = "Results"; body.innerHTML = '<p class="empty-note">Enter at least one domain, e.g. "example.com".</p>'; return; }
+  heading.innerHTML = `<span class="tag gray">Running live...</span>`;
+  body.innerHTML = `<p class="empty-note">Resolving real DNS (MX/NS/SPF) and Certificate Transparency logs for ${domains.length} domain(s) -- this can take up to 10-20 seconds per domain.</p>`;
+  btn.disabled = true;
+
+  const apiBase = document.getElementById("dns-api-url").value.trim().replace(/\/$/, "");
+  try {
+    const resp = await fetch(`${apiBase}/v1/tech-stack-resolution-batch`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ domains }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || `API returned ${resp.status}`);
+
+    heading.textContent = `${data.clash_summary.insureds_resolved} of ${data.clash_summary.insureds_checked} domains resolved`;
+    let html = "";
+    const clashEntries = Object.entries(data.clash_summary.shared_vendor_clashes || {});
+    if (clashEntries.length) {
+      html += `<p><span class="tag red">Accumulation found</span> ${clashEntries.length} vendor dependency shared across 2+ of these domains.</p>`;
+      clashEntries.forEach(([key, doms]) => {
+        const [layer, vendor] = key.split(":");
+        html += `<p class="empty-note"><b>${esc(vendor)}</b> (${esc(layer.replace(/_/g, " "))}): ${doms.map(esc).join(", ")}</p>`;
+      });
+    } else {
+      html += `<p class="empty-note">No vendor shared by 2+ of these domains yet.</p>`;
+    }
+    html += `<table class="compare-table" style="margin-top:14px;"><tr><th>Domain</th><th>Email vendor</th><th>DNS vendor</th><th>SPF senders</th><th>Real subdomains (CT log)</th></tr>` +
+      data.results.map(r => {
+        if (!r.found) return `<tr><td>${esc(r.domain || "?")}</td><td colspan="4" class="empty-note">${esc(r.reason || "Not resolved")}</td></tr>`;
+        const ct = r.certificate_transparency;
+        return `<tr><td>${esc(r.domain)}</td><td>${esc((r.email_vendor_dependency || []).join(", ") || "--")}</td><td>${esc((r.dns_vendor_dependency || []).join(", ") || "--")}</td><td>${esc((r.spf_sender_vendor_dependency || []).join(", ") || "--")}</td><td>${ct && ct.found ? esc(String(ct.count)) : "n/a"}</td></tr>`;
+      }).join("") + `</table>`;
+    body.innerHTML = html;
+  } catch (e) {
+    heading.innerHTML = `<span class="tag amber">Error</span>`;
+    body.innerHTML = `<p class="empty-note">${esc(e.message)} -- the live API may be cold-starting (free tier sleeps after ~15 min idle); try again in a moment.</p>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 // Private-LLC entity-resolution fallback -- same shared GLEIF + EPA FRS
 // lookup chain portfolio-accumulation's data-hygiene check already uses
 // (MoatEngine.resolveEntityExistence in shared/moat-engine.js, not
@@ -318,7 +385,8 @@ function setupThemeToggle() {
   renderRoster();
   renderEvents();
   document.getElementById("limits-list").innerHTML = `<li>${esc(DATA.honest_limits)}</li>
-    <li><b>SEC 10-K vendor-dependency disclosure is inherently limited to public companies.</b> A private company that doesn't file a 10-K will never show up as "disclosed" here, no matter which cloud vendor it actually runs on. For a no-match name, the entity-existence check (GLEIF + EPA FRS) can confirm the entity itself is real and independently identified -- it does <b>not</b> give you cloud-vendor exposure visibility into that private company; it only narrows "no SEC match" down to "a real entity with no public vendor disclosure" vs. "no record found anywhere," which is a narrower, real thing.</li>`;
+    <li><b>SEC 10-K vendor-dependency disclosure is inherently limited to public companies.</b> A private company that doesn't file a 10-K will never show up as "disclosed" here, no matter which cloud vendor it actually runs on. For a no-match name, the entity-existence check (GLEIF + EPA FRS) can confirm the entity itself is real and independently identified -- it does <b>not</b> give you cloud-vendor exposure visibility into that private company; it only narrows "no SEC match" down to "a real entity with no public vendor disclosure" vs. "no record found anywhere," which is a narrower, real thing.</li>
+    <li><b>The passive tech-stack tool above requires a domain, not a company name</b> -- this project has no reliable way to derive an insured's domain from its legal name alone, so this does not yet cover "every insured on a bordereau" automatically. It sees only PUBLIC DNS and issued-certificate metadata, which means an insured's internal-only vendor dependencies (on-prem systems, private integrations with no public DNS footprint) are invisible to it entirely -- a real, structural limit of passive-only reconnaissance, not something worked around.</li>`;
 
   document.getElementById("try-chips").innerHTML = ["Xometry", "Sweetgreen", "Rover Group", "Chegg"].map(t => `<button data-q="${esc(t)}">${esc(t)}</button>`).join("");
   document.querySelectorAll(".try-chips button").forEach(b => b.addEventListener("click", () => {
@@ -327,6 +395,7 @@ function setupThemeToggle() {
     runCheck();
   }));
   document.getElementById("check-btn").addEventListener("click", runCheck);
+  document.getElementById("dns-check-btn").addEventListener("click", runDnsCheck);
 })();
 </script>
 </html>
