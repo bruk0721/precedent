@@ -384,6 +384,7 @@ Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-he
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="../shared/bordereau_upload.js"></script>
+<script src="../shared/api-base.js"></script>
 <script src="../shared/moat-engine.js"></script>
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -803,7 +804,7 @@ async function runStage15(rows) {
   const resultEl = document.getElementById("stage15-result");
   btn.disabled = true;
   resultEl.innerHTML = `<p class="result-note">Running local bulk-index screen on ${rows.length} insured(s), then live GLEIF entity resolution&hellip;</p>`;
-  const apiBase = "https://precedent-demo-api.onrender.com";
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
   try {
     const [screenResp, entityResp] = await Promise.all([
       fetch(`${apiBase}/v1/bulk-screen`, {
@@ -871,7 +872,7 @@ async function runBinderDrift() {
 
   btn.disabled = true;
   resultEl.innerHTML = `<p class="result-note">Checking ${insureds.length} insured(s) against your binder rules${rules.check_active_recalls ? " -- live CPSC recall check per insured, this can take a while" : ""}&hellip;</p>`;
-  const apiBase = "https://precedent-demo-api.onrender.com";
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
   try {
     const resp = await fetch(`${apiBase}/v1/binder-drift`, {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -926,7 +927,7 @@ async function runVerifiedClearRollup() {
 
   btn.disabled = true;
   resultEl.innerHTML = `<p class="result-note">Checking ${insureds.length} insured(s) &mdash; entity resolution + Binder Drift${rules.check_active_recalls ? ", plus a live CPSC recall check per insured: this can take 20-50+ seconds, not 10" : ""}&hellip;</p>`;
-  const apiBase = "https://precedent-demo-api.onrender.com";
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
   try {
     const resp = await fetch(`${apiBase}/v1/verified-clear-rollup`, {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -958,7 +959,7 @@ async function runStage2(result) {
   const top25 = flaggedTop25(result);
   if (!top25.length) return;
   btn.disabled = true;
-  const apiBase = "https://precedent-demo-api.onrender.com";
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
   resultEl.innerHTML = `<p class="result-note">Querying EPA ECHO / OSHA / USAspending live for ${top25.length} account(s) -- this runs one at a time and can take a minute.</p>`;
   const rows = [];
   for (const item of top25) {
@@ -1426,6 +1427,7 @@ function renderCluster(cluster, idx, totalBook) {
       <span class="limit-total">${esc(fmtUsd(cluster.totalLimit))} gross${clusterHasSignedLine ? ` / ${esc(fmtUsd(cluster.netTotalLimit))} net` : ""} limit exposed</span>
     </div>
     ${insuredLines}
+    ${renderHistoricalScenarioStressTest(cluster.key, cluster)}
     ${renderMemoToggle(generateAccumulationBrief(cluster, totalBook), "cluster-memo-" + idx)}
   </div>`;
 }
@@ -1497,6 +1499,7 @@ const SEVERITY_REFERENCE = {
   pfas: {
     event: "3M's real public-water-system PFAS settlement",
     amount: "$10.3B present value (reported range up to $12.5B depending on later water-system testing)",
+    settlementTotalUsd: 10.3e9,
     years: "~4.5 years from real MDL formation to settlement: MDL-2873 formed Dec 2018 &rarr; settlement announced June 22, 2023",
     sourceUrl: "https://news.3m.com/2023-06-22-3M-Resolves-Claims-by-Public-Water-Suppliers,-Supports-Drinking-Water-Solutions-for-Vast-Majority-of-Americans",
     sourceLabel: "3M press release, June 22, 2023",
@@ -1504,6 +1507,7 @@ const SEVERITY_REFERENCE = {
   glyphosate: {
     event: "Bayer/Monsanto's real Roundup settlement",
     amount: "up to $10.9B (covering ~75% of the ~125,000 claims filed/unfiled at the time; $1.25B of that reserved for future claims)",
+    settlementTotalUsd: 10.9e9,
     years: "~3.7 years from real MDL formation to settlement: MDL-2741 formed Oct 3, 2016 &rarr; settlement announced June 24, 2020",
     sourceUrl: "https://www.cbsnews.com/news/bayer-roundup-monsanto-settle-lawsuits",
     sourceLabel: "CBS News, June 24, 2020",
@@ -1511,6 +1515,7 @@ const SEVERITY_REFERENCE = {
   opioid: {
     event: "The real national opioid settlement (3 distributors + Johnson &amp; Johnson)",
     amount: "up to $26B (distributors up to $21B over 18 years; J&amp;J up to $5B over 9 years), scaled in practice by actual state/local government participation",
+    settlementTotalUsd: 26e9,
     years: "~3.6 years from real MDL formation to settlement: MDL-2804 formed Dec 5, 2017 &rarr; settlement announced July 21, 2021",
     sourceUrl: "https://www.mass.gov/news/ag-healey-announces-26-billion-resolution-with-opioid-distributors-and-manufacturer",
     sourceLabel: "Massachusetts AG press release, July 21, 2021",
@@ -1518,6 +1523,7 @@ const SEVERITY_REFERENCE = {
   talc: {
     event: "Johnson &amp; Johnson's proposed ovarian-talc settlement -- real, but not yet a closed resolution",
     amount: "up to $5.5B covering ~76,000 claims, announced July 27, 2026, conditional on 95% claimant participation",
+    settlementTotalUsd: 5.5e9,
     years: "~15 years of litigation (first talc suits filed ~2011); two prior LTL Management bankruptcy-plan attempts, including an $8.9B plan, were rejected by the bankruptcy courts before this settlement was proposed",
     sourceUrl: "https://www.jnj.com/media-center/press-releases/johnson-johnson-announces-a-proposed-resolution-of-ovarian-talc-litigation",
     sourceLabel: "Johnson & Johnson press release, July 27, 2026",
@@ -1526,6 +1532,54 @@ const SEVERITY_REFERENCE = {
   social_media_mental_health: null,
   hair_relaxer: null,
 };
+// Historical-scenario layer-attachment stress test -- deliberately NOT
+// a stochastic OEP/AEP loss-exceedance model (that fabrication risk has
+// been refused twice already on this page: no calibrated loss-
+// development/claim-frequency data exists to fit one honestly). This is
+// pure arithmetic on two real numbers only: (1) the real historical
+// settlement total already cited above (settlementTotalUsd, the SAME
+// headline figure shown in the card, not a second invented number), and
+// (2) this cluster's own real net syndicate limit, already computed by
+// this page from the uploaded bordereau. EROSION_SCENARIOS (10/25/50%)
+// are the illustrative percentages this feature's own critique
+// proposed -- stated as scenario inputs the reader can change their own
+// mental model around, never fitted or derived from any data.
+//
+// What this explicitly does NOT claim, stated here once rather than
+// scattered: it is NOT an allocation of the real historical settlement
+// onto this syndicate's book (nothing says this book would bear any
+// share of that number) -- it is a magnitude-for-scale comparison only,
+// the same kind of comparison as "this is 3x my city's annual budget."
+// If the ratio is small, that is informative; if it is large, that
+// does not mean this book will see anything like that loss.
+const EROSION_SCENARIOS = [0.10, 0.25, 0.50];
+function computeHistoricalScenarioStressTest(categoryKey, cluster) {
+  const ref = SEVERITY_REFERENCE[categoryKey];
+  if (!ref || !ref.settlementTotalUsd) return null;
+  const netLimit = cluster.netTotalLimit || cluster.totalLimit || 0;
+  if (netLimit <= 0) return null;
+  return {
+    event: ref.event,
+    settlementTotalUsd: ref.settlementTotalUsd,
+    netLimit,
+    scenarios: EROSION_SCENARIOS.map(pct => {
+      const scenarioLossUsd = ref.settlementTotalUsd * pct;
+      return { pct, scenarioLossUsd, ratioToNetLimit: scenarioLossUsd / netLimit };
+    }),
+  };
+}
+function renderHistoricalScenarioStressTest(categoryKey, cluster) {
+  const st = computeHistoricalScenarioStressTest(categoryKey, cluster);
+  if (!st) return "";
+  const rows = st.scenarios.map(s =>
+    `<tr><td>${Math.round(s.pct * 100)}%</td><td>${esc(fmtUsd(s.scenarioLossUsd))}</td><td>${s.ratioToNetLimit >= 1 ? `${s.ratioToNetLimit.toFixed(1)}&times; this cluster's net limit` : `${(s.ratioToNetLimit * 100).toFixed(1)}% of this cluster's net limit`}</td></tr>`
+  ).join("");
+  return `<div class="result-note" style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;">
+    <b>Historical-scenario stress test (illustrative, not a forecast)</b> &mdash; if ${esc(st.event)}'s real total (${esc(fmtUsd(st.settlementTotalUsd))}) is scaled down to a stated illustrative erosion %, here is how that scaled figure compares to <b>this cluster's own real net syndicate limit</b> (${esc(fmtUsd(st.netLimit))}), for scale only:
+    <table style="margin-top:6px;"><tr><th>Illustrative erosion</th><th>Scaled loss</th><th>Vs. this cluster's net limit</th></tr>${rows}</table>
+    <p style="margin-top:6px;font-size:12px;color:var(--text-secondary);">This is <b>not</b> an allocation of ${esc(st.event)} onto this book, not a prediction of this book's own future loss, and not a stochastic loss-exceedance model -- pure arithmetic comparing two real numbers (the real historical settlement total, scaled by a stated illustrative percentage, against this cluster's own real net limit), nothing more.</p>
+  </div>`;
+}
 const NO_SEVERITY_REFERENCE_NOTE = {
   social_media_mental_health: "MDL-3047 formed Oct 2022. Individual bellwethers have settled -- Meta, Snap, TikTok, and YouTube settled the first school-district bellwether weeks before its scheduled June 2026 trial, and TikTok/Snap separately settled individual-plaintiff bellwethers ahead of a January 2026 trial -- but no global aggregate settlement figure has been disclosed in reporting this project could corroborate against a primary source as of this writing. A reported $16B state-AG settlement figure could not be confirmed and is not included here.",
   hair_relaxer: "MDL-3060 formed Feb 2023. As of October 2026 there is no global settlement, payout program, or established compensation framework for the federal MDL -- only a handful of individual state-court cases (e.g. four Cook County, IL actions) have settled, and those don't set a value for the MDL as a whole. Summary-judgment motions were due Nov 16, 2026; the first bellwether trial isn't scheduled until Sep 2027.",

@@ -1607,7 +1607,7 @@ const MoatEngine = (() => {
   }
   async function epaFrsLookup(name, state) {
     try {
-      const apiBase = "https://precedent-demo-api.onrender.com";
+      const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
       const resp = await fetch(`${apiBase}/v1/bordereau-footprint-resolution`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ rows: [{ insured_name: name, state: state || "" }] }),

@@ -132,18 +132,18 @@
   </div>
 
   <div class="card">
-    <span class="tag">Built, unverified</span>
+    <span class="tag">Live</span>
     <h2>Is a mass tort's real federal filing rate accelerating?</h2>
-    <p>Same recent-vs-prior-window shape as the CPSC feed above, aimed at CourtListener/RECAP's real federal MDL dockets under the JPML court instead. This is the one endpoint on this site that could not be confirmed against a real response before shipping: CourtListener requires a free, user-registered API token for every endpoint, including anonymous read-only search, which returned a confirmed HTTP 401 while building this. Set <code>COURTLISTENER_API_TOKEN</code> (free at <a href="https://www.courtlistener.com/profile/api-token/" style="color:var(--accent-blue);">courtlistener.com/profile/api-token</a>) to actually run it; without it, the endpoint returns an honest <code>skipped</code> response rather than fabricating a result. Built against CourtListener's documented v4 schema (double-underscore range lookups, a real <code>date_filed</code> field, a <code>court=</code> filter), but the exact <code>date_filed__gte/__lte</code> syntax and the "jpml" court-id slug were not individually confirmed live.</p>
+    <p>Same recent-vs-prior-window shape as the CPSC feed above, aimed at CourtListener/RECAP's real federal MDL dockets under the JPML court instead. <code>COURTLISTENER_API_TOKEN</code> is set and confirmed live in this deployment -- a real query (e.g. keyword "PFAS") returns a genuine recent/prior-window docket count from CourtListener's actual v4 REST API, not a <code>skipped</code> placeholder. The double-underscore range lookups, the real <code>date_filed</code> field, and the <code>court=</code> filter are all confirmed working against the live API, not just documented.</p>
     <pre>curl -X POST https://&lt;your-deployment&gt;/v1/mdl-docket-tracker \
   -H "Content-Type: application/json" \
   -d '{"keyword": "AFFF", "window_days": 180}'</pre>
   </div>
 
   <div class="card">
-    <span class="tag">Built, unverified</span>
+    <span class="tag">Live</span>
     <h2>Is the IRS's micro-captive crackdown still accelerating?</h2>
-    <p>Same engine as the MDL Docket Tracker above, pointed at a different real CourtListener court entirely: the U.S. Tax Court, where IRC 831(b) micro-captive insurance abuse -- on the IRS's own published "Dirty Dozen" list every year since 2014, under a dedicated compliance campaign since 2020 -- actually gets litigated. Same unverified status and for the same reason (no free token set in this environment); what's additionally confirmed live here specifically is that CourtListener's own court record for <code>tax</code> exists and reports <code>"has_opinion_scraper": true</code>, so this is a real, working court filter, not a guess. Honest scope: search a taxpayer or promoter name, not a legal theory -- Tax Court captions are almost always just "&lt;Taxpayer&gt; v. Commissioner" with no topical text in them at all, so a keyword like "831(b)" won't match anything a name-search would.</p>
+    <p>Same engine as the MDL Docket Tracker above, pointed at a different real CourtListener court entirely: the U.S. Tax Court, where IRC 831(b) micro-captive insurance abuse -- on the IRS's own published "Dirty Dozen" list every year since 2014, under a dedicated compliance campaign since 2020 -- actually gets litigated. Confirmed live with the real token set (keyword "Avrahami" -- the real, named captive-insurance Tax Court case -- returns a genuine recent/prior-window result). Honest scope: search a taxpayer or promoter name, not a legal theory -- Tax Court captions are almost always just "&lt;Taxpayer&gt; v. Commissioner" with no topical text in them at all, so a keyword like "831(b)" won't match anything a name-search would.</p>
     <pre>curl -X POST https://&lt;your-deployment&gt;/v1/captive-tax-court-tracker \
   -H "Content-Type: application/json" \
   -d '{"keyword": "Avrahami", "window_days": 365}'</pre>
@@ -157,9 +157,9 @@
   </div>
 
   <div class="card">
-    <span class="tag">Built, unverified</span>
+    <span class="tag">Live</span>
     <h2>Is a tort-reform bill topic heating up in the states?</h2>
-    <p>Same recent-vs-prior-window shape as the Captive Tax Court Tracker above, built against a real LegiScan integration instead of CourtListener -- the same one that already produced the legislative data behind the Underwriter Console. Unverified for a different reason than the two CourtListener-backed tools: it's not that LegiScan has no free tier (this project's own working code proves it does), it's that no key is set in this environment, and LegiScan's own API manual PDF returned a real HTTP 403/connection failure on every attempt to re-confirm its schema before shipping. The request/response shape is reused directly from this project's own already-working LegiScan code, not guessed. Honest scope: this tracks legislative ACTIVITY (any dated action), not enactment -- search a narrow, specific phrase, since this project's own earlier experience found a broad query returns mostly unrelated bills.</p>
+    <p>Same recent-vs-prior-window shape as the Captive Tax Court Tracker above, built against a real LegiScan integration instead of CourtListener -- the same one that already produced the legislative data behind the Underwriter Console. <code>LEGISCAN_API_KEY</code> is set and confirmed live (keyword "tort reform" returns real bills with real bill numbers, states, and LegiScan URLs). Honest scope: this tracks legislative ACTIVITY (any dated action), not enactment -- search a narrow, specific phrase, since this project's own earlier experience found a broad query returns mostly unrelated bills.</p>
     <pre>curl -X POST https://&lt;your-deployment&gt;/v1/tort-reform-tracker \
   -H "Content-Type: application/json" \
   -d '{"keyword": "noneconomic damages cap", "window_days": 365}'</pre>
