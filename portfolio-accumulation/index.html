@@ -201,11 +201,12 @@
 
   <div class="card" id="prequote">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg></span>10-second pre-quote check</h2>
-    <p class="card-sub">A minimal, fast version of this site's existing single-account lookup tools (peril-category match, GLEIF/EPA FRS entity resolution, Claim Watchlist) for a front-line underwriter to run on <b>one prospective insured before quoting</b> &mdash; not a new check, just the existing outputs condensed into one verdict with real sources cited. For a whole uploaded book, use the bordereau upload below instead.</p>
+    <p class="card-sub">A minimal, fast version of this site's existing single-account lookup tools (peril-category match, GLEIF/EPA FRS entity resolution, Claim Watchlist) for a front-line underwriter to run on <b>one prospective insured before quoting</b> &mdash; not a new check, just the existing outputs condensed into one verdict with real sources cited. For a whole uploaded book, use the bordereau upload below instead. If you've already run a book below this session, enter a gross limit here too and this also shows the <b>marginal portfolio impact</b> of binding this one account (critique item #3, "Marginal Pre-Bind") &mdash; a real before/after on your own already-computed clusters, not a new model.</p>
     <div class="upload-row">
       <input type="text" id="prequote-name" placeholder="Prospective insured name" style="flex:2;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
       <input type="text" id="prequote-naics" placeholder="NAICS/SIC (optional)" style="flex:1;min-width:120px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
       <input type="text" id="prequote-state" placeholder="State (optional)" style="flex:1;min-width:90px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+      <input type="text" id="prequote-limit" placeholder="Gross limit (optional, for marginal impact)" style="flex:1;min-width:150px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
       <input type="text" id="prequote-model" placeholder="Product/model (optional, for Claim Watchlist)" style="flex:2;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
       <button class="primary" id="prequote-btn">Check</button>
     </div>
@@ -1071,13 +1072,16 @@ async function runPreQuoteCheck() {
   const nameInput = document.getElementById("prequote-name").value.trim();
   const naicsInput = document.getElementById("prequote-naics").value.trim();
   const stateInput = document.getElementById("prequote-state").value.trim().toUpperCase();
+  const limitRaw = document.getElementById("prequote-limit").value.trim();
+  const limitInput = Number(limitRaw.replace(/[^0-9.]/g, ""));
+  const hasLimit = Number.isFinite(limitInput) && limitInput > 0;
   const modelInput = document.getElementById("prequote-model").value.trim();
   const resultEl = document.getElementById("prequote-result");
   if (!nameInput) { resultEl.innerHTML = `<p class="result-note">Enter a prospective insured name first.</p>`; return; }
   const btn = document.getElementById("prequote-btn");
   btn.disabled = true;
   resultEl.innerHTML = `<p class="result-note">Checking ${esc(nameInput)}&hellip;</p>`;
-  const row = cleanRow({ insuredName: nameInput, naics: naicsInput, state: stateInput });
+  const row = cleanRow({ insuredName: nameInput, naics: naicsInput, state: stateInput, limit: hasLimit ? limitInput : null });
   const item = computeRowFindings(row);
   const watchlist = modelInput ? MoatEngine.checkClaimWatchlist(nameInput, modelInput) : null;
   const watchlistHits = watchlist && watchlist.matches.length ? watchlist.matches : [];
@@ -1114,8 +1118,48 @@ async function runPreQuoteCheck() {
   }
   html += `<div class="result-line" style="color:var(--ink-faint);">${entityNote}</div>`;
   html += `<p class="result-note" style="margin-top:8px;">Combines this page's existing checks (peril-category match, GLEIF/EPA FRS entity resolution${modelInput ? ", Claim Watchlist" : ""}) into one verdict for a single prospective account &mdash; no new data source. "PASS" means these checks found nothing <i>and</i> the entity was positively resolved to a real record; it is not a safety score, same honesty rule as "Clean" and "Green light" elsewhere on this page.</p>`;
+  html += renderMarginalPreBindImpact(findings, hasLimit ? limitInput : null);
   resultEl.innerHTML = html;
   btn.disabled = false;
+}
+
+// Marginal Pre-Bind Decision (2026-12-12 critique, item #3): a real
+// before/after on the clusters THIS SESSION'S OWN bordereau upload
+// already computed (lastRunResult.clusters), using only this one
+// prospective insured's own entered gross limit -- no new model, no
+// loss-cost math, pure arithmetic on two already-real numbers (an
+// existing cluster's own totalLimit, and this account's own limit).
+// Deliberately GROSS-to-GROSS, not net: this quick single-account form
+// collects no Attachment Point/Signed Line %, so comparing it against
+// an existing cluster's net total would silently mix the two bases --
+// stated here, not glossed over. For a true net/treaty comparison, the
+// full bordereau upload + Clash XoL calculator below is the real tool.
+function renderMarginalPreBindImpact(findings, limit) {
+  if (!lastRunResult) {
+    return `<div class="result-line" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--chip-bg);color:var(--ink-faint);">Upload and run a book below first to see this account's marginal portfolio impact against your own already-computed clusters.</div>`;
+  }
+  if (limit == null) {
+    return `<div class="result-line" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--chip-bg);color:var(--ink-faint);">Enter a gross limit above to see this account's marginal impact on your already-uploaded book's clusters.</div>`;
+  }
+  if (!findings.length) {
+    return `<div class="result-line" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--chip-bg);color:var(--ink-faint);">No peril match for this account, so it would not add to any existing cluster in your already-uploaded book.</div>`;
+  }
+  const uniqueKeys = [...new Set(findings.map(f => f.key))];
+  const lines = uniqueKeys.map(key => {
+    const cluster = lastRunResult.clusters.find(c => c.key === key);
+    if (!cluster) {
+      return `<div class="result-line"><span class="tag amber">${esc(categoryLabel(key))}</span> Your uploaded book has fewer than 2 other insureds matching this peril today -- binding this account alone would not yet form a cluster (needs 2+), but is worth watching.</div>`;
+    }
+    const before = cluster.totalLimit;
+    const after = before + limit;
+    const pct = before > 0 ? ((after / before - 1) * 100) : null;
+    return `<div class="result-line"><span class="tag red">${esc(categoryLabel(key))}</span> Binding this account increases your ${esc(categoryLabel(key))} gross clash cluster from $${before.toLocaleString()} to $${after.toLocaleString()}${pct !== null ? ` (+${pct.toFixed(1)}%)` : ""}, and from ${cluster.insureds.size} to ${cluster.insureds.size + 1} insureds.</div>`;
+  });
+  return `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--chip-bg);">
+    <div style="font-size:11.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px;">Marginal portfolio impact, against your uploaded book</div>
+    ${lines.join("")}
+    <p class="result-note" style="margin-top:6px;">Gross-to-gross comparison only (this quick check collects no Attachment Point/Signed Line %) -- for a net/treaty-adjusted view, use the full bordereau upload and Clash XoL calculator below.</p>
+  </div>`;
 }
 
 // Cross-class accumulation across multiple bordereaux (item 2): real
