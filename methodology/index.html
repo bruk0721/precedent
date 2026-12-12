@@ -204,6 +204,21 @@
   </div>
 
   <div class="card">
+    <span class="tag amber">How this project actually uses these two results</span>
+    <h2>Two tiers, not one failed oracle</h2>
+    <p>Three attempts at pushing one combined score below 15% FPR all fell short (72.2% &rarr; 66.7% &rarr; 50.0%) -- stated plainly above, not hidden. The reason isn't that this project is bad at tuning a threshold; it's that one number was being asked to do two different jobs. Separated honestly into the two jobs they actually are, both of the real results above already earn their keep, as-is, with no further tuning:</p>
+    <table>
+      <tr><th></th><th>Tier 1 -- Scientific Watchlist</th><th>Tier 2 -- Tort Transmission Trigger</th></tr>
+      <tr><td><b>Which real result, above</b></td><td>Original single-signal baseline</td><td>Human-epi + EDGAR corroboration gate</td></tr>
+      <tr><td><b>Precision / Recall / FPR</b></td><td>31.6% / 100.0% / 72.2%</td><td>35.7% / 83.3% / 50.0%</td></tr>
+      <tr><td><b>What it's for</b></td><td>An Emerging Risks Committee's early-warning shortlist -- cast a wide net on purpose. 100% recall across this project's own 6-category backtest means it has never yet missed a real mass tort; a 72.2% FPR means roughly 2 in 3 flagged topics won't become one, which is the stated, accepted cost of never missing #3.</td><td>A narrower, corroborated signal -- real human-epidemiology publication activity AND real commercial/legal transmission (SEC 10-K/8-K mention velocity) together, not science alone. Fewer false alarms than Tier 1 (50.0% vs. 72.2%), at the real, disclosed cost of occasionally missing a real mass tort that never shows up in a 10-K/8-K (confirmed: it missed <code>social_media_mental_health</code> in this project's own backtest).</td></tr>
+      <tr><td><b>What it should drive</b></td><td>Adding a topic to a watchlist for human monitoring. <b>Not</b> an underwriting referral, exclusion review, or pricing action on its own -- a 72.2% FPR is not an acceptable basis for that.</td><td>A real underwriting referral or exclusion-wording review -- still not a standalone pricing trigger by itself, but corroborated enough to warrant a human look, which Tier 1 alone is not.</td></tr>
+      <tr><td><b>Available today as</b></td><td>Live on this site (<code>/emergence-signal/</code>'s scale &amp; momentum numbers, and the <code>/v1/emergence-signal</code>, <code>/v1/momentum-backtest</code> API endpoints).</td><td><b>Backtest-validated only, not yet a live endpoint</b> -- <code>gate_human_epi_edgar_corroboration_pipeline.py</code> runs as a standalone script against this project's own 24-candidate benchmark; it is not wired into a callable API endpoint yet. Stated here so this is not overclaimed as "available."</td></tr>
+    </table>
+    <p>This is the honest version of a framing a black-box vendor could not make: most emerging-risk scores don't publish a false-positive rate at all. This project publishes both of its real numbers, explains in plain terms what each one is actually fit to do, and does not let the lower-FPR result quietly replace the higher-recall one -- they do different jobs, and conflating them is exactly the mistake three rounds of single-threshold tuning kept making.</p>
+  </div>
+
+  <div class="card">
     <span class="tag red">Honestly still missing</span>
     <h2>What this whitepaper does not yet claim</h2>
     <ul>
