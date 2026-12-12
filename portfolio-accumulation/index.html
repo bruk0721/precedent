@@ -293,6 +293,7 @@
     <div id="venue-callout"></div>
     <div id="mdl-venue-callout"></div>
     <div id="severity-reference-callout"></div>
+    <div id="wording-reference-callout"></div>
     <div id="digest-clusters"></div>
     <div id="digest-isolated"></div>
     <div id="digest-clean"></div>
@@ -1388,6 +1389,45 @@ function renderSeverityReferenceCards(result) {
   </div>`;
 }
 
+// Gate 3 of the 2026-12-12 critique ("map each flagged peril directly
+// to ISO / Lloyd's market wordings"): what's built here is NOT a quote
+// of any real carrier's or ISO's actual proprietary clause text -- this
+// project has no license to reproduce that, and inventing plausible-
+// looking clause language would be exactly the kind of fabrication this
+// project's one hard rule forbids. What IS real and defensible: the
+// general, publicly-known MARKET WORDING CATEGORY each peril typically
+// falls under (pollution exclusion family, products-liability exclusion
+// family, the emerging "silent AI" named-peril exclusion family, etc.)
+// -- the same level of description a market bulletin or CPCU textbook
+// would use, not a specific policy form's exact text. This is a
+// separate, clearly-labeled reference layer from classifyExclusionWording()
+// above, which classifies the USER'S OWN uploaded exclusion wording text
+// against the same category keywords -- this card explains WHY that
+// classification matters for each category, the real-world wording
+// gap does not.
+const WORDING_REFERENCE = {
+  pfas: "Pollution/contamination exclusion family. Since the 3M settlement (2023), many US E&amp;S casualty programs have added PFAS-specific exclusion endorsements -- either a standalone PFAS exclusion, or an amendment broadening a pre-existing \"absolute pollution\" exclusion to explicitly name PFAS/PFOA/PFOS -- rather than relying on the older pollution exclusion alone to capture this peril.",
+  talc: "Products-completed-operations / asbestos exclusion family. Many GL programs carry a standalone asbestos exclusion; whether a talc claim premised on an asbestos-contamination theory falls inside or outside that exclusion depends on its exact scope (a named-peril \"asbestos\" exclusion vs. broader \"any claim arising from or related to asbestos\" language) -- a real wording distinction, not a fine point this project invents.",
+  glyphosate: "Products liability / agricultural-chemical exclusion family. Named-peril pesticide or herbicide exclusions, or agricultural-chemical-specific endorsements, are common in GL/products programs covering manufacturers and distributors in this space.",
+  opioid: "Products liability / controlled-substance exclusion family. Pharma E&amp;O and GL programs for distributors, manufacturers, and pharmacies commonly added opioid-specific or controlled-substance exclusion endorsements following MDL-2804's formation.",
+  hair_relaxer: "Products liability exclusion family. No widely standardized named-peril exclusion for this specific product category has been observed as of this writing -- a genuine wording gap, consistent with the MDL's relative youth (formed Feb 2023), stated honestly rather than assumed to exist.",
+  social_media_mental_health: "Media/advertising-injury and algorithmic-design exclusion family. Some Cyber, Tech E&amp;O, and Media Liability programs have begun adding social-media or algorithmic-harm exclusion endorsements following MDL-3047's 2022 formation, though market adoption is not yet uniform.",
+  silent_ai: "Tech E&amp;O / Cyber / D&amp;O \"silent AI\" exposure. Lloyd's market associations and several major carriers have published or are developing AI-specific exclusion wordings for programs written before AI-driven liability was contemplated. This is the exact accumulation risk \"silent AI\" tracking targets: AI exposure sitting unpriced inside GL/PI/D&amp;O/Cyber programs that carry no AI-specific exclusion AND no affirmative AI coverage grant either -- silent in both directions.",
+};
+function renderWordingReferenceCards(result) {
+  const categoryKeys = new Set([...result.clusters.map(c => c.key), ...result.isolated.map(x => x.key)]);
+  const present = [...categoryKeys].filter(k => k in WORDING_REFERENCE);
+  if (!present.length) return "";
+  const cards = present.map(key =>
+    `<div class="insured-line"><b>${esc(categoryLabel(key))}</b><br><span class="result-note">${WORDING_REFERENCE[key]}</span></div>`
+  ).join("");
+  return `<div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;">
+    <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">General market wording category (reference only, not your book's actual policy language)</div>
+    <p class="card-sub" style="margin-bottom:10px;">For each matched category, the general type of exclusion/endorsement family this peril typically falls under in the US E&amp;S/casualty market -- the same level of description a market bulletin would use, never a quote of any specific carrier's or ISO's proprietary clause text (this project has no license to reproduce that, and will not invent plausible-looking wording to stand in for it). This explains WHY the Exclusion Wording column and classifyExclusionWording() above matter for each category -- your own uploaded wording is what actually gets classified; this card is context, not a substitute for reading it.</p>
+    ${cards}
+  </div>`;
+}
+
 // Clash XoL / net-of-treaty retention (item 2): a syndicate doesn't
 // retain the raw gross or net-direct clash total this engine already
 // computes per cluster -- it buys Clash Excess-of-Loss reinsurance.
@@ -1684,6 +1724,7 @@ function runPortfolioCheck(rows) {
   document.getElementById("venue-callout").innerHTML = renderVenueCallout(result);
   document.getElementById("mdl-venue-callout").innerHTML = renderMdlVenueCrossReference(result);
   document.getElementById("severity-reference-callout").innerHTML = renderSeverityReferenceCards(result);
+  document.getElementById("wording-reference-callout").innerHTML = renderWordingReferenceCards(result);
 
   const clustersEl = document.getElementById("digest-clusters");
   clustersEl.innerHTML = result.clusters.map((c, i) => renderCluster(c, i, result.total)).join("");
