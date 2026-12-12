@@ -297,6 +297,17 @@
     <div id="severity-reference-callout"></div>
     <div id="wording-reference-callout"></div>
     <div id="liability-rds-callout"></div>
+    <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;display:none;" id="wording-levers-card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Binder wording mechanics &amp; renewal levers</div>
+      <p class="card-sub" style="margin-bottom:10px;">Fetch a binder already stored via the Slip Wording Extraction endpoint to apply its real, deterministically-extracted contract mechanics (batch clause, retroactive date, defense basis) against this run's clusters, then try renewal levers against this book -- all pure arithmetic on numbers already on this page, no stochastic loss modeling.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+        <input type="text" id="wl-binder-id" placeholder="Binder ID (as stored via Binder Wording Library)" style="flex:1;min-width:200px;">
+        <button class="btn primary" id="wl-fetch-btn">Fetch binder wording</button>
+      </div>
+      <div id="wl-binder-status" class="result-note"></div>
+      <div id="wl-mechanics-result"></div>
+      <div id="wl-lever-simulator"></div>
+    </div>
     <div id="digest-clusters"></div>
     <div id="digest-isolated"></div>
     <div id="digest-clean"></div>
@@ -589,8 +600,17 @@ const BORDEREAU_SCHEMA = {
   riskCode: ["risk code", "risk_code", "class code", "class_code"],
   currencyCode: ["currency", "ccy", "currency code"],
   policyExpiry: ["expiry date", "expiration date", "policy expiry", "expiry"],
+  // Also appended at the end, same reason as umr/section/etc above: a new
+  // optional field for the critique's "Batch Clause Stress" item -- this
+  // bordereau schema previously had only one undifferentiated `limit`
+  // field, with no way to distinguish a per-occurrence limit from an
+  // aggregate limit. Left blank (the common case -- most real bordereaux
+  // don't carry this split), the occurrence-capped vs. aggregate-exposed
+  // spread is reported as not computed, never estimated or assumed equal
+  // to the aggregate limit.
+  perOccurrenceLimit: ["per occurrence limit", "per-occurrence limit", "per_occurrence_limit", "occurrence limit", "each occurrence limit", "per claim limit"],
 };
-const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription", "signedLinePct", "exclusionWording", "umr", "section", "riskCode", "currencyCode", "policyExpiry"];
+const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription", "signedLinePct", "exclusionWording", "umr", "section", "riskCode", "currencyCode", "policyExpiry", "perOccurrenceLimit"];
 // Signed Line % can be uploaded as a whole-number percentage (15, or
 // "15%") or a decimal fraction (0.15) -- real bordereaux use both
 // conventions. Heuristic: a value <= 1 is treated as a fraction (so "1"
@@ -626,6 +646,7 @@ function cleanRow(r) {
     riskCode: (r.riskCode || "").trim(),
     currencyCode: (r.currencyCode || "").trim().toUpperCase(),
     policyExpiry: (r.policyExpiry || "").trim(),
+    perOccurrenceLimit: r.perOccurrenceLimit ? (parseFloat(String(r.perOccurrenceLimit).replace(/[$,]/g, "")) || null) : null,
   };
 }
 
@@ -1752,6 +1773,175 @@ function renderLiabilityRdsPackager(result) {
   </div>`;
 }
 
+// Binder Wording Mechanics & Renewal Levers (2026-12-12 critique round):
+// combines 3 real pieces this project already has -- a binder's stored,
+// deterministically-extracted clause_extraction (batch clause / retro
+// date / defense basis, from slip_clause_extraction.py via the Binder
+// Wording Library), this run's own already-computed clusters, and the
+// optional per-insured perOccurrenceLimit field -- into contract-level
+// mechanics incumbents (which model the company, not the contract)
+// don't surface, plus a live lever simulator. Every number here is
+// either already on this page or pure arithmetic on fields the user
+// supplied; nothing here is a probabilistic loss prediction.
+let fetchedWordingMechanics = null; // the fetched binder's clause_extraction + silent_ai status, or null
+
+// ---- Retro-Date Temporal Gate: parse a real extracted date string
+// (either "M/D/Y"-family punctuation or "Month D, Y" prose, the two
+// forms _RETROACTIVE_DATE_PATTERN itself matches) into a comparable
+// value. Returns null, never a guessed date, if the text doesn't
+// parse -- callers must treat null as "cannot gate this insured",
+// never as "not shielded".
+function parseExtractedDate(dateText) {
+  if (!dateText) return null;
+  const slashMatch = dateText.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
+  if (slashMatch) {
+    let [, m, d, y] = slashMatch;
+    if (y.length === 2) y = (Number(y) < 50 ? "20" : "19") + y;
+    const dt = new Date(Number(y), Number(m) - 1, Number(d));
+    return isNaN(dt.getTime()) ? null : dt;
+  }
+  const dt = new Date(dateText);
+  return isNaN(dt.getTime()) ? null : dt;
+}
+
+async function fetchBinderWordingMechanics() {
+  const statusEl = document.getElementById("wl-binder-status");
+  const binderId = (document.getElementById("wl-binder-id").value || "").trim();
+  if (!binderId) { statusEl.textContent = "Enter a binder ID."; return; }
+  statusEl.textContent = "Fetching…";
+  try {
+    const apiBase = (window.PRECEDENT_API_BASE || "").replace(/\/$/, "");
+    const res = await fetch(`${apiBase}/v1/binder-wording-library/${encodeURIComponent(binderId)}`);
+    if (!res.ok) { statusEl.textContent = res.status === 404 ? "No wording stored under this binder ID." : `Fetch failed (HTTP ${res.status}).`; fetchedWordingMechanics = null; renderWordingMechanics(); renderWordingLevers(); return; }
+    const data = await res.json();
+    fetchedWordingMechanics = data;
+    const ce = data.clause_extraction || {};
+    const batch = (ce.batch_clause_mentions || []).length > 0;
+    const retro = (ce.retroactive_dates || [])[0] || null;
+    const defenseBasis = ce.defense_basis ? ce.defense_basis.defense_basis : "not_found";
+    const silentAiStatus = ((data.categories || {}).silent_ai || {}).status || "unknown";
+    statusEl.innerHTML = `Loaded. Batch clause: <b>${batch ? "present" : "not found"}</b>. Retroactive date: <b>${retro ? esc(retro.date_text) : "not found"}</b>. Defense basis: <b>${esc(defenseBasis)}</b>. Silent AI wording: <b>${esc(silentAiStatus)}</b>.`;
+  } catch (e) {
+    statusEl.textContent = "Could not reach the API (" + esc(String(e.message || e)) + ").";
+    fetchedWordingMechanics = null;
+  }
+  renderWordingMechanics();
+  renderWordingLevers();
+}
+
+function renderBatchClauseStress(result) {
+  if (!fetchedWordingMechanics) return "";
+  const ce = fetchedWordingMechanics.clause_extraction || {};
+  const batchPresent = (ce.batch_clause_mentions || []).length > 0;
+  const rows = result.clusters.map(c => {
+    const entries = [...c.insureds.values()];
+    const haveAllOccLimits = entries.every(e => e.row.perOccurrenceLimit != null);
+    const occTotal = haveAllOccLimits ? entries.reduce((n, e) => n + e.row.perOccurrenceLimit, 0) : null;
+    const realExposure = batchPresent ? occTotal : c.totalLimit;
+    return { cluster: c, occTotal, haveAllOccLimits, realExposure };
+  });
+  const computable = rows.filter(r => r.haveAllOccLimits);
+  if (!computable.length) {
+    return `<div class="result-note" style="margin-top:8px;"><b>Batch Clause Stress:</b> no cluster in this run has a Per-Occurrence Limit on every matched insured -- enter that optional column to compute the occurrence-capped vs. aggregate-exposed spread. Nothing estimated.</div>`;
+  }
+  const body = computable.map(r => {
+    const spread = r.cluster.totalLimit - r.occTotal;
+    return `<div class="insured-line">${esc(categoryLabel(r.cluster.key))}: aggregate-exposed $${r.cluster.totalLimit.toLocaleString()}, occurrence-capped $${r.occTotal.toLocaleString()} ${batchPresent ? `&mdash; <b>batch clause present, so real worst case is the occurrence-capped figure, a $${spread.toLocaleString()} reduction</b>` : `&mdash; <b>no batch clause found, so real worst case is the aggregate-exposed figure</b>`}</div>`;
+  }).join("");
+  return `<div style="margin-top:8px;"><b>Batch Clause Stress</b><br>${body}</div>`;
+}
+
+function renderRetroDateGate(result) {
+  if (!fetchedWordingMechanics) return "";
+  const ce = fetchedWordingMechanics.clause_extraction || {};
+  const retro = (ce.retroactive_dates || [])[0];
+  if (!retro) return `<div class="result-note" style="margin-top:8px;"><b>Retro-Date Temporal Gate:</b> this binder's stored wording has no extracted retroactive date -- nothing to gate against.</div>`;
+  const retroDt = parseExtractedDate(retro.date_text);
+  if (!retroDt) return `<div class="result-note" style="margin-top:8px;"><b>Retro-Date Temporal Gate:</b> found a retroactive date ("${esc(retro.date_text)}") but could not parse it into a comparable date -- not gating on an unparsed value.</div>`;
+  let shielded = 0, exposed = 0, undated = 0;
+  const shieldedLines = [];
+  for (const c of result.clusters) {
+    for (const { row, findings } of c.insureds.values()) {
+      const dates = findings.map(f => f.filingDate).filter(Boolean).map(parseExtractedDate).filter(Boolean);
+      if (!dates.length) { undated++; continue; }
+      const allBefore = dates.every(d => d < retroDt);
+      if (allBefore) { shielded++; shieldedLines.push(`${esc(row.insuredName)} (${esc(categoryLabel(c.key))}, earliest real finding ${esc(dates.map(d => d.toISOString().slice(0,10)).sort()[0])}, before the binder's retroactive date of ${esc(retro.date_text)})`); }
+      else exposed++;
+    }
+  }
+  return `<div style="margin-top:8px;"><b>Retro-Date Temporal Gate</b> (retroactive date: ${esc(retro.date_text)})<br>
+    <span class="result-note">${shielded} insured(s) have every real finding dated before this retroactive date &mdash; Retro-Shielded ($0) under a claims-made reading, since the triggering event predates coverage. ${exposed} remain Exposed (at least one real finding on/after the retroactive date). ${undated ? `${undated} have no dated finding to gate on.` : ""}</span>
+    ${shieldedLines.length ? `<div style="margin-top:4px;">${shieldedLines.join("<br>")}</div>` : ""}
+  </div>`;
+}
+
+// ---- Wording & Sub-Limit Lever Simulator: 3 real, user-toggleable
+// levers recomputing this run's own clusters -- pure arithmetic
+// (remove/cap/zero specific already-real limit figures), never a
+// stochastic estimate of what premium or loss would actually result.
+function computeLeverImpact(result, levers) {
+  let netBefore = 0, netAfter = 0;
+  const perCluster = [];
+  for (const c of result.clusters) {
+    let before = 0, after = 0;
+    for (const { row, hellhole } of c.insureds.values()) {
+      before += row.limit;
+      let kept = row.limit;
+      if (levers.pfasExclusion && c.key === "pfas") kept = 0;
+      if (levers.aiSubLimit && (c.key === "silent_ai" || c.key === "ai_agent_liability")) kept = Math.min(kept, 2000000);
+      if (levers.nonRenewHellhole && hellhole) kept = 0;
+      after += kept;
+    }
+    netBefore += before; netAfter += after;
+    if (before !== after) perCluster.push({ key: c.key, before, after });
+  }
+  return { netBefore, netAfter, perCluster };
+}
+
+function renderWordingLevers() {
+  const el = document.getElementById("wl-lever-simulator");
+  if (!el || !lastRunResult || !lastRunResult.clusters.length) { if (el) el.innerHTML = ""; return; }
+  const levers = {
+    pfasExclusion: document.getElementById("lever-pfas") ? document.getElementById("lever-pfas").checked : false,
+    aiSubLimit: document.getElementById("lever-ai") ? document.getElementById("lever-ai").checked : false,
+    nonRenewHellhole: document.getElementById("lever-hellhole") ? document.getElementById("lever-hellhole").checked : false,
+  };
+  const impact = computeLeverImpact(lastRunResult, levers);
+  const pctRetained = impact.netBefore > 0 ? (impact.netAfter / impact.netBefore * 100) : 100;
+  const reduced = impact.netBefore - impact.netAfter;
+  el.innerHTML = `
+    <div style="margin-top:10px;"><b>Wording &amp; Sub-Limit Lever Simulator</b> <span class="result-note">(toggle, recomputes this run's own clusters live)</span></div>
+    <div style="margin:6px 0;">
+      <label style="display:block;"><input type="checkbox" id="lever-pfas" ${levers.pfasExclusion ? "checked" : ""}> Attach absolute PFAS exclusion on renewal</label>
+      <label style="display:block;"><input type="checkbox" id="lever-ai" ${levers.aiSubLimit ? "checked" : ""}> Sub-limit Silent AI exposure at $2,000,000</label>
+      <label style="display:block;"><input type="checkbox" id="lever-hellhole" ${levers.nonRenewHellhole ? "checked" : ""}> Non-renew ATRA Judicial Hellhole accounts</label>
+    </div>
+    <div class="result-note"><b>Net Clash Limit: $${impact.netBefore.toLocaleString()} &rarr; $${impact.netAfter.toLocaleString()}</b> (&minus;$${reduced.toLocaleString()}, ${pctRetained.toFixed(1)}% of gross limit retained)</div>
+    ${impact.perCluster.length ? `<div style="margin-top:4px;">${impact.perCluster.map(p => `<div class="insured-line">${esc(categoryLabel(p.key))}: $${p.before.toLocaleString()} &rarr; $${p.after.toLocaleString()}</div>`).join("")}</div>` : ""}
+    ${(levers.pfasExclusion || levers.aiSubLimit || levers.nonRenewHellhole) ? renderFixTheSlipCounterfactual(impact, levers, fetchedWordingMechanics) : ""}
+  `;
+  ["lever-pfas", "lever-ai", "lever-hellhole"].forEach(id => {
+    const inp = document.getElementById(id);
+    if (inp) inp.addEventListener("change", renderWordingLevers);
+  });
+}
+
+function renderFixTheSlipCounterfactual(impact, levers, mechanics) {
+  const applied = [];
+  if (levers.pfasExclusion) applied.push("a batch-wide absolute PFAS exclusion");
+  if (levers.aiSubLimit) applied.push("a $2,000,000 Silent AI sub-limit");
+  if (levers.nonRenewHellhole) applied.push("non-renewing ATRA Judicial Hellhole accounts");
+  const reduced = impact.netBefore - impact.netAfter;
+  return `<div class="result-note" style="margin-top:6px;"><b>"Fix the slip" counterfactual:</b> applying ${applied.join(" + ")} on the toggled accounts above reduces this book's gross clash limit by $${reduced.toLocaleString()} while every account not touched by a toggle keeps its full current limit -- this is arithmetic on the toggles you selected against this run's own real numbers, not a probabilistic loss-cost or premium-retention prediction.</div>`;
+}
+
+function renderWordingMechanics() {
+  const el = document.getElementById("wl-mechanics-result");
+  if (!el) return;
+  if (!fetchedWordingMechanics || !lastRunResult) { el.innerHTML = ""; return; }
+  el.innerHTML = renderBatchClauseStress(lastRunResult) + renderRetroDateGate(lastRunResult);
+}
+
 // Clash XoL / net-of-treaty retention (item 2): a syndicate doesn't
 // retain the raw gross or net-direct clash total this engine already
 // computes per cluster -- it buys Clash Excess-of-Loss reinsurance.
@@ -2050,6 +2240,9 @@ function runPortfolioCheck(rows) {
   document.getElementById("severity-reference-callout").innerHTML = renderSeverityReferenceCards(result);
   document.getElementById("wording-reference-callout").innerHTML = renderWordingReferenceCards(result);
   document.getElementById("liability-rds-callout").innerHTML = renderLiabilityRdsPackager(result);
+  document.getElementById("wording-levers-card").style.display = result.clusters.length ? "block" : "none";
+  renderWordingMechanics();
+  renderWordingLevers();
 
   const clustersEl = document.getElementById("digest-clusters");
   clustersEl.innerHTML = result.clusters.map((c, i) => renderCluster(c, i, result.total)).join("");
@@ -2407,6 +2600,7 @@ async function init() {
   });
   document.getElementById("bd-run-btn").addEventListener("click", runBinderDrift);
   document.getElementById("vc-run-btn").addEventListener("click", runVerifiedClearRollup);
+  document.getElementById("wl-fetch-btn").addEventListener("click", fetchBinderWordingMechanics);
 }
 init();
 </script>
