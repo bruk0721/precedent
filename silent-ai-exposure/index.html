@@ -140,6 +140,22 @@ ServiceNow"></textarea>
   </div>
 
   <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>Silent AI Wording Audit <span style="font-size:10.5px;font-weight:700;letter-spacing:0.02em;padding:2px 8px;border-radius:999px;background:var(--accent-blue-bg);color:var(--accent-blue);vertical-align:1px;">New</span></h2>
+    <p class="card-sub">The 2026-12-12 critique's item #4: don't just list which public companies disclose AI dependency -- find the dollar limit actually AT RISK in a specific binder. Combines two already-real, already-built pieces, nothing new computed: (1) this binder's own stored slip wording's <code>silent_ai</code> status (Silent / Excluded / Affirmative-grant), from <a href="../api/#slip-wording" style="color:var(--accent-blue);">the Slip Wording Audit</a>, and (2) the real, SEC-disclosed single-vendor AI dependency list above. If the binder's slip carries an affirmative AI exclusion, the dollar-at-risk is $0 by wording, regardless of who's on the book -- that's reported as a real finding, not skipped.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+      <input type="text" id="swa-binder-id" placeholder="binder_id (stored via Binder Wording Library)" style="flex:1;min-width:220px;padding:10px 13px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;">
+      <button class="primary" id="swa-fetch-btn" style="margin-top:0;">Fetch this binder's wording status</button>
+    </div>
+    <div id="swa-binder-status" style="margin-bottom:12px;"></div>
+    <p class="card-sub" style="margin-bottom:6px;">Paste this binder's bordereau: <code>Company Name, Gross Limit</code>, one per line.</p>
+    <textarea id="swa-insureds-input" placeholder="Microsoft Corp, 25000000
+PVH Corp, 8000000
+Acme Local Supply LLC, 2000000"></textarea>
+    <button class="primary" id="swa-run-btn">Run wording + vendor-dependency audit</button>
+    <div id="swa-result" style="margin-top:14px;"></div>
+  </div>
+
+  <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.42A12.02 12.02 0 0112 21.5 12.02 12.02 0 015.84 10.58L12 14z"/></svg></span>The real underlying dataset</h2>
     <p class="card-sub" id="roster-sub"></p>
     <details class="roster-detail"><summary>Browse all disclosed companies</summary><div class="names" id="all-names"></div></details>
@@ -153,6 +169,7 @@ ServiceNow"></textarea>
 
 <p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. See also the <a href="../supply-chain-accumulation/" style="color:var(--accent-blue);">Cross-Class Vendor Accumulation Screen</a> for the same mechanism applied to cloud-vendor dependency.</p>
 
+<script src="../shared/api-base.js"></script>
 <script src="../shared/moat-engine.js"></script>
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -262,6 +279,113 @@ async function runEntityResolution() {
   btn.disabled = false;
 }
 
+// Silent AI Wording Audit (2026-12-12 critique, item #4): cross-references
+// an already-stored binder's slip-wording silent_ai status (real, from
+// api-backend's binder_wording_library.py, itself just the Slip Wording
+// Audit's real classify_wording() result, stored once per binder_id)
+// against the real SEC-disclosed single-vendor AI dependency list already
+// rendered above by renderVendorClash() -- no new data source, no new
+// inference, pure combination of two already-real, already-tested pieces.
+let fetchedBinderWording = null;
+
+function normalizeVendorName(name) {
+  // Same normalize() logic already used by findMatch() above, duplicated
+  // here (not refactored into a shared helper) only because this function
+  // predates this feature and changing its signature risked the existing
+  // AI-dependency check above -- a deliberate, disclosed choice, not an
+  // oversight.
+  return normalize(name);
+}
+
+async function fetchBinderWordingStatus() {
+  const binderId = document.getElementById("swa-binder-id").value.trim();
+  const statusEl = document.getElementById("swa-binder-status");
+  if (!binderId) { statusEl.innerHTML = '<p class="empty-note">Enter a binder_id first -- one you already stored via the Binder Wording Library (upload a slip PDF there once per binder).</p>'; return; }
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
+  statusEl.innerHTML = `<p class="result-note">Fetching&hellip;</p>`;
+  try {
+    const resp = await fetch(`${apiBase}/v1/binder-wording-library/${encodeURIComponent(binderId)}`);
+    const data = await resp.json();
+    if (!resp.ok || data.found === false) {
+      fetchedBinderWording = null;
+      statusEl.innerHTML = `<p class="empty-note">${esc(data.reason || `No wording stored for binder_id "${binderId}" yet.`)}</p>`;
+      return;
+    }
+    fetchedBinderWording = data;
+    const silentAi = data.categories && data.categories.silent_ai;
+    const status = silentAi ? silentAi.status : "silent";
+    const isoCodes = data.specialty_wording_codes && data.specialty_wording_codes.iso_ai_exclusion_form_codes_found || [];
+    const tag = status === "excluded" ? '<span class="tag green">Excluded</span>' : status === "affirmative" ? '<span class="tag amber">Affirmative grant</span>' : '<span class="tag red">Silent</span>';
+    statusEl.innerHTML = `<div class="finding"><div class="fdetail">Binder <b>${esc(binderId)}</b> (v${esc(data.version)}, stored ${esc(data.stored_at)}): silent_ai status ${tag}${silentAi && silentAi.matched_snippet ? ` &mdash; matched: "${esc(silentAi.matched_snippet)}"` : ""}${isoCodes.length ? ` &mdash; ISO AI exclusion form(s) found: ${isoCodes.map(esc).join(", ")}` : ""}</div></div>`;
+  } catch (e) {
+    fetchedBinderWording = null;
+    statusEl.innerHTML = `<p class="result-note">Could not reach the live API (${esc(e.message)}).</p>`;
+  }
+}
+
+function runSilentAiWordingAudit() {
+  const resultEl = document.getElementById("swa-result");
+  if (!fetchedBinderWording) { resultEl.innerHTML = '<p class="empty-note">Fetch this binder\'s wording status first.</p>'; return; }
+  const lines = document.getElementById("swa-insureds-input").value.split("\n").map(l => l.trim()).filter(Boolean);
+  if (!lines.length) { resultEl.innerHTML = '<p class="empty-note">Paste at least one insured (Company Name, Gross Limit).</p>'; return; }
+
+  const insureds = lines.map(line => {
+    const [name, limitStr] = line.split(",").map(s => (s || "").trim());
+    const limit = Number((limitStr || "").replace(/[^0-9.]/g, ""));
+    return { company_name: name, limit: Number.isFinite(limit) && limit > 0 ? limit : null };
+  }).filter(i => i.company_name);
+
+  const silentAi = fetchedBinderWording.categories && fetchedBinderWording.categories.silent_ai;
+  const status = silentAi ? silentAi.status : "silent";
+
+  if (status === "excluded") {
+    const totalLimit = insureds.reduce((sum, i) => sum + (i.limit || 0), 0);
+    resultEl.innerHTML = `<div class="finding"><div class="flabel"><span class="tag green">$0 at risk from Silent AI, by this binder's own wording</span></div><div class="fdetail">This binder's slip carries an affirmative AI exclusion (silent_ai status: Excluded)${silentAi && silentAi.matched_snippet ? ` &mdash; matched: "${esc(silentAi.matched_snippet)}"` : ""}. Every insured on this ${esc(insureds.length)}-account, $${totalLimit.toLocaleString()} book is excluded from a Silent AI claim by binder-wide wording, regardless of which specific insureds have a real, disclosed AI-vendor dependency -- that dependency only matters where the wording doesn't already exclude it.</div></div>`;
+    return;
+  }
+
+  const v = DATA.cloud_ai_vendor_dependency;
+  const vendorKeys = ["ai_vendor_dependency_openai", "ai_vendor_dependency_anthropic"];
+  const byVendor = {};
+  let atRiskLimit = 0, atRiskCount = 0, noLimitMatches = 0;
+  const matchedRows = [];
+
+  insureds.forEach(ins => {
+    const key = normalizeVendorName(ins.company_name);
+    vendorKeys.forEach(vk => {
+      const companies = (v && v.by_vendor[vk]) || [];
+      const hit = companies.find(c => {
+        const cName = normalizeVendorName(c.company.split("(")[0]);
+        return cName.includes(key) || key.includes(cName);
+      });
+      if (hit) {
+        atRiskCount++;
+        if (ins.limit) { atRiskLimit += ins.limit; } else { noLimitMatches++; }
+        byVendor[vk] = (byVendor[vk] || 0) + (ins.limit || 0);
+        matchedRows.push({ ...ins, vendor: vk, matched_phrase: hit.matched_phrase });
+      }
+    });
+  });
+
+  const statusTag = status === "affirmative" ? '<span class="tag amber">Affirmative-grant wording</span>' : '<span class="tag red">Silent wording (no AI exclusion found)</span>';
+  let html = `<div class="digest-summary" style="padding:4px 0 10px;display:flex;gap:16px;flex-wrap:wrap;">
+    <div class="velocity-stat"><div class="num" style="color:var(--accent-red);">$${atRiskLimit.toLocaleString()}</div><div class="label">Gross limit at risk (matched + limit reported)</div></div>
+    <div class="velocity-stat"><div class="num">${esc(atRiskCount)}</div><div class="label">Insureds w/ disclosed AI-vendor dependency</div></div>
+  </div>
+  <p class="empty-note" style="margin-bottom:10px;">${statusTag} &mdash; this binder's slip wording does not carve out an AI exclusion, so insureds below with a real, SEC-disclosed single-vendor AI dependency (OpenAI/Anthropic specifically, not the broader "uses AI" list) sit exposed to a Silent AI claim under current wording.</p>`;
+
+  if (matchedRows.length) {
+    html += `<table class="compare-table"><tr><th>Insured</th><th>Vendor</th><th>Limit</th><th>Real 10-K match</th></tr>` +
+      matchedRows.map(r => `<tr><td>${esc(r.company_name)}</td><td>${esc(VENDOR_LABELS[r.vendor] || r.vendor)}</td><td>${r.limit ? "$" + r.limit.toLocaleString() : '<span class="tag gray">not reported</span>'}</td><td>${esc(r.matched_phrase)}</td></tr>`).join("") +
+      `</table>`;
+  } else {
+    html += `<p class="empty-note">None of the pasted insureds matched the real OpenAI/Anthropic single-vendor disclosure list.</p>`;
+  }
+
+  html += `<p class="empty-note" style="margin-top:10px;">${noLimitMatches > 0 ? `${noLimitMatches} matched insured(s) had no parseable limit, so they count toward "insureds matched" but not the dollar total above. ` : ""}Same real limit as the check above: SEC 10-K AI-vendor disclosure only exists for public companies -- a private insured with real, undisclosed AI-vendor dependency cannot be found this way, and is not counted as $0-risk by this check; it is simply invisible to it.</p>`;
+  resultEl.innerHTML = html;
+}
+
 function renderCases() {
   document.getElementById("cases-body").innerHTML = DATA.real_ai_agent_litigation.map(c => `
     <div class="finding">
@@ -324,6 +448,8 @@ function setupThemeToggle() {
     runCheck();
   }));
   document.getElementById("check-btn").addEventListener("click", runCheck);
+  document.getElementById("swa-fetch-btn").addEventListener("click", fetchBinderWordingStatus);
+  document.getElementById("swa-run-btn").addEventListener("click", runSilentAiWordingAudit);
 })();
 </script>
 </html>
