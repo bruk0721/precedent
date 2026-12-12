@@ -1021,5 +1021,1094 @@
   "why_this_matters": "A portfolio screen that cross-references (a) which insureds have disclosed real reliance on third-party/generative AI in their own SEC filings, against (b) a real, curated tracker of actual AI-agent litigation (vendor liability, not just deployer liability -- Mobley v. Workday is the clearest real precedent that AI VENDORS can be named directly), gives an underwriter a concrete, checkable signal for exposure that was never explicitly priced into the policy.",
   "honest_limits": "This is a narrow, real v1: 138 companies that happened to name AI dependency in 10-K risk-factor language (not an exhaustive map of all AI-exposed companies -- many have real AI exposure without naming a specific vendor or using matched phrasing). The litigation tracker is 4 real, curated cases (REPORTED tier -- secondary legal-press coverage, not independently re-pulled from CourtListener's v4 API, which requires an auth token this project does not have). This does not evaluate how well an organization GOVERNS its third-party/embedded AI (the other half of Lloyd's named area) -- it only flags real, disclosed dependency and real, curated litigation precedent.",
   "source_name": "SEC EDGAR full-text search (efts.sec.gov); curated AI-agent litigation tracker (ai_agent_liability_cases.py)",
-  "source_url": "https://www.sec.gov/edgar/search/"
+  "source_url": "https://www.sec.gov/edgar/search/",
+  "cloud_ai_vendor_dependency": {
+    "count": 153,
+    "by_vendor": {
+      "ai_vendor_dependency_anthropic": [
+        {
+          "company": "Hut 8 Corp.  (HUT)  (CIK 0001964789)",
+          "cik": "0001964789",
+          "filed": "2026-02-25",
+          "matched_phrase": "\"partnership with Anthropic\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm"
+        }
+      ],
+      "ai_vendor_dependency_openai": [
+        {
+          "company": "MICROSOFT CORP  (MSFT)  (CIK 0000789019)",
+          "cik": "0000789019",
+          "filed": "2026-07-29",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+        },
+        {
+          "company": "PVH CORP. /DE/  (PVH)  (CIK 0000078239)",
+          "cik": "0000078239",
+          "filed": "2026-03-31",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/78239/000007823926000021/pvh-20260201.htm"
+        },
+        {
+          "company": "HealthLynked Corp  (HLYK)  (CIK 0001680139)",
+          "cik": "0001680139",
+          "filed": "2026-03-31",
+          "matched_phrase": "\"models provided by OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/000121390026037499/ea0282013-10k_health.htm"
+        },
+        {
+          "company": "CHEGG, INC  (CHGG)  (CIK 0001364954)",
+          "cik": "0001364954",
+          "filed": "2026-03-09",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495426000021/chgg-20251231.htm"
+        },
+        {
+          "company": "Zeta Global Holdings Corp.  (ZETA)  (CIK 0001851003)",
+          "cik": "0001851003",
+          "filed": "2026-02-25",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1851003/000119312526068598/zeta-20251231.htm"
+        },
+        {
+          "company": "ADVANCED MICRO DEVICES INC  (AMD)  (CIK 0000002488)",
+          "cik": "0000002488",
+          "filed": "2026-02-04",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm"
+        },
+        {
+          "company": "HealthLynked Corp  (HLYK)  (CIK 0001680139)",
+          "cik": "0001680139",
+          "filed": "2025-03-31",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/000121390025026262/ea0235172-10k_health.htm"
+        },
+        {
+          "company": "CHEGG, INC  (CHGG)  (CIK 0001364954)",
+          "cik": "0001364954",
+          "filed": "2025-02-24",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495425000013/chgg-20241231.htm"
+        },
+        {
+          "company": "MICROSOFT CORP  (MSFT)  (CIK 0000789019)",
+          "cik": "0000789019",
+          "filed": "2024-07-30",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+        },
+        {
+          "company": "CHEGG, INC  (CHGG)  (CIK 0001364954)",
+          "cik": "0001364954",
+          "filed": "2024-02-20",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495424000009/chgg-20231231.htm"
+        },
+        {
+          "company": "MICROSOFT CORP  (MSFT)  (CIK 0000789019)",
+          "cik": "0000789019",
+          "filed": "2023-07-27",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm"
+        },
+        {
+          "company": "Shutterstock, Inc.  (SSTK)  (CIK 0001549346)",
+          "cik": "0001549346",
+          "filed": "2023-02-14",
+          "matched_phrase": "\"partnership with OpenAI\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1549346/000154934623000011/sstk-20221231.htm"
+        }
+      ],
+      "cloud_dependency_aws": [
+        {
+          "company": "GoodRx Holdings, Inc.  (GDRX)  (CIK 0001809519)",
+          "cik": "0001809519",
+          "filed": "2026-11-24",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000224/gdrx-20251231.htm"
+        },
+        {
+          "company": "Doximity, Inc.  (DOCS)  (CIK 0001516513)",
+          "cik": "0001516513",
+          "filed": "2026-05-19",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1516513/000151651326000025/docs-20260331.htm"
+        },
+        {
+          "company": "Our Bond, Inc.  (OBAI)  (CIK 0001756064)",
+          "cik": "0001756064",
+          "filed": "2026-03-31",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226014133/form10-k.htm"
+        },
+        {
+          "company": "HealthLynked Corp  (HLYK)  (CIK 0001680139)",
+          "cik": "0001680139",
+          "filed": "2026-03-31",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/000121390026037499/ea0282013-10k_health.htm"
+        },
+        {
+          "company": "CHEGG, INC  (CHGG)  (CIK 0001364954)",
+          "cik": "0001364954",
+          "filed": "2026-03-09",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495426000021/chgg-20251231.htm"
+        },
+        {
+          "company": "Cricut, Inc.  (CRCT)  (CIK 0001828962)",
+          "cik": "0001828962",
+          "filed": "2026-03-04",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1828962/000182896226000010/crct-20251231.htm"
+        },
+        {
+          "company": "1stdibs.com, Inc.  (DIBS)  (CIK 0001600641)",
+          "cik": "0001600641",
+          "filed": "2026-02-27",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1600641/000160064126000007/dibs-20251231.htm"
+        },
+        {
+          "company": "GoodRx Holdings, Inc.  (GDRX)  (CIK 0001809519)",
+          "cik": "0001809519",
+          "filed": "2026-02-26",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000031/gdrx-20251231.htm"
+        },
+        {
+          "company": "ZIPRECRUITER, INC.  (ZIP)  (CIK 0001617553)",
+          "cik": "0001617553",
+          "filed": "2026-02-25",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1617553/000161755326000016/zip-20251231.htm"
+        },
+        {
+          "company": "Xometry, Inc.  (XMTR)  (CIK 0001657573)",
+          "cik": "0001657573",
+          "filed": "2026-02-24",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1657573/000119312526066959/xmtr-20251231.htm"
+        },
+        {
+          "company": "MediaAlpha, Inc.  (MAX)  (CIK 0001818383)",
+          "cik": "0001818383",
+          "filed": "2026-02-23",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1818383/000181838326000049/max-20251231.htm"
+        },
+        {
+          "company": "Regional Management Corp.  (RM)  (CIK 0001519401)",
+          "cik": "0001519401",
+          "filed": "2026-02-20",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1519401/000119312526061549/rm-20251231.htm"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2026-02-19",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2026-02-19",
+          "matched_phrase": "\"if Amazon Web Services experiences\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm"
+        },
+        {
+          "company": "Caesars Entertainment, Inc.  (CZR)  (CIK 0001590895)",
+          "cik": "0001590895",
+          "filed": "2026-02-17",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1590895/000159089526000011/czr-20251231.htm"
+        },
+        {
+          "company": "DraftKings Inc.  (DKNG)  (CIK 0001883685)",
+          "cik": "0001883685",
+          "filed": "2026-02-13",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1883685/000188368526000013/dkng-20251231.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2026-02-12",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629326000021/pins-20251231.htm"
+        },
+        {
+          "company": "Mobileye Global Inc.  (MBLY)  (CIK 0001910139)",
+          "cik": "0001910139",
+          "filed": "2026-02-12",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1910139/000110465926014300/mbly-20251227x10k.htm"
+        },
+        {
+          "company": "Roblox Corp  (RBLX)  (CIK 0001315098)",
+          "cik": "0001315098",
+          "filed": "2026-02-11",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/rblx-20251231.htm"
+        },
+        {
+          "company": "Doximity, Inc.  (DOCS)  (CIK 0001516513)",
+          "cik": "0001516513",
+          "filed": "2025-05-20",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1516513/000151651325000056/docs-20250331.htm"
+        },
+        {
+          "company": "HealthLynked Corp  (HLYK)  (CIK 0001680139)",
+          "cik": "0001680139",
+          "filed": "2025-03-31",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/000121390025026262/ea0235172-10k_health.htm"
+        },
+        {
+          "company": "Cricut, Inc.  (CRCT)  (CIK 0001828962)",
+          "cik": "0001828962",
+          "filed": "2025-03-05",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1828962/000182896225000039/crct-20241231.htm"
+        },
+        {
+          "company": "1stdibs.com, Inc.  (DIBS)  (CIK 0001600641)",
+          "cik": "0001600641",
+          "filed": "2025-03-03",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1600641/000160064125000011/dibs-20241231.htm"
+        },
+        {
+          "company": "GoodRx Holdings, Inc.  (GDRX)  (CIK 0001809519)",
+          "cik": "0001809519",
+          "filed": "2025-02-27",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1809519/000180951925000040/gdrx-20241231.htm"
+        },
+        {
+          "company": "Xometry, Inc.  (XMTR)  (CIK 0001657573)",
+          "cik": "0001657573",
+          "filed": "2025-02-25",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1657573/000095017025026655/xmtr-20241231.htm"
+        },
+        {
+          "company": "ZIPRECRUITER, INC.  (ZIP)  (CIK 0001617553)",
+          "cik": "0001617553",
+          "filed": "2025-02-25",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1617553/000161755325000011/zip-20241231.htm"
+        },
+        {
+          "company": "Caesars Entertainment, Inc.  (CZR)  (CIK 0001590895)",
+          "cik": "0001590895",
+          "filed": "2025-02-25",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1590895/000159089525000068/czr-20241231.htm"
+        },
+        {
+          "company": "CHEGG, INC  (CHGG)  (CIK 0001364954)",
+          "cik": "0001364954",
+          "filed": "2025-02-24",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495425000013/chgg-20241231.htm"
+        },
+        {
+          "company": "MediaAlpha, Inc.  (MAX)  (CIK 0001818383)",
+          "cik": "0001818383",
+          "filed": "2025-02-24",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1818383/000181838325000022/max-20241231.htm"
+        },
+        {
+          "company": "Regional Management Corp.  (RM)  (CIK 0001519401)",
+          "cik": "0001519401",
+          "filed": "2025-02-21",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1519401/000095017025024903/rm-20241231.htm"
+        },
+        {
+          "company": "TrueCar, Inc.  (TRUE)  (CIK 0001327318)",
+          "cik": "0001327318",
+          "filed": "2025-02-20",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327318/000132731825000006/true-20241231.htm"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2025-02-19",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793925000011/udmy-20241231.htm"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2025-02-19",
+          "matched_phrase": "\"if Amazon Web Services experiences\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793925000011/udmy-20241231.htm"
+        },
+        {
+          "company": "Roblox Corp  (RBLX)  (CIK 0001315098)",
+          "cik": "0001315098",
+          "filed": "2025-02-18",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1315098/000131509825000033/rblx-20241231.htm"
+        },
+        {
+          "company": "DraftKings Inc.  (DKNG)  (CIK 0001883685)",
+          "cik": "0001883685",
+          "filed": "2025-02-14",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1883685/000188368525000010/dkng-20241231.htm"
+        },
+        {
+          "company": "Mobileye Global Inc.  (MBLY)  (CIK 0001910139)",
+          "cik": "0001910139",
+          "filed": "2025-02-13",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1910139/000141057825000127/mbly-20241228x10k.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2025-02-06",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629325000022/pins-20241231.htm"
+        },
+        {
+          "company": "Doximity, Inc.  (DOCS)  (CIK 0001516513)",
+          "cik": "0001516513",
+          "filed": "2024-05-23",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1516513/000151651324000035/docs-20240331.htm"
+        },
+        {
+          "company": "HealthLynked Corp  (HLYK)  (CIK 0001680139)",
+          "cik": "0001680139",
+          "filed": "2024-04-01",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/000121390024028696/ea0201745-10k_health.htm"
+        },
+        {
+          "company": "Urgent.ly Inc.  (ULY)  (CIK 0001603652)",
+          "cik": "0001603652",
+          "filed": "2024-03-29",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1603652/000095017024038666/uly-20231231.htm"
+        },
+        {
+          "company": "Cricut, Inc.  (CRCT)  (CIK 0001828962)",
+          "cik": "0001828962",
+          "filed": "2024-03-06",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1828962/000182896224000014/crct-20231231.htm"
+        },
+        {
+          "company": "Xometry, Inc.  (XMTR)  (CIK 0001657573)",
+          "cik": "0001657573",
+          "filed": "2024-02-29",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1657573/000095017024023214/xmtr-20231231.htm"
+        },
+        {
+          "company": "GoodRx Holdings, Inc.  (GDRX)  (CIK 0001809519)",
+          "cik": "0001809519",
+          "filed": "2024-02-29",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1809519/000180951924000032/gdrx-20231231.htm"
+        },
+        {
+          "company": "ZIPRECRUITER, INC.  (ZIP)  (CIK 0001617553)",
+          "cik": "0001617553",
+          "filed": "2024-02-28",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1617553/000161755324000011/zip-20231231.htm"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2024-02-26",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793924000037/udmy-20231231.htm"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2024-02-26",
+          "matched_phrase": "\"if Amazon Web Services experiences\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793924000037/udmy-20231231.htm"
+        },
+        {
+          "company": "Mobileye Global Inc.  (MBLY)  (CIK 0001910139)",
+          "cik": "0001910139",
+          "filed": "2024-02-23",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1910139/000110465924026792/mbly-20231230x10k.htm"
+        },
+        {
+          "company": "Regional Management Corp.  (RM)  (CIK 0001519401)",
+          "cik": "0001519401",
+          "filed": "2024-02-22",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1519401/000095017024018892/rm-20231231.htm"
+        },
+        {
+          "company": "MediaAlpha, Inc.  (MAX)  (CIK 0001818383)",
+          "cik": "0001818383",
+          "filed": "2024-02-22",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1818383/000181838324000011/max-20231231.htm"
+        },
+        {
+          "company": "TrueCar, Inc.  (TRUE)  (CIK 0001327318)",
+          "cik": "0001327318",
+          "filed": "2024-02-22",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327318/000132731824000006/true-20231231.htm"
+        },
+        {
+          "company": "Roblox Corp  (RBLX)  (CIK 0001315098)",
+          "cik": "0001315098",
+          "filed": "2024-02-21",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1315098/000131509824000026/rblx-20231231.htm"
+        },
+        {
+          "company": "Caesars Entertainment, Inc.  (CZR)  (CIK 0001590895)",
+          "cik": "0001590895",
+          "filed": "2024-02-20",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1590895/000159089524000051/czr-20231231.htm"
+        },
+        {
+          "company": "DraftKings Inc.  (DKNG)  (CIK 0001883685)",
+          "cik": "0001883685",
+          "filed": "2024-02-16",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1883685/000188368524000010/dkng-20231231.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2024-02-08",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629324000018/pins-20231231.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2024-02-08",
+          "matched_phrase": "\"dependence on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629324000018/pins-20231231.htm"
+        },
+        {
+          "company": "BitNile Metaverse, Inc.  (ROII)  (CIK 0001437491)",
+          "cik": "0001437491",
+          "filed": "2023-07-14",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1437491/000121390023057011/f10k2023_bitnilemet.htm"
+        },
+        {
+          "company": "Doximity, Inc.  (DOCS)  (CIK 0001516513)",
+          "cik": "0001516513",
+          "filed": "2023-05-26",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1516513/000151651323000036/docs-20230331.htm"
+        },
+        {
+          "company": "Mega Matrix Corp.  (MPU)  (CIK 0001036848)",
+          "cik": "0001036848",
+          "filed": "2023-03-31",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1036848/000121390023025519/f10k2022_megamatrixcorp.htm"
+        },
+        {
+          "company": "HealthLynked Corp  (HLYK)  (CIK 0001680139)",
+          "cik": "0001680139",
+          "filed": "2023-03-31",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/000121390023025432/f10k2022_healthlynk.htm"
+        },
+        {
+          "company": "Xometry, Inc.  (XMTR)  (CIK 0001657573)",
+          "cik": "0001657573",
+          "filed": "2023-03-16",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1657573/000095017023008494/xmtr-20221231.htm"
+        },
+        {
+          "company": "Sumo Logic, Inc.  (CIK 0001643269)",
+          "cik": "0001643269",
+          "filed": "2023-03-16",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1643269/000164326923000016/sumo-20230131.htm"
+        },
+        {
+          "company": "Spire Global, Inc.  (SPIR)  (CIK 0001816017)",
+          "cik": "0001816017",
+          "filed": "2023-03-15",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1816017/000095017023008177/spir-20221231.htm"
+        },
+        {
+          "company": "Cricut, Inc.  (CRCT)  (CIK 0001828962)",
+          "cik": "0001828962",
+          "filed": "2023-03-13",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1828962/000182896223000011/crct-20221231.htm"
+        },
+        {
+          "company": "Mobileye Global Inc.  (MBLY)  (CIK 0001910139)",
+          "cik": "0001910139",
+          "filed": "2023-03-09",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1910139/000110465923030588/mbly-20221231x10k.htm"
+        },
+        {
+          "company": "GoodRx Holdings, Inc.  (GDRX)  (CIK 0001809519)",
+          "cik": "0001809519",
+          "filed": "2023-03-01",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1809519/000095017023005262/gdrx-20221231.htm"
+        },
+        {
+          "company": "Roblox Corp  (RBLX)  (CIK 0001315098)",
+          "cik": "0001315098",
+          "filed": "2023-02-28",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1315098/000131509823000035/rblx-20221231.htm"
+        },
+        {
+          "company": "ZIPRECRUITER, INC.  (ZIP)  (CIK 0001617553)",
+          "cik": "0001617553",
+          "filed": "2023-02-27",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1617553/000161755323000007/zip-20221231.htm"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2023-02-27",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793923000034/udmy-20221231.htm"
+        },
+        {
+          "company": "MediaAlpha, Inc.  (MAX)  (CIK 0001818383)",
+          "cik": "0001818383",
+          "filed": "2023-02-27",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1818383/000181838323000033/max-20221231.htm"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2023-02-27",
+          "matched_phrase": "\"if Amazon Web Services experiences\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793923000034/udmy-20221231.htm"
+        },
+        {
+          "company": "YELP INC  (YELP)  (CIK 0001345016)",
+          "cik": "0001345016",
+          "filed": "2023-02-24",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1345016/000134501623000009/yelp-20221231.htm"
+        },
+        {
+          "company": "TrueCar, Inc.  (TRUE)  (CIK 0001327318)",
+          "cik": "0001327318",
+          "filed": "2023-02-24",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327318/000132731823000006/true-20221231.htm"
+        },
+        {
+          "company": "Regional Management Corp.  (RM)  (CIK 0001519401)",
+          "cik": "0001519401",
+          "filed": "2023-02-24",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1519401/000156459023002442/rm-10k_20221231.htm"
+        },
+        {
+          "company": "Caesars Entertainment, Inc.  (CZR)  (CIK 0001590895)",
+          "cik": "0001590895",
+          "filed": "2023-02-22",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1590895/000159089523000070/czr-20221231.htm"
+        },
+        {
+          "company": "DraftKings Inc.  (DKNG)  (CIK 0001883685)",
+          "cik": "0001883685",
+          "filed": "2023-02-17",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1883685/000188368523000013/dkng-20221231.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2023-02-06",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629323000023/pins-20221231.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2023-02-06",
+          "matched_phrase": "\"dependence on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629323000023/pins-20221231.htm"
+        },
+        {
+          "company": "Doximity, Inc.  (DOCS)  (CIK 0001516513)",
+          "cik": "0001516513",
+          "filed": "2022-05-27",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1516513/000151651322000037/docs-20220331.htm"
+        },
+        {
+          "company": "HealthLynked Corp  (HLYK)  (CIK 0001680139)",
+          "cik": "0001680139",
+          "filed": "2022-03-31",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1680139/000121390022016741/f10k2021_healthlynked.htm"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2022-03-25",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793922000014/udmy-20211231.htm"
+        },
+        {
+          "company": "Udemy, Inc.  (UDMY)  (CIK 0001607939)",
+          "cik": "0001607939",
+          "filed": "2022-03-25",
+          "matched_phrase": "\"if Amazon Web Services experiences\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793922000014/udmy-20211231.htm"
+        },
+        {
+          "company": "Xometry, Inc.  (XMTR)  (CIK 0001657573)",
+          "cik": "0001657573",
+          "filed": "2022-03-18",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1657573/000095017022004158/xmtr-20211231.htm"
+        },
+        {
+          "company": "Coupa Software Inc  (CIK 0001385867)",
+          "cik": "0001385867",
+          "filed": "2022-03-16",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1385867/000138586722000010/coup-20220131.htm"
+        },
+        {
+          "company": "Sumo Logic, Inc.  (CIK 0001643269)",
+          "cik": "0001643269",
+          "filed": "2022-03-14",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1643269/000164326922000007/sumo-20220131.htm"
+        },
+        {
+          "company": "Cricut, Inc.  (CRCT)  (CIK 0001828962)",
+          "cik": "0001828962",
+          "filed": "2022-03-09",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1828962/000182896222000018/crct-20211231.htm"
+        },
+        {
+          "company": "Regional Management Corp.  (RM)  (CIK 0001519401)",
+          "cik": "0001519401",
+          "filed": "2022-03-04",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1519401/000156459022008810/rm-10k_20211231.htm"
+        },
+        {
+          "company": "ZIPRECRUITER, INC.  (ZIP)  (CIK 0001617553)",
+          "cik": "0001617553",
+          "filed": "2022-03-03",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1617553/000161755322000012/zip-20211231.htm"
+        },
+        {
+          "company": "GoodRx Holdings, Inc.  (GDRX)  (CIK 0001809519)",
+          "cik": "0001809519",
+          "filed": "2022-03-01",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1809519/000095017022002348/gdrx-20211231.htm"
+        },
+        {
+          "company": "MediaAlpha, Inc.  (MAX)  (CIK 0001818383)",
+          "cik": "0001818383",
+          "filed": "2022-02-28",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1818383/000181838322000023/max-20211231.htm"
+        },
+        {
+          "company": "Roblox Corp  (RBLX)  (CIK 0001315098)",
+          "cik": "0001315098",
+          "filed": "2022-02-25",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1315098/000131509822000058/rblx-20211231.htm"
+        },
+        {
+          "company": "TrueCar, Inc.  (TRUE)  (CIK 0001327318)",
+          "cik": "0001327318",
+          "filed": "2022-02-24",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327318/000132731822000005/true-20211231.htm"
+        },
+        {
+          "company": "Caesars Entertainment, Inc.  (CZR)  (CIK 0001590895)",
+          "cik": "0001590895",
+          "filed": "2022-02-24",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1590895/000159089522000061/czr-20211231.htm"
+        },
+        {
+          "company": "DraftKings Inc.  (CIK 0001772757)",
+          "cik": "0001772757",
+          "filed": "2022-02-18",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1772757/000177275722000007/deac-20211231.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2022-02-03",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629322000016/pins-20211231.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2022-02-03",
+          "matched_phrase": "\"dependence on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629322000016/pins-20211231.htm"
+        },
+        {
+          "company": "DraftKings Inc.  (CIK 0001772757)",
+          "cik": "0001772757",
+          "filed": "2021-05-03",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1772757/000110465921059563/tm2114152d1_10ka.htm"
+        },
+        {
+          "company": "Coupa Software Inc  (CIK 0001385867)",
+          "cik": "0001385867",
+          "filed": "2021-03-18",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1385867/000138586721000011/coup-20210131.htm"
+        },
+        {
+          "company": "MediaAlpha, Inc.  (MAX)  (CIK 0001818383)",
+          "cik": "0001818383",
+          "filed": "2021-03-15",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1818383/000156459021013026/max-10k_20201231.htm"
+        },
+        {
+          "company": "Sumo Logic, Inc.  (CIK 0001643269)",
+          "cik": "0001643269",
+          "filed": "2021-03-12",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1643269/000164326921000006/sumo-20210131.htm"
+        },
+        {
+          "company": "GoodRx Holdings, Inc.  (GDRX)  (CIK 0001809519)",
+          "cik": "0001809519",
+          "filed": "2021-03-12",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1809519/000156459021012614/gdrx-10k_20201231.htm"
+        },
+        {
+          "company": "Paya Holdings Inc.  (CIK 0001819881)",
+          "cik": "0001819881",
+          "filed": "2021-03-08",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1819881/000181988121000008/a10-kx2020xpayaholdingsinc.htm"
+        },
+        {
+          "company": "TrueCar, Inc.  (TRUE)  (CIK 0001327318)",
+          "cik": "0001327318",
+          "filed": "2021-03-05",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327318/000132731821000019/true-20201231.htm"
+        },
+        {
+          "company": "DraftKings Inc.  (CIK 0001772757)",
+          "cik": "0001772757",
+          "filed": "2021-02-26",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1772757/000110465921028617/tm217048d1_10k.htm"
+        },
+        {
+          "company": "Regional Management Corp.  (RM)  (CIK 0001519401)",
+          "cik": "0001519401",
+          "filed": "2021-02-25",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1519401/000156459021008906/rm-10k_20201231.htm"
+        },
+        {
+          "company": "Ping Identity Holding Corp.  (CIK 0001679826)",
+          "cik": "0001679826",
+          "filed": "2021-02-24",
+          "matched_phrase": "\"dependence on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1679826/000155837021001638/ping-20201231x10k.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2021-02-05",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629321000025/pins-20201231.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2021-02-05",
+          "matched_phrase": "\"dependence on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629321000025/pins-20201231.htm"
+        },
+        {
+          "company": "Coupa Software Inc  (CIK 0001385867)",
+          "cik": "0001385867",
+          "filed": "2020-03-20",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1385867/000156459020011878/coup-10k_20200131.htm"
+        },
+        {
+          "company": "Ping Identity Holding Corp.  (CIK 0001679826)",
+          "cik": "0001679826",
+          "filed": "2020-03-04",
+          "matched_phrase": "\"dependence on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1679826/000155837020002034/ping-20191231x10ke3d03d.htm"
+        },
+        {
+          "company": "TrueCar, Inc.  (TRUE)  (CIK 0001327318)",
+          "cik": "0001327318",
+          "filed": "2020-02-28",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327318/000132731820000009/truecar201910-k.htm"
+        },
+        {
+          "company": "PINTEREST, INC.  (PINS)  (CIK 0001506293)",
+          "cik": "0001506293",
+          "filed": "2020-02-07",
+          "matched_phrase": "\"we depend on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629320000013/pins-20191231.htm"
+        },
+        {
+          "company": "TrueCar, Inc.  (TRUE)  (CIK 0001327318)",
+          "cik": "0001327318",
+          "filed": "2019-03-01",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327318/000132731819000009/truecar201810-k.htm"
+        },
+        {
+          "company": "Workday, Inc.  (WDAY)  (CIK 0001327811)",
+          "cik": "0001327811",
+          "filed": "2017-03-20",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781117000008/wday-01312017x10k.htm"
+        },
+        {
+          "company": "Workday, Inc.  (WDAY)  (CIK 0001327811)",
+          "cik": "0001327811",
+          "filed": "2016-03-22",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781116000032/wday-01312016x10k.htm"
+        },
+        {
+          "company": "Workday, Inc.  (WDAY)  (CIK 0001327811)",
+          "cik": "0001327811",
+          "filed": "2015-03-25",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781115000006/wday-01312015x10k.htm"
+        },
+        {
+          "company": "Workday, Inc.  (WDAY)  (CIK 0001327811)",
+          "cik": "0001327811",
+          "filed": "2014-03-31",
+          "matched_phrase": "\"we rely on Amazon Web Services\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1327811/000119312514124249/d667142d10k.htm"
+        }
+      ],
+      "cloud_dependency_azure": [
+        {
+          "company": "EngageSmart, Inc.  (CIK 0001863105)",
+          "cik": "0001863105",
+          "filed": "2023-02-23",
+          "matched_phrase": "\"we rely on Microsoft Azure\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1863105/000095017023003943/esmt-20221231.htm"
+        },
+        {
+          "company": "EngageSmart, Inc.  (CIK 0001863105)",
+          "cik": "0001863105",
+          "filed": "2022-03-03",
+          "matched_phrase": "\"we rely on Microsoft Azure\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1863105/000095017022002829/esmt-20211231.htm"
+        }
+      ],
+      "cloud_dependency_google_cloud": [
+        {
+          "company": "BLACKLINE, INC.  (BL)  (CIK 0001666134)",
+          "cik": "0001666134",
+          "filed": "2026-02-26",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1666134/000162828026011915/bl-20251231.htm"
+        },
+        {
+          "company": "ETSY INC  (ETSY)  (CIK 0001370637)",
+          "cik": "0001370637",
+          "filed": "2026-02-19",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1370637/000137063726000019/etsy-20251231.htm"
+        },
+        {
+          "company": "Snap Inc  (SNAP)  (CIK 0001564408)",
+          "cik": "0001564408",
+          "filed": "2026-02-05",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000156440826000013/snap-20251231.htm"
+        },
+        {
+          "company": "ETSY INC  (ETSY)  (CIK 0001370637)",
+          "cik": "0001370637",
+          "filed": "2025-02-19",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1370637/000137063725000017/etsy-20241231.htm"
+        },
+        {
+          "company": "Snap Inc  (SNAP)  (CIK 0001564408)",
+          "cik": "0001564408",
+          "filed": "2025-02-05",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000156440825000019/snap-20241231.htm"
+        },
+        {
+          "company": "BLACKLINE, INC.  (BL)  (CIK 0001666134)",
+          "cik": "0001666134",
+          "filed": "2024-02-23",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1666134/000166613424000003/bl-20231231.htm"
+        },
+        {
+          "company": "ETSY INC  (ETSY)  (CIK 0001370637)",
+          "cik": "0001370637",
+          "filed": "2024-02-22",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1370637/000137063724000013/etsy-20231231.htm"
+        },
+        {
+          "company": "Snap Inc  (SNAP)  (CIK 0001564408)",
+          "cik": "0001564408",
+          "filed": "2024-02-07",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000156440824000019/snap-20231231.htm"
+        },
+        {
+          "company": "BLACKLINE, INC.  (BL)  (CIK 0001666134)",
+          "cik": "0001666134",
+          "filed": "2023-02-23",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1666134/000166613423000003/bl-20221231.htm"
+        },
+        {
+          "company": "ETSY INC  (ETSY)  (CIK 0001370637)",
+          "cik": "0001370637",
+          "filed": "2023-02-23",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1370637/000137063723000017/etsy-20221231.htm"
+        },
+        {
+          "company": "Snap Inc  (SNAP)  (CIK 0001564408)",
+          "cik": "0001564408",
+          "filed": "2023-02-01",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000156440823000013/snap-20221231.htm"
+        },
+        {
+          "company": "BLACKLINE, INC.  (BL)  (CIK 0001666134)",
+          "cik": "0001666134",
+          "filed": "2022-02-25",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1666134/000166613422000003/bl-20211231.htm"
+        },
+        {
+          "company": "ETSY INC  (ETSY)  (CIK 0001370637)",
+          "cik": "0001370637",
+          "filed": "2022-02-25",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1370637/000137063722000024/etsy-20211231.htm"
+        },
+        {
+          "company": "Snap Inc  (SNAP)  (CIK 0001564408)",
+          "cik": "0001564408",
+          "filed": "2022-02-04",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000156459022003868/snap-10k_20211231.htm"
+        },
+        {
+          "company": "ETSY INC  (ETSY)  (CIK 0001370637)",
+          "cik": "0001370637",
+          "filed": "2021-02-26",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1370637/000137063721000012/etsy-20201231.htm"
+        },
+        {
+          "company": "BLACKLINE, INC.  (BL)  (CIK 0001666134)",
+          "cik": "0001666134",
+          "filed": "2021-02-25",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1666134/000166613421000004/bl-20201231.htm"
+        },
+        {
+          "company": "Snap Inc  (SNAP)  (CIK 0001564408)",
+          "cik": "0001564408",
+          "filed": "2021-02-05",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000156459021004377/snap-10k_20201231.htm"
+        },
+        {
+          "company": "BLACKLINE, INC.  (BL)  (CIK 0001666134)",
+          "cik": "0001666134",
+          "filed": "2020-02-27",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1666134/000156459020007371/bl-10k_20191231.htm"
+        },
+        {
+          "company": "ETSY INC  (ETSY)  (CIK 0001370637)",
+          "cik": "0001370637",
+          "filed": "2020-02-27",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1370637/000137063720000046/etsy1231201910k.htm"
+        },
+        {
+          "company": "Snap Inc  (SNAP)  (CIK 0001564408)",
+          "cik": "0001564408",
+          "filed": "2020-02-05",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000156459020003323/snap-10k_20191231.htm"
+        },
+        {
+          "company": "Snap Inc  (SNAP)  (CIK 0001564408)",
+          "cik": "0001564408",
+          "filed": "2019-02-06",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000156459019002053/snap-10k_20181231.htm"
+        },
+        {
+          "company": "Snap Inc  (SNAP)  (CIK 0001564408)",
+          "cik": "0001564408",
+          "filed": "2018-02-22",
+          "matched_phrase": "\"we rely on Google Cloud\"",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1564408/000156459018002721/snap-10k_20171231.htm"
+        }
+      ]
+    },
+    "method": "SEC EDGAR full-text search (efts.sec.gov) for real risk-factor phrases naming a specific cloud or foundation-model vendor as a dependency, e.g. \"we rely on Amazon Web Services\" -- not the generic \"uses AI\" phrase already tracked in ai_dependency_disclosures above. Lets the Accumulation Engine flag correlated exposure across insureds that lean on the SAME vendor (a real single-point-of-failure signal), not just \"has some AI exposure.\"",
+    "honest_limits": "Anthropic-specific 10-K disclosure language is genuinely thin right now -- only 1 real hit found after 8 phrase variants tried (checked live, not assumed); several plausible AWS/Azure/OpenAI phrasings also returned real, confirmed zeros and were not force-added. This undercounts real vendor dependency the same way the general ai_dependency_disclosures list above does: a company can genuinely depend on one of these vendors without using any of the specific tracked phrasings.",
+    "as_of": "2026-12-12"
+  }
 }

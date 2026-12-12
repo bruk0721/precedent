@@ -134,6 +134,12 @@ ServiceNow"></textarea>
   </div>
 
   <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>Cloud/model-vendor concentration, not just "uses AI"</h2>
+    <p class="card-sub" id="vendor-sub"></p>
+    <div id="vendor-body"></div>
+  </div>
+
+  <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.42A12.02 12.02 0 0112 21.5 12.02 12.02 0 015.84 10.58L12 14z"/></svg></span>The real underlying dataset</h2>
     <p class="card-sub" id="roster-sub"></p>
     <details class="roster-detail"><summary>Browse all disclosed companies</summary><div class="names" id="all-names"></div></details>
@@ -267,6 +273,28 @@ function renderCases() {
   `).join("");
 }
 
+const VENDOR_LABELS = {
+  cloud_dependency_aws: "Amazon Web Services", cloud_dependency_azure: "Microsoft Azure",
+  cloud_dependency_google_cloud: "Google Cloud", ai_vendor_dependency_openai: "OpenAI",
+  ai_vendor_dependency_anthropic: "Anthropic",
+};
+function renderVendorClash() {
+  const v = DATA.cloud_ai_vendor_dependency;
+  if (!v) { document.getElementById("vendor-sub").textContent = "Not available in this data export."; return; }
+  document.getElementById("vendor-sub").textContent =
+    `${v.count} real SEC 10-K risk-factor disclosures naming a specific cloud or foundation-model vendor as a dependency (e.g. "we rely on Amazon Web Services") -- not the generic "uses AI" phrase in the dataset below. Two or more insureds on the same vendor is a real, correlated single-point-of-failure signal, as of ${esc(v.as_of)}.`;
+  const order = ["cloud_dependency_aws", "cloud_dependency_azure", "cloud_dependency_google_cloud", "ai_vendor_dependency_openai", "ai_vendor_dependency_anthropic"];
+  document.getElementById("vendor-body").innerHTML = order.filter(k => v.by_vendor[k]?.length).map(k => {
+    const companies = v.by_vendor[k];
+    const names = [...new Set(companies.map(c => c.company))];
+    return `
+      <div class="finding">
+        <div class="flabel">${esc(VENDOR_LABELS[k] || k)} <span class="tag ${names.length >= 10 ? "green" : "amber"}">${companies.length} real filing${companies.length === 1 ? "" : "s"}, ${names.length} compan${names.length === 1 ? "y" : "ies"}</span></div>
+        <div class="fdetail">${esc(names.slice(0, 12).join(" · "))}${names.length > 12 ? ` · +${names.length - 12} more` : ""}</div>
+      </div>`;
+  }).join("") + `<div class="empty-note">${esc(v.honest_limits)}</div>`;
+}
+
 function setupThemeToggle() {
   const btn = document.getElementById("theme-toggle");
   if (!btn) return;
@@ -285,6 +313,7 @@ function setupThemeToggle() {
   document.getElementById("all-names").textContent = DATA.ai_dependency_disclosures.companies.map(c => c.company).join(" · ");
 
   renderCases();
+  renderVendorClash();
   document.getElementById("limits-list").innerHTML = `<li>${esc(DATA.honest_limits)}</li>
     <li><b>SEC 10-K AI-dependency disclosure is inherently limited to public companies.</b> A private company that doesn't file a 10-K will never show up as "AI dependency disclosed" here, no matter what it actually runs. For a no-match name, the entity-existence check (GLEIF + EPA FRS) can confirm the entity itself is real and independently identified -- it does <b>not</b> give you AI/vendor exposure visibility into that private company; it only narrows "no SEC match" down to "a real entity with no public AI disclosure" vs. "no record found anywhere," which is a narrower, real thing.</li>`;
 
