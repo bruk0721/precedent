@@ -2204,7 +2204,38 @@ function renderGreenLight(result) {
     `${verified.length} of ${candidates.length} candidates are <b>Verified Clear</b> (GLEIF or EPA FRS found a real record, no GLEIF state mismatch) -- ${fmtUsd(verifiedLimit)} in limit. The other ${unresolved.length} are <b>Unresolved Footprint</b> (no record found under either source) -- don't treat those as confirmed, they just weren't findable, not cleared.`;
   document.getElementById("greenlight-body").innerHTML = `
     <div style="margin-bottom:8px;"><span class="tag green">Verified Clear</span> <span class="plain-list">${verified.length ? verified.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(x.row.limit))})`).join(", ") : "none"}</span></div>
-    <div><span class="tag gray">Unresolved Footprint</span> <span class="plain-list">${unresolved.length ? unresolved.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(x.row.limit))})`).join(", ") : "none"}</span></div>`;
+    <div><span class="tag gray">Unresolved Footprint</span> <span class="plain-list">${unresolved.length ? unresolved.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(x.row.limit))})`).join(", ") : "none"}</span></div>
+    ${renderVerifiedClearHeadroom(verified)}`;
+}
+
+// Green-Light Growth / Verified Clear Headroom (2026-12-12 critique):
+// most risk tools only highlight red flags. This promotes the SAME
+// Verified Clear accounts already computed above into a growth-facing
+// view -- grouped by their own real NAICS code (not an invented
+// segment), with each account's own real, already-uploaded Signed
+// Line % shown next to the real headroom to 100% that already exists
+// in the uploaded book -- never a recommended target %, since this
+// project has no actuarial basis to suggest what the RIGHT line size
+// is, only to surface the real gap between what's currently signed
+// and full capacity on an account with zero cluster overlap today.
+function renderVerifiedClearHeadroom(verified) {
+  if (!verified || !verified.length) return "";
+  const bySegment = new Map();
+  for (const x of verified) {
+    const seg = x.row.naics ? x.row.naics.slice(0, 3) + "xxx" : "No NAICS on file";
+    if (!bySegment.has(seg)) bySegment.set(seg, []);
+    bySegment.get(seg).push(x);
+  }
+  const rows = [...bySegment.entries()].map(([seg, accounts]) => {
+    const withLine = accounts.filter(x => x.row.signedLinePct != null);
+    const avgLine = withLine.length ? (withLine.reduce((n, x) => n + x.row.signedLinePct, 0) / withLine.length) : null;
+    const headroomNote = avgLine != null ? `avg. signed line ${avgLine.toFixed(1)}% today, ${(100 - avgLine).toFixed(1)} points of real headroom to a full line on this segment` : "no Signed Line % on file for this segment -- headroom not computed";
+    return `<div class="insured-line"><b>NAICS ${esc(seg)}</b> &mdash; ${accounts.length} Verified Clear account(s), zero cluster overlap today. ${esc(headroomNote)}.</div>`;
+  }).join("");
+  return `<div style="margin-top:10px;"><b>Green-Light Growth: Verified Clear headroom by segment</b>
+    <p class="result-note" style="margin:4px 0 8px;">The real, already-uploaded Signed Line % these accounts carry today vs. full capacity -- not a recommended target, since this project has no actuarial basis for one. An active underwriter deciding whether to grow a segment safely can start from this real gap, not a guess.</p>
+    ${rows}
+  </div>`;
 }
 
 function runPortfolioCheck(rows) {
