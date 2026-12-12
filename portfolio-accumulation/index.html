@@ -296,6 +296,7 @@
     <div id="mdl-venue-callout"></div>
     <div id="severity-reference-callout"></div>
     <div id="wording-reference-callout"></div>
+    <div id="liability-rds-callout"></div>
     <div id="digest-clusters"></div>
     <div id="digest-isolated"></div>
     <div id="digest-clean"></div>
@@ -1686,6 +1687,71 @@ function renderWordingReferenceCards(result) {
   </div>`;
 }
 
+// Liability RDS Packager (2026-12-12 critique, item #1). Before building
+// anything citing a Lloyd's regulatory requirement, the actual January
+// 2026 "RDS Scenario Specification" PDF was fetched and its real text
+// extracted (not assumed, not taken from a secondary source) -- Section
+// 22 "Liability risks" reads, verbatim: "Managing agents should report
+// two internally modelled liability Realistic Disaster Scenarios for
+// each syndicate, subject to the de minimis criteria. Where exposed to
+// both professional and non-professional lines liability scenarios, one
+// of each type should be reported." Sections 22.1 "Professional lines"
+// and 22.2 "Non-Professional lines" are the document's own real category
+// names, each with its own real example scenarios (22.1: mis-selling of
+// a financial product, failure/collapse of a major corporation, failure
+// of a merger, failure of a construction project, recession-related
+// losses; 22.2: industrial/transport incident, multiple public/products
+// losses).
+//
+// What this does NOT do, stated plainly because a critique's other claim
+// (a numeric 80%/30%-of-ECA+Profit limit) was checked against this SAME
+// document and NOT found there -- that figure may be real on a separate
+// Lloyd's Franchise Guidelines page, but this project did not
+// independently verify it from primary text, so it is not computed,
+// cited, or implied anywhere below. This packager ONLY re-groups
+// clusters this engine ALREADY computed under Lloyd's own two real
+// required category labels -- no ECA figure, no capital-adequacy
+// percentage, nothing this project has no real number for.
+//
+// Category mapping is this project's own reasonable judgment call, not
+// a Lloyd's-specified mapping -- stated as such, not presented as if
+// Lloyd's itself assigns these: chemical/product mass-tort clusters
+// (PFAS, talc, glyphosate, opioid, hair relaxer) are grouped under
+// Non-Professional lines, matching 22.2's own "multiple public/products
+// losses" example; Silent AI / AI-agent liability is grouped under
+// Professional lines, matching 22.1's D&O/E&O-style framing. A category
+// that does not cleanly fit either (social_media_mental_health) is
+// explicitly excluded from this packaging and said so, not silently
+// dropped.
+const RDS_NON_PROFESSIONAL_KEYS = new Set(["pfas", "talc", "glyphosate", "opioid", "hair_relaxer"]);
+const RDS_PROFESSIONAL_KEYS = new Set(["silent_ai", "ai_agent_liability"]);
+
+function renderLiabilityRdsPackager(result) {
+  if (!result.clusters.length) return "";
+  const nonProfessional = result.clusters.filter(c => RDS_NON_PROFESSIONAL_KEYS.has(c.key));
+  const professional = result.clusters.filter(c => RDS_PROFESSIONAL_KEYS.has(c.key));
+  const unmapped = result.clusters.filter(c => !RDS_NON_PROFESSIONAL_KEYS.has(c.key) && !RDS_PROFESSIONAL_KEYS.has(c.key));
+  if (!nonProfessional.length && !professional.length) return "";
+
+  const section = (title, example, clusters) => {
+    if (!clusters.length) return `<div style="margin-bottom:10px;"><b>${title}</b><br><span class="result-note">No cluster in this book's run falls under this category.</span></div>`;
+    const totalGross = clusters.reduce((n, c) => n + c.totalLimit, 0);
+    const totalNet = clusters.reduce((n, c) => n + c.netTotalLimit, 0);
+    return `<div style="margin-bottom:10px;"><b>${title}</b> <span class="result-note">(Lloyd's own example scenario type: ${example})</span><br>
+      ${clusters.map(c => `<div class="insured-line">${esc(categoryLabel(c.key))} &mdash; ${c.insureds.size} insureds, $${c.totalLimit.toLocaleString()} gross / $${c.netTotalLimit.toLocaleString()} net</div>`).join("")}
+      <div class="result-note" style="margin-top:4px;"><b>$${totalGross.toLocaleString()} gross / $${totalNet.toLocaleString()} net</b> combined across this category's clusters in this run.</div>
+    </div>`;
+  };
+
+  return `<div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;">
+    <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Liability RDS packaging (Lloyd's January 2026 RDS Scenario Specification, Section 22)</div>
+    <p class="card-sub" style="margin-bottom:10px;">Lloyd's own real requirement, confirmed directly against the primary document rather than assumed: "Managing agents should report two internally modelled liability Realistic Disaster Scenarios for each syndicate&hellip; one of each type should be reported" (Professional lines, Section 22.1; Non-Professional lines, Section 22.2). This re-groups the clusters this run already computed under those same two real category labels, with the same real index hash and audit trail already on this page &mdash; it does NOT compute any Economic Capital Assessment percentage or capital-adequacy figure; this project has no real syndicate ECA number to apply one to, and will not invent one.</p>
+    ${section("Non-Professional lines", "Multiple Public/Products Losses", nonProfessional)}
+    ${section("Professional lines", "Failure/Collapse of a Major Corporation", professional)}
+    ${unmapped.length ? `<p class="result-note" style="margin-top:8px;">${unmapped.map(c => esc(categoryLabel(c.key))).join(", ")} ${unmapped.length === 1 ? "does" : "do"} not cleanly fit either Lloyd's category above by this project's own judgment, and ${unmapped.length === 1 ? "is" : "are"} excluded from this packaging rather than forced into one.</p>` : ""}
+  </div>`;
+}
+
 // Clash XoL / net-of-treaty retention (item 2): a syndicate doesn't
 // retain the raw gross or net-direct clash total this engine already
 // computes per cluster -- it buys Clash Excess-of-Loss reinsurance.
@@ -1983,6 +2049,7 @@ function runPortfolioCheck(rows) {
   document.getElementById("mdl-venue-callout").innerHTML = renderMdlVenueCrossReference(result);
   document.getElementById("severity-reference-callout").innerHTML = renderSeverityReferenceCards(result);
   document.getElementById("wording-reference-callout").innerHTML = renderWordingReferenceCards(result);
+  document.getElementById("liability-rds-callout").innerHTML = renderLiabilityRdsPackager(result);
 
   const clustersEl = document.getElementById("digest-clusters");
   clustersEl.innerHTML = result.clusters.map((c, i) => renderCluster(c, i, result.total)).join("");
