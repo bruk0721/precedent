@@ -112,6 +112,7 @@
   .tag.green { background: var(--accent-green-bg); color: var(--accent-green); }
   .tag.gray { background: var(--accent-gray-bg); color: var(--accent-gray); }
   .tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+  .term-tip { border-bottom: 1px dotted var(--ink-faint); cursor: help; }
 
   .cluster-card { border: 1px solid var(--accent-red-bg); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
   .cluster-card .cluster-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -169,7 +170,7 @@
 
 <div class="wrap">
   <div class="card">
-    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Upload your bordereau</h2>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Load Bordereau (CSV / XLSX, London Market headers recognized)</h2>
     <p class="card-sub">A real anonymized bordereau, <code>.xlsx</code> or <code>.csv</code>, with columns matched by header name (any order) &mdash; or paste the same shape below. <strong>Nothing you upload is sent to a server</strong> &mdash; matching runs entirely in your browser against public data already loaded on this page.</p>
     <table class="schema-table">
       <tr><th>Column</th><th>Recognized header aliases</th><th>Required</th></tr>
@@ -180,10 +181,10 @@
       <tr><td><b>Limit</b></td><td><code>limit, policy limit, limit ($), total insured value, tiv</code></td><td>Recommended &mdash; totalled per peril in the report</td></tr>
       <tr><td><b>Attachment Point</b></td><td><code>attachment point, attachment, xs of, excess of, retention</code></td><td>Optional &mdash; unlocks the Policy Structure card (primary/XS layering)</td></tr>
       <tr><td><b>Line of Business</b></td><td><code>line of business, lob, class of business</code></td><td>Optional &mdash; unlocks cross-class clash detection</td></tr>
-      <tr><td><b>Policy Year / Inception</b></td><td><code>policy year, policy inception, inception date, effective date</code></td><td>Optional &mdash; carried into the Policy Structure card</td></tr>
+      <tr><td><b>Year of Account (YoA) / Policy Inception</b></td><td><code>policy year, policy inception, inception date, effective date</code></td><td>Optional &mdash; carried into the Policy Structure card</td></tr>
       <tr><td><b>Trigger Basis</b></td><td><code>occurrence vs claims-made, trigger basis, trigger</code></td><td>Optional &mdash; flags long-tail occurrence exposure</td></tr>
       <tr><td><b>Risk Description</b></td><td><code>risk description, operations description, nature of business, operations narrative</code></td><td>Optional &mdash; free-text operations narrative, matched against this engine's own tracked-category keyword list to tell apart two insureds sharing one NAICS code</td></tr>
-      <tr><td><b>Signed Line %</b></td><td><code>signed line %, signed line, signed_line_pct, line share, participation %, participation, signed %, line %</code></td><td>Optional &mdash; a Lloyd's syndicate's actual share of the layer (e.g. 15 or 0.15 for 15%). Computes <b>Net Syndicate Limit</b> (Limit &times; Signed Line %) alongside the Gross Ground-Up Limit everywhere a total limit is shown. Defaults to 100% (full line) per row when absent, disclosed below.</td></tr>
+      <tr><td><b>Syndicate Line % (Signed Line %)</b></td><td><code>signed line %, signed line, signed_line_pct, line share, participation %, participation, signed %, line %</code></td><td>Optional &mdash; a Lloyd's syndicate's actual share of the layer (e.g. 15 or 0.15 for 15%). Computes <b>Net Written Line</b> (100% Limit &times; Syndicate Line %) alongside the 100% Limit everywhere a total limit is shown. Defaults to 100% (full line) per row when absent, disclosed below.</td></tr>
       <tr><td><b>UMR / Section / Risk Code / Currency / Expiry</b></td><td><code>UMR, section, risk code, currency, expiry date</code> (standard London Market/Lloyd's slip headers)</td><td>Optional, passthrough only &mdash; carried into the audit-trail export for traceability back to the original slip/bordereau row. None of these 5 feed any computation on this page today: Currency is shown exactly as uploaded with <b>no live FX conversion</b> performed (a multi-currency book's Limit totals are not currency-normalized -- real, disclosed scope, not an oversight).</td></tr>
     </table>
     <textarea id="csv-input" placeholder="insured_name,naics,revenue,state,limit&#10;3M Co,325998,35000000000,MN,25000000&#10;Acme Bakery Co,311812,8000000,OH,2000000&#10;..."></textarea>
@@ -240,8 +241,13 @@
   <div class="card" id="digest-card" style="display:none;">
     <h2 id="digest-heading"></h2>
     <p class="card-sub" id="digest-sub"></p>
-    <p class="card-sub" id="digest-index-version" style="font-family:var(--font-mono);font-size:11px;margin-top:-6px;"></p>
+    <div id="contract-shield-waterfall"></div>
     <div class="digest-summary" id="digest-summary"></div>
+    <details style="margin:-4px 0 14px;">
+      <summary style="cursor:pointer;font-size:11.5px;color:var(--ink-faint);">Audit &amp; Model Governance</summary>
+      <p class="card-sub" id="digest-index-version" style="font-family:var(--font-mono);font-size:11px;margin:6px 0 0;"></p>
+      <p class="card-sub" id="audit-governance-body" style="font-family:var(--font-mono);font-size:11px;margin:2px 0 0;"></p>
+    </details>
     <div class="upload-row" style="margin:0 0 18px;">
       <button class="secondary" id="download-report-btn">&#128190; Download Portfolio Accumulation Report</button>
       <span class="empty-note">Downloads a self-contained HTML file &mdash; open it and print to PDF from your browser.</span>
@@ -407,6 +413,12 @@ Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-he
 <script src="../shared/moat-engine.js"></script>
 <script>
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+// Plain-English underwriting tooltip: a native title-attribute hover,
+// one sentence, so a broker, DA manager, or Cohort 18 mentor never has
+// to guess what a term means -- never a new fact, just a plain
+// restatement of a rule already computed/disclosed elsewhere on this
+// page.
+function tip(label, explanation) { return `<span class="term-tip" title="${esc(explanation)}">${esc(label)}</span>`; }
 function fmtUsd(n) {
   if (!n || isNaN(n)) return "$0";
   const abs = Math.abs(n);
@@ -1862,8 +1874,8 @@ function renderLiabilityRdsPackager(result) {
   return `<div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;">
     <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Liability RDS packaging (Lloyd's January 2026 RDS Scenario Specification, Section 22)</div>
     <p class="card-sub" style="margin-bottom:10px;">Lloyd's own real requirement, confirmed directly against the primary document rather than assumed: "Managing agents should report two internally modelled liability Realistic Disaster Scenarios for each syndicate&hellip; one of each type should be reported" (Professional lines, Section 22.1; Non-Professional lines, Section 22.2). This re-groups the clusters this run already computed under those same two real category labels, with the same real index hash and audit trail already on this page &mdash; it does NOT compute any Economic Capital Assessment percentage or capital-adequacy figure; this project has no real syndicate ECA number to apply one to, and will not invent one.</p>
-    ${section("Non-Professional lines", "Multiple Public/Products Losses", nonProfessional)}
-    ${section("Professional lines", "Failure/Collapse of a Major Corporation", professional)}
+    ${section(tip("Non-Professional lines", "One of Lloyd's own 2 required Liability RDS buckets (Section 22.2 of the real RDS Scenario Specification): product-liability/GL-style mass-tort scenarios, e.g. multiple public/products losses."), "Multiple Public/Products Losses", nonProfessional)}
+    ${section(tip("Professional lines", "One of Lloyd's own 2 required Liability RDS buckets (Section 22.1 of the real RDS Scenario Specification): D&O/PI-style professional-failure scenarios, e.g. failure/collapse of a major corporation."), "Failure/Collapse of a Major Corporation", professional)}
     ${unmapped.length ? `<p class="result-note" style="margin-top:8px;">${unmapped.map(c => esc(categoryLabel(c.key))).join(", ")} ${unmapped.length === 1 ? "does" : "do"} not cleanly fit either Lloyd's category above by this project's own judgment, and ${unmapped.length === 1 ? "is" : "are"} excluded from this packaging rather than forced into one.</p>` : ""}
   </div>`;
 }
@@ -1941,7 +1953,7 @@ function renderBatchClauseStress(result) {
   }
   const body = computable.map(r => {
     const spread = r.cluster.totalLimit - r.occTotal;
-    return `<div class="insured-line">${esc(categoryLabel(r.cluster.key))}: aggregate-exposed $${r.cluster.totalLimit.toLocaleString()}, occurrence-capped $${r.occTotal.toLocaleString()} ${batchPresent ? `&mdash; <b>batch clause present, so real worst case is the occurrence-capped figure, a $${spread.toLocaleString()} reduction</b>` : `&mdash; <b>no batch clause found, so real worst case is the aggregate-exposed figure</b>`}</div>`;
+    return `<div class="insured-line">${esc(categoryLabel(r.cluster.key))}: aggregate-exposed $${r.cluster.totalLimit.toLocaleString()}, occurrence-capped $${r.occTotal.toLocaleString()} ${batchPresent ? `&mdash; <b>${tip("Batch-Capped", "A real batch clause was found in this binder's wording: it deems all claims from one defective product/chemical a single occurrence, so the true worst case is capped at the per-occurrence limit, not the full aggregate limit.")}, so real worst case is the occurrence-capped figure, a $${spread.toLocaleString()} reduction</b>` : `&mdash; <b>no batch clause found, so real worst case is the aggregate-exposed figure</b>`}</div>`;
   }).join("");
   return `<div style="margin-top:8px;"><b>Batch Clause Stress</b><br>${body}</div>`;
 }
@@ -1965,7 +1977,7 @@ function renderRetroDateGate(result) {
     }
   }
   return `<div style="margin-top:8px;"><b>Retro-Date Temporal Gate</b> (retroactive date: ${esc(retro.date_text)})<br>
-    <span class="result-note">${shielded} insured(s) have every real finding dated before this retroactive date &mdash; Retro-Shielded ($0) under a claims-made reading, since the triggering event predates coverage. ${exposed} remain Exposed (at least one real finding on/after the retroactive date). ${undated ? `${undated} have no dated finding to gate on.` : ""}</span>
+    <span class="result-note">${shielded} insured(s) have every real finding dated before this retroactive date &mdash; ${tip("Retro-Shielded", "On a claims-made policy, the retroactive date shields any event that happened BEFORE it: this insured's every real tracked finding predates the binder's retroactive date, so under a plain claims-made reading, this policy owes $0 on those findings.")} ($0) under a claims-made reading, since the triggering event predates coverage. ${exposed} remain Exposed (at least one real finding on/after the retroactive date). ${undated ? `${undated} have no dated finding to gate on.` : ""}</span>
     ${shieldedLines.length ? `<div style="margin-top:4px;">${shieldedLines.join("<br>")}</div>` : ""}
   </div>`;
 }
@@ -2035,6 +2047,81 @@ function renderWordingMechanics() {
   if (!el) return;
   if (!fetchedWordingMechanics || !lastRunResult) { el.innerHTML = ""; return; }
   el.innerHTML = renderBatchClauseStress(lastRunResult) + renderRetroDateGate(lastRunResult);
+  renderContractShieldWaterfall(lastRunResult);
+}
+
+// Visual "Contract-Shield Waterfall" (2026-12-12 critique): proves in
+// two seconds that this page isn't just screaming red flags -- it
+// isolates the exact slice of the book with no contractual defense.
+// Pure display of numbers already computed elsewhere on this page --
+// Slip Excluded (the existing per-insured wording classification),
+// Retro-Date Shielded and Batch-Capped (the Binder Wording Mechanics
+// card above, only computable once a binder's wording has been
+// fetched). A step that hasn't been computed yet shows "not computed"
+// plainly, never a $0 that would misleadingly read as "checked, found
+// nothing."
+function computeContractShieldWaterfall(result) {
+  const gross = result.totalLimitAnyPeril;
+  let slipExcluded = 0;
+  for (const c of result.clusters) {
+    for (const { row, findings } of c.insureds.values()) {
+      if (!row.exclusionWording) continue;
+      const statuses = [...new Set(findings.map(f => f.exclusionStatus))];
+      if (statuses.length && statuses.every(s => s === "excluded")) slipExcluded += row.limit;
+    }
+  }
+  let retroShielded = null, batchCapped = null;
+  if (fetchedWordingMechanics) {
+    const ce = fetchedWordingMechanics.clause_extraction || {};
+    const retro = (ce.retroactive_dates || [])[0];
+    const retroDt = retro ? parseExtractedDate(retro.date_text) : null;
+    if (retroDt) {
+      retroShielded = 0;
+      for (const c of result.clusters) {
+        for (const { row, findings } of c.insureds.values()) {
+          const dates = findings.map(f => f.filingDate).filter(Boolean).map(parseExtractedDate).filter(Boolean);
+          if (dates.length && dates.every(d => d < retroDt)) retroShielded += row.limit;
+        }
+      }
+    }
+    const batchPresent = (ce.batch_clause_mentions || []).length > 0;
+    if (batchPresent) {
+      let anyClusterComputable = false;
+      batchCapped = 0;
+      for (const c of result.clusters) {
+        const entries = [...c.insureds.values()];
+        if (entries.every(e => e.row.perOccurrenceLimit != null)) {
+          anyClusterComputable = true;
+          const occTotal = entries.reduce((n, e) => n + e.row.perOccurrenceLimit, 0);
+          batchCapped += (c.totalLimit - occTotal);
+        }
+      }
+      if (!anyClusterComputable) batchCapped = null;
+    }
+  }
+  const trueNetClash = Math.max(0, gross - slipExcluded - (retroShielded || 0) - (batchCapped || 0));
+  return { gross, slipExcluded, retroShielded, batchCapped, trueNetClash };
+}
+function renderContractShieldWaterfall(result) {
+  const el = document.getElementById("contract-shield-waterfall");
+  if (!el) return;
+  if (!result.clusters.length) { el.innerHTML = ""; return; }
+  const w = computeContractShieldWaterfall(result);
+  const step = (label, val, tipText) => `<div style="flex:1;min-width:120px;text-align:center;">
+    <div style="font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em;">${tipText ? tip(label, tipText) : esc(label)}</div>
+    <div style="font-size:15px;font-weight:700;">${val === null ? '<span style="color:var(--ink-faint);font-weight:400;font-size:12px;">not computed</span>' : fmtUsd(val)}</div>
+  </div>`;
+  el.innerHTML = `<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:2px 0 14px;padding:12px 14px;background:var(--chip-bg);border-radius:12px;">
+    ${step("100% Limit", w.gross)}
+    <div style="color:var(--ink-faint);">&minus;</div>
+    ${step("Slip Excluded", w.slipExcluded)}
+    <div style="color:var(--ink-faint);">&minus;</div>
+    ${step("Retro-Date Shielded", w.retroShielded, "Fetch a binder's wording above to compute this: insureds whose every real finding predates the binder's retroactive date.")}
+    <div style="color:var(--ink-faint);">&minus;</div>
+    ${step("Batch-Capped", w.batchCapped, "Fetch a binder's wording above to compute this: the reduction from a real batch clause capping exposure at the occurrence limit instead of the aggregate limit.")}
+    <div style="color:var(--ink-faint);">=</div>
+    ${step("True Unshielded Net Clash", w.trueNetClash)}
+  </div>`;
 }
 
 // Clash XoL / net-of-treaty retention (item 2): a syndicate doesn't
@@ -2353,13 +2440,14 @@ function runPortfolioCheck(rows) {
 
   document.getElementById("digest-summary").innerHTML = `
     <div class="digest-stat"><div class="n">${result.total}</div><div class="label">Insureds checked</div></div>
-    <div class="digest-stat"><div class="n red">${fmtUsd(result.totalLimitAnyPeril)}</div><div class="label">${result.signedLinePresent ? "Gross ground-up limit on &ge;1 peril" : "Total limit on &ge;1 peril"}</div></div>
-    ${result.signedLinePresent ? `<div class="digest-stat"><div class="n red">${fmtUsd(result.netLimitAnyPeril)}</div><div class="label">Net syndicate limit on &ge;1 peril</div></div>` : ""}
+    <div class="digest-stat"><div class="n red">${fmtUsd(result.totalLimitAnyPeril)}</div><div class="label">${result.signedLinePresent ? "100% Limit on &ge;1 peril" : "Total limit on &ge;1 peril"}</div></div>
+    ${result.signedLinePresent ? `<div class="digest-stat"><div class="n red">${fmtUsd(result.netLimitAnyPeril)}</div><div class="label">Net Written Line on &ge;1 peril</div></div>` : ""}
     <div class="digest-stat"><div class="n red">${result.clusters.length}</div><div class="label">Accumulation clusters</div></div>
     <div class="digest-stat"><div class="n amber">${result.hellholeFlagged.length}</div><div class="label">In a tracked high-litigation venue</div></div>
-    <div class="digest-stat"><div class="n green">${result.clean.length}</div><div class="label">Clean</div></div>
-    <div class="digest-stat"><div class="n gray">${result.engineRuntimeMs}ms</div><div class="label">Batch runtime (this browser, this run)</div></div>
+    <div class="digest-stat"><div class="n green">${result.clean.length}</div><div class="label">Within Appetite</div></div>
   `;
+  const govEl = document.getElementById("audit-governance-body");
+  if (govEl) govEl.innerHTML = `<div>Batch runtime (this browser, this run): ${result.engineRuntimeMs}ms</div>`;
 
   document.getElementById("venue-callout").innerHTML = renderVenueCallout(result);
   document.getElementById("mdl-venue-callout").innerHTML = renderMdlVenueCrossReference(result);
@@ -2367,6 +2455,7 @@ function runPortfolioCheck(rows) {
   document.getElementById("wording-reference-callout").innerHTML = renderWordingReferenceCards(result);
   document.getElementById("liability-rds-callout").innerHTML = renderLiabilityRdsPackager(result);
   document.getElementById("wording-levers-card").style.display = result.clusters.length ? "block" : "none";
+  renderContractShieldWaterfall(result);
   renderWordingMechanics();
   renderWordingLevers();
 
