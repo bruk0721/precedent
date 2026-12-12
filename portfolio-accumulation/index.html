@@ -314,6 +314,22 @@
   </div>
 
   <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>Binder Drift &amp; Prohibited-Risk Enforcer</h2>
+    <p class="card-sub">Set real binder rules once, then check every insured against them, deterministically &mdash; no modeled judgment calls. Paste insureds as <code>company name, NAICS code, state, trigger basis</code>, one per line (NAICS/state/trigger basis are each optional).</p>
+    <textarea id="bd-insureds-input" placeholder="Peloton, 339920, TX, claims-made
+Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-height:90px;padding:11px 14px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13.5px;resize:vertical;margin-bottom:10px;"></textarea>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <input type="text" id="bd-prohibited-naics" placeholder="Prohibited NAICS codes, comma-separated" style="padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;">
+      <input type="text" id="bd-prohibited-states" placeholder="Prohibited states, comma-separated" style="padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;">
+      <input type="text" id="bd-required-trigger" placeholder="Required trigger basis, e.g. occurrence" style="padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;">
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted);"><input type="checkbox" id="bd-check-recalls"> Check each insured for a real, live CPSC recall match</label>
+    </div>
+    <button class="btn primary" id="bd-run-btn">Check binder rules</button>
+    <div id="bd-result" style="margin-top:14px;"></div>
+    <p class="card-sub" style="margin-top:14px;margin-bottom:0;">Every breach is a deterministic check against the rules above or a real external source, never an inference. The CPSC recall check is a real, live, substring match of each company name against recall title/description text &mdash; not a certified manufacturer-identity join, same caveat as <a href="../claim-watchlist/">Claim Watchlist</a>. Checks up to 50 insureds per run.</p>
+  </div>
+
+  <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually changes, and what it doesn't</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
     <ul class="caveat-list">
@@ -788,6 +804,58 @@ async function runStage15(rows) {
     resultEl.innerHTML = html;
   } catch (e) {
     resultEl.innerHTML = `<p class="result-note">Could not reach the live API (${esc(e.message)}). Nothing in the instant scan above depends on this.</p>`;
+  }
+  btn.disabled = false;
+}
+
+// Binder Drift & Prohibited-Risk Enforcer -- pure additive card, not wired
+// into the main upload flow (see binder_drift.py in api-backend). Parses
+// a simple "name, naics, state, trigger basis" paste, applies underwriter-
+// set rules, and optionally runs a real live CPSC recall check per row.
+async function runBinderDrift() {
+  const resultEl = document.getElementById("bd-result");
+  const btn = document.getElementById("bd-run-btn");
+  const lines = document.getElementById("bd-insureds-input").value.split("\n").map(l => l.trim()).filter(Boolean);
+  if (!lines.length) { resultEl.innerHTML = `<p class="empty-note">Paste at least one insured.</p>`; return; }
+  if (lines.length > 50) { resultEl.innerHTML = `<p class="empty-note">Up to 50 insureds per run -- you pasted ${lines.length}.</p>`; return; }
+
+  const insureds = lines.map(line => {
+    const [name, naics, state, trigger] = line.split(",").map(s => (s || "").trim());
+    return { company_name: name, naics_code: naics || null, state: state || null, trigger_basis: trigger || null };
+  }).filter(i => i.company_name);
+
+  const rules = {
+    prohibited_naics: document.getElementById("bd-prohibited-naics").value.split(",").map(s => s.trim()).filter(Boolean),
+    prohibited_states: document.getElementById("bd-prohibited-states").value.split(",").map(s => s.trim()).filter(Boolean),
+    required_trigger_basis: document.getElementById("bd-required-trigger").value.trim() || null,
+    check_active_recalls: document.getElementById("bd-check-recalls").checked,
+  };
+
+  btn.disabled = true;
+  resultEl.innerHTML = `<p class="result-note">Checking ${insureds.length} insured(s) against your binder rules${rules.check_active_recalls ? " -- live CPSC recall check per insured, this can take a while" : ""}&hellip;</p>`;
+  const apiBase = "https://precedent-demo-api.onrender.com";
+  try {
+    const resp = await fetch(`${apiBase}/v1/binder-drift`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ insureds, rules }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || `API returned ${resp.status}`);
+
+    let html = `<div class="digest-summary" style="padding:4px 0 10px;">
+      <div class="digest-stat"><div class="n">${esc(data.insureds_checked)}</div><div class="label">Insureds checked</div></div>
+      <div class="digest-stat"><div class="n ${data.insureds_flagged ? "red" : "gray"}">${esc(data.insureds_flagged)}</div><div class="label">Flagged</div></div>
+    </div>`;
+    const flagged = data.results.filter(r => r.flagged);
+    if (flagged.length) {
+      html += flagged.map(r => `<div class="insured-line"><b>${esc(r.company_name)}</b>${r.naics_code ? ` &middot; NAICS ${esc(r.naics_code)}` : ""}${r.state ? ` &middot; ${esc(r.state)}` : ""}<br>` +
+        r.breaches.map(b => `<span class="result-note">&bull; ${esc(b.detail)}</span>`).join("<br>") + `</div>`).join("");
+    } else {
+      html += `<p class="empty-note">No breaches against the rules you set.</p>`;
+    }
+    resultEl.innerHTML = html;
+  } catch (e) {
+    resultEl.innerHTML = `<p class="result-note">Could not reach the live API (${esc(e.message)}).</p>`;
   }
   btn.disabled = false;
 }
@@ -2076,6 +2144,7 @@ async function init() {
   document.getElementById("stage15-btn").addEventListener("click", () => {
     if (lastRunRows) runStage15(lastRunRows);
   });
+  document.getElementById("bd-run-btn").addEventListener("click", runBinderDrift);
 }
 init();
 </script>
