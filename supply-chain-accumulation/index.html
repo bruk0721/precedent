@@ -62,6 +62,7 @@
   h2 .h2-icon svg { width: 14px; height: 14px; }
   .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
   textarea { width: 100%; min-height: 110px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font-mono); font-size: 13.5px; resize: vertical; }
+  input[type=text] { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font-mono); font-size: 13.5px; box-sizing: border-box; }
   button.primary { background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 11px 20px; font-family: var(--font); font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 10px; }
   .try-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
   .try-chips button { background: var(--chip-bg); border: none; border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; color: var(--ink-muted); cursor: pointer; font-family: var(--font); }
@@ -145,6 +146,23 @@ stripe.com"></textarea>
   <div class="card" id="dns-result-card" style="display:none;">
     <h2 id="dns-result-heading">Results</h2>
     <div id="dns-result-body"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>Cryptographic posture &amp; data-longevity signal, by domain</h2>
+    <p class="card-sub">A real, live TLS handshake + certificate check -- plus an optional free-text flag for data whose exposure window outlives today's encryption ("harvest now, decrypt later"). <b>This does not test actual post-quantum readiness</b> -- a real, confirmed limit of this project's own environment, explained in full in the result below, not glossed over.</p>
+    <div class="api-url-row">
+      <label for="pqc-api-url" style="font-size:12.5px;color:var(--ink-faint);white-space:nowrap;">API base:</label>
+      <input type="text" id="pqc-api-url" value="https://precedent-demo-api.onrender.com">
+    </div>
+    <input type="text" id="pqc-domain-input" placeholder="e.g. example.com" style="margin-bottom:8px;">
+    <textarea id="pqc-description-input" placeholder="Optional: describe the insured's operations, e.g. &quot;genomic testing lab handling clinical trial data&quot;" style="min-height:60px;"></textarea>
+    <button class="primary" id="pqc-check-btn">Check domain</button>
+  </div>
+
+  <div class="card" id="pqc-result-card" style="display:none;">
+    <h2 id="pqc-result-heading">Results</h2>
+    <div id="pqc-result-body"></div>
   </div>
 
   <div class="card">
@@ -299,6 +317,56 @@ async function runDnsCheck() {
   }
 }
 
+async function runPqcCheck() {
+  const domain = document.getElementById("pqc-domain-input").value.trim();
+  const description = document.getElementById("pqc-description-input").value.trim();
+  const card = document.getElementById("pqc-result-card");
+  const heading = document.getElementById("pqc-result-heading");
+  const body = document.getElementById("pqc-result-body");
+  const btn = document.getElementById("pqc-check-btn");
+  card.style.display = "block";
+  if (!domain) { heading.textContent = "Results"; body.innerHTML = '<p class="empty-note">Enter a domain, e.g. "example.com".</p>'; return; }
+  heading.innerHTML = `<span class="tag gray">Running live...</span>`;
+  body.innerHTML = `<p class="empty-note">Running a real TLS handshake against ${esc(domain)} -- a few seconds.</p>`;
+  btn.disabled = true;
+
+  const apiBase = document.getElementById("pqc-api-url").value.trim().replace(/\/$/, "");
+  try {
+    const resp = await fetch(`${apiBase}/v1/pqc-readiness-signal`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ domain, operations_description: description || null }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || `API returned ${resp.status}`);
+
+    const tls = data.tls_cryptographic_posture;
+    if (!tls.found) {
+      heading.innerHTML = `<span class="tag amber">Not resolved</span>`;
+      body.innerHTML = `<p class="empty-note">${esc(tls.reason)}</p>`;
+      return;
+    }
+    heading.textContent = `${tls.domain} -- cryptographic posture`;
+    let html = `<table class="compare-table"><tr><th>TLS version</th><th>Cert public key</th><th>Signature algorithm</th><th>Cert expires</th></tr>` +
+      `<tr><td>${esc(tls.tls_version_negotiated)}</td><td>${esc(tls.certificate_public_key.algorithm)}${tls.certificate_public_key.key_size_bits ? ` (${tls.certificate_public_key.key_size_bits}-bit)` : ""}</td><td>${esc(tls.certificate_signature_algorithm)}</td><td>${esc(tls.certificate_not_valid_after.slice(0, 10))}</td></tr></table>`;
+    html += `<p style="margin-top:12px;"><span class="tag ${tls.pqc_hybrid_key_exchange_floor_met ? "amber" : "gray"}">${tls.pqc_hybrid_key_exchange_floor_met ? "TLS 1.3 floor met" : "Below TLS 1.3"}</span></p>`;
+    html += `<p class="empty-note">${esc(tls.note)}</p>`;
+    if (data.data_longevity_risk) {
+      const dl = data.data_longevity_risk;
+      html += `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--chip-bg);">` +
+        (dl.has_long_term_sensitive_data_signal
+          ? `<p><span class="tag red">Long-term sensitive data signal</span> ${dl.flagged_categories.map(esc).join(", ")}</p>`
+          : `<p class="empty-note">No tracked data-longevity keyword found in the description provided.</p>`) +
+        `<p class="empty-note">${esc(dl.method)}</p></div>`;
+    }
+    body.innerHTML = html;
+  } catch (e) {
+    heading.innerHTML = `<span class="tag amber">Error</span>`;
+    body.innerHTML = `<p class="empty-note">${esc(e.message)} -- the live API may be cold-starting (free tier sleeps after ~15 min idle); try again in a moment.</p>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 // Private-LLC entity-resolution fallback -- same shared GLEIF + EPA FRS
 // lookup chain portfolio-accumulation's data-hygiene check already uses
 // (MoatEngine.resolveEntityExistence in shared/moat-engine.js, not
@@ -396,6 +464,7 @@ function setupThemeToggle() {
   }));
   document.getElementById("check-btn").addEventListener("click", runCheck);
   document.getElementById("dns-check-btn").addEventListener("click", runDnsCheck);
+  document.getElementById("pqc-check-btn").addEventListener("click", runPqcCheck);
 })();
 </script>
 </html>
