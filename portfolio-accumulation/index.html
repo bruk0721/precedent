@@ -224,8 +224,10 @@
     <div id="cross-class-books-list" style="margin-top:10px;"></div>
     <div class="upload-row" style="margin-top:4px;">
       <button class="primary" id="run-cross-class-btn" style="display:none;">Run cross-class clash check</button>
+      <button class="secondary" id="run-shadow-clash-btn" style="display:none;">Run Multi-Binder Shadow Clash Matrix</button>
     </div>
     <div id="cross-class-result" style="margin-top:14px;"></div>
+    <div id="shadow-clash-result" style="margin-top:14px;"></div>
 
     <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--chip-bg);">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Back-year Occurrence &ldquo;Reserve Radar&rdquo;</div>
@@ -1234,6 +1236,8 @@ function renderCrossClassBooksList() {
   });
   runBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
   backYearBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
+  const shadowBtn = document.getElementById("run-shadow-clash-btn");
+  if (shadowBtn) shadowBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
 }
 function runCrossClassCheck() {
   const resultEl = document.getElementById("cross-class-result");
@@ -1292,6 +1296,93 @@ function runCrossClassCheck() {
   }).join("");
   html += `<p class="result-note" style="margin-top:10px;">Real summation of the Limit column across the labeled bordereaux you added, grouped by the same normalized-legal-name matching used everywhere else on this page -- not a new model, and not a blended severity score. An unlisted subsidiary or a materially different legal name for the same real entity across books will not be caught.${anySignedLine ? " Net figures apply each book's own Signed Line % (100% assumed where a book didn't carry that column)." : ""}</p>`;
   resultEl.innerHTML = html;
+}
+
+// Multi-Binder Shadow Clash Matrix (2026-12-12 critique): Lloyd's
+// Corporation's own systemic worry is 5 different coverholders quietly
+// feeding the same correlated peril into multiple classes of business
+// across a syndicate -- nobody holding just one binder can see it.
+// Reuses this page's own already-real per-row finding keys
+// (computeRowFindings, including the real vendor:openai/vendor:aws
+// clash keys) and CROSS_CLASS_BOOKS (the same labeled multi-bordereau
+// set the cross-class check above uses) -- pivoted by (peril/vendor)
+// x (book label + UMR + line of business), instead of by entity. Pure
+// real summation and grouping, same as the cross-class check -- no
+// new model.
+function computeShadowClashMatrix() {
+  // byEntity: normalized name -> Map<bookLabel, {row, findingKeys}> --
+  // keeps the real per-book row (for its own UMR/lineOfBusiness), not
+  // just an aggregated limit, unlike runCrossClassCheck's own byEntity.
+  const byEntity = new Map();
+  for (const book of CROSS_CLASS_BOOKS) {
+    for (const row of book.rows) {
+      const norm = normalize(row.insuredName);
+      if (!norm) continue;
+      const item = computeRowFindings(row);
+      const findingKeys = new Set(item.findings.map(f => f.key));
+      if (!findingKeys.size) continue;
+      const entity = byEntity.get(norm) || { displayName: row.insuredName, books: new Map() };
+      entity.books.set(book.label, { row, findingKeys });
+      byEntity.set(norm, entity);
+    }
+  }
+  const crossBookEntities = [...byEntity.values()].filter(e => e.books.size >= 2);
+
+  // column key: book label + its own real UMR (if any) + its own real
+  // line of business (if any) for THAT entity's row in that book --
+  // never invented, read straight off the uploaded bordereau.
+  const colKeyFor = (label, row) => `${label} | UMR ${row.umr || "(none on file)"} | ${row.lineOfBusiness || "(no LOB on file)"}`;
+
+  // perilKey -> colKey -> { entities: Set<normName>, netLimit }
+  const matrix = new Map();
+  const allCols = new Set();
+  for (const e of crossBookEntities) {
+    for (const [label, { row, findingKeys }] of e.books.entries()) {
+      const col = colKeyFor(label, row);
+      allCols.add(col);
+      for (const key of findingKeys) {
+        if (!matrix.has(key)) matrix.set(key, new Map());
+        const perCol = matrix.get(key);
+        const cell = perCol.get(col) || { entities: new Set(), netLimit: 0 };
+        if (!cell.entities.has(e.displayName)) { cell.entities.add(e.displayName); cell.netLimit += netLimitOf(row); }
+        perCol.set(col, cell);
+      }
+    }
+  }
+  // Only keep peril rows where the SAME peril shows up under 2+
+  // DIFFERENT columns -- a peril confined to one book/UMR/LOB combo is
+  // not a shadow clash, it is just that one binder's own known exposure.
+  const shadowRows = [...matrix.entries()].filter(([, perCol]) => perCol.size >= 2);
+  return { crossBookEntities, cols: [...allCols], shadowRows };
+}
+
+function runShadowClashMatrix() {
+  const resultEl = document.getElementById("shadow-clash-result");
+  if (CROSS_CLASS_BOOKS.length < 2) { resultEl.innerHTML = `<p class="empty-note">Add at least 2 labeled bordereaux above to check for a cross-binder shadow clash.</p>`; return; }
+  const { cols, shadowRows } = computeShadowClashMatrix();
+  if (!shadowRows.length) {
+    resultEl.innerHTML = `<p class="empty-note">No real peril/vendor key in this set is shared by insureds across 2 or more distinct book/UMR/line-of-business combinations -- nothing a single binder's own view would already miss.</p>`;
+    return;
+  }
+  let html = `<div style="font-weight:700;font-size:13.5px;margin:4px 0 8px;">Multi-Binder Shadow Clash Matrix</div>
+    <p class="result-note" style="margin-bottom:10px;">Rows below are real peril/vendor keys shared by the SAME normalized insured(s) across 2+ distinct book/UMR/line-of-business combinations in the labeled set above -- the real systemic-accumulation signal no single binder alone can see.</p>`;
+  html += `<table style="width:100%;border-collapse:collapse;font-size:12.5px;"><tr><th style="text-align:left;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Peril / vendor</th>${cols.map(c => `<th style="text-align:left;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">${esc(c)}</th>`).join("")}</tr>`;
+  for (const [key, perCol] of shadowRows) {
+    html += `<tr><td style="padding:4px 6px;font-weight:600;">${esc(categoryLabel(key))}</td>${cols.map(c => {
+      const cell = perCol.get(c);
+      return `<td style="padding:4px 6px;">${cell ? `${esc(cell.entities.size)} co. / ${esc(fmtUsd(cell.netLimit))}` : "&mdash;"}</td>`;
+    }).join("")}</tr>`;
+  }
+  html += `</table>`;
+  const sentences = shadowRows.map(([key, perCol]) => {
+    const cols2 = [...perCol.entries()];
+    const totalEntities = new Set();
+    let totalNet = 0;
+    for (const [, cell] of cols2) { for (const name of cell.entities) totalEntities.add(name); totalNet += cell.netLimit; }
+    return `<div class="insured-line">${esc(categoryLabel(key))}: ${cols2.map(([c]) => esc(c)).join(" and ")} are both exposed to ${totalEntities.size} real companie(s) under this peril/vendor &mdash; a combined ${esc(fmtUsd(totalNet))} net limit neither binder alone can see. (Overlap can be a shared entity, or distinct entities each separately matched -- see the matrix cell counts above.)</div>`;
+  }).join("");
+  resultEl.innerHTML = html + `<div style="margin-top:10px;">${sentences}</div>
+    <p class="result-note" style="margin-top:8px;">Same real summation and normalized-name matching as the cross-class check above -- not a new model. A net limit total here can double-count a shared entity's limit across its own UMR/LOB combinations if that entity itself appears under more than one column for the same peril; this reports the real per-column net limits, it does not attempt a single deduplicated book-wide figure.</p>`;
 }
 
 // Back-year Occurrence "Reserve Radar" -- pure recombination of two
@@ -2702,6 +2793,7 @@ async function init() {
     labelInput.value = "";
   });
   document.getElementById("run-cross-class-btn").addEventListener("click", runCrossClassCheck);
+  document.getElementById("run-shadow-clash-btn").addEventListener("click", runShadowClashMatrix);
   document.getElementById("run-back-year-btn").addEventListener("click", runBackYearRadar);
   document.getElementById("stage15-btn").addEventListener("click", () => {
     if (lastRunRows) runStage15(lastRunRows);
