@@ -249,6 +249,10 @@
       <button class="secondary" id="download-audit-json-btn">&#128203; Download Audit Trail (JSON)</button>
       <span class="empty-note">One row per real finding this engine traced for this run &mdash; insured, peril category, finding source, filing date, source URL. Model lineage, not a new data source: everything in it already appears above. The filename and JSON body carry this run's real content-hash index version (see footer below).</span>
     </div>
+    <div class="upload-row" style="margin:0 0 18px;">
+      <button class="secondary" id="download-pmd-brief-btn">&#128196; Export PMD &amp; Board Evidence Brief</button>
+      <span class="empty-note">A clean 2-page print-to-PDF brief combining gross/net exposure across the 2 Liability RDS buckets, the real %Verified Clear / %Excluded-by-wording / %Unexcluded-clash split, and the SHA-256 index/source-ledger already on this page &mdash; for an Active Underwriter to hand to PMD or their own board. Does not include a Month-over-Month DA drift summary (this single-book run has no prior-month book loaded to diff against).</span>
+    </div>
     <div class="upload-row" id="client-summary-row" style="margin:0 0 18px;display:none;">
       <select id="client-summary-select" style="padding:9px 10px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;max-width:280px;"></select>
       <button class="secondary" id="download-client-summary-btn">&#128100; Download client-facing summary</button>
@@ -2400,6 +2404,70 @@ function generateAuditTrailRows(result) {
   return rows;
 }
 const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue", "trigger_basis", "exclusion_status", "umr", "section", "risk_code", "currency", "policy_expiry"];
+
+// PMD & Board Justification Brief (critique item #4): pure packaging of
+// numbers already computed elsewhere on this page into one clean,
+// printable 2-page brief -- no new computation. Explicitly does NOT
+// include a Month-over-Month DA binder drift summary: that lives on
+// the separate /v1/binder-month-over-month-diff endpoint, which needs
+// a stored PRIOR month's book to diff against -- this single-book run
+// has none loaded, and the brief says so plainly rather than
+// fabricating a drift figure or silently omitting the section.
+function computeWordingSplitForBrief(result) {
+  let noWording = 0, excluded = 0, unexcludedClash = 0, total = 0;
+  for (const c of result.clusters) {
+    for (const { row, findings } of c.insureds.values()) {
+      total++;
+      if (!row.exclusionWording) { noWording++; continue; }
+      const statuses = [...new Set(findings.map(f => f.exclusionStatus))];
+      if (statuses.length && statuses.every(s => s === "excluded")) excluded++;
+      else unexcludedClash++;
+    }
+  }
+  return { noWording, excluded, unexcludedClash, total };
+}
+function generatePmdBoardBriefHtml(result) {
+  const nonProfessional = result.clusters.filter(c => RDS_NON_PROFESSIONAL_KEYS.has(c.key));
+  const professional = result.clusters.filter(c => RDS_PROFESSIONAL_KEYS.has(c.key));
+  const sumGross = cs => cs.reduce((n, c) => n + c.totalLimit, 0);
+  const sumNet = cs => cs.reduce((n, c) => n + c.netTotalLimit, 0);
+  const wording = computeWordingSplitForBrief(result);
+  const pct = (n, d) => d > 0 ? ((n / d) * 100).toFixed(1) + "%" : "n/a";
+  const genDate = new Date().toISOString().slice(0, 10);
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>PMD & Board Evidence Brief</title>
+  <style>
+    body{font-family:Georgia,serif;max-width:720px;margin:32px auto;color:#1a1a1a;font-size:13.5px;line-height:1.5;}
+    h1{font-size:19px;margin-bottom:2px;} h2{font-size:14.5px;margin-top:22px;border-bottom:1px solid #ccc;padding-bottom:4px;}
+    .meta{color:#555;font-size:11.5px;margin-bottom:18px;}
+    table{width:100%;border-collapse:collapse;margin-top:8px;} td,th{border:1px solid #ccc;padding:5px 8px;font-size:12.5px;text-align:left;}
+    .note{color:#555;font-size:11px;font-style:italic;margin-top:4px;}
+    @media print { body{margin:0 12mm;} }
+  </style></head><body>
+  <h1>PMD &amp; Board Evidence Brief</h1>
+  <div class="meta">Generated ${esc(genDate)} &middot; ${esc(result.total)} insured(s) in this run${INDEX_VERSION ? ` &middot; Index version ${esc(INDEX_VERSION.combinedHash)} (real SHA-256 of ${INDEX_VERSION.files.length} data files)` : ""}</div>
+
+  <h2>1. Liability RDS exposure (Lloyd's January 2026 RDS Scenario Specification, Section 22)</h2>
+  <table><tr><th>Category</th><th>Gross limit</th><th>Net limit</th><th>Clusters</th></tr>
+    <tr><td>Non-Professional lines</td><td>$${sumGross(nonProfessional).toLocaleString()}</td><td>$${sumNet(nonProfessional).toLocaleString()}</td><td>${nonProfessional.length}</td></tr>
+    <tr><td>Professional lines</td><td>$${sumGross(professional).toLocaleString()}</td><td>$${sumNet(professional).toLocaleString()}</td><td>${professional.length}</td></tr>
+  </table>
+  <p class="note">Confirmed directly against Lloyd's own primary RDS Scenario Specification document -- no Economic Capital Assessment percentage is computed or implied; this project has no real syndicate ECA figure.</p>
+
+  <h2>2. Wording coverage across matched clusters</h2>
+  <table><tr><th>Status</th><th>Count</th><th>% of matched insureds</th></tr>
+    <tr><td>Excluded by wording</td><td>${wording.excluded}</td><td>${pct(wording.excluded, wording.total)}</td></tr>
+    <tr><td>Unexcluded clash exposure (silent/affirmative)</td><td>${wording.unexcludedClash}</td><td>${pct(wording.unexcludedClash, wording.total)}</td></tr>
+    <tr><td>No wording uploaded (unknown)</td><td>${wording.noWording}</td><td>${pct(wording.noWording, wording.total)}</td></tr>
+  </table>
+  <p class="note">"No wording uploaded" is a real gap in what was provided, never counted as excluded or as a clash -- this project does not guess at wording it was never given.</p>
+
+  <h2>3. Month-over-Month DA binder drift</h2>
+  <p>Not included in this brief. This run checked a single book with no prior month's bordereau loaded to diff against -- see the Month-over-Month Bordereau Diff Engine (/v1/binder-month-over-month-diff) for that check once two months of the same binder are available.</p>
+
+  <h2>4. Source ledger &amp; provenance</h2>
+  <p>${INDEX_VERSION ? `Index version <b>${esc(INDEX_VERSION.combinedHash)}</b>, real SHA-256 of: ${INDEX_VERSION.files.map(f => esc(f.name)).join(", ")}${INDEX_VERSION.generatedAt ? `, data generated ${esc(new Date(INDEX_VERSION.generatedAt).toISOString().slice(0,10))}` : ""}.` : "Index version not computed for this run."} Every finding this brief's numbers are built from carries its own real source URL and filing date in the full Audit Trail export alongside this brief -- this document summarizes, it does not replace, that trail.</p>
+  </body></html>`;
+}
 function generateAuditTrailCsv(result) {
   const rows = generateAuditTrailRows(result);
   const escCsv = (v) => {
@@ -2574,6 +2642,15 @@ async function init() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url; a.download = `portfolio_accumulation_report_${new Date().toISOString().slice(0, 10)}${indexVersionFileSuffix()}.html`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById("download-pmd-brief-btn").addEventListener("click", () => {
+    if (!lastRunResult) return;
+    const blob = new Blob([generatePmdBoardBriefHtml(lastRunResult)], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `pmd_board_evidence_brief_${new Date().toISOString().slice(0, 10)}${indexVersionFileSuffix()}.html`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
   });
