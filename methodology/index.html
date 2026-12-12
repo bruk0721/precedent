@@ -191,6 +191,19 @@
   </div>
 
   <div class="card">
+    <span class="tag red">A second, genuinely different attempt -- also did not reach the target</span>
+    <h2>Human-epidemiology PubMed filter + SEC EDGAR cross-domain corroboration (tested, did not solve the false-positive rate)</h2>
+    <p>A later critique proposed something structurally different from the mechanism-override attempt above: (1) filter the PubMed query itself to real human epidemiological/clinical study types via MeSH terms ("Humans"[MeSH] AND ("Cohort Studies"[MeSH] OR "Case-Control Studies"[MeSH] OR "Epidemiologic Studies"[MeSH])) instead of counting every paper mentioning a substance, and (2) require a second, independent corroboration signal -- real SEC EDGAR 10-K/8-K mention velocity -- before an alert actually fires, not just the PubMed score crossing 65 alone. Built and backtested against the same 6 positives and 18 negative controls (<code>gate_human_epi_edgar_corroboration_pipeline.py</code>), using real, live calls to both PubMed and EDGAR's full-text search, not cached or simulated data:</p>
+    <table>
+      <tr><th>Rule tested</th><th>Precision</th><th>Recall</th><th>False-positive rate</th></tr>
+      <tr><td>Human-epi-filtered PubMed &ge;65 AND EDGAR 10-K/8-K mention velocity corroboration</td><td>35.7%</td><td>83.3%</td><td>50.0%</td></tr>
+      <tr><td><em>Original single-signal baseline, for comparison</em></td><td><em>31.6%</em></td><td><em>100.0%</em></td><td><em>72.2%</em></td></tr>
+      <tr><td><em>Best prior attempt (AND-only mechanism+citation gate, above)</em></td><td><em>33.3%</em></td><td><em>100.0%</em></td><td><em>66.7%</em></td></tr>
+    </table>
+    <p>This is the best false-positive rate this project has achieved so far -- a real, material improvement (50.0% vs. 72.2% baseline) -- but it still falls well short of the proposed &lt;15% target, and it cost something the earlier attempts didn't: recall dropped from 100% to 83.3%, because <code>social_media_mental_health</code> never picked up EDGAR mention-velocity corroboration in the same window its PubMed score crossed 65 (a real MDL this project's own backtest has never missed before). 9 of the 18 negative controls still fire anyway: bisphenol A, microplastics, chlorpyrifos, acrylamide, parabens, perchlorate, tianeptine, kratom, and cannabidiol all have both elevated human-epidemiology publication activity AND real SEC EDGAR mention velocity, without ever becoming a federal mass tort -- corroboration from a company's own risk-factor disclosures turns out to correlate with "this is a substance companies are worried about and disclosing," not specifically "this is about to become litigated." Reported here in full, including the recall cost, rather than only the precision/FPR improvement that looks better in isolation.</p>
+  </div>
+
+  <div class="card">
     <span class="tag red">Honestly still missing</span>
     <h2>What this whitepaper does not yet claim</h2>
     <ul>
