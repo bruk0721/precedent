@@ -198,7 +198,7 @@
     <p class="upload-status" id="benchmark-status" style="margin-top:4px;"></p>
   </div>
 
-  <div class="card">
+  <div class="card" id="prequote">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg></span>10-second pre-quote check</h2>
     <p class="card-sub">A minimal, fast version of this site's existing single-account lookup tools (peril-category match, GLEIF/EPA FRS entity resolution, Claim Watchlist) for a front-line underwriter to run on <b>one prospective insured before quoting</b> &mdash; not a new check, just the existing outputs condensed into one verdict with real sources cited. For a whole uploaded book, use the bordereau upload below instead.</p>
     <div class="upload-row">
@@ -327,6 +327,22 @@ Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-he
     <button class="btn primary" id="bd-run-btn">Check binder rules</button>
     <div id="bd-result" style="margin-top:14px;"></div>
     <p class="card-sub" style="margin-top:14px;margin-bottom:0;">Every breach is a deterministic check against the rules above or a real external source, never an inference. The CPSC recall check is a real, live, substring match of each company name against recall title/description text &mdash; not a certified manufacturer-identity join, same caveat as <a href="../claim-watchlist/">Claim Watchlist</a>. Checks up to 50 insureds per run.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M2 12a10 10 0 1 0 20 0 10 10 0 0 0-20 0z"/></svg></span>Verified Clear %</h2>
+    <p class="card-sub">The same paste below runs both real checks above &mdash; entity resolution and Binder Drift &mdash; and rolls them into one number: what share of this submission is <b>Verified Clear</b> (a real record resolved it, AND it triggered zero binder-rule breaches). This is aggregation of the two checks above, not a new data source or a new score.</p>
+    <textarea id="vc-insureds-input" placeholder="3M, 325211, MN, occurrence
+Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-height:90px;padding:11px 14px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13.5px;resize:vertical;margin-bottom:10px;"></textarea>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <input type="text" id="vc-prohibited-naics" placeholder="Prohibited NAICS codes, comma-separated" style="padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;">
+      <input type="text" id="vc-prohibited-states" placeholder="Prohibited states, comma-separated" style="padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;">
+      <input type="text" id="vc-required-trigger" placeholder="Required trigger basis, e.g. occurrence" style="padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;">
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted);"><input type="checkbox" id="vc-check-recalls"> Check each insured for a real, live CPSC recall match</label>
+    </div>
+    <button class="btn primary" id="vc-run-btn">Compute Verified Clear %</button>
+    <div id="vc-result" style="margin-top:14px;"></div>
+    <p class="card-sub" style="margin-top:14px;margin-bottom:0;"><b>Verified Clear means two real things happened, nothing inferred</b>: a live entity-resolution source found a record, AND zero Binder Drift breaches triggered. It is not a loss-ratio prediction or a bind/decline recommendation &mdash; an insured that is NOT Verified Clear may simply be unresolved (no record found under any source), not confirmed risky. <b>On real measured speed, not a marketing number</b>: with the live CPSC recall check off, this ran 3.6&ndash;21s per insured in direct testing depending on which entity-resolution source (if any) matched; with it on, add another 20&ndash;33s per insured for that one live external call &mdash; a realistic single-submission total is roughly 24&ndash;54s with recall-checking on, not a flat "10 seconds." That faster figure describes the separate, narrower <a href="#prequote">10-second pre-quote check</a> above (GLEIF/EPA FRS entity resolution + Claim Watchlist only, no Binder Drift, no live recall check) &mdash; a different tool, not this one. Checks up to 50 insureds per run, same live-call bottleneck as Binder Drift above.</p>
   </div>
 
   <div class="card">
@@ -853,6 +869,60 @@ async function runBinderDrift() {
     } else {
       html += `<p class="empty-note">No breaches against the rules you set.</p>`;
     }
+    resultEl.innerHTML = html;
+  } catch (e) {
+    resultEl.innerHTML = `<p class="result-note">Could not reach the live API (${esc(e.message)}).</p>`;
+  }
+  btn.disabled = false;
+}
+
+// Verified Clear % (api-backend's verified_clear_rollup.py): pure
+// aggregation of entity resolution + Binder Drift, same insured-paste
+// format as Binder Drift above, reused verbatim rather than re-parsed
+// differently. Real measured latency with the live CPSC recall check
+// on is 24-54s per the project archive -- deliberately NOT advertised
+// as "10 seconds" anywhere in this card's copy, to avoid conflating it
+// with the separate, narrower pre-quote check above.
+async function runVerifiedClearRollup() {
+  const resultEl = document.getElementById("vc-result");
+  const btn = document.getElementById("vc-run-btn");
+  const lines = document.getElementById("vc-insureds-input").value.split("\n").map(l => l.trim()).filter(Boolean);
+  if (!lines.length) { resultEl.innerHTML = `<p class="empty-note">Paste at least one insured.</p>`; return; }
+  if (lines.length > 50) { resultEl.innerHTML = `<p class="empty-note">Up to 50 insureds per run -- you pasted ${lines.length}.</p>`; return; }
+
+  const insureds = lines.map(line => {
+    const [name, naics, state, trigger] = line.split(",").map(s => (s || "").trim());
+    return { company_name: name, naics_code: naics || null, state: state || null, trigger_basis: trigger || null };
+  }).filter(i => i.company_name);
+
+  const rules = {
+    prohibited_naics: document.getElementById("vc-prohibited-naics").value.split(",").map(s => s.trim()).filter(Boolean),
+    prohibited_states: document.getElementById("vc-prohibited-states").value.split(",").map(s => s.trim()).filter(Boolean),
+    required_trigger_basis: document.getElementById("vc-required-trigger").value.trim() || null,
+    check_active_recalls: document.getElementById("vc-check-recalls").checked,
+  };
+
+  btn.disabled = true;
+  resultEl.innerHTML = `<p class="result-note">Checking ${insureds.length} insured(s) &mdash; entity resolution + Binder Drift${rules.check_active_recalls ? ", plus a live CPSC recall check per insured: this can take 20-50+ seconds, not 10" : ""}&hellip;</p>`;
+  const apiBase = "https://precedent-demo-api.onrender.com";
+  try {
+    const resp = await fetch(`${apiBase}/v1/verified-clear-rollup`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ insureds, rules }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || `API returned ${resp.status}`);
+
+    let html = `<div class="digest-summary" style="padding:4px 0 10px;">
+      <div class="digest-stat"><div class="n ${data.verified_clear_pct >= 50 ? "green" : "gray"}">${esc(data.verified_clear_pct)}%</div><div class="label">Verified Clear</div></div>
+      <div class="digest-stat"><div class="n">${esc(data.verified_clear_count)}</div><div class="label">of ${esc(data.insureds_checked)} insureds</div></div>
+    </div>`;
+    html += data.results.map(r => {
+      const tag = r.verified_clear ? '<span class="tag green">Verified Clear</span>'
+        : (r.binder_drift_flagged ? '<span class="tag red">Binder Drift breach</span>' : '<span class="tag gray">Unresolved</span>');
+      return `<div class="insured-line">${tag} <b>${esc(r.insured_name)}</b>${r.entity_resolved_via ? ` &middot; resolved via ${esc(r.entity_resolved_via)}` : ""}` +
+        (r.binder_drift_breaches.length ? "<br>" + r.binder_drift_breaches.map(b => `<span class="result-note">&bull; ${esc(b.detail)}</span>`).join("<br>") : "") + `</div>`;
+    }).join("");
     resultEl.innerHTML = html;
   } catch (e) {
     resultEl.innerHTML = `<p class="result-note">Could not reach the live API (${esc(e.message)}).</p>`;
@@ -2145,6 +2215,7 @@ async function init() {
     if (lastRunRows) runStage15(lastRunRows);
   });
   document.getElementById("bd-run-btn").addEventListener("click", runBinderDrift);
+  document.getElementById("vc-run-btn").addEventListener("click", runVerifiedClearRollup);
 }
 init();
 </script>
