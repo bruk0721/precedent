@@ -169,6 +169,29 @@
 </div>
 
 <div class="wrap">
+  <div class="card" id="desk-class-selector" style="padding:14px 18px;">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;">
+      <div style="flex:1;min-width:260px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px;">Desk</div>
+        <select id="desk-mode-select" style="width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+          <option value="all" selected>All sections (full detail)</option>
+          <option value="underwriter">Underwriter Desk (at the Box / pre-bind)</option>
+          <option value="da">Delegated Authority Desk (binder oversight)</option>
+          <option value="pmd">CUO / Actuarial / PMD Desk</option>
+        </select>
+      </div>
+      <div style="flex:1;min-width:260px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px;">Class of business</div>
+        <select id="class-of-business-select" style="width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+          <option value="all" selected>All classes</option>
+          <option value="gl">US E&amp;S GL / Umbrella / Product Liability</option>
+          <option value="dando">D&amp;O / Financial Lines</option>
+          <option value="techeo">Tech E&amp;O / Silent AI</option>
+        </select>
+      </div>
+    </div>
+    <p class="card-sub" style="margin:8px 0 0;">Both are a <b>visibility filter over sections already on this page, nothing more</b> &mdash; neither reruns a check, changes a number, or hides a figure that was already computed. "All" shows every section this page has, same as before this filter existed.</p>
+  </div>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Load Bordereau (CSV / XLSX, London Market headers recognized)</h2>
     <p class="card-sub">A real anonymized bordereau, <code>.xlsx</code> or <code>.csv</code>, with columns matched by header name (any order) &mdash; or paste the same shape below. <strong>Nothing you upload is sent to a server</strong> &mdash; matching runs entirely in your browser against public data already loaded on this page.</p>
@@ -219,7 +242,7 @@
     <div id="prequote-result" style="margin-top:12px;"></div>
   </div>
 
-  <div class="card">
+  <div class="card" id="cross-class-card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Cross-class accumulation across multiple bordereaux</h2>
     <p class="card-sub">The question above answers accumulation <em>within</em> one bordereau. This answers the other real ask: the same insured appearing in a General Liability bordereau <em>and</em> a D&amp;O bordereau <em>and</em> a Cyber bordereau &mdash; what's the <b>combined net limit</b> exposed to the same peril across all of them. Run the engine above for one class of business, label it, add it below, then repeat for your other classes. Entity matching reuses the same normalized-name logic as everything else on this page &mdash; still runs entirely in your browser.</p>
     <div class="upload-row">
@@ -262,7 +285,7 @@
       <button class="secondary" id="download-audit-json-btn">&#128203; Download Audit Trail (JSON)</button>
       <span class="empty-note">One row per real finding this engine traced for this run &mdash; insured, peril category, finding source, filing date, source URL. Model lineage, not a new data source: everything in it already appears above. The filename and JSON body carry this run's real content-hash index version (see footer below).</span>
     </div>
-    <div class="upload-row" style="margin:0 0 18px;">
+    <div class="upload-row" id="pmd-brief-row" style="margin:0 0 18px;">
       <button class="secondary" id="download-pmd-brief-btn">&#128196; Export PMD &amp; Board Evidence Brief</button>
       <span class="empty-note">A clean 2-page print-to-PDF brief combining gross/net exposure across the 2 Liability RDS buckets, the real %Verified Clear / %Excluded-by-wording / %Unexcluded-clash split, and the SHA-256 index/source-ledger already on this page &mdash; for an Active Underwriter to hand to PMD or their own board. Does not include a Month-over-Month DA drift summary (this single-book run has no prior-month book loaded to diff against).</span>
     </div>
@@ -311,9 +334,11 @@
     </div>
     <div id="venue-callout"></div>
     <div id="mdl-venue-callout"></div>
-    <div id="severity-reference-callout"></div>
-    <div id="wording-reference-callout"></div>
-    <div id="liability-rds-callout"></div>
+    <div id="pmd-analytics-wrapper">
+      <div id="severity-reference-callout"></div>
+      <div id="wording-reference-callout"></div>
+      <div id="liability-rds-callout"></div>
+    </div>
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;display:none;" id="wording-levers-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Binder wording mechanics &amp; renewal levers</div>
       <p class="card-sub" style="margin-bottom:10px;">Fetch a binder already stored via the Slip Wording Extraction endpoint to apply its real, deterministically-extracted contract mechanics (batch clause, retroactive date, defense basis) against this run's clusters, then try renewal levers against this book -- all pure arithmetic on numbers already on this page, no stochastic loss modeling.</p>
@@ -424,6 +449,58 @@ function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 // restatement of a rule already computed/disclosed elsewhere on this
 // page.
 function tip(label, explanation) { return `<span class="term-tip" title="${esc(explanation)}">${esc(label)}</span>`; }
+
+// Desk Mode + Class-of-Business (2026-12-12 critique): a VISIBILITY
+// FILTER over sections already on this page, nothing more. Neither
+// selector reruns a check, changes a number, or hides a figure that
+// was already computed -- "all" on both shows every section exactly
+// as before this filter existed. Each map lists only the element IDs
+// that are genuinely distinctive to one or more desks/classes; any ID
+// not listed here is foundational/shared and stays visible regardless
+// of either selector (the main digest stats, the Contract-Shield
+// Waterfall, the cluster/isolated/clean lists, Stage 1.5/Stage 2
+// regulatory verification, and the core report/audit-trail downloads).
+const DESK_SECTION_MAP = {
+  prequote: ["underwriter"],
+  "greenlight-card": ["underwriter"],
+  "wording-levers-card": ["underwriter", "pmd"],
+  "cross-class-card": ["da"],
+  "hygiene-card": ["da"],
+  "treaty-card": ["pmd"],
+  "policy-structure-card": ["pmd"],
+  "pmd-analytics-wrapper": ["pmd"],
+  "pmd-brief-row": ["pmd"],
+};
+const CLASS_SECTION_MAP = {
+  "treaty-card": ["gl"],
+  "policy-structure-card": ["gl"],
+  "pmd-analytics-wrapper": ["dando"],
+  "cross-class-card": ["techeo"],
+};
+function applyDeskClassFilters() {
+  const desk = document.getElementById("desk-mode-select")?.value || "all";
+  const cls = document.getElementById("class-of-business-select")?.value || "all";
+  const ids = new Set([...Object.keys(DESK_SECTION_MAP), ...Object.keys(CLASS_SECTION_MAP)]);
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const deskTags = DESK_SECTION_MAP[id];
+    const classTags = CLASS_SECTION_MAP[id];
+    const deskOk = desk === "all" || !deskTags || deskTags.includes(desk);
+    const classOk = cls === "all" || !classTags || classTags.includes(cls);
+    // Only override display when the element isn't otherwise hidden
+    // for its own reason (e.g. "no cluster yet this run" -- those
+    // cards start/stay display:none until a run populates them; this
+    // filter must not force one open that has nothing to show).
+    if (!deskOk || !classOk) {
+      if (el.dataset.filterHidden === undefined) el.dataset.filterHidden = el.style.display;
+      el.style.display = "none";
+    } else if (el.dataset.filterHidden !== undefined) {
+      el.style.display = el.dataset.filterHidden;
+      delete el.dataset.filterHidden;
+    }
+  }
+}
 function fmtUsd(n) {
   if (!n || isNaN(n)) return "$0";
   const abs = Math.abs(n);
@@ -2433,6 +2510,14 @@ function runPortfolioCheck(rows) {
   lastRunRows = rows;
   lastHygieneByName = null; // a new book's entity resolution hasn't been checked yet
   const result = lastRunResult;
+  // Clear any Desk/Class filter's cached "I hid this" state before this
+  // run's own per-card visibility logic (greenlight-card, wording-levers-
+  // card, etc.) runs fresh below -- otherwise a stale capture from an
+  // earlier run could wrongly re-show a card this run legitimately has
+  // nothing to show in (see applyDeskClassFilters).
+  for (const id of new Set([...Object.keys(DESK_SECTION_MAP), ...Object.keys(CLASS_SECTION_MAP)])) {
+    delete document.getElementById(id)?.dataset.filterHidden;
+  }
   document.getElementById("digest-card").style.display = "block";
   document.getElementById("stage15-result").innerHTML = "";
 
@@ -2487,6 +2572,7 @@ function runPortfolioCheck(rows) {
   document.getElementById("digest-clean").innerHTML = result.clean.length
     ? `<p class="card-sub" style="margin-top:4px;">Clean (${result.clean.length}): <span class="plain-list">${result.clean.map(x => esc(x.row.insuredName)).join(", ")}</span></p>`
     : "";
+  applyDeskClassFilters();
 }
 
 // Downloadable Portfolio Accumulation Report -- a self-contained HTML
@@ -2836,6 +2922,9 @@ async function init() {
   document.getElementById("run-btn").addEventListener("click", () => {
     runPortfolioCheck(parseBordereauText(document.getElementById("csv-input").value));
   });
+  document.getElementById("desk-mode-select").addEventListener("change", applyDeskClassFilters);
+  document.getElementById("class-of-business-select").addEventListener("change", applyDeskClassFilters);
+  applyDeskClassFilters();
   document.getElementById("prequote-btn").addEventListener("click", runPreQuoteCheck);
   document.getElementById("sample-btn").addEventListener("click", () => {
     document.getElementById("csv-input").value = SAMPLE_BOOK;
