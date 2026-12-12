@@ -194,6 +194,11 @@
     </div>
     <p class="upload-status" id="upload-status"></p>
     <div class="try-examples">
+      <button id="scenario-es-btn">US E&amp;S Casualty Binder (UMR Sample)</button>
+      <button id="scenario-dando-btn">D&amp;O &amp; Silent AI Book</button>
+      <button id="scenario-shadow-btn">Multi-Coverholder Shadow Clash (3 UMRs)</button>
+    </div>
+    <div class="try-examples" style="margin-top:6px;">
       <button id="sample-btn">Try: a sample 12-insured bordereau</button>
       <button id="benchmark-btn">Try: a 600-insured E&amp;S benchmark book</button>
     </div>
@@ -2724,6 +2729,55 @@ Palmetto Medical Devices,339112,22000000,SC,4000000,0,Product Liability,Claims-M
 Sterling Industrial Supply,423830,30000000,TX,5000000,0,General Liability,Occurrence,,
 Cascade Regional Airlines,481111,900000000,TX,6000000,0,General Liability,Occurrence,,`;
 
+// Three 1-click realistic scenario pills (2026-12-12 critique): so a
+// first-time reviewer sees the page come alive without uploading
+// their own file. Each reuses real company names already carrying a
+// real, sourced flag elsewhere on this site (PFAS/talc defendants from
+// SAMPLE_BOOK, or real SEC 10-K AI-dependency filers from
+// shared/silent_ai_exposure.json) -- every policy-level number
+// (limit, attachment point, UMR, state, revenue) attached to them here
+// is invented for this demo, same disclosed pattern as the existing
+// 600-insured benchmark book.
+const SCENARIO_ES_CASUALTY = `insured_name,naics,revenue,state,limit,attachment_point,line_of_business,trigger_basis,signed_line_pct,exclusion_wording,umr,section
+3M Co,325998,35000000000,MN,25000000,0,General Liability; Product Liability,Occurrence,15,"This policy excludes any claim arising from PFAS, perfluoroalkyl, or polyfluoroalkyl substances.",B0509QA123456,Casualty Binder A
+Chemours Co,325199,6000000000,DE,20000000,10000000,Product Liability,Occurrence,20,"Coverage is affirmatively extended to PFAS-related claims up to the sublimit of $5,000,000.",B0509QA123456,Casualty Binder A
+Johnson Controls International plc,334512,27000000000,WI,15000000,0,General Liability,Claims-Made,,,B0509QA123456,Casualty Binder A
+Mohawk Industries Inc,314110,11000000000,GA,10000000,50000000,Product Liability,Occurrence,25,,B0509QA123456,Casualty Binder A
+Essential Utilities Inc,221310,2000000000,PA,8000000,0,General Liability,Occurrence,,,B0509QA123456,Casualty Binder A
+Driftwood Bakery Co,311812,8000000,OH,2000000,0,General Liability,Occurrence,,,B0509QA123456,Casualty Binder A
+Northfield Appliance Co,335220,15000000,MI,3000000,0,Product Liability,Occurrence,,,B0509QA123456,Casualty Binder A
+Riverstone Baby Products,339910,5000000,CA,1500000,0,Product Liability,Occurrence,,,B0509QA123456,Casualty Binder A
+Sterling Industrial Supply,423830,30000000,TX,5000000,0,General Liability,Occurrence,,,B0509QA123456,Casualty Binder A`;
+
+const SCENARIO_DANDO_AI = `insured_name,naics,revenue,state,limit,attachment_point,line_of_business,trigger_basis,signed_line_pct,exclusion_wording,umr
+ServiceNow Inc,511210,9000000000,CA,15000000,0,D&O; Tech E&O,Claims-Made,10,,B0509QA200001
+Aspen Technology Inc,511210,1100000000,MA,10000000,0,D&O; Professional Indemnity,Claims-Made,15,,B0509QA200001
+8x8 Inc,517911,500000000,CA,8000000,0,Tech E&O,Claims-Made,20,,B0509QA200001
+Extreme Networks Inc,334210,340000000,CA,6000000,0,D&O,Claims-Made,,,B0509QA200001
+Alteryx Inc,511210,250000000,CA,5000000,0,Tech E&O; Professional Indemnity,Claims-Made,,"This policy excludes any claim arising from the insured's use of artificial intelligence or machine learning in its products or services.",B0509QA200001
+Amgen Inc,325414,28000000000,CA,30000000,0,D&O,Claims-Made,10,"This policy excludes claims arising from the use of artificial intelligence or machine learning systems.",B0509QA200001`;
+
+const SHADOW_CLASH_BOOKS = [
+  {
+    label: "Coverholder A (GL)", lineOfBusiness: "GL", umr: "B0509QA300AAA", csv:
+`insured_name,naics,revenue,state,limit,line_of_business,umr
+3M Co,325998,35000000000,MN,25000000,GL,B0509QA300AAA
+Sterling Industrial Supply,423830,30000000,TX,5000000,GL,B0509QA300AAA`,
+  },
+  {
+    label: "Coverholder B (Cyber)", lineOfBusiness: "Cyber", umr: "B0509QA300BBB", csv:
+`insured_name,naics,revenue,state,limit,line_of_business,umr
+Amgen Inc,325414,28000000000,CA,10000000,Cyber,B0509QA300BBB
+Riverstone Baby Products,339910,5000000,CA,2000000,Cyber,B0509QA300BBB`,
+  },
+  {
+    label: "Coverholder C (D&O)", lineOfBusiness: "D&O", umr: "B0509QA300CCC", csv:
+`insured_name,naics,revenue,state,limit,line_of_business,umr
+3M Co,325998,35000000000,MN,10000000,D&O,B0509QA300CCC
+Amgen Inc,325414,28000000000,CA,15000000,D&O,B0509QA300CCC`,
+  },
+];
+
 // Index versioning (item 4, PRA SS1/23-relevant point-in-time
 // reproducibility): a real SHA-256 content hash of each data file this
 // engine actually reads, computed client-side via the Web Crypto API --
@@ -2786,6 +2840,24 @@ async function init() {
   document.getElementById("sample-btn").addEventListener("click", () => {
     document.getElementById("csv-input").value = SAMPLE_BOOK;
     runPortfolioCheck(parseBordereauText(SAMPLE_BOOK));
+  });
+  document.getElementById("scenario-es-btn").addEventListener("click", () => {
+    document.getElementById("csv-input").value = SCENARIO_ES_CASUALTY;
+    runPortfolioCheck(parseBordereauText(SCENARIO_ES_CASUALTY));
+  });
+  document.getElementById("scenario-dando-btn").addEventListener("click", () => {
+    document.getElementById("csv-input").value = SCENARIO_DANDO_AI;
+    runPortfolioCheck(parseBordereauText(SCENARIO_DANDO_AI));
+  });
+  document.getElementById("scenario-shadow-btn").addEventListener("click", () => {
+    CROSS_CLASS_BOOKS.length = 0;
+    for (const book of SHADOW_CLASH_BOOKS) {
+      addCrossClassBook(book.label, parseBordereauText(book.csv));
+    }
+    document.getElementById("csv-input").value = SHADOW_CLASH_BOOKS[SHADOW_CLASH_BOOKS.length - 1].csv;
+    runPortfolioCheck(parseBordereauText(SHADOW_CLASH_BOOKS[SHADOW_CLASH_BOOKS.length - 1].csv));
+    runShadowClashMatrix();
+    document.getElementById("shadow-clash-result")?.scrollIntoView({ behavior: "smooth", block: "center" });
   });
   document.getElementById("benchmark-btn").addEventListener("click", async () => {
     const btn = document.getElementById("benchmark-btn");
