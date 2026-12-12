@@ -68,14 +68,15 @@
 
   <div class="card">
     <span class="tag">Subscriptions</span>
-    <h2>Submit your book once. Get alerted automatically.</h2>
-    <p>Every tool also has a standing-subscription watcher: submit your open claims, insured facilities, or deal pipeline once, and it gets re-checked automatically on every data refresh &mdash; new matches only, never a duplicate alert. That's the real workflow-lock-in answer: nobody re-pastes a name into a web form.</p>
+    <h2>Submit your book once. See only what's new.</h2>
+    <p>One real tool &mdash; Claim Watchlist &mdash; has an actual standing-subscription mechanism today: a GitHub Actions workflow re-checks the subscribed list daily and publishes an append-only alert log, so the <a href="../book-monitor/">Book Monitor</a> page shows only genuinely new matches, not a duplicate of yesterday's. It still has one honest, disclosed gap: no email/Slack/webhook channel exists in this environment, so nothing pushes to you &mdash; you still have to come look at the page. See Book Monitor's own notes for the full detail.</p>
+    <p>Disclosure Auditor, Hospital Infection Radar, and Firefighter Pricing do <strong>not</strong> have this yet &mdash; each is a one-off, re-run-it-yourself check today, with no subscription list, no daily re-check, and no alert log behind it. An earlier version of this page implied otherwise; corrected here rather than left to overstate what's actually running.</p>
     <table>
-      <tr><th>Watcher</th><th>Cadence</th></tr>
-      <tr><td>Claim Watchlist subscriptions &mdash; live view: <a href="../book-monitor/">Book Monitor</a></td><td>Daily</td></tr>
-      <tr><td><a href="../disclosure-audit/">Disclosure Auditor</a> subscriptions</td><td>Daily</td></tr>
-      <tr><td><a href="../hai-radar/">Hospital Infection Radar</a> subscriptions</td><td>Daily</td></tr>
-      <tr><td><a href="../firefighter-pricing/">Firefighter Pricing</a> subscriptions</td><td>On each pricing-engine refresh (tied to new NFIRS data, not daily)</td></tr>
+      <tr><th>Tool</th><th>Real subscription mechanism?</th></tr>
+      <tr><td>Claim Watchlist &mdash; <a href="../book-monitor/">Book Monitor</a></td><td>Yes &mdash; daily re-check, new-only alert log. No push delivery.</td></tr>
+      <tr><td><a href="../disclosure-audit/">Disclosure Auditor</a></td><td>No &mdash; one-off check only</td></tr>
+      <tr><td><a href="../hai-radar/">Hospital Infection Radar</a></td><td>No &mdash; one-off check only</td></tr>
+      <tr><td><a href="../firefighter-pricing/">Firefighter Pricing</a></td><td>No &mdash; one-off check only</td></tr>
     </table>
   </div>
 
