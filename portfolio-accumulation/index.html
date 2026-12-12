@@ -184,6 +184,7 @@
       <tr><td><b>Trigger Basis</b></td><td><code>occurrence vs claims-made, trigger basis, trigger</code></td><td>Optional &mdash; flags long-tail occurrence exposure</td></tr>
       <tr><td><b>Risk Description</b></td><td><code>risk description, operations description, nature of business, operations narrative</code></td><td>Optional &mdash; free-text operations narrative, matched against this engine's own tracked-category keyword list to tell apart two insureds sharing one NAICS code</td></tr>
       <tr><td><b>Signed Line %</b></td><td><code>signed line %, signed line, signed_line_pct, line share, participation %, participation, signed %, line %</code></td><td>Optional &mdash; a Lloyd's syndicate's actual share of the layer (e.g. 15 or 0.15 for 15%). Computes <b>Net Syndicate Limit</b> (Limit &times; Signed Line %) alongside the Gross Ground-Up Limit everywhere a total limit is shown. Defaults to 100% (full line) per row when absent, disclosed below.</td></tr>
+      <tr><td><b>UMR / Section / Risk Code / Currency / Expiry</b></td><td><code>UMR, section, risk code, currency, expiry date</code> (standard London Market/Lloyd's slip headers)</td><td>Optional, passthrough only &mdash; carried into the audit-trail export for traceability back to the original slip/bordereau row. None of these 5 feed any computation on this page today: Currency is shown exactly as uploaded with <b>no live FX conversion</b> performed (a multi-currency book's Limit totals are not currency-normalized -- real, disclosed scope, not an oversight).</td></tr>
     </table>
     <textarea id="csv-input" placeholder="insured_name,naics,revenue,state,limit&#10;3M Co,325998,35000000000,MN,25000000&#10;Acme Bakery Co,311812,8000000,OH,2000000&#10;..."></textarea>
     <div class="upload-row">
@@ -260,7 +261,7 @@
     </div>
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="stage15-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Stage 1.5: facility-verified chemical exposure &amp; entity resolution</div>
-      <p class="card-sub" style="margin-bottom:10px;">Runs the whole book (not capped at 25) against a real bulk-ingested local index &mdash; EPA ECHO/TRI/CDR, CPSC, openFDA &mdash; no live call per row, so this answers whether a NAICS-flagged insured's actual facility reports handling the chemical, not just a sector guess. Also runs real GLEIF entity resolution to roll subsidiaries of the same parent into one node, replacing pure name-matching for that question. GLEIF lookups are live (capped at 200 names/request); the chemical screen is a local lookup.</p>
+      <p class="card-sub" style="margin-bottom:10px;">Runs the whole book (not capped at 25) against a real bulk-ingested local index &mdash; EPA ECHO/TRI/CDR, CPSC, openFDA &mdash; no live call per row, so this answers whether a NAICS-flagged insured's actual facility reports handling the chemical, not just a sector guess. Also runs real GLEIF entity resolution to roll subsidiaries of the same parent into one node, replacing pure name-matching for that question. GLEIF lookups are live (capped at 600 names/request, raised from an earlier 200 once a real on-disk cache plus concurrent resolution bounded request time instead of request size); the chemical screen is a local lookup.</p>
       <button class="secondary" id="stage15-btn">&#129514; Run facility-verified screen + entity resolution</button>
       <div id="stage15-result" style="margin-top:10px;"></div>
     </div>
@@ -272,7 +273,7 @@
     </div>
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="hygiene-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Data hygiene &amp; entity resolution: GLEIF, with a real EPA FRS fallback</div>
-      <p class="card-sub" style="margin-bottom:10px;">Live, keyless lookup against GLEIF's real LEI registry (api.gleif.org, capped at 200 insureds/run) &mdash; compares the State column you uploaded against that insured's real registered headquarters address on file with GLEIF, and flags a genuine, checkable data-quality mismatch. GLEIF mostly covers entities that registered for an LEI (institutional/capital-markets-adjacent) and structurally misses most private US middle-market LLCs. For any insured GLEIF can't find, this now also checks a real EPA Facility Registry Service (FRS) record under that exact name &mdash; a private manufacturer or contractor with a real physical facility reported to an EPA program resolves via FRS instead of defaulting to unresolved, even with no LEI. Neither source finding a record is still reported honestly as unresolved, not as "clean."</p>
+      <p class="card-sub" style="margin-bottom:10px;">Live, keyless lookup against GLEIF's real LEI registry (api.gleif.org, capped at 600 insureds/run, raised from an earlier 200 with a real on-disk resolution cache plus concurrent lookups) &mdash; compares the State column you uploaded against that insured's real registered headquarters address on file with GLEIF, and flags a genuine, checkable data-quality mismatch. GLEIF mostly covers entities that registered for an LEI (institutional/capital-markets-adjacent) and structurally misses most private US middle-market LLCs. For any insured GLEIF can't find, this now also checks real EPA Facility Registry Service (FRS), openFDA device registration, NY State corporate registry, and Delaware business-license records under that exact name, each re-ranked by real Jaro-Winkler string similarity with a disclosed confidence tier when more than one candidate comes back &mdash; a private manufacturer, medical-device firm, or contractor resolves via one of these instead of defaulting to unresolved, even with no LEI. Neither source finding a record is still reported honestly as unresolved, not as "clean."</p>
       <button class="secondary" id="hygiene-btn">&#129517; Run GLEIF + EPA FRS entity resolution</button>
       <div id="hygiene-result" style="margin-top:10px;"></div>
     </div>
@@ -371,7 +372,7 @@ Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-he
       <li><b>Clash XoL / net-of-treaty retention uses only the treaty terms you enter &mdash; there is no default or assumed market attachment/limit.</b> Net Retained Tail Loss = min(clash total, your attachment) + max(0, clash total &minus; your attachment &minus; your limit), applied to the real per-category clash totals this engine already computes. It does not model multi-year tort aggregation or an "hours clause" &mdash; that requires reading your actual treaty wording, which is out of scope for this page.</li>
       <li><b>"What actually happened in this real case" is a historical reference, never a severity prediction.</b> This engine deliberately does not build a predictive severity-tier or loss-payout model for a new matter &mdash; no calibrated loss-development data exists in this project to fit one, the same fabrication risk already refused for a stochastic loss-exceedance (OEP/AEP) curve. When no real, well-sourced aggregate settlement figure exists yet for a matched category (today: social media, hair relaxer), this says so plainly rather than estimating one; where a figure exists but is a proposed/conditional settlement rather than a closed resolution (today: talc), that status is stated too.</li>
       <li><b>Index version is a real content hash of this run's own data, not a marketing version number.</b> A real SHA-256 hash (computed client-side via the Web Crypto API) of <code>moat_export.json</code>, <code>supply_chain_accumulation.json</code>, and <code>silent_ai_exposure.json</code>, paired with the real pipeline-run timestamp already in the data, stamped on the results view, the downloadable report, and both audit-trail exports (and appended to each export's filename). This proves which exact bytes a given run used &mdash; it does <b>not</b> mean the underlying source APIs (SEC, EPA, GLEIF, JPML, etc.) are themselves point-in-time queryable; re-running a live check (Stage 2, Stage 1.5, the hygiene check, or this pre-quote check) against those APIs today can return different results than an earlier run's snapshot, even at the same index version.</li>
-      <li><b>Second-order supply-chain reach uses one real, curated, narrow dataset (<code>downstream_adjacency</code> in <code>timeline_milestones.py</code>'s sibling pipeline) -- 2 upstream PFAS-producer NAICS codes mapped to 6 real, documented downstream user-industry NAICS codes</b> (e.g. petroleum refineries that ran AFFF fire-training; textile/carpet mills using PFAS stain treatments). An insured whose own NAICS matches one of those downstream codes is flagged as <b>second-order</b> -- a documented use-case risk, explicitly <em>not</em> a direct curated-defendant match, and visually tagged apart from one. This is a real but deliberately narrow start, not a full BEA input-output supply-chain model; most NAICS codes have no downstream-adjacency entry at all today.</li>
+      <li><b>Second-order supply-chain reach uses one real, curated, narrow dataset (<code>downstream_adjacency</code> in <code>timeline_milestones.py</code>'s sibling pipeline) -- 2 upstream PFAS-producer NAICS codes mapped to 6 real, documented downstream user-industry NAICS codes</b> (e.g. petroleum refineries that ran AFFF fire-training; textile/carpet mills using PFAS stain treatments). An insured whose own NAICS matches one of those downstream codes is flagged as <b>second-order</b> -- a documented use-case risk, explicitly <em>not</em> a direct curated-defendant match, and visually tagged apart from one. This is a real but deliberately narrow start; most NAICS codes have no downstream-adjacency entry at all today. A separate, general-purpose real BEA (Bureau of Economic Analysis) Input-Output endpoint now exists in the API backend (<code>POST /v1/bea-supply-chain-dependencies</code>, covering any NAICS code BEA's own Summary-level classification resolves, not just PFAS producer/user pairs) -- it is not yet wired into this page's own UI, so it complements rather than replaces the curated table above today.</li>
       <li><b>The 600-insured E&amp;S benchmark book is a synthetic demonstration book, not a real client submission.</b> 120 of its rows reuse real company names that already carry a real, sourced exposure flag elsewhere on this site (PFAS/talc, SEC-disclosed AI/cloud-vendor dependency, or a real CPSC/openFDA MAUDE/NHTSA ODI complaint cluster) -- every policy-level number attached to them here (limit, attachment point, state, line of business, signed line %, revenue) is invented for this demo. The other 480 rows are entirely fictional companies, generated and checked so none collides with a real company name in this project's data. It exists to prove this page has no row cap, to show a real measured batch runtime at that scale, and to exercise the GLEIF + EPA FRS resolution-rate breakdown (exact LEI match / EPA facility match / unresolved) on more than a 12-row toy book -- that check still caps at 200 live lookups/run, same as any other book, so at 600 rows the "unresolved" count includes everyone past that cap, not just genuine no-match insureds.</li>
     </ul>
   </div>
@@ -557,20 +558,36 @@ function lookupHellhole(state, hellholeRows) {
 // are present, the Policy Structure card below becomes available; when
 // absent, that card stays hidden rather than guessing at missing fields.
 const BORDEREAU_SCHEMA = {
-  insuredName: ["insured name", "insured_name", "name", "company", "company name", "account", "account name"],
+  insuredName: ["insured name", "insured_name", "name", "company", "company name", "account", "account name", "assured name", "assured_name", "assured"],
   naics: ["naics/sic code", "naics sic code", "naics code", "naics", "sic code", "sic"],
   revenue: ["revenue", "annual revenue", "total revenue"],
-  state: ["state", "st", "jurisdiction"],
-  limit: ["limit", "policy limit", "policy limit ($)", "limit ($)", "total insured value", "tiv"],
-  attachmentPoint: ["attachment point", "attachment_point", "attachment", "xs of", "excess of", "retention"],
+  state: ["state", "st", "jurisdiction", "domicile", "domicile/state", "domicile state"],
+  limit: ["limit", "policy limit", "policy limit ($)", "limit ($)", "total insured value", "tiv", "gross limit", "gross_limit", "gross ground-up limit"],
+  attachmentPoint: ["attachment point", "attachment_point", "attachment", "xs of", "excess of", "retention", "excess", "attachment/excess"],
   lineOfBusiness: ["line of business", "line_of_business", "lob", "class of business", "coverage line"],
-  policyInception: ["policy year", "policy_year", "policy inception", "inception date", "effective date"],
+  policyInception: ["policy year", "policy_year", "policy inception", "inception date", "effective date", "inception/expiry", "inception"],
   triggerBasis: ["occurrence vs claims-made", "trigger basis", "trigger_basis", "trigger", "basis of coverage", "occ/cm"],
   riskDescription: ["risk description", "risk_description", "operations description", "nature of business", "operations narrative", "description of operations"],
   signedLinePct: ["signed line %", "signed line percent", "signed line pct", "signed line", "signed_line_pct", "signed_line_percent", "signed_line", "line share", "line share %", "line_share", "line_share_pct", "participation %", "participation", "signed %", "line %"],
   exclusionWording: ["exclusion wording", "exclusion_wording", "exclusion endorsement", "exclusion clause", "wording", "endorsement text", "slip wording", "exclusions"],
+  // London Market / Lloyd's slip identifier columns below are NEW,
+  // appended at the END of both this object and BORDEREAU_FIELD_ORDER on
+  // purpose, never inserted earlier -- the headerless-file fallback path
+  // in bordereau_upload.js's parseRows() reads columns positionally by
+  // BORDEREAU_FIELD_ORDER's index when no header row is recognized, so
+  // inserting a new field in the middle would silently misalign every
+  // existing headerless upload that relies on the original 12-column
+  // order. These 5 are pure passthrough/display fields today -- none of
+  // them feed any computation on this page (no currency conversion is
+  // performed; currencyCode is captured and shown as-is, see the
+  // disclosure in the caveat list below).
+  umr: ["umr", "unique market reference"],
+  section: ["section", "section number", "section no"],
+  riskCode: ["risk code", "risk_code", "class code", "class_code"],
+  currencyCode: ["currency", "ccy", "currency code"],
+  policyExpiry: ["expiry date", "expiration date", "policy expiry", "expiry"],
 };
-const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription", "signedLinePct", "exclusionWording"];
+const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription", "signedLinePct", "exclusionWording", "umr", "section", "riskCode", "currencyCode", "policyExpiry"];
 // Signed Line % can be uploaded as a whole-number percentage (15, or
 // "15%") or a decimal fraction (0.15) -- real bordereaux use both
 // conventions. Heuristic: a value <= 1 is treated as a fraction (so "1"
@@ -601,6 +618,11 @@ function cleanRow(r) {
     riskDescription: (r.riskDescription || "").trim(),
     signedLinePct: parseSignedLinePct(r.signedLinePct),
     exclusionWording: (r.exclusionWording || "").trim(),
+    umr: (r.umr || "").trim(),
+    section: (r.section || "").trim(),
+    riskCode: (r.riskCode || "").trim(),
+    currencyCode: (r.currencyCode || "").trim().toUpperCase(),
+    policyExpiry: (r.policyExpiry || "").trim(),
   };
 }
 
@@ -1970,6 +1992,8 @@ function generateAuditTrailRows(result) {
           finding_source: f.source, filing_date: f.filingDate || "", source_url: f.sourceUrl || "",
           matched_detail: f.matchedPhrase || "", judicial_hellhole_venue: hellholeVenue,
           trigger_basis: triggerBasis, exclusion_status: f.exclusionStatus || "",
+          umr: p.row.umr || "", section: p.row.section || "", risk_code: p.row.riskCode || "",
+          currency: p.row.currencyCode || "", policy_expiry: p.row.policyExpiry || "",
         });
       }
     } else {
@@ -1979,12 +2003,14 @@ function generateAuditTrailRows(result) {
         peril_category: "", accumulation_status: "clean",
         finding_source: "", filing_date: "", source_url: "", matched_detail: "", judicial_hellhole_venue: hellholeVenue,
         trigger_basis: triggerBasis, exclusion_status: "",
+        umr: p.row.umr || "", section: p.row.section || "", risk_code: p.row.riskCode || "",
+        currency: p.row.currencyCode || "", policy_expiry: p.row.policyExpiry || "",
       });
     }
   }
   return rows;
 }
-const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue", "trigger_basis", "exclusion_status"];
+const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue", "trigger_basis", "exclusion_status", "umr", "section", "risk_code", "currency", "policy_expiry"];
 function generateAuditTrailCsv(result) {
   const rows = generateAuditTrailRows(result);
   const escCsv = (v) => {
