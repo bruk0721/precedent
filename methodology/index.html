@@ -178,6 +178,19 @@
   </div>
 
   <div class="card">
+    <span class="tag red">A real attempted fix that did not reach its target</span>
+    <h2>Combined mechanism + citation signal (tested, did not solve the false-positive rate)</h2>
+    <p>A later critique proposed gating the PubMed-growth score on real AOP-Wiki mechanistic evidence and OpenAlex citation velocity, targeting a false-positive rate under 15%. That combined rule was actually built and backtested against the same 6 positives and 18 negative controls above (<code>gate1_mechanism_citation_backtest_pipeline.py</code>) -- not just proposed. The real result did not hit the target, and is reported here rather than left unpublished because it looked disappointing:</p>
+    <table>
+      <tr><th>Rule tested</th><th>Precision</th><th>Recall</th><th>False-positive rate</th></tr>
+      <tr><td>(PubMed &ge;65 AND citation velocity &ge;60) OR real AOP-Wiki mechanism match</td><td>24.0%</td><td>100.0%</td><td>88.9%</td></tr>
+      <tr><td>PubMed &ge;65 AND citation velocity &ge;60 (no mechanism override)</td><td>33.3%</td><td>100.0%</td><td>66.7%</td></tr>
+      <tr><td><em>Original single-signal baseline, for comparison</em></td><td><em>31.6%</em></td><td><em>100.0%</em></td><td><em>72.2%</em></td></tr>
+    </table>
+    <p>The mechanism-match override made the false-positive rate WORSE, not better, because real AOP-Wiki mechanistic data exists for many real, well-studied toxicants (BPA, titanium dioxide, chlorpyrifos, atrazine, triclosan, acrylamide, perchlorate, lead) that never became mass torts -- a documented chemical mechanism predicts "this has been seriously studied," not "this is being litigated." The AND-only rule (no override) is a real, modest improvement over the baseline -- 66.7% vs. 72.2% -- but nowhere near the proposed &lt;15% target. Reaching that would require a real classifier separating human epidemiological/dose-response studies from in-vitro and review-article noise, which needs labeled training data this project does not have; a keyword-based stand-in for that distinction would be exactly the kind of unreliable classification this methodology will not present as real.</p>
+  </div>
+
+  <div class="card">
     <span class="tag red">Honestly still missing</span>
     <h2>What this whitepaper does not yet claim</h2>
     <ul>
