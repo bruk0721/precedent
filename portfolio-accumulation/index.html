@@ -350,9 +350,17 @@
       <div id="wl-mechanics-result"></div>
       <div id="wl-lever-simulator"></div>
     </div>
+    <div style="display:flex;align-items:center;gap:8px;margin:4px 0 10px;">
+      <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-muted);cursor:pointer;">
+        <input type="checkbox" id="compact-view-toggle"> Compact view (3-KPI strip + Action Queue)
+      </label>
+    </div>
+    <div id="action-queue-wrap" style="display:none;"></div>
     <div id="digest-clusters"></div>
     <div id="digest-isolated"></div>
     <div id="digest-clean"></div>
+    <div id="slide-over-drawer" style="display:none;position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--card-bg);box-shadow:-4px 0 24px rgba(0,0,0,0.18);z-index:50;overflow-y:auto;padding:20px;"></div>
+    <div id="slide-over-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.25);z-index:49;"></div>
   </div>
 
   <div class="card">
@@ -2124,6 +2132,129 @@ function renderFixTheSlipCounterfactual(impact, levers, mechanics) {
   return `<div class="result-note" style="margin-top:6px;"><b>"Fix the slip" counterfactual:</b> applying ${applied.join(" + ")} on the toggled accounts above reduces this book's gross clash limit by $${reduced.toLocaleString()} while every account not touched by a toggle keeps its full current limit -- this is arithmetic on the toggles you selected against this run's own real numbers, not a probabilistic loss-cost or premium-retention prediction.</div>`;
 }
 
+// Compact view: 3-KPI strip + sortable Action Queue + slide-over
+// drawer (2026-12-12 critique). Built as an ADDITIONAL toggle, not a
+// replacement of the long-form cluster/isolated listing below it --
+// every already-verified feature stays reachable; this is a faster
+// way to scan the SAME already-computed findings, nothing more. Pure
+// display: reuses buildFlaggedInsuredMap(), the existing per-insured
+// findings already computed by runAccumulationEngine, and the same
+// waterfall arithmetic already verified above.
+let ACTION_QUEUE_SORT = { col: "netLine", dir: "desc" };
+function contractShieldTagFor(row, findings) {
+  // Priority order: the MOST protective real mechanic that applies
+  // wins the tag (an insured can be both Excluded and Retro-Shielded;
+  // showing "Excluded" first is the more useful fact for an
+  // underwriter since it implies $0, same as the waterfall above).
+  if (row.exclusionWording) {
+    const statuses = [...new Set(findings.map(f => f.exclusionStatus))];
+    if (statuses.length && statuses.every(s => s === "excluded")) return { tag: "Excluded", cls: "green" };
+  }
+  if (fetchedWordingMechanics) {
+    const ce = fetchedWordingMechanics.clause_extraction || {};
+    const retro = (ce.retroactive_dates || [])[0];
+    const retroDt = retro ? parseExtractedDate(retro.date_text) : null;
+    if (retroDt) {
+      const dates = findings.map(f => f.filingDate).filter(Boolean).map(parseExtractedDate).filter(Boolean);
+      if (dates.length && dates.every(d => d < retroDt)) return { tag: "Retro-Shielded", cls: "green" };
+    }
+    if ((ce.batch_clause_mentions || []).length && row.perOccurrenceLimit != null) return { tag: "Batch-Capped", cls: "amber" };
+    if ((ce.defense_basis || {}).defense_basis === "outside_limits") return { tag: "Defense-Outside", cls: "red" };
+  }
+  return { tag: "Aggregate-Exposed", cls: "red" };
+}
+function renderActionQueue(result) {
+  const wrap = document.getElementById("action-queue-wrap");
+  if (!wrap) return;
+  const flagged = buildFlaggedInsuredMap(result);
+  if (!flagged.size) { wrap.innerHTML = `<p class="empty-note">No flagged insured this run -- nothing to queue.</p>`; return; }
+  const w = computeContractShieldWaterfall(result);
+  let headroomNote = "Entity resolution not yet run";
+  if (lastHygieneByName) {
+    const checked = [...lastHygieneByName.values()];
+    const verified = checked.filter(v => v.resolved && !v.mismatch).length;
+    headroomNote = checked.length ? `${verified} of ${checked.length} verified clear` : headroomNote;
+  }
+  let rows = [...flagged.entries()].map(([name, e]) => {
+    const shield = contractShieldTagFor(e.row, e.findings);
+    return { name, umr: e.row.umr || "", netLine: netLimitOf(e.row), peril: categoryLabel(e.category), shield, row: e.row, findings: e.findings };
+  });
+  rows.sort((a, b) => {
+    const dir = ACTION_QUEUE_SORT.dir === "asc" ? 1 : -1;
+    if (ACTION_QUEUE_SORT.col === "netLine") return (a.netLine - b.netLine) * dir;
+    if (ACTION_QUEUE_SORT.col === "name") return a.name.localeCompare(b.name) * dir;
+    if (ACTION_QUEUE_SORT.col === "shield") return a.shield.tag.localeCompare(b.shield.tag) * dir;
+    return 0;
+  });
+  const sortArrow = col => ACTION_QUEUE_SORT.col === col ? (ACTION_QUEUE_SORT.dir === "asc" ? " &uarr;" : " &darr;") : "";
+  wrap.innerHTML = `
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <div style="flex:1;min-width:160px;background:var(--chip-bg);border-radius:12px;padding:12px 14px;">
+        <div style="font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em;">Net Clash Limit</div>
+        <div style="font-size:18px;font-weight:700;">${fmtUsd(result.signedLinePresent ? result.netLimitAnyPeril : result.totalLimitAnyPeril)}</div>
+      </div>
+      <div style="flex:1;min-width:160px;background:var(--chip-bg);border-radius:12px;padding:12px 14px;">
+        <div style="font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em;">${tip("Unexcluded / Silent Exposure", "True Unshielded Net Clash from the Contract-Shield Waterfall above: 100% Limit minus every real contractual shield found.")}</div>
+        <div style="font-size:18px;font-weight:700;">${fmtUsd(w.trueNetClash)}</div>
+      </div>
+      <div style="flex:1;min-width:160px;background:var(--chip-bg);border-radius:12px;padding:12px 14px;">
+        <div style="font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em;">Verified Clear Headroom</div>
+        <div style="font-size:14px;font-weight:700;">${esc(headroomNote)}</div>
+      </div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead><tr style="border-bottom:1px solid var(--chip-bg);text-align:left;">
+        <th data-sort="name" style="padding:6px 8px;cursor:pointer;">Assured${sortArrow("name")}</th>
+        <th style="padding:6px 8px;">UMR</th>
+        <th data-sort="netLine" style="padding:6px 8px;cursor:pointer;text-align:right;">Net Line${sortArrow("netLine")}</th>
+        <th style="padding:6px 8px;">Peril</th>
+        <th data-sort="shield" style="padding:6px 8px;cursor:pointer;">Contract Shield${sortArrow("shield")}</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map((r, i) => `<tr data-aq-row="${i}" style="border-bottom:1px solid var(--chip-bg);cursor:pointer;">
+          <td style="padding:6px 8px;">${esc(r.name)}</td>
+          <td style="padding:6px 8px;font-family:var(--font-mono);font-size:11px;">${esc(r.umr) || "&mdash;"}</td>
+          <td style="padding:6px 8px;text-align:right;">${fmtUsd(r.netLine)}</td>
+          <td style="padding:6px 8px;">${esc(r.peril)}</td>
+          <td style="padding:6px 8px;"><span class="tag ${r.shield.cls}">${esc(r.shield.tag)}</span></td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+  `;
+  wrap.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
+    const col = th.dataset.sort;
+    ACTION_QUEUE_SORT.dir = (ACTION_QUEUE_SORT.col === col && ACTION_QUEUE_SORT.dir === "desc") ? "asc" : "desc";
+    ACTION_QUEUE_SORT.col = col;
+    renderActionQueue(result);
+  }));
+  wrap.querySelectorAll("tr[data-aq-row]").forEach(tr => tr.addEventListener("click", () => {
+    openSlideOverDrawer(rows[+tr.dataset.aqRow]);
+  }));
+}
+function openSlideOverDrawer(r) {
+  const drawer = document.getElementById("slide-over-drawer");
+  const backdrop = document.getElementById("slide-over-backdrop");
+  drawer.innerHTML = `
+    <button id="drawer-close-btn" style="float:right;background:none;border:none;font-size:18px;cursor:pointer;color:var(--ink-faint);">&times;</button>
+    <h3 style="margin:0 0 2px;">${esc(r.name)}</h3>
+    <p class="card-sub" style="margin:0 0 4px;">${r.umr ? "UMR " + esc(r.umr) + " &mdash; " : ""}${esc(r.peril)} &mdash; <span class="tag ${r.shield.cls}">${esc(r.shield.tag)}</span></p>
+    <p class="card-sub" style="margin:0 0 14px;">Net Line ${fmtUsd(r.netLine)} (100% Limit ${fmtUsd(r.row.limit)}${r.row.signedLinePct != null ? `, ${r.row.signedLinePct}% signed line` : ""})</p>
+    <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Real findings (${r.findings.length})</div>
+    ${r.findings.map(f => `<div class="insured-line" style="margin-bottom:8px;">
+      ${esc(SOURCE_LABEL[f.source] || f.source || "")} ${f.filingDate ? `&mdash; ${esc(f.filingDate)}` : ""}<br>
+      ${f.matchedPhrase ? esc(f.matchedPhrase) : ""}
+      ${f.sourceUrl ? `<br><a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener">View source &rarr;</a>` : ""}
+    </div>`).join("") || `<p class="empty-note">No individual finding rows stored for this insured's category.</p>`}
+  `;
+  drawer.style.display = "block";
+  backdrop.style.display = "block";
+  document.getElementById("drawer-close-btn").addEventListener("click", closeSlideOverDrawer);
+  backdrop.addEventListener("click", closeSlideOverDrawer);
+}
+function closeSlideOverDrawer() {
+  document.getElementById("slide-over-drawer").style.display = "none";
+  document.getElementById("slide-over-backdrop").style.display = "none";
+}
 function renderWordingMechanics() {
   const el = document.getElementById("wl-mechanics-result");
   if (!el) return;
@@ -2573,6 +2704,7 @@ function runPortfolioCheck(rows) {
     ? `<p class="card-sub" style="margin-top:4px;">Clean (${result.clean.length}): <span class="plain-list">${result.clean.map(x => esc(x.row.insuredName)).join(", ")}</span></p>`
     : "";
   applyDeskClassFilters();
+  if (document.getElementById("compact-view-toggle")?.checked) renderActionQueue(result);
 }
 
 // Downloadable Portfolio Accumulation Report -- a self-contained HTML
@@ -2925,6 +3057,10 @@ async function init() {
   document.getElementById("desk-mode-select").addEventListener("change", applyDeskClassFilters);
   document.getElementById("class-of-business-select").addEventListener("change", applyDeskClassFilters);
   applyDeskClassFilters();
+  document.getElementById("compact-view-toggle").addEventListener("change", (e) => {
+    document.getElementById("action-queue-wrap").style.display = e.target.checked ? "block" : "none";
+    if (e.target.checked && lastRunResult) renderActionQueue(lastRunResult);
+  });
   document.getElementById("prequote-btn").addEventListener("click", runPreQuoteCheck);
   document.getElementById("sample-btn").addEventListener("click", () => {
     document.getElementById("csv-input").value = SAMPLE_BOOK;
