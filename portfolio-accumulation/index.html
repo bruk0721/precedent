@@ -276,6 +276,12 @@
       <p class="card-sub" id="digest-index-version" style="font-family:var(--font-mono);font-size:11px;margin:6px 0 0;"></p>
       <p class="card-sub" id="audit-governance-body" style="font-family:var(--font-mono);font-size:11px;margin:2px 0 0;"></p>
     </details>
+    <div class="upload-row" style="margin:0 0 10px;">
+      <input type="text" id="brief-managing-agent" placeholder="Managing Agent (optional, for exports)" style="flex:1;min-width:160px;padding:8px 10px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+      <input type="text" id="brief-syndicate" placeholder="Syndicate (optional)" style="flex:1;min-width:120px;padding:8px 10px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+      <input type="text" id="brief-yoa" placeholder="YoA (optional)" style="flex:1;min-width:90px;padding:8px 10px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+    </div>
+    <p class="card-sub" style="margin:-4px 0 14px;">Fed into the header block of both exports below. Left blank, a field prints "not entered" -- never invented. UMR and the Index Stamp are always this run's own real values, never typed in.</p>
     <div class="upload-row" style="margin:0 0 18px;">
       <button class="secondary" id="download-report-btn">&#128190; Download Portfolio Accumulation Report</button>
       <span class="empty-note">Downloads a self-contained HTML file &mdash; open it and print to PDF from your browser.</span>
@@ -2711,6 +2717,33 @@ function runPortfolioCheck(rows) {
 // file (open it, Ctrl/Cmd+P to save as PDF -- no server-side PDF
 // generation to fake). Everything in it traces to the same real data
 // rendered on the page; nothing additional is computed for the download.
+// Institutional London Market memo header block (2026-12-12 critique):
+// Managing Agent / Syndicate / YoA come from the 3 optional fields
+// above (typed by the user, never invented -- a blank field prints
+// "not entered"). UMR and the Index Stamp are always this run's own
+// real, already-computed values, never user-typed.
+function umrsInRun(result) {
+  const umrs = new Set();
+  for (const c of result.clusters) for (const { row } of c.insureds.values()) if (row.umr) umrs.add(row.umr);
+  return [...umrs];
+}
+function institutionalHeaderBlock(result, title) {
+  const field = id => (document.getElementById(id)?.value || "").trim() || "not entered";
+  const umrs = umrsInRun(result);
+  const umrText = umrs.length ? umrs.join(", ") : "not on file for this run";
+  const indexText = INDEX_VERSION ? `${INDEX_VERSION.combinedHash}` : "not computed for this run";
+  return `
+  <div style="border:1px solid #c7ccd6;border-radius:4px;padding:14px 18px;margin-bottom:18px;background:#f4f6fa;">
+    <div style="font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#4a5568;margin-bottom:6px;">${esc(title)}</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <tr><td style="padding:2px 10px 2px 0;color:#4a5568;width:120px;">Managing Agent</td><td style="padding:2px 0;">${esc(field("brief-managing-agent"))}</td>
+          <td style="padding:2px 10px 2px 24px;color:#4a5568;width:80px;">Syndicate</td><td style="padding:2px 0;">${esc(field("brief-syndicate"))}</td></tr>
+      <tr><td style="padding:2px 10px 2px 0;color:#4a5568;">Year of Account</td><td style="padding:2px 0;">${esc(field("brief-yoa"))}</td>
+          <td style="padding:2px 10px 2px 24px;color:#4a5568;">UMR</td><td style="padding:2px 0;">${esc(umrText)}</td></tr>
+      <tr><td style="padding:2px 10px 2px 0;color:#4a5568;">Index Stamp</td><td style="padding:2px 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;" colspan="3">${esc(indexText)}</td></tr>
+    </table>
+  </div>`;
+}
 function generateReportHtml(result) {
   const now = new Date().toISOString().slice(0, 10);
   const clusterRows = result.clusters.map(c => {
@@ -2722,14 +2755,15 @@ function generateReportHtml(result) {
   const greenLightTableRows = greenLightRows.map(x => `<tr><td>${esc(x.row.insuredName)}</td><td>${esc(x.row.state)}</td><td>${esc(fmtUsd(x.row.limit))}</td>${result.signedLinePresent ? `<td>${esc(fmtUsd(netLimitOf(x.row)))}</td>` : ""}</tr>`).join("");
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Portfolio Accumulation Report -- ${now}</title>
 <style>
-body{font-family:Georgia,serif;max-width:860px;margin:40px auto;padding:0 24px;color:#0e1116;line-height:1.5;}
-h1{font-size:24px;} h2{font-size:17px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:32px;}
-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;} td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top;}
-th{background:#f3f3f3;} .note{color:#666;font-size:12px;}
+body{font-family:Georgia,serif;max-width:860px;margin:40px auto;padding:0 24px;color:#1a202c;line-height:1.5;}
+h1{font-size:24px;color:#14213d;} h2{font-size:17px;border-bottom:1px solid #c7ccd6;padding-bottom:4px;margin-top:32px;color:#14213d;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;} td,th{border:1px solid #d7dbe2;padding:6px 8px;text-align:left;vertical-align:top;}
+th{background:#eef0f5;} .note{color:#5c6370;font-size:12px;}
+@media print { body{margin:0 12mm;} }
 </style></head><body>
 <h1>Casualty Accumulation &amp; Emerging Liability Engine &mdash; Portfolio Accumulation Report</h1>
 <p class="note">Generated ${now} by Precedent. Draft output -- requires human sign-off before circulating to underwriting, exposure management, or actuarial. Every figure below traces to the Limit column uploaded or a real, cited public source; no fabricated or blended severity score appears anywhere in this report.</p>
-<p class="note">${INDEX_VERSION ? esc(indexVersionLabel().replace(/&middot;/, "·")) : "Index version: not computed for this run."}</p>
+${institutionalHeaderBlock(result, "Report header")}
 <h2>Summary</h2>
 <table><tr><th>Insureds checked</th><th>Gross limit on &ge;1 tracked peril</th>${result.signedLinePresent ? "<th>Net syndicate limit on &ge;1 tracked peril</th>" : ""}<th>Accumulation clusters</th><th>In a tracked high-litigation venue</th><th>Clean</th><th>Batch runtime</th></tr>
 <tr><td>${result.total}</td><td>${esc(fmtUsd(result.totalLimitAnyPeril))}</td>${result.signedLinePresent ? `<td>${esc(fmtUsd(result.netLimitAnyPeril))}</td>` : ""}<td>${result.clusters.length}</td><td>${result.hellholeFlagged.length}</td><td>${result.clean.length}</td><td>${esc(result.engineRuntimeMs)}ms (this browser, this run)</td></tr></table>
@@ -2839,15 +2873,16 @@ function generatePmdBoardBriefHtml(result) {
   const genDate = new Date().toISOString().slice(0, 10);
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>PMD & Board Evidence Brief</title>
   <style>
-    body{font-family:Georgia,serif;max-width:720px;margin:32px auto;color:#1a1a1a;font-size:13.5px;line-height:1.5;}
-    h1{font-size:19px;margin-bottom:2px;} h2{font-size:14.5px;margin-top:22px;border-bottom:1px solid #ccc;padding-bottom:4px;}
-    .meta{color:#555;font-size:11.5px;margin-bottom:18px;}
-    table{width:100%;border-collapse:collapse;margin-top:8px;} td,th{border:1px solid #ccc;padding:5px 8px;font-size:12.5px;text-align:left;}
-    .note{color:#555;font-size:11px;font-style:italic;margin-top:4px;}
+    body{font-family:Georgia,serif;max-width:720px;margin:32px auto;color:#1a202c;font-size:13.5px;line-height:1.5;}
+    h1{font-size:19px;margin-bottom:2px;color:#14213d;} h2{font-size:14.5px;margin-top:22px;border-bottom:1px solid #c7ccd6;padding-bottom:4px;color:#14213d;}
+    .meta{color:#4a5568;font-size:11.5px;margin-bottom:18px;}
+    table{width:100%;border-collapse:collapse;margin-top:8px;} td,th{border:1px solid #d7dbe2;padding:5px 8px;font-size:12.5px;text-align:left;}
+    .note{color:#4a5568;font-size:11px;font-style:italic;margin-top:4px;}
     @media print { body{margin:0 12mm;} }
   </style></head><body>
   <h1>PMD &amp; Board Evidence Brief</h1>
-  <div class="meta">Generated ${esc(genDate)} &middot; ${esc(result.total)} insured(s) in this run${INDEX_VERSION ? ` &middot; Index version ${esc(INDEX_VERSION.combinedHash)} (real SHA-256 of ${INDEX_VERSION.files.length} data files)` : ""}</div>
+  <div class="meta">Generated ${esc(genDate)} &middot; ${esc(result.total)} insured(s) in this run</div>
+  ${institutionalHeaderBlock(result, "Brief header")}
 
   <h2>1. Liability RDS exposure (Lloyd's January 2026 RDS Scenario Specification, Section 22)</h2>
   <table><tr><th>Category</th><th>Gross limit</th><th>Net limit</th><th>Clusters</th></tr>
