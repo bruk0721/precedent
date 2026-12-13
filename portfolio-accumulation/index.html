@@ -280,6 +280,7 @@
     <p class="card-sub" id="digest-sub"></p>
     <div id="contract-shield-waterfall"></div>
     <div id="underwriting-action-buckets"></div>
+    <div id="historical-replay-widget"></div>
     <div class="digest-summary" id="digest-summary"></div>
     <details style="margin:-4px 0 14px;">
       <summary style="cursor:pointer;font-size:11.5px;color:var(--ink-faint);">Audit &amp; Model Governance</summary>
@@ -2651,6 +2652,82 @@ function renderUnderwritingActionBuckets(result) {
     <p class="result-note">Silent/Uncovered = no real contractual defense found on this row (Aggregate-Exposed or Defense-Outside tag). Worded-Out = a real affirmative exclusion or retro date fully blocks the pathway (Excluded or Retro-Shielded tag) -- safe to deploy capacity here. Wording Gap = real coverage exists but only partially capped or affirmatively granted with no absolute exclusion (Batch-Capped tag, or an affirmative-grant exclusion-wording match) -- worth a targeted renewal endorsement, not a decline. This bucketing needs a real Trigger Basis / Exclusion Wording column (and, for Retro-Shielded/Batch-Capped, a fetched slip) to move an insured out of Silent/Uncovered -- without those columns, every flagged insured defaults to Silent/Uncovered, which is the honest, uncredited starting point.</p>`;
 }
 
+// Historical Index Replay (2026-12-13 critique item 3): "run your
+// emergence index as of 4-5 years ago" -- built honestly against data
+// this page already has, not a new backtest model. Every finding this
+// engine computes already carries a real filingDate where one genuinely
+// exists (a SEC 10-K vendor/AI-dependency mention's real filed date) --
+// see computeRowFindings() above. This re-filters the SAME real,
+// already-uploaded book's findings to only those whose real filingDate
+// is on or before a chosen past cutoff, and reports what WOULD have
+// been flagged as of that date versus what shows today. Deliberately
+// does NOT claim an undated finding (NAICS/downstream-NAICS chemical
+// match, risk-description keyword match -- none of which carry a real
+// filing date) "would have been known" at any past date -- that would be
+// an unfalsifiable, invented claim. Those undated findings are excluded
+// from the as-of view and the count of how many were excluded is
+// reported plainly, not hidden.
+function renderHistoricalReplayWidget() {
+  const el = document.getElementById("historical-replay-widget");
+  if (!el) return;
+  if (!lastRunRows || !lastRunRows.length) { el.innerHTML = ""; return; }
+  const today = new Date().toISOString().slice(0, 10);
+  el.innerHTML = `<div style="font-weight:700;font-size:13.5px;margin:14px 0 6px;">${tip("Historical Index Replay", "Re-runs this SAME uploaded book's real, already-computed findings, filtered to only those with a real dated source on or before the date you pick -- not a new model, a real as-of filter on real dates.")}</div>
+    <div class="upload-row">
+      <label for="replay-asof-date" style="font-size:12.5px;">Run as of:</label>
+      <input type="date" id="replay-asof-date" max="${today}" style="padding:6px 10px;border-radius:8px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);">
+      <button class="secondary" id="run-replay-btn">Replay index as of this date</button>
+    </div>
+    <div id="historical-replay-result" style="margin-top:10px;"></div>`;
+  document.getElementById("run-replay-btn").addEventListener("click", runHistoricalReplay);
+}
+function runHistoricalReplay() {
+  const resultEl = document.getElementById("historical-replay-result");
+  const dateStr = document.getElementById("replay-asof-date").value;
+  if (!dateStr) { resultEl.innerHTML = `<p class="result-note">Pick a real past date first.</p>`; return; }
+  const asOfDt = new Date(dateStr + "T23:59:59Z");
+
+  let undatedExcluded = 0;
+  const byInsuredAsOf = new Map(); // insuredName -> { row, findingKeys: Set }
+  const byInsuredToday = new Map();
+  for (const row of lastRunRows) {
+    const item = computeRowFindings(row);
+    if (!item.findings.length) continue;
+    const todayKeys = new Set(item.findings.map(f => f.key));
+    byInsuredToday.set(row.insuredName, { row, findingKeys: todayKeys });
+
+    const asOfKeys = new Set();
+    for (const f of item.findings) {
+      if (!f.filingDate) { undatedExcluded++; continue; }
+      const fDt = parseExtractedDate(f.filingDate) || new Date(f.filingDate);
+      if (fDt && !isNaN(fDt) && fDt <= asOfDt) asOfKeys.add(f.key);
+    }
+    if (asOfKeys.size) byInsuredAsOf.set(row.insuredName, { row, findingKeys: asOfKeys });
+  }
+
+  const clusterCount = (byInsuredMap) => {
+    const byKey = new Map();
+    for (const { row, findingKeys } of byInsuredMap.values()) {
+      for (const key of findingKeys) {
+        const c = byKey.get(key) || { insureds: new Set(), netLimit: 0 };
+        if (!c.insureds.has(row.insuredName)) { c.insureds.add(row.insuredName); c.netLimit += netLimitOf(row); }
+        byKey.set(key, c);
+      }
+    }
+    const realClusters = [...byKey.entries()].filter(([, c]) => c.insureds.size >= 2);
+    return { flaggedCount: byInsuredMap.size, clusterCount: realClusters.length, netLimit: realClusters.reduce((n, [, c]) => n + c.netLimit, 0) };
+  };
+  const asOf = clusterCount(byInsuredAsOf);
+  const todayC = clusterCount(byInsuredToday);
+
+  resultEl.innerHTML = `<div class="digest-summary" style="padding:4px 0 10px;">
+      <div class="digest-stat"><div class="n amber">${esc(asOf.flaggedCount)}</div><div class="label">Insured(s) that would show a real dated finding as of ${esc(dateStr)}</div></div>
+      <div class="digest-stat"><div class="n amber">${esc(asOf.clusterCount)}</div><div class="label">Real accumulation cluster(s) as of ${esc(dateStr)} &mdash; ${esc(fmtUsd(asOf.netLimit))} net limit</div></div>
+      <div class="digest-stat"><div class="n gray">${esc(todayC.flaggedCount)}</div><div class="label">Insured(s) flagged today, for comparison &mdash; ${esc(todayC.clusterCount)} cluster(s), ${esc(fmtUsd(todayC.netLimit))}</div></div>
+    </div>
+    <p class="result-note">Only findings that carry a real dated source (a SEC 10-K vendor/AI-dependency mention's actual filed date) can be placed on a timeline -- ${esc(undatedExcluded)} real finding(s) in this book have no such date (NAICS/downstream-chemical match or risk-description keyword match) and are excluded from this as-of view rather than guessed into either side. This is a strictly smaller, dated subset of what the full engine shows above -- not a separate prediction model, and it never claims an undated signal "would have been known" at any past date.</p>`;
+}
+
 // Clash XoL / net-of-treaty retention (item 2): a syndicate doesn't
 // retain the raw gross or net-direct clash total this engine already
 // computes per cluster -- it buys Clash Excess-of-Loss reinsurance.
@@ -2992,6 +3069,7 @@ function runPortfolioCheck(rows) {
   document.getElementById("wording-levers-card").style.display = result.clusters.length ? "block" : "none";
   renderContractShieldWaterfall(result);
   renderUnderwritingActionBuckets(result);
+  renderHistoricalReplayWidget();
   renderWordingMechanics();
   renderWordingLevers();
 
