@@ -279,6 +279,7 @@
     <h2 id="digest-heading"></h2>
     <p class="card-sub" id="digest-sub"></p>
     <div id="contract-shield-waterfall"></div>
+    <div id="underwriting-action-buckets"></div>
     <div class="digest-summary" id="digest-summary"></div>
     <details style="margin:-4px 0 14px;">
       <summary style="cursor:pointer;font-size:11.5px;color:var(--ink-faint);">Audit &amp; Model Governance</summary>
@@ -861,7 +862,14 @@ function classifyExclusionWording(wordingText, categoryKey) {
   if (!kws) return "silent";
   const hit = kws.some(kw => new RegExp(kw, "i").test(wordingText));
   if (!hit) return "silent";
-  const isCarveIn = /\b(coverage (is )?affirm|affirmative(ly)? (grant|cover)|specifically (included|covered)|sublimit (of|for))\b/i.test(wordingText);
+  // Bug fixed 2026-12-13: the trailing \b previously closed the WHOLE
+  // alternation, not each branch -- so a real match like "coverage is
+  // affirmatively included" (which ends mid-word, "...affirm" + "atively")
+  // failed the final \b and this always returned false on exactly the
+  // carve-in language it exists to catch, silently misclassifying every
+  // affirmative-grant wording as "excluded" instead. Each branch now
+  // carries its own boundary.
+  const isCarveIn = /\bcoverage (is )?affirm\w*|\baffirmative(ly)? (grant|cover)\w*|\bspecifically (included|covered)\b|\bsublimit (of|for)\b/i.test(wordingText);
   return isCarveIn ? "affirmative" : "excluded";
 }
 function parseBordereauText(text) {
@@ -2582,6 +2590,67 @@ function renderContractShieldWaterfall(result) {
   </div>`;
 }
 
+// 3-bucket wording-aware underwriting action rollup (2026-12-13
+// critique item 2): the real fix to the 50-72% Emergence Signal FPR
+// optics isn't tuning a threshold -- it's crossing a flagged signal
+// with the same real wording mechanics this page already computes per
+// row (contractShieldTagFor()'s Excluded / Retro-Shielded / Batch-
+// Capped / Defense-Outside / Aggregate-Exposed tag), and collapsing
+// them into exactly 3 named underwriting buckets. Reuses that one real
+// per-row tag function -- this is a relabeling/regrouping of an
+// already-computed, already-verified real result, not a second model:
+//   - Silent / Uncovered Clash (Action Required): no real contractual
+//     defense found on this row at all (Aggregate-Exposed, Defense-
+//     Outside).
+//   - Worded-Out / Defensible (Deploy Capacity): a real affirmative
+//     exclusion or retro date fully blocks the pathway (Excluded,
+//     Retro-Shielded) -- the underwriter can write this clean.
+//   - Wording Gap (Renewal Endorsement): real coverage exists but is
+//     only partially capped (Batch-Capped) or affirmatively granted
+//     with no absolute exclusion (exclusionStatus "affirmative") --
+//     worth a targeted endorsement review, not a decline.
+function computeUnderwritingActionBuckets(result) {
+  if (!result || !result.clusters.length) return null;
+  const buckets = {
+    silent_uncovered: { label: "Silent / Uncovered Clash", sublabel: "Action Required", count: 0, netLimit: 0, rows: [] },
+    worded_out: { label: "Worded-Out / Defensible", sublabel: "Deploy Capacity", count: 0, netLimit: 0, rows: [] },
+    wording_gap: { label: "Wording Gap", sublabel: "Renewal Endorsement", count: 0, netLimit: 0, rows: [] },
+  };
+  const seen = new Set(); // dedupe by insured name -- an insured flagged in 2+ clusters is counted once here, this is a per-insured action rollup, not a per-cluster dollar sum
+  for (const c of result.clusters) {
+    for (const { row, findings } of c.insureds.values()) {
+      if (seen.has(row.insuredName)) continue;
+      seen.add(row.insuredName);
+      const tag = contractShieldTagFor(row, findings);
+      let bucketKey;
+      if (tag.tag === "Excluded" || tag.tag === "Retro-Shielded") bucketKey = "worded_out";
+      else if (tag.tag === "Batch-Capped") bucketKey = "wording_gap";
+      else {
+        const statuses = [...new Set(findings.map(f => f.exclusionStatus))];
+        bucketKey = statuses.includes("affirmative") ? "wording_gap" : "silent_uncovered";
+      }
+      const b = buckets[bucketKey];
+      b.count += 1; b.netLimit += netLimitOf(row); b.rows.push({ row, tag: tag.tag });
+    }
+  }
+  return buckets;
+}
+function renderUnderwritingActionBuckets(result) {
+  const el = document.getElementById("underwriting-action-buckets");
+  if (!el) return;
+  const buckets = computeUnderwritingActionBuckets(result);
+  if (!buckets) { el.innerHTML = ""; return; }
+  const order = ["silent_uncovered", "worded_out", "wording_gap"];
+  const colorOf = { silent_uncovered: "red", worded_out: "green", wording_gap: "amber" };
+  const total = order.reduce((n, k) => n + buckets[k].count, 0);
+  if (!total) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div style="font-weight:700;font-size:13.5px;margin:14px 0 6px;">${tip("Underwriting action buckets", "Every flagged insured sorted into exactly one of 3 real, wording-aware buckets, reusing the same Contract Shield tag already computed per row above -- not a second model, a regrouping of it.")}</div>
+    <div class="digest-summary" style="padding:4px 0 10px;">
+      ${order.map(k => { const b = buckets[k]; return `<div class="digest-stat"><div class="n ${colorOf[k]}">${esc(b.count)}</div><div class="label">${esc(b.label)} &mdash; <i>${esc(b.sublabel)}</i><br>${esc(fmtUsd(b.netLimit))} net limit</div></div>`; }).join("")}
+    </div>
+    <p class="result-note">Silent/Uncovered = no real contractual defense found on this row (Aggregate-Exposed or Defense-Outside tag). Worded-Out = a real affirmative exclusion or retro date fully blocks the pathway (Excluded or Retro-Shielded tag) -- safe to deploy capacity here. Wording Gap = real coverage exists but only partially capped or affirmatively granted with no absolute exclusion (Batch-Capped tag, or an affirmative-grant exclusion-wording match) -- worth a targeted renewal endorsement, not a decline. This bucketing needs a real Trigger Basis / Exclusion Wording column (and, for Retro-Shielded/Batch-Capped, a fetched slip) to move an insured out of Silent/Uncovered -- without those columns, every flagged insured defaults to Silent/Uncovered, which is the honest, uncredited starting point.</p>`;
+}
+
 // Clash XoL / net-of-treaty retention (item 2): a syndicate doesn't
 // retain the raw gross or net-direct clash total this engine already
 // computes per cluster -- it buys Clash Excess-of-Loss reinsurance.
@@ -2922,6 +2991,7 @@ function runPortfolioCheck(rows) {
   document.getElementById("liability-rds-callout").innerHTML = renderLiabilityRdsPackager(result);
   document.getElementById("wording-levers-card").style.display = result.clusters.length ? "block" : "none";
   renderContractShieldWaterfall(result);
+  renderUnderwritingActionBuckets(result);
   renderWordingMechanics();
   renderWordingLevers();
 
