@@ -226,6 +226,13 @@
       <button id="benchmark-btn">Try: a 600-insured E&amp;S benchmark book</button>
     </div>
     <p class="upload-status" id="benchmark-status" style="margin-top:4px;"></p>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--chip-bg);">
+      <div class="try-examples">
+        <button id="pin-inforce-btn" class="secondary">&#128204; Pin currently-loaded book as "My In-Force Book"</button>
+        <button id="clear-inforce-btn" class="secondary" style="display:none;">Clear pinned book</button>
+      </div>
+      <p class="card-sub" style="margin:6px 0 0;" id="inforce-status">Saved to this browser's own IndexedDB only -- nothing is sent to a server. On your next visit, a pinned book loads automatically so Marginal Pre-Bind checks have an immediate baseline without re-uploading.</p>
+    </div>
   </div>
 
   <div class="card" id="prequote">
@@ -354,14 +361,17 @@
       </div>
       <div id="wl-binder-status" class="result-note"></div>
       <div id="wl-mechanics-result"></div>
-      <div id="wl-lever-simulator"></div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;">
+        <div id="wl-slip-inspector" style="flex:1;min-width:260px;"></div>
+        <div id="wl-lever-simulator" style="flex:1;min-width:260px;"></div>
+      </div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;margin:4px 0 10px;">
       <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-muted);cursor:pointer;">
-        <input type="checkbox" id="compact-view-toggle"> Compact view (3-KPI strip + Action Queue)
+        <input type="checkbox" id="compact-view-toggle" checked> Compact view (3-KPI strip + Action Queue) -- on by default; uncheck for the full long-form detail below instead
       </label>
     </div>
-    <div id="action-queue-wrap" style="display:none;"></div>
+    <div id="action-queue-wrap" style="display:block;"></div>
     <div id="digest-clusters"></div>
     <div id="digest-isolated"></div>
     <div id="digest-clean"></div>
@@ -463,6 +473,68 @@ function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 // restatement of a rule already computed/disclosed elsewhere on this
 // page.
 function tip(label, explanation) { return `<span class="term-tip" title="${esc(explanation)}">${esc(label)}</span>`; }
+
+// Persistent Book State / "Syndicate Memory" (2026-12-13 critique):
+// a single pinned book's raw CSV text, kept in this browser's own
+// IndexedDB -- nothing is sent to a server, nothing changes about how
+// the engine itself computes anything. Solves the real friction named
+// in the critique (re-uploading a book every session to get a
+// Marginal Pre-Bind baseline) without adding any backend state or any
+// new claim about what's computed.
+const INFORCE_DB_NAME = "precedent_book_state";
+const INFORCE_STORE = "books";
+const INFORCE_KEY = "My In-Force Book";
+function openInForceDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(INFORCE_DB_NAME, 1);
+    req.onupgradeneeded = () => { req.result.createObjectStore(INFORCE_STORE, { keyPath: "label" }); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function saveInForceBook(csv) {
+  const db = await openInForceDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(INFORCE_STORE, "readwrite");
+    tx.objectStore(INFORCE_STORE).put({ label: INFORCE_KEY, csv, savedAt: new Date().toISOString() });
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function loadInForceBook() {
+  const db = await openInForceDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(INFORCE_STORE, "readonly");
+    const req = tx.objectStore(INFORCE_STORE).get(INFORCE_KEY);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function clearInForceBook() {
+  const db = await openInForceDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(INFORCE_STORE, "readwrite");
+    tx.objectStore(INFORCE_STORE).delete(INFORCE_KEY);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function refreshInForceStatus() {
+  const statusEl = document.getElementById("inforce-status");
+  const clearBtn = document.getElementById("clear-inforce-btn");
+  try {
+    const rec = await loadInForceBook();
+    if (rec) {
+      statusEl.textContent = `Pinned: "My In-Force Book" (saved ${new Date(rec.savedAt).toISOString().slice(0, 10)}) -- loaded automatically on this page load as the Marginal Pre-Bind baseline.`;
+      clearBtn.style.display = "inline-block";
+    } else {
+      statusEl.textContent = `Saved to this browser's own IndexedDB only -- nothing is sent to a server. On your next visit, a pinned book loads automatically so Marginal Pre-Bind checks have an immediate baseline without re-uploading.`;
+      clearBtn.style.display = "none";
+    }
+  } catch (e) {
+    statusEl.textContent = "This browser doesn't support IndexedDB, or it's blocked -- Syndicate Memory pin isn't available this session.";
+  }
+}
 
 // Desk Mode + Class-of-Business (2026-12-12 critique): a VISIBILITY
 // FILTER over sections already on this page, nothing more. Neither
@@ -2267,6 +2339,37 @@ function renderWordingMechanics() {
   if (!fetchedWordingMechanics || !lastRunResult) { el.innerHTML = ""; return; }
   el.innerHTML = renderBatchClauseStress(lastRunResult) + renderRetroDateGate(lastRunResult);
   renderContractShieldWaterfall(lastRunResult);
+  renderSlipClauseInspector();
+}
+
+// Side-by-side Slip Clause Inspector (2026-12-13 critique): the real
+// verbatim snippets the API already returns around each detected
+// clause, shown next to the Fix-the-Slip toggles so an underwriter
+// isn't asked to trust a bare badge -- they can read the actual words
+// that earned it. Honestly scoped to what the API returns: the
+// binder-wording-library endpoint stores and returns per-clause
+// snippets (a window of text around each match), not the complete
+// original slip document, so this shows every real snippet found,
+// clearly labeled, not a single reconstructed page of running text.
+function renderSlipClauseInspector() {
+  const el = document.getElementById("wl-slip-inspector");
+  if (!el || !fetchedWordingMechanics) { if (el) el.innerHTML = ""; return; }
+  const ce = fetchedWordingMechanics.clause_extraction || {};
+  const cats = fetchedWordingMechanics.categories || {};
+  const spans = [];
+  for (const m of (ce.batch_clause_mentions || [])) spans.push({ label: "Batch Clause", cls: "amber", text: m.matched_snippet });
+  for (const d of (ce.retroactive_dates || [])) spans.push({ label: `Retro Date (${d.date_text})`, cls: "amber", text: d.matched_snippet });
+  if ((ce.defense_basis || {}).outside_limits_snippet) spans.push({ label: "Defense Outside", cls: "red", text: ce.defense_basis.outside_limits_snippet });
+  if ((ce.defense_basis || {}).inside_limits_snippet) spans.push({ label: "Defense Inside", cls: "green", text: ce.defense_basis.inside_limits_snippet });
+  if ((cats.silent_ai || {}).matched_snippet) spans.push({ label: `AI Wording (${cats.silent_ai.status})`, cls: cats.silent_ai.status === "excluded" ? "green" : "red", text: cats.silent_ai.matched_snippet });
+  el.innerHTML = `
+    <div style="font-weight:700;font-size:12.5px;margin-bottom:6px;">Slip Clause Inspector</div>
+    <p class="card-sub" style="margin:0 0 8px;">Real verbatim snippets this binder's wording actually contains, around each detected clause -- not the full slip text (this endpoint stores per-clause snippets, not the complete original document).</p>
+    ${spans.length ? spans.map(s => `<div style="background:var(--page-bg);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:11.5px;font-family:var(--font-mono);line-height:1.4;">
+      <span class="tag ${s.cls}" style="margin-bottom:4px;display:inline-block;">${esc(s.label)}</span><br>
+      &ldquo;&hellip;${esc((s.text || "").trim())}&hellip;&rdquo;
+    </div>`).join("") : `<p class="empty-note">No clause snippet stored for this binder beyond what's shown above.</p>`}
+  `;
 }
 
 // Visual "Contract-Shield Waterfall" (2026-12-12 critique): proves in
@@ -3097,6 +3200,23 @@ async function init() {
     if (e.target.checked && lastRunResult) renderActionQueue(lastRunResult);
   });
   document.getElementById("prequote-btn").addEventListener("click", runPreQuoteCheck);
+  document.getElementById("pin-inforce-btn").addEventListener("click", async () => {
+    const csv = document.getElementById("csv-input").value;
+    if (!csv.trim()) { document.getElementById("inforce-status").textContent = "Run a book above first -- nothing loaded to pin yet."; return; }
+    await saveInForceBook(csv);
+    await refreshInForceStatus();
+  });
+  document.getElementById("clear-inforce-btn").addEventListener("click", async () => {
+    await clearInForceBook();
+    await refreshInForceStatus();
+  });
+  refreshInForceStatus();
+  loadInForceBook().then(rec => {
+    if (rec && rec.csv) {
+      document.getElementById("csv-input").value = rec.csv;
+      runPortfolioCheck(parseBordereauText(rec.csv));
+    }
+  }).catch(() => {});
   document.getElementById("sample-btn").addEventListener("click", () => {
     document.getElementById("csv-input").value = SAMPLE_BOOK;
     runPortfolioCheck(parseBordereauText(SAMPLE_BOOK));
