@@ -261,9 +261,11 @@
     <div class="upload-row" style="margin-top:4px;">
       <button class="primary" id="run-cross-class-btn" style="display:none;">Run cross-class clash check</button>
       <button class="secondary" id="run-shadow-clash-btn" style="display:none;">Run Multi-Binder Shadow Clash Matrix</button>
+      <button class="secondary" id="run-shadow-clash-gleif-btn" style="display:none;">+ Resolve via GLEIF ultimate parent</button>
     </div>
     <div id="cross-class-result" style="margin-top:14px;"></div>
     <div id="shadow-clash-result" style="margin-top:14px;"></div>
+    <div id="shadow-clash-gleif-result" style="margin-top:14px;"></div>
 
     <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--chip-bg);">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Back-year Occurrence &ldquo;Reserve Radar&rdquo;</div>
@@ -1418,6 +1420,8 @@ function renderCrossClassBooksList() {
   backYearBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
   const shadowBtn = document.getElementById("run-shadow-clash-btn");
   if (shadowBtn) shadowBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
+  const shadowGleifBtn = document.getElementById("run-shadow-clash-gleif-btn");
+  if (shadowGleifBtn) shadowGleifBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
 }
 function runCrossClassCheck() {
   const resultEl = document.getElementById("cross-class-result");
@@ -1563,6 +1567,138 @@ function runShadowClashMatrix() {
   }).join("");
   resultEl.innerHTML = html + `<div style="margin-top:10px;">${sentences}</div>
     <p class="result-note" style="margin-top:8px;">Same real summation and normalized-name matching as the cross-class check above -- not a new model. A net limit total here can double-count a shared entity's limit across its own UMR/LOB combinations if that entity itself appears under more than one column for the same peril; this reports the real per-column net limits, it does not attempt a single deduplicated book-wide figure.</p>`;
+}
+
+// GLEIF ultimate-parent-aware extension of the Shadow Clash Matrix above.
+// The plain matrix only catches a clash when the SAME insured legal name
+// appears in 2+ binders -- it misses the real case a Lloyd's critique
+// named directly: Coverholder A writes "ABC Products Inc" on a GL binder
+// and Coverholder B separately writes "ABC Products UK Ltd" (a real,
+// different legal entity, same real ultimate parent) on a D&O binder.
+// This calls the same live, keyless GLEIF resolution already used by
+// Stage 1.5 (gleif_entity_resolution.py's /v1/bordereau-entity-resolution,
+// which already does real ultimate-parent rollup for a single book) --
+// but once across ALL unique insured names in every added book -- then
+// re-keys the shadow-clash grouping by real ultimate-parent LEI instead
+// of normalized name, for any insured GLEIF actually resolved. An insured
+// with no GLEIF match keeps falling back to name-only matching (same as
+// the plain matrix above), never silently dropped. Reports and renders
+// ONLY the additional cross-binder clashes this catches that the plain
+// name-matching matrix above did not already show -- not a replacement
+// for it, since GLEIF coverage itself is real but partial (see the
+// module's own documented limit: no LEI on file for a purely domestic
+// private insured shows up as unresolved, not as "no parent").
+async function runShadowClashMatrixGleif() {
+  const resultEl = document.getElementById("shadow-clash-gleif-result");
+  if (CROSS_CLASS_BOOKS.length < 2) { resultEl.innerHTML = `<p class="empty-note">Add at least 2 labeled bordereaux above first.</p>`; return; }
+  resultEl.innerHTML = `<p class="result-note">Resolving every insured name across all added binders to its real GLEIF ultimate parent&hellip;</p>`;
+
+  // Same entity/finding scan computeShadowClashMatrix() does, kept
+  // separate here (not reused directly) so this function owns its own
+  // name -> parentKey remapping step before building the matrix.
+  const byNormName = new Map(); // normalized name -> { displayName, books: Map<label, {row, findingKeys}> }
+  for (const book of CROSS_CLASS_BOOKS) {
+    for (const row of book.rows) {
+      const norm = normalize(row.insuredName);
+      if (!norm) continue;
+      const item = computeRowFindings(row);
+      const findingKeys = new Set(item.findings.map(f => f.key));
+      if (!findingKeys.size) continue;
+      const entity = byNormName.get(norm) || { displayName: row.insuredName, books: new Map() };
+      entity.books.set(book.label, { row, findingKeys });
+      byNormName.set(norm, entity);
+    }
+  }
+  const uniqueNames = [...byNormName.values()].map(e => e.displayName);
+  if (!uniqueNames.length) { resultEl.innerHTML = `<p class="empty-note">No real peril match on any insured in the added binders -- nothing to resolve.</p>`; return; }
+
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
+  let gleifResp;
+  try {
+    const r = await fetch(`${apiBase}/v1/bordereau-entity-resolution`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ insured_names: uniqueNames }),
+    });
+    if (!r.ok) throw new Error(`entity-resolution ${r.status}`);
+    gleifResp = await r.json();
+  } catch (e) {
+    resultEl.innerHTML = `<p class="result-note">Could not reach the live GLEIF resolution API (${esc(e.message)}). The plain name-matching matrix above is unaffected.</p>`;
+    return;
+  }
+
+  // name -> real ultimate-parent LEI (or its own LEI, for a GLEIF match
+  // with no parent on file) -- only for insureds GLEIF actually resolved.
+  const nameToParentKey = new Map();
+  const nameToParentLabel = new Map();
+  for (const node of (gleifResp.accumulation_nodes || [])) {
+    for (const m of node.members) { nameToParentKey.set(m.insured_name, node.accumulation_node_lei); nameToParentLabel.set(m.insured_name, node.accumulation_node_name); }
+  }
+  for (const n of (gleifResp.single_entity_matches || [])) {
+    for (const m of n.members) { nameToParentKey.set(m.insured_name, n.accumulation_node_lei); nameToParentLabel.set(m.insured_name, n.accumulation_node_name); }
+  }
+
+  // Re-key the matrix by parentKey when resolved, else fall back to the
+  // normalized name (identical behavior to the plain matrix for that
+  // entity) -- grouping cross-binder entities that share a real ultimate
+  // parent even when their own legal names differ.
+  const groupKeyOf = (displayName, normName) => nameToParentKey.get(displayName) || `name:${normName}`;
+  const groupLabelOf = (displayName, normName) => nameToParentLabel.get(displayName) || displayName;
+
+  const byGroup = new Map(); // groupKey -> { label, books: Map<label, {row, findingKeys}>, memberNames: Set }
+  for (const [normName, e] of byNormName.entries()) {
+    const gk = groupKeyOf(e.displayName, normName);
+    const group = byGroup.get(gk) || { label: groupLabelOf(e.displayName, normName), books: new Map(), memberNames: new Set() };
+    group.memberNames.add(e.displayName);
+    for (const [label, data] of e.books.entries()) group.books.set(label, data);
+    byGroup.set(gk, group);
+  }
+  const crossBookGroups = [...byGroup.values()].filter(g => g.books.size >= 2);
+
+  const colKeyFor = (label, row) => `${label} | UMR ${row.umr || "(none on file)"} | ${row.lineOfBusiness || "(no LOB on file)"}`;
+  const matrix = new Map(); // perilKey -> colKey -> { groupLabels: Set, netLimit }
+  for (const g of crossBookGroups) {
+    for (const [label, { row, findingKeys }] of g.books.entries()) {
+      const col = colKeyFor(label, row);
+      for (const key of findingKeys) {
+        if (!matrix.has(key)) matrix.set(key, new Map());
+        const perCol = matrix.get(key);
+        const cell = perCol.get(col) || { groupLabels: new Set(), netLimit: 0 };
+        if (!cell.groupLabels.has(g.label)) { cell.groupLabels.add(g.label); cell.netLimit += netLimitOf(row); }
+        perCol.set(col, cell);
+      }
+    }
+  }
+  const shadowRows = [...matrix.entries()].filter(([, perCol]) => perCol.size >= 2);
+
+  // Only surface a peril/group here if the real ultimate-parent group
+  // behind it actually has 2+ DIFFERENT insured legal names -- i.e. this
+  // is a clash the plain name-only matrix (above) could NOT already see
+  // on its own (a group with just one legal name across binders is
+  // already caught there).
+  const newlyCaught = [];
+  for (const [key, perCol] of shadowRows) {
+    const groupLabelsHere = new Set();
+    for (const [, cell] of perCol) for (const label of cell.groupLabels) groupLabelsHere.add(label);
+    for (const label of groupLabelsHere) {
+      const g = byGroup.get([...byGroup.keys()].find(gk => byGroup.get(gk).label === label));
+      if (g && g.memberNames.size >= 2) { newlyCaught.push({ key, perCol, group: g }); break; }
+    }
+  }
+
+  if (!newlyCaught.length) {
+    resultEl.innerHTML = `<p class="empty-note">GLEIF ultimate-parent resolution ran on ${esc(uniqueNames.length)} unique insured name(s) across these binders, but found no additional cross-binder clash beyond what the plain name-matching matrix above already shows -- either every real clash here already shares one exact insured name, or the distinct-named entities involved have no LEI/parent on file at GLEIF.</p>`;
+    return;
+  }
+  let html = `<div style="font-weight:700;font-size:13.5px;margin:4px 0 8px;">Additional clash found via real GLEIF ultimate-parent resolution</div>
+    <p class="result-note" style="margin-bottom:10px;">Below are real peril/vendor keys shared across 2+ binders by DIFFERENT real insured legal names that GLEIF resolves to the same real ultimate parent -- a clash the plain name-matching matrix above cannot see on its own.</p>`;
+  html += newlyCaught.map(({ key, perCol, group }) => {
+    const cols2 = [...perCol.entries()];
+    let totalNet = 0;
+    for (const [, cell] of cols2) totalNet += cell.netLimit;
+    const legalNames = [...group.memberNames].join(" / ");
+    return `<div class="insured-line"><b>${esc(categoryLabel(key))}</b> &mdash; ${esc(legalNames)} resolve to the same real GLEIF ultimate parent (${esc(group.label)}) and are both exposed under this peril/vendor across ${cols2.length} binder/UMR/LOB combinations &mdash; a combined ${esc(fmtUsd(totalNet))} net limit. <span class="result-note">Source: live GLEIF LEI registry (api.gleif.org), real ultimate-parent relationship data.</span></div>`;
+  }).join("");
+  resultEl.innerHTML = html;
 }
 
 // Back-year Occurrence "Reserve Radar" -- pure recombination of two
@@ -3335,6 +3471,7 @@ async function init() {
   });
   document.getElementById("run-cross-class-btn").addEventListener("click", runCrossClassCheck);
   document.getElementById("run-shadow-clash-btn").addEventListener("click", runShadowClashMatrix);
+  document.getElementById("run-shadow-clash-gleif-btn").addEventListener("click", runShadowClashMatrixGleif);
   document.getElementById("run-back-year-btn").addEventListener("click", runBackYearRadar);
   document.getElementById("stage15-btn").addEventListener("click", () => {
     if (lastRunRows) runStage15(lastRunRows);
