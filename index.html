@@ -297,7 +297,7 @@
     <div class="card" style="max-width:520px;margin:0 auto 18px;text-align:center;">
       <h3 style="margin:0 0 8px;">See the whole-book version</h3>
       <p style="font-size:13.5px;color:var(--ink-muted);margin:0 0 16px;">The check below is Claim Watchlist, one product at a time. The Engine runs entity resolution, litigation/SEC disclosure, chemical exposure, and venue severity across your <strong>entire bordereau</strong> at once &mdash; no row cap, proven on a 600-insured benchmark book.</p>
-      <a class="btn primary" href="./portfolio-accumulation/">Run the sample 12-insured bordereau &rarr;</a>
+      <a class="btn primary" href="./portfolio-accumulation/">Run the sample 13-insured bordereau &rarr;</a>
     </div>
     <div class="card">
       <h3 style="margin:0 0 4px;">Claim Watchlist, on its own</h3>
@@ -422,7 +422,8 @@ function formatMemo(md) {
   }
   if (inList) html += "</ul>";
   html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  return html.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  html = html.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  return html.replace(/\*(.+?)\*/g, "<i>$1</i>");
 }
 
 function renderMemoToggle(memo, idPrefix) {

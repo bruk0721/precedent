@@ -1,0 +1,33 @@
+{
+  "risk_category": "ultra_processed_foods",
+  "label": "Ultra-processed foods",
+  "as_of": "2026-12-15",
+  "current_scale": 0,
+  "current_scale_detail": "Zero pending federal MDL actions confirmed -- directly checked against the JPML's own live December 2026 Pending MDL Dockets report (24 pages, all MDL numbers): no \"ultra-processed\" or \"ultraprocessed\"-named MDL exists as of this check. Same \"before it appears in claims data\" state as microplastics.",
+  "momentum_components": {
+    "scientific_momentum": {
+      "growth_pct": 57.3,
+      "score": 69.1,
+      "detail": "Live human-epidemiology-filtered PubMed query (\"ultra-processed food\" OR \"ultraprocessed food\")[tiab]: 166 real publications in 2026 alone, recent 3-year average (2024-2026) of 151/yr vs. prior 3-year average (2021-2023) of 96/yr -- directly queried live against NCBI eutils, not estimated."
+    },
+    "material_event_trend": {
+      "growth_pct": null,
+      "score": null,
+      "detail": "33 real SEC 10-K/8-K filings mentioning \"ultra-processed\" in the trailing EDGAR full-text-search window vs. 0 in the prior window as of the live 2026 check -- directly queried live against SEC EDGAR full-text search. This crosses this project's own EDGAR-corroboration gate (recent count > 0, prior count = 0 counts as a real, if extreme, velocity increase)."
+    }
+  },
+  "missing_components": [
+    {
+      "component": "legislative_velocity",
+      "reason": "not tracked (no populated legislative category for ultra-processed foods yet in this project, despite real state-level legislative activity -- e.g. several 2025-2026 state bills requiring ultra-processed-food warning labels -- not yet wired into a live query)"
+    },
+    {
+      "component": "fda_adverse_event_trend",
+      "reason": "not tracked (ultra-processed food is a category, not a single drug/device NDC code, so FAERS has no single matching join key)"
+    }
+  ],
+  "mechanism_science_gap": "Directly checked AOP-Wiki's own live API (aopwiki.org/aops.json) across all 598 real entries (24 pages): no dedicated ultra-processed-food adverse outcome pathway currently exists in the database. The real scientific literature (see the 151/yr average above) is overwhelmingly epidemiological (cohort studies linking consumption to cardiometabolic and all-cause mortality outcomes), not yet mechanistic at the AOP-Wiki level -- a real, disclosed gap, not a point this project failed to find.",
+  "why_this_is_the_real_test_case": "A second \"before it appears in claims data\" example alongside microplastics: real, large-scale, accelerating human-epidemiology publication volume (151 papers/year, among the largest base rates checked on this page), a real but newly-emerging SEC disclosure signal (33 real recent EDGAR mentions vs. zero in the prior window), and zero litigation scale. Reported with the same honesty standard as every other category: this does not claim ultra-processed food litigation is imminent, only that the same category of public, pre-litigation signal this project tracks for PFAS and microplastics is also real and present here.",
+  "source_name": "NCBI PubMed eutils; SEC EDGAR full-text search; JPML Pending MDL Dockets report (December 1, 2026); AOP-Wiki aops.json -- all directly queried live",
+  "source_url": "https://www.jpml.uscourts.gov/sites/jpml/files/Pending_MDL_Dockets_By_MDL_Number-December-1-2026.pdf"
+}

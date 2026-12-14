@@ -211,7 +211,8 @@ function formatMemo(md) {
   }
   if (inList) html += "</ul>";
   html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  return html.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  html = html.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  return html.replace(/\*(.+?)\*/g, "<i>$1</i>");
 }
 
 function renderMemoToggle(memo, idPrefix) {

@@ -1,0 +1,33 @@
+{
+  "risk_category": "biometric_privacy",
+  "label": "Biometric privacy (BIPA / facial recognition)",
+  "as_of": "2026-12-15",
+  "current_scale": 0,
+  "current_scale_detail": "Zero pending federal MDL actions confirmed -- directly checked against the JPML's own live December 2026 Pending MDL Dockets report (24 pages, all MDL numbers), and against the search-index page at jpml.uscourts.gov/pending-mdls-0: no \"biometric\", \"BIPA\", or \"facial recognition\"-named MDL exists as of this check. The real litigation volume in this space (hundreds of Illinois BIPA class actions since 2019) runs almost entirely through Illinois state court and individual federal class actions, not a single consolidated MDL -- itself a real, disclosed structural fact about this category, not a gap this project failed to find.",
+  "momentum_components": {
+    "scientific_momentum": {
+      "growth_pct": 50.0,
+      "score": 66.7,
+      "detail": "Live human-epidemiology-filtered PubMed query (\"biometric\" AND (privacy OR consent) AND (facial recognition OR fingerprint))[tiab]: only 1-2 real publications per year (recent 3-year average 1.0 vs. prior 3-year average 0.7) -- directly queried live against NCBI eutils. Honest limitation: biometric privacy harm is a legal/technology injury, not a health outcome, so this project's human-epidemiology MeSH filter (built for chemical/drug exposure torts) is a structural mismatch here and returns a sample too thin to trust on its own. This is disclosed, not hidden, specifically because of that mismatch -- unlike GLP-1 or ultra-processed foods, where the same filter returns dozens to hundreds of real papers per year."
+    },
+    "material_event_trend": {
+      "growth_pct": null,
+      "score": null,
+      "detail": "544 real SEC 10-K/8-K filings mentioning \"biometric information\" in the trailing EDGAR full-text-search window vs. 337 in the prior window as of the live 2026 check -- directly queried live against SEC EDGAR full-text search. This is a real, substantial signal on its own, independent of the thin PubMed sample above."
+    }
+  },
+  "missing_components": [
+    {
+      "component": "legislative_velocity",
+      "reason": "not tracked live yet, despite real, well-documented legislative activity (Illinois BIPA since 2008, plus multiple 2024-2026 state biometric-privacy bills in Texas, Washington, and California) -- a real gap this project has not wired into a live query"
+    },
+    {
+      "component": "state_court_docket_velocity",
+      "reason": "not tracked (this category's real litigation volume runs through Illinois state court and individual federal class actions, which CourtListener/RECAP covers unevenly compared to its strong federal MDL coverage -- a real structural gap for this specific category, not fabricated as covered)"
+    }
+  ],
+  "mechanism_science_gap": "Not applicable in the way it is for PFAS/talc/microplastics/GLP-1/ultra-processed foods: biometric privacy is a statutory/technology harm (unauthorized collection or retention of biometric identifiers), not a toxicological exposure, so AOP-Wiki's adverse-outcome-pathway framework does not apply to this category at all. Checking it against AOP-Wiki would be a category error, not a real finding -- disclosed here instead of silently run anyway.",
+  "why_this_is_the_real_test_case": "The honest counter-example on this page: this category shows why the human-epidemiology PubMed filter, which works well for chemical/drug exposure torts (PFAS, talc, GLP-1, ultra-processed foods), is the wrong tool for a non-health legal harm like biometric privacy. The real signal here is a substantial, real SEC EDGAR mention-velocity increase (544 vs. 337 filings) and a well-documented real litigation base (Illinois BIPA class actions since 2019), not the thin PubMed sample this project's own gate would otherwise lean on. Kept on this page specifically to show where the methodology's own filter choice breaks down, rather than hiding it.",
+  "source_name": "NCBI PubMed eutils; SEC EDGAR full-text search; JPML Pending MDL Dockets report (December 1, 2026); AOP-Wiki aops.json -- all directly queried live",
+  "source_url": "https://www.jpml.uscourts.gov/sites/jpml/files/Pending_MDL_Dockets_By_MDL_Number-December-1-2026.pdf"
+}

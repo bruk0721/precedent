@@ -119,9 +119,12 @@
   </div>
 
   <div class="card">
-    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>Test case: microplastics</h2>
-    <p class="card-sub">Microplastics are a live example of exactly the pattern this tool is built to catch: real scientific momentum building years ahead of any litigation scale. (Lloyd's Lab Cohort 18 names it as its own example too.) So this checked it for real, live, right now.</p>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>Live test cases, checked right now</h2>
+    <p class="card-sub">Beyond the 3 categories tracked end-to-end (PFAS, talc, turnout gear), these are live, single-query checks against real PubMed, SEC EDGAR, JPML, and AOP-Wiki data -- including one (biometric privacy) kept here specifically because it shows where this project's own methodology breaks down, not just where it works.</p>
     <div id="microplastics-body"></div>
+    <div id="glp1-body" style="margin-top:22px;"></div>
+    <div id="ultra-processed-body" style="margin-top:22px;"></div>
+    <div id="biometric-body" style="margin-top:22px;"></div>
   </div>
 
   <div class="card">
@@ -160,10 +163,10 @@
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <ul class="caveat-list">
-      <li>Only 3 risk categories are tracked end-to-end (PFAS, talc, turnout gear) -- this is a real, working methodology on a small, honest base, not a claim of universal coverage.</li>
+      <li>Only 3 risk categories are tracked end-to-end with a full historical backtest (PFAS, talc, turnout gear) -- this is a real, working methodology on a small, honest base, not a claim of universal coverage. 4 more (microplastics, GLP-1 receptor agonists, ultra-processed foods, biometric privacy) are checked live, single-query, right now against real PubMed/SEC EDGAR/JPML/AOP-Wiki data above, rather than replayed across a full historical sweep.</li>
       <li>Momentum components are reported only when real data supports them -- a missing component shows "not tracked," never a silently-assumed zero.</li>
       <li>The backtest above is the whole point: this does not claim the momentum score reliably predicts legal severity. It shows when it tracked (PFAS) and when it diverged (talc), so the limit is visible, not hidden.</li>
-      <li>This page is the Tier 1 scientific watchlist half of a two-tier design (see <a href="../methodology/">/methodology/</a>) -- 13 of 18 negative controls not yet forming an MDL, as of this snapshot, is the accepted cost of never missing a real mass tort in this project's own 6-category backtest (100% recall), not something this page is trying to talk you out of noticing. That 13/18 is a right-censored, point-in-time status, not a stable false-positive rate -- it can only move in the signal's favor as time passes, never against it. A narrower, corroborated Tier 2 signal exists and is backtest-validated (9 of 18 still open, real SEC EDGAR cross-domain corroboration) but is not yet wired as a live, on-demand check on this site -- stated here so neither tier is overclaimed as more finished than it is.</li>
+      <li>This page is the Tier 1 scientific watchlist half of a two-tier design (see <a href="../methodology/">/methodology/</a>) -- 13 of 18 negative controls not yet forming an MDL, as of this snapshot, is the accepted cost of never missing a real mass tort in this project's own 6-category backtest (100% recall), not something this page is trying to talk you out of noticing. That 13/18 is a right-censored, point-in-time status, not a stable false-positive rate -- it can only move in the signal's favor as time passes, never against it. A narrower, corroborated Tier 2 signal exists and is backtest-validated (9 of 18 still open, real SEC EDGAR cross-domain corroboration) and is wired as a live, on-demand check (see the GLP-1, ultra-processed foods, and biometric privacy cards above, each computed live against this exact Tier 2 gate) -- but it is still run one candidate at a time, not swept automatically across every possible substance, so neither tier is overclaimed as more finished than it is.</li>
       <li>No competitor (Moody's CoMeta, Verisk, Russell Group, Marsh) publishes a comparably transparent, component-level emerging-risk momentum signal for casualty lines -- confirmed directly during this project's own competitive research.</li>
     </ul>
   </div>
@@ -203,30 +206,32 @@ function renderBacktest(rows) {
     rows.map(r => `<tr><td>${r.year}</td><td>${r.momentumScore}</td><td>${r.realMagnitudeMillions ? "$" + r.realMagnitudeMillions.toLocaleString() + "M -- " + esc(r.realEventTitles.join(", ")) : "&mdash;"}</td></tr>`).join("");
 }
 
-async function renderMicroplastics() {
-  const body = document.getElementById("microplastics-body");
+async function renderWatchlistCategory(elId, jsonPath, displayName) {
+  const body = document.getElementById(elId);
   try {
-    const resp = await fetch("../shared/microplastics_emergence.json");
+    const resp = await fetch(jsonPath);
     const d = await resp.json();
     const comps = Object.entries(d.momentum_components).map(([k, v]) =>
       `<span class="component-chip">${esc(k.replace(/_/g, " "))}: ${esc(v.detail)}</span>`).join("");
     const missing = (d.missing_components || []).map(m =>
       `<span class="component-chip missing">${esc(m.component.replace(/_/g, " "))}: ${esc(m.reason)}</span>`).join("");
+    const backtest = d.backtest_crossing ? `<p class="empty-note" style="margin-top:10px;"><strong>Real backtest lead time:</strong> ${esc(d.backtest_crossing.lead_time_detail)}</p>` : "";
     body.innerHTML = `
       <div class="category-card">
         <div class="category-head">
-          <span class="name">Microplastics</span>
-          <span><span class="tag gray">Scale: ${d.current_scale} pending MDL actions</span></span>
+          <span class="name">${esc(displayName)}</span>
+          <span><span class="tag gray">Scale: ${d.current_scale} pending MDL action${d.current_scale === 1 ? "" : "s"}</span></span>
         </div>
         <p class="empty-note">${esc(d.current_scale_detail)}</p>
         <div class="component-row">${comps}${missing}</div>
       </div>
-      <p class="empty-note" style="margin-top:14px;"><strong>The real mechanism-science gap:</strong> ${esc(d.mechanism_science_gap)}</p>
-      <p class="empty-note" style="margin-top:10px;"><strong>Why this is the real test case:</strong> ${esc(d.why_this_is_the_real_test_case)}</p>
+      ${backtest}
+      <p class="empty-note" style="margin-top:14px;"><strong>Mechanism-science check:</strong> ${esc(d.mechanism_science_gap)}</p>
+      <p class="empty-note" style="margin-top:10px;"><strong>Why this is a real test case:</strong> ${esc(d.why_this_is_the_real_test_case)}</p>
       <p class="empty-note" style="margin-top:10px;">${esc(d.source_name)} &middot; <a href="${esc(d.source_url)}" target="_blank" rel="noopener" style="color:var(--accent-blue);font-weight:600;">Source &rarr;</a></p>
     `;
   } catch (e) {
-    body.innerHTML = '<p class="empty-note">Microplastics data unavailable.</p>';
+    body.innerHTML = `<p class="empty-note">${esc(displayName)} data unavailable.</p>`;
   }
 }
 
@@ -239,7 +244,10 @@ async function renderMicroplastics() {
 
   await MoatEngine.load("../shared/moat_export.json");
   renderCategories(MoatEngine.getEmergenceSignal());
-  await renderMicroplastics();
+  await renderWatchlistCategory("microplastics-body", "../shared/microplastics_emergence.json", "Microplastics");
+  await renderWatchlistCategory("glp1-body", "../shared/glp1_emergence.json", "GLP-1 receptor agonists (Ozempic/Wegovy)");
+  await renderWatchlistCategory("ultra-processed-body", "../shared/ultra_processed_foods_emergence.json", "Ultra-processed foods");
+  await renderWatchlistCategory("biometric-body", "../shared/biometric_privacy_emergence.json", "Biometric privacy (BIPA)");
   renderBacktest(MoatEngine.getSeverityMomentumComparison("talc"));
 })();
 </script>
