@@ -263,10 +263,37 @@
       <button class="primary" id="run-cross-class-btn" style="display:none;">Run cross-class clash check</button>
       <button class="secondary" id="run-shadow-clash-btn" style="display:none;">Run Multi-Binder Shadow Clash Matrix</button>
       <button class="secondary" id="run-shadow-clash-gleif-btn" style="display:none;">+ Resolve via GLEIF ultimate parent</button>
+      <button class="secondary" id="run-coordinate-map-btn" style="display:none;">Run live Casualty Coordinate Map</button>
     </div>
     <div id="cross-class-result" style="margin-top:14px;"></div>
     <div id="shadow-clash-result" style="margin-top:14px;"></div>
     <div id="shadow-clash-gleif-result" style="margin-top:14px;"></div>
+    <div id="coordinate-map-result" style="margin-top:14px;"></div>
+
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--chip-bg);">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">1-Click Time-Machine Replay</div>
+      <p class="card-sub" style="margin-bottom:10px;">Uses the SAME labeled bordereaux added above. Re-runs the project's own real, live Tier 2 combined PubMed/EDGAR gate (the same one behind Emergence Signal) rolled back to a past year, for each peril this book's own real findings already flagged -- showing which insureds in THIS book would have been flagged that far back. You supply the real PubMed query term and EDGAR search phrase per peril category (same syntax as <a href="../emergence-signal/">Emergence Signal</a>'s own live check) -- nothing here is guessed for you.</p>
+      <div class="upload-row">
+        <input type="number" id="replay-year" placeholder="As-of year, e.g. 2020" min="2013" max="2026" style="width:160px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+      </div>
+      <div id="replay-peril-query-rows" style="margin-top:8px;"></div>
+      <button class="secondary" id="run-time-machine-btn" style="display:none;margin-top:8px;">Run time-machine replay</button>
+      <div id="time-machine-result" style="margin-top:14px;"></div>
+    </div>
+
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--chip-bg);">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Anonymized Node-Exposure Export</div>
+      <p class="card-sub" style="margin-bottom:10px;">Runs the same live Casualty Coordinate Map above, strips every company name and binder label out of the result, then stamps it with a real SHA-256 hash and your sign-off -- a receipt you can hand to a Clash XoL reinsurer or Lloyd's exposure team without exposing a single client's identity. See the real, disclosed gap on this in the result itself: an entity:&lt;LEI&gt; coordinate's LEI is still a public, reverse-lookupable identifier.</p>
+      <div class="upload-row">
+        <input type="text" id="export-analyst-name" placeholder="Your name" style="flex:1;min-width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+        <input type="text" id="export-analyst-role" placeholder="Role, e.g. Exposure Manager" style="flex:1;min-width:160px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+      </div>
+      <div class="upload-row" style="margin-top:6px;">
+        <input type="text" id="export-attestation" placeholder="Sign-off statement, e.g. &quot;Reviewed for Q1 2027 RDS return.&quot;" style="flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+      </div>
+      <button class="secondary" id="run-anon-export-btn" style="display:none;margin-top:8px;">Generate anonymized, SHA-256-stamped export</button>
+      <div id="anon-export-result" style="margin-top:14px;"></div>
+    </div>
 
     <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--chip-bg);">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Back-year Occurrence &ldquo;Reserve Radar&rdquo;</div>
@@ -1432,6 +1459,40 @@ function renderCrossClassBooksList() {
   if (shadowBtn) shadowBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
   const shadowGleifBtn = document.getElementById("run-shadow-clash-gleif-btn");
   if (shadowGleifBtn) shadowGleifBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
+  const coordMapBtn = document.getElementById("run-coordinate-map-btn");
+  if (coordMapBtn) coordMapBtn.style.display = CROSS_CLASS_BOOKS.length >= 1 ? "inline-block" : "none";
+  const anonExportBtn = document.getElementById("run-anon-export-btn");
+  if (anonExportBtn) anonExportBtn.style.display = CROSS_CLASS_BOOKS.length >= 1 ? "inline-block" : "none";
+  renderReplayPerilQueryRows();
+}
+
+// Peril categories in CROSS_CLASS_BOOKS come from each row's OWN real
+// findings (computeRowFindings), not a raw column -- recomputed here
+// so the time-machine section only asks for a substance_query/edgar_term
+// for perils this book has ACTUALLY flagged, never a guessed universe.
+function perilCategoriesInCrossClassBooks() {
+  const cats = new Set();
+  for (const book of CROSS_CLASS_BOOKS) {
+    for (const row of book.rows) {
+      const item = computeRowFindings(row);
+      for (const f of item.findings) cats.add(f.key.split(":")[0]);
+    }
+  }
+  return [...cats].sort();
+}
+function renderReplayPerilQueryRows() {
+  const el = document.getElementById("replay-peril-query-rows");
+  const btn = document.getElementById("run-time-machine-btn");
+  if (!el) return;
+  const cats = perilCategoriesInCrossClassBooks();
+  if (!cats.length) { el.innerHTML = ""; if (btn) btn.style.display = "none"; return; }
+  el.innerHTML = `<p class="card-sub" style="margin-bottom:6px;">Real PubMed query + EDGAR term per peril this book already flagged -- leave blank to skip that peril (reported as not_checked, never guessed):</p>` +
+    cats.map(c => `<div class="upload-row" style="margin-top:4px;">
+      <span style="min-width:150px;font-size:12.5px;font-weight:600;align-self:center;">${esc(categoryLabel(c))}</span>
+      <input type="text" id="replay-q-${esc(c)}" placeholder="PubMed query, e.g. PFAS[tiab]" style="flex:1;min-width:140px;padding:8px 10px;border-radius:8px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+      <input type="text" id="replay-e-${esc(c)}" placeholder="EDGAR term, e.g. PFAS" style="flex:1;min-width:120px;padding:8px 10px;border-radius:8px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+    </div>`).join("");
+  if (btn) btn.style.display = "inline-block";
 }
 function runCrossClassCheck() {
   const resultEl = document.getElementById("cross-class-result");
@@ -1709,6 +1770,131 @@ async function runShadowClashMatrixGleif() {
     return `<div class="insured-line"><b>${esc(categoryLabel(key))}</b> &mdash; ${esc(legalNames)} resolve to the same real GLEIF ultimate parent (${esc(group.label)}) and are both exposed under this peril/vendor across ${cols2.length} binder/UMR/LOB combinations &mdash; a combined ${esc(fmtUsd(totalNet))} net limit. <span class="result-note">Source: live GLEIF LEI registry (api.gleif.org), real ultimate-parent relationship data.</span></div>`;
   }).join("");
   resultEl.innerHTML = html;
+}
+
+// Builds the real insured list the new /v1/casualty-coordinate-map,
+// /v1/historical-replay, and /v1/anonymized-node-exposure-export
+// backend endpoints expect, from the SAME CROSS_CLASS_BOOKS rows this
+// page already parses and labels -- one entry per (insured, real
+// finding category) pair, since a single insured can sit on more than
+// one peril coordinate. No domain field is sent: bordereaux uploaded
+// here carry no domain column, so the vendor:<layer>:<name> coordinate
+// never fires from this page -- disclosed in the result note, not
+// silently attempted with a guessed domain.
+function buildCoordinateMapInsureds() {
+  const out = [];
+  for (const book of CROSS_CLASS_BOOKS) {
+    for (const row of book.rows) {
+      const item = computeRowFindings(row);
+      const cats = new Set(item.findings.map(f => f.key.split(":")[0]));
+      if (!cats.size) cats.add(null); // still contributes entity/venue coordinates even with no peril finding
+      for (const cat of cats) {
+        out.push({
+          company_name: row.insuredName, state: row.state || null,
+          peril_category: cat, limit: row.limit || null,
+          signed_line_pct: row.signedLinePct == null ? null : row.signedLinePct,
+          source_binder: book.label,
+        });
+      }
+    }
+  }
+  return out;
+}
+
+async function runCasualtyCoordinateMapLive() {
+  const resultEl = document.getElementById("coordinate-map-result");
+  if (CROSS_CLASS_BOOKS.length < 1) { resultEl.innerHTML = `<p class="empty-note">Add at least 1 labeled bordereau above first.</p>`; return; }
+  resultEl.innerHTML = `<p class="result-note">Resolving every insured's real GLEIF entity coordinate&hellip;</p>`;
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
+  try {
+    const resp = await fetch(`${apiBase}/v1/casualty-coordinate-map`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ insureds: buildCoordinateMapInsureds() }),
+    });
+    if (!resp.ok) { resultEl.innerHTML = `<p class="empty-note">Live coordinate-map call failed (HTTP ${resp.status}) -- the demo API may be cold-starting, try again in a moment.</p>`; return; }
+    const data = await resp.json();
+    LAST_COORDINATE_MAP = data;
+    if (!data.coordinate_clashes.length) {
+      resultEl.innerHTML = `<p class="empty-note">No real coordinate (shared entity, venue, or peril) in this set is touched by 2+ insureds across the labeled bordereaux above.</p>`;
+      return;
+    }
+    let html = `<div style="font-weight:700;font-size:13.5px;margin:4px 0 8px;">Casualty Coordinate Map (live)</div>
+      <p class="result-note" style="margin-bottom:10px;">Real coordinates (entity:&lt;LEI&gt;, venue:&lt;state&gt;, peril:&lt;category&gt;) touched by 2+ insureds across the labeled bordereaux above, ranked by combined real net limit. ${data.insureds_with_no_coordinate} row(s) had no coordinate at all. No vendor:&lt;name&gt; coordinates here -- bordereaux uploaded on this page carry no domain column.</p>`;
+    html += `<table style="width:100%;border-collapse:collapse;font-size:12.5px;"><tr><th style="text-align:left;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Coordinate</th><th style="text-align:left;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Type</th><th style="text-align:right;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Members</th><th style="text-align:right;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Combined net limit</th><th style="text-align:center;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Cross-binder</th></tr>`;
+    for (const n of data.coordinate_clashes) {
+      html += `<tr><td style="padding:4px 6px;font-weight:600;">${esc(n.label)}</td><td style="padding:4px 6px;">${esc(n.node_type)}</td><td style="padding:4px 6px;text-align:right;">${esc(n.member_count)}</td><td style="padding:4px 6px;text-align:right;">${n.combined_net_limit_usd != null ? esc(fmtUsd(n.combined_net_limit_usd)) : "&mdash;"}</td><td style="padding:4px 6px;text-align:center;">${n.cross_binder_clash ? "&#10003;" : ""}</td></tr>`;
+    }
+    html += `</table><p class="result-note" style="margin-top:8px;">${esc(data.note)}</p>`;
+    resultEl.innerHTML = html;
+  } catch (e) {
+    resultEl.innerHTML = `<p class="empty-note">Live coordinate-map call failed: ${esc(e.message)}.</p>`;
+  }
+}
+let LAST_COORDINATE_MAP = null;
+
+async function runTimeMachineReplay() {
+  const resultEl = document.getElementById("time-machine-result");
+  const year = parseInt(document.getElementById("replay-year").value, 10);
+  if (!year || year < 2013 || year > 2026) { resultEl.innerHTML = `<p class="empty-note">Enter a real as-of year between 2013 and 2026.</p>`; return; }
+  const cats = perilCategoriesInCrossClassBooks();
+  const perilQueries = {};
+  for (const c of cats) {
+    const q = document.getElementById(`replay-q-${c}`)?.value.trim();
+    const e = document.getElementById(`replay-e-${c}`)?.value.trim();
+    if (q && e) perilQueries[c] = { substance_query: q, edgar_term: e };
+  }
+  if (!Object.keys(perilQueries).length) { resultEl.innerHTML = `<p class="empty-note">Enter at least one real PubMed query + EDGAR term pair above.</p>`; return; }
+  resultEl.innerHTML = `<p class="result-note">Running the real, live Tier 2 gate as of ${esc(year)} for each peril entered&hellip; this can take a few seconds per peril (real PubMed + EDGAR queries).</p>`;
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
+  try {
+    const resp = await fetch(`${apiBase}/v1/historical-replay`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ insureds: buildCoordinateMapInsureds().filter(i => i.peril_category), peril_queries: perilQueries, as_of_year: year }),
+    });
+    if (!resp.ok) { resultEl.innerHTML = `<p class="empty-note">Live replay call failed (HTTP ${resp.status}).</p>`; return; }
+    const data = await resp.json();
+    if (!data.perils_flagged_as_of_this_year.length) {
+      resultEl.innerHTML = `<p class="empty-note">None of the checked perils fired the combined gate as of ${esc(year)}. Checked: ${esc(Object.keys(perilQueries).join(", "))}.</p>`;
+      return;
+    }
+    let html = `<div style="font-weight:700;font-size:13.5px;margin:4px 0 8px;">Would have been flagged as of ${esc(year)}</div>`;
+    for (const p of data.perils_flagged_as_of_this_year) {
+      html += `<div class="insured-line"><b>${esc(categoryLabel(p.peril_category))}</b> &mdash; ${esc(p.member_count)} insured(s) in this book, ${p.combined_net_limit_usd != null ? esc(fmtUsd(p.combined_net_limit_usd)) : "no limit on file"} net limit. Real score ${esc(p.tier2_detail.filtered_score)}/100, EDGAR-corroborated: ${p.tier2_detail.edgar_corroborated ? "yes" : "no"}.</div>`;
+    }
+    html += `<p class="result-note" style="margin-top:8px;">${esc(data.note)}</p>`;
+    resultEl.innerHTML = html;
+  } catch (e) {
+    resultEl.innerHTML = `<p class="empty-note">Live replay call failed: ${esc(e.message)}.</p>`;
+  }
+}
+
+async function runAnonymizedExport() {
+  const resultEl = document.getElementById("anon-export-result");
+  if (CROSS_CLASS_BOOKS.length < 1) { resultEl.innerHTML = `<p class="empty-note">Add at least 1 labeled bordereau above first.</p>`; return; }
+  const analystName = document.getElementById("export-analyst-name").value.trim();
+  const analystRole = document.getElementById("export-analyst-role").value.trim();
+  const attestation = document.getElementById("export-attestation").value.trim();
+  if (!analystName || !analystRole || !attestation) { resultEl.innerHTML = `<p class="empty-note">Fill in your name, role, and a sign-off statement first.</p>`; return; }
+  resultEl.innerHTML = `<p class="result-note">Building the anonymized, SHA-256-stamped export&hellip;</p>`;
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
+  try {
+    const resp = await fetch(`${apiBase}/v1/anonymized-node-exposure-export`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        insureds: buildCoordinateMapInsureds(), data_cutoff_date: new Date().toISOString().slice(0, 10),
+        analyst_name: analystName, analyst_role: analystRole, attestation_text: attestation,
+      }),
+    });
+    if (!resp.ok) { resultEl.innerHTML = `<p class="empty-note">Live export call failed (HTTP ${resp.status}).</p>`; return; }
+    const data = await resp.json();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    resultEl.innerHTML = `<div class="insured-line">Export built. Real SHA-256: <code>${esc(data.result_sha256)}</code>, generated ${esc(data.generated_at_utc)}.</div>
+      <a class="btn secondary" href="${url}" download="precedent-anonymized-node-export-${esc(data.generated_at_utc.slice(0,10))}.json" style="margin-top:8px;display:inline-block;">Download JSON receipt &rarr;</a>
+      <p class="result-note" style="margin-top:8px;">${esc((data.analysis_result.limits || [])[0] || "")}</p>`;
+  } catch (e) {
+    resultEl.innerHTML = `<p class="empty-note">Live export call failed: ${esc(e.message)}.</p>`;
+  }
 }
 
 // Back-year Occurrence "Reserve Radar" -- pure recombination of two
@@ -3621,6 +3807,9 @@ async function init() {
   document.getElementById("run-cross-class-btn").addEventListener("click", runCrossClassCheck);
   document.getElementById("run-shadow-clash-btn").addEventListener("click", runShadowClashMatrix);
   document.getElementById("run-shadow-clash-gleif-btn").addEventListener("click", runShadowClashMatrixGleif);
+  document.getElementById("run-coordinate-map-btn").addEventListener("click", runCasualtyCoordinateMapLive);
+  document.getElementById("run-time-machine-btn").addEventListener("click", runTimeMachineReplay);
+  document.getElementById("run-anon-export-btn").addEventListener("click", runAnonymizedExport);
   document.getElementById("run-back-year-btn").addEventListener("click", runBackYearRadar);
   document.getElementById("stage15-btn").addEventListener("click", () => {
     if (lastRunRows) runStage15(lastRunRows);
