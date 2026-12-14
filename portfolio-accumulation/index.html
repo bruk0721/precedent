@@ -3756,6 +3756,15 @@ function generatePmdBoardBriefHtml(result) {
 
   <h2>4. Source ledger &amp; provenance</h2>
   <p>${INDEX_VERSION ? `Index version <b>${esc(INDEX_VERSION.combinedHash)}</b>, real SHA-256 of: ${INDEX_VERSION.files.map(f => esc(f.name)).join(", ")}${INDEX_VERSION.generatedAt ? `, data generated ${esc(new Date(INDEX_VERSION.generatedAt).toISOString().slice(0,10))}` : ""}.` : "Index version not computed for this run."} Every finding this brief's numbers are built from carries its own real source URL and filing date in the full Audit Trail export alongside this brief -- this document summarizes, it does not replace, that trail.</p>
+
+  <h2>5. Reinsurance &amp; PMD capital-relief evidence addendum</h2>
+  <p class="note" style="margin-bottom:8px;">2026-12-15 critique, items #2 and #4: the exact figures a Clash XoL reinsurer or a Lloyd's PMD reviewer challenging "prove your coverholders aren't accumulating silent emerging perils" would ask for -- pure re-packaging of the numbers above, no new computation added here.</p>
+  <table><tr><th>Evidence point</th><th>This run</th></tr>
+    <tr><td>Insureds with zero overlap on any currently tracked pre-MDL emergence cluster ("Within Appetite")</td><td>${result.clean.length} of ${result.total} (${pct(result.clean.length, result.total)})</td></tr>
+    <tr><td>Clustered insureds carrying a verified absolute wording exclusion</td><td>${wording.excluded} of ${wording.total} matched (${pct(wording.excluded, wording.total)})</td></tr>
+    <tr><td>Clustered insureds with unexcluded/silent clash exposure (the real, unshielded tail)</td><td>${wording.unexcludedClash} of ${wording.total} matched (${pct(wording.unexcludedClash, wording.total)})</td></tr>
+  </table>
+  <p class="note">"Zero overlap" means this run's own tracked-peril clustering found no shared accumulation signal for that insured as of ${esc(genDate)} -- not a guarantee against a peril this project does not yet track, and not an actuarial capital-relief calculation (this project has no real syndicate ECA figure, stated plainly in Section 1 above). Treat this addendum as evidence to hand a reinsurer or PMD reviewer alongside the full Audit Trail export, cryptographically tied to the same Index Version hash in Section 4 above -- never as a standalone number without that provenance.</p>
   </body></html>`;
 }
 function generateAuditTrailCsv(result) {
