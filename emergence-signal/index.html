@@ -125,6 +125,7 @@
     <div id="glp1-body" style="margin-top:22px;"></div>
     <div id="ultra-processed-body" style="margin-top:22px;"></div>
     <div id="biometric-body" style="margin-top:22px;"></div>
+    <div id="ai-chatbot-body" style="margin-top:22px;"></div>
   </div>
 
   <div class="card">
@@ -163,7 +164,7 @@
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <ul class="caveat-list">
-      <li>Only 3 risk categories are tracked end-to-end with a full historical backtest (PFAS, talc, turnout gear) -- this is a real, working methodology on a small, honest base, not a claim of universal coverage. 4 more (microplastics, GLP-1 receptor agonists, ultra-processed foods, biometric privacy) are checked live, single-query, right now against real PubMed/SEC EDGAR/JPML/AOP-Wiki data above, rather than replayed across a full historical sweep.</li>
+      <li>Only 3 risk categories are tracked end-to-end with a full historical backtest (PFAS, talc, turnout gear) -- this is a real, working methodology on a small, honest base, not a claim of universal coverage. 5 more (microplastics, GLP-1 receptor agonists, ultra-processed foods, biometric privacy, AI chatbot/companion-AI harm litigation) are checked live, single-query, right now against real PubMed/SEC EDGAR/JPML/AOP-Wiki data above, rather than replayed across a full historical sweep.</li>
       <li>Momentum components are reported only when real data supports them -- a missing component shows "not tracked," never a silently-assumed zero.</li>
       <li>The backtest above is the whole point: this does not claim the momentum score reliably predicts legal severity. It shows when it tracked (PFAS) and when it diverged (talc), so the limit is visible, not hidden.</li>
       <li>This page is the Tier 1 scientific watchlist half of a two-tier design (see <a href="../methodology/">/methodology/</a>) -- 13 of 18 negative controls not yet forming an MDL, as of this snapshot, is the accepted cost of never missing a real mass tort in this project's own 6-category backtest (100% recall), not something this page is trying to talk you out of noticing. That 13/18 is a right-censored, point-in-time status, not a stable false-positive rate -- it can only move in the signal's favor as time passes, never against it. A narrower, corroborated Tier 2 signal exists and is backtest-validated (9 of 18 still open, real SEC EDGAR cross-domain corroboration) and is wired as a live, on-demand check (see the GLP-1, ultra-processed foods, and biometric privacy cards above, each computed live against this exact Tier 2 gate) -- but it is still run one candidate at a time, not swept automatically across every possible substance, so neither tier is overclaimed as more finished than it is.</li>
@@ -248,6 +249,7 @@ async function renderWatchlistCategory(elId, jsonPath, displayName) {
   await renderWatchlistCategory("glp1-body", "../shared/glp1_emergence.json", "GLP-1 receptor agonists (Ozempic/Wegovy)");
   await renderWatchlistCategory("ultra-processed-body", "../shared/ultra_processed_foods_emergence.json", "Ultra-processed foods");
   await renderWatchlistCategory("biometric-body", "../shared/biometric_privacy_emergence.json", "Biometric privacy (BIPA)");
+  await renderWatchlistCategory("ai-chatbot-body", "../shared/ai_chatbot_harm_emergence.json", "AI chatbot / companion-AI harm litigation");
   renderBacktest(MoatEngine.getSeverityMomentumComparison("talc"));
 })();
 </script>

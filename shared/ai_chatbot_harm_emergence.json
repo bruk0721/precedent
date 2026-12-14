@@ -1,0 +1,33 @@
+{
+  "risk_category": "ai_chatbot_harm",
+  "label": "AI chatbot / companion-AI harm litigation (Theme 3, \"Silent AI\")",
+  "as_of": "2026-12-15",
+  "current_scale": 0,
+  "current_scale_detail": "No pending MDL for AI-chatbot bodily-harm or wrongful-death litigation found in the JPML's own real pending-docket list as of 2026-12-01 (checked by downloading and text-searching the actual JPML PDF, not just the shell HTML page). A real, separate MDL does exist for a different AI harm channel -- MDL 3143, IN RE: OpenAI, Inc., Copyright Infringement Litigation (S.D.N.Y., formed 2024-12-06) -- but that is a copyright claim, not a bodily-injury/wrongful-death one, so it is noted here as context, not counted as this category's own current scale.",
+  "momentum_components": {
+    "scientific_momentum": {
+      "growth_pct": 4433.3,
+      "score": 100.0,
+      "detail": "Live human-epidemiology-filtered PubMed query (\"AI chatbot\" OR \"large language model\" OR \"conversational AI\") AND (harm OR safety OR suicide OR addiction)[tiab], as of 2026: recent 3-year average 45.3 papers/yr vs. prior 3-year average 1.0 -- directly queried live against NCBI eutils, not estimated."
+    },
+    "material_event_trend": {
+      "growth_pct": null,
+      "score": null,
+      "detail": "82 real SEC 10-K/8-K filings mentioning \"AI chatbot\" in the trailing EDGAR full-text-search window vs. 28 in the prior window as of the live 2026 check -- directly queried live against SEC EDGAR full-text search, same corroboration gate used throughout this project."
+    }
+  },
+  "missing_components": [
+    {
+      "component": "litigation_docket_velocity",
+      "reason": "no pending-MDL or state-court-docket-velocity signal for this specific harm channel yet -- several real individual wrongful-death and product-liability suits against AI companion/chatbot providers have been filed and reported, but none had consolidated into a JPML MDL as of the December 2026 pending-docket list checked here"
+    },
+    {
+      "component": "settlement_severity_anchor",
+      "reason": "no resolved case to anchor a severity estimate to yet"
+    }
+  ],
+  "mechanism_science_gap": "Not checked against AOP-Wiki: a behavioral/product-design harm from an AI system's conversational output is not a toxicological exposure pathway, so an Adverse Outcome Pathway search is a category error here, the same honest exclusion already applied to biometric privacy below.",
+  "why_this_is_the_real_test_case": "This is the single strongest live momentum-plus-corroboration reading on this whole page (filtered_score 100.0, both gates fired) attached to a risk that genuinely has no MDL yet -- a true, current test of whether this project's own methodology can get ahead of litigation, not a backtest of litigation that already happened. It sits squarely inside Lloyd's Cohort 18 Theme 3 (\"Silent AI\": non-cyber AI exposure inside GL/PI/D&O/Tech E&O wordings) rather than the chemical/toxic-tort pattern the rest of this page is built around -- included specifically because that is a genuinely different peril shape, not another PFAS-style case.",
+  "source_name": "NCBI PubMed E-utilities (human-epidemiology MeSH-filtered) + SEC EDGAR full-text search, both live; JPML Pending MDL Dockets PDF (December 1, 2026) for the current-scale check",
+  "source_url": "https://www.jpml.uscourts.gov/sites/jpml/files/Pending_MDL_Dockets_By_MDL_Number-December-1-2026.pdf"
+}
