@@ -97,6 +97,8 @@
   button.secondary:hover { opacity: 0.85; }
   .try-examples { margin-top: 10px; font-size: 12.5px; color: var(--ink-faint); }
   .try-examples button { background: none; border: none; color: var(--accent-blue); font-weight: 600; cursor: pointer; font-size: 12.5px; padding: 0; margin: 0 14px 6px 0; font-family: var(--font); }
+  .workflow-tab { background: var(--page-bg) !important; border: 1px solid var(--chip-bg) !important; border-radius: 999px !important; padding: 7px 14px !important; margin: 0 8px 6px 0 !important; color: var(--ink-muted) !important; font-size: 12.5px !important; }
+  .workflow-tab.active { background: var(--accent-blue) !important; border-color: var(--accent-blue) !important; color: #fff !important; }
   input[type=file] { font-family: var(--font); font-size: 13px; color: var(--ink-muted); }
   .upload-status { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; }
 
@@ -171,6 +173,17 @@
 
 <div class="wrap">
   <div class="card" id="desk-class-selector" style="padding:14px 18px;">
+    <div style="margin-bottom:16px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px;">Workflow step</div>
+      <div class="try-examples" id="workflow-tab-bar">
+        <button type="button" class="workflow-tab active" data-step="all">All steps</button>
+        <button type="button" class="workflow-tab" data-step="upload">1. Upload &amp; Hygiene</button>
+        <button type="button" class="workflow-tab" data-step="cluster">2. Cluster &amp; Clash Map</button>
+        <button type="button" class="workflow-tab" data-step="binder">3. Binder Drift &amp; Pre-Quote</button>
+        <button type="button" class="workflow-tab" data-step="evidence">4. Evidence &amp; PMD Export</button>
+      </div>
+      <p class="card-sub" style="margin:8px 0 0;">Same <b>visibility filter, nothing more</b> as Desk/Class below -- groups this page's 20 cards into the 4-step workflow a syndicate actually runs (load &amp; verify a book, see where it clusters, check binder rules &amp; price one new account, export the evidence). "All steps" shows everything, same as before this filter existed.</p>
+    </div>
     <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;">
       <div style="flex:1;min-width:260px;">
         <div style="font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px;">Desk</div>
@@ -193,7 +206,7 @@
     </div>
     <p class="card-sub" style="margin:8px 0 0;">Both are a <b>visibility filter over sections already on this page, nothing more</b> &mdash; neither reruns a check, changes a number, or hides a figure that was already computed. "All" shows every section this page has, same as before this filter existed.</p>
   </div>
-  <div class="card">
+  <div class="card" id="upload-card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Load Bordereau (CSV / XLSX, London Market headers recognized)</h2>
     <p class="card-sub">A real anonymized bordereau, <code>.xlsx</code> or <code>.csv</code>, with columns matched by header name (any order) &mdash; or paste the same shape below. <strong>Nothing you upload is sent to a server</strong> &mdash; matching runs entirely in your browser against public data already loaded on this page.</p>
     <table class="schema-table">
@@ -431,7 +444,7 @@
     <p class="card-sub" style="margin-top:14px;margin-bottom:0;">Not auto-run (real limits, stated honestly): <b><a href="../claim-watchlist/">Claim Watchlist</a></b>'s CPSC/FDA/NHTSA product-defect check needs a product manufacturer <em>and</em> model/identifier, which a bordereau of insured names alone doesn't carry &mdash; cross-check a flagged insured there by hand. <b><a href="../disclosure-audit/">Disclosure Auditor</a></b>'s EPA/OSHA/USAspending/GLEIF checks are LIVE external calls per name, capped at 50/batch for cost reasons (see <a href="../api/">/api/</a>) &mdash; run it directly against the insureds this report flags, rather than against a whole 5,000-row book automatically. <b><a href="../uk-product-safety/">UK Product Safety Signal</a></b>'s OPSS alert/recall search is also real and live (the first non-US regulatory layer built on this site) but not auto-run here either &mdash; its alert titles carry the retailer/brand in free text, not a clean manufacturer field, so automatic matching against a bordereau's insured names risks false positives; cross-check a flagged insured there by hand, same as Claim Watchlist. An EU-level equivalent (ECHA's SVHC/REACH candidate list) was evaluated and dropped, not silently skipped: it sits behind bot-detection and ECHA's own terms prohibit systematic copying, so no live EU chemical-regulation feed exists on this site.</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="binder-drift-card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>Binder Drift &amp; Prohibited-Risk Enforcer</h2>
     <p class="card-sub">Set real binder rules once, then check every insured against them, deterministically &mdash; no modeled judgment calls. Paste insureds as <code>company name, NAICS code, state, trigger basis</code>, one per line (NAICS/state/trigger basis are each optional).</p>
     <textarea id="bd-insureds-input" placeholder="Peloton, 339920, TX, claims-made
@@ -447,7 +460,7 @@ Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-he
     <p class="card-sub" style="margin-top:14px;margin-bottom:0;">Every breach is a deterministic check against the rules above or a real external source, never an inference. The CPSC recall check is a real, live, substring match of each company name against recall title/description text &mdash; not a certified manufacturer-identity join, same caveat as <a href="../claim-watchlist/">Claim Watchlist</a>. Checks up to 50 insureds per run.</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="verified-clear-pct-card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M2 12a10 10 0 1 0 20 0 10 10 0 0 0-20 0z"/></svg></span>Verified Clear %</h2>
     <p class="card-sub">The same paste below runs both real checks above &mdash; entity resolution and Binder Drift &mdash; and rolls them into one number: what share of this submission is <b>Verified Clear</b> (a real record resolved it, AND it triggered zero binder-rule breaches). This is aggregation of the two checks above, not a new data source or a new score.</p>
     <textarea id="vc-insureds-input" placeholder="3M, 325211, MN, occurrence
@@ -601,22 +614,45 @@ const CLASS_SECTION_MAP = {
   "pmd-analytics-wrapper": ["dando"],
   "cross-class-card": ["techeo"],
 };
+// Workflow-step tabs (2026-12-15 critique): the same 20 cards this page
+// already groups by Desk (who) and Class (what line of business), now
+// also grouped by Step (where in the real upload-to-export workflow a
+// card sits) -- a 3rd independent filter dimension, composed with the
+// other two below, never replacing them. "all" (every card) is the
+// default, same visible page as before this existed.
+const WORKFLOW_SECTION_MAP = {
+  "upload-card": ["upload"],
+  "hygiene-card": ["upload"],
+  "cross-class-card": ["cluster"],
+  "prequote": ["binder"],
+  "greenlight-card": ["binder"],
+  "binder-drift-card": ["binder"],
+  "verified-clear-pct-card": ["binder"],
+  "wording-levers-card": ["evidence"],
+  "treaty-card": ["evidence"],
+  "policy-structure-card": ["evidence"],
+  "pmd-analytics-wrapper": ["evidence"],
+  "pmd-brief-row": ["evidence"],
+};
 function applyDeskClassFilters() {
   const desk = document.getElementById("desk-mode-select")?.value || "all";
   const cls = document.getElementById("class-of-business-select")?.value || "all";
-  const ids = new Set([...Object.keys(DESK_SECTION_MAP), ...Object.keys(CLASS_SECTION_MAP)]);
+  const step = document.querySelector("#workflow-tab-bar .workflow-tab.active")?.dataset.step || "all";
+  const ids = new Set([...Object.keys(DESK_SECTION_MAP), ...Object.keys(CLASS_SECTION_MAP), ...Object.keys(WORKFLOW_SECTION_MAP)]);
   for (const id of ids) {
     const el = document.getElementById(id);
     if (!el) continue;
     const deskTags = DESK_SECTION_MAP[id];
     const classTags = CLASS_SECTION_MAP[id];
+    const stepTags = WORKFLOW_SECTION_MAP[id];
     const deskOk = desk === "all" || !deskTags || deskTags.includes(desk);
     const classOk = cls === "all" || !classTags || classTags.includes(cls);
+    const stepOk = step === "all" || !stepTags || stepTags.includes(step);
     // Only override display when the element isn't otherwise hidden
     // for its own reason (e.g. "no cluster yet this run" -- those
     // cards start/stay display:none until a run populates them; this
     // filter must not force one open that has nothing to show).
-    if (!deskOk || !classOk) {
+    if (!deskOk || !classOk || !stepOk) {
       if (el.dataset.filterHidden === undefined) el.dataset.filterHidden = el.style.display;
       el.style.display = "none";
     } else if (el.dataset.filterHidden !== undefined) {
@@ -3860,6 +3896,13 @@ async function init() {
   });
   document.getElementById("desk-mode-select").addEventListener("change", applyDeskClassFilters);
   document.getElementById("class-of-business-select").addEventListener("change", applyDeskClassFilters);
+  document.querySelectorAll("#workflow-tab-bar .workflow-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#workflow-tab-bar .workflow-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyDeskClassFilters();
+    });
+  });
   applyDeskClassFilters();
   document.getElementById("compact-view-toggle").addEventListener("change", (e) => {
     document.getElementById("action-queue-wrap").style.display = e.target.checked ? "block" : "none";
