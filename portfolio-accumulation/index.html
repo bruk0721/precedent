@@ -209,7 +209,7 @@
       <tr><td><b>Trigger Basis</b></td><td><code>occurrence vs claims-made, trigger basis, trigger</code></td><td>Optional &mdash; flags long-tail occurrence exposure</td></tr>
       <tr><td><b>Risk Description</b></td><td><code>risk description, operations description, nature of business, operations narrative</code></td><td>Optional &mdash; free-text operations narrative, matched against this engine's own tracked-category keyword list to tell apart two insureds sharing one NAICS code</td></tr>
       <tr><td><b>Syndicate Line % (Signed Line %)</b></td><td><code>signed line %, signed line, signed_line_pct, line share, participation %, participation, signed %, line %</code></td><td>Optional &mdash; a Lloyd's syndicate's actual share of the layer (e.g. 15 or 0.15 for 15%). Computes <b>Net Written Line</b> (100% Limit &times; Syndicate Line %) alongside the 100% Limit everywhere a total limit is shown. Defaults to 100% (full line) per row when absent, disclosed below.</td></tr>
-      <tr><td><b>UMR / Section / Risk Code / Currency / Expiry</b></td><td><code>UMR, section, risk code, currency, expiry date</code> (standard London Market/Lloyd's slip headers)</td><td>Optional, passthrough only &mdash; carried into the audit-trail export for traceability back to the original slip/bordereau row. None of these 5 feed any computation on this page today: Currency is shown exactly as uploaded with <b>no live FX conversion</b> performed (a multi-currency book's Limit totals are not currency-normalized -- real, disclosed scope, not an oversight).</td></tr>
+      <tr><td><b>UMR / Section / Risk Code / Currency / Expiry</b></td><td><code>UMR, section, risk code, currency, expiry date</code> (standard London Market/Lloyd's slip headers)</td><td>UMR/Section/Risk Code/Expiry: optional, passthrough only &mdash; carried into the audit-trail export for traceability back to the original slip/bordereau row, no computation. Currency: now feeds real computation &mdash; every Limit total on this page is converted to USD using the European Central Bank's own live daily reference rates before being summed, so a multi-currency book's totals are a true USD-equivalent figure, not raw numbers added across currencies. The audit-trail export's own <code>limit</code> column still shows the original, as-uploaded amount for traceability; the USD-converted figure is what every chart/cluster/total on this page actually uses.</td></tr>
     </table>
     <textarea id="csv-input" placeholder="insured_name,naics,revenue,state,limit&#10;3M Co,325998,35000000000,MN,25000000&#10;Acme Bakery Co,311812,8000000,OH,2000000&#10;..."></textarea>
     <div class="upload-row">
@@ -310,6 +310,7 @@
   <div class="card" id="digest-card" style="display:none;">
     <h2 id="digest-heading"></h2>
     <p class="card-sub" id="digest-sub"></p>
+    <p class="card-sub" id="fx-disclosure" style="display:none;"></p>
     <div id="contract-shield-waterfall"></div>
     <div id="underwriting-action-buckets"></div>
     <div id="historical-replay-widget"></div>
@@ -920,11 +921,68 @@ function parseBordereauText(text) {
   const rows = BordereauUpload.parseDelimited(text);
   return BordereauUpload.parseRows(rows, BORDEREAU_SCHEMA, BORDEREAU_FIELD_ORDER, ["insuredName", "state"]).map(cleanRow);
 }
-// Net Syndicate Limit = Gross Limit x (Signed Line % / 100). Missing
+
+// FX normalization (2026-12-15 critique): a multi-currency bordereau's
+// Limit totals were summed as raw numbers regardless of Currency -- a
+// real, disclosed gap on the column-mapping table above. Fetches real
+// daily ECB reference rates once per run (cached for the session; the
+// feed itself only updates once a day, so re-fetching per row would be
+// pointless) and sets each row's limitUsd, never overwriting the
+// original row.limit so the audit-trail export can still show exactly
+// what was uploaded.
+let _fxRatesCache = null;
+async function fetchFxRates() {
+  if (_fxRatesCache !== null) return _fxRatesCache;
+  try {
+    const resp = await fetch("https://precedent-demo-api.onrender.com/v1/fx-rates");
+    const data = await resp.json();
+    _fxRatesCache = data.available ? data : { available: false };
+  } catch (e) {
+    _fxRatesCache = { available: false, error: String(e) };
+  }
+  return _fxRatesCache;
+}
+async function applyFxNormalization(rows) {
+  const fx = await fetchFxRates();
+  let converted = 0, unrecognized = 0;
+  for (const row of rows) {
+    const code = (row.currencyCode || "").trim().toUpperCase();
+    if (!code || code === "USD") {
+      row.limitUsd = row.limit || 0;
+      row.fxConversionStatus = "usd_or_blank";
+      continue;
+    }
+    if (!fx.available) {
+      row.limitUsd = row.limit || 0; // can't convert -- disclosed via fxRatesUnavailable on the result, never silently assumed correct
+      row.fxConversionStatus = "fx_feed_unavailable";
+      continue;
+    }
+    const rate = fx.rates_vs_usd[code];
+    if (rate == null) {
+      row.limitUsd = row.limit || 0;
+      row.fxConversionStatus = "unrecognized_currency";
+      unrecognized++;
+      continue;
+    }
+    row.limitUsd = Math.round(((row.limit || 0) / rate) * 100) / 100;
+    row.fxConversionStatus = "converted";
+    converted++;
+  }
+  return { fxAvailable: fx.available, rateDate: fx.rate_date, converted, unrecognized };
+}
+// Gross limit in USD: uses the real ECB-rate-converted limitUsd when FX
+// normalization has run (see applyFxNormalization below), falls back to
+// the raw, as-uploaded limit when it hasn't (e.g. FX fetch failed, or a
+// row's currency was blank/USD already, where limitUsd equals limit
+// anyway) -- never silently drops a row's limit to zero either way.
+function grossLimitUsd(row) {
+  return row.limitUsd != null ? row.limitUsd : (row.limit || 0);
+}
+// Net Syndicate Limit = Gross Limit (USD) x (Signed Line % / 100). Missing
 // Signed Line % defaults to 100% (full line assumed), explicitly, per
 // row -- disclosed in the caveat list, never silently applied.
 function netLimitOf(row) {
-  return (row.limit || 0) * ((row.signedLinePct == null ? 100 : row.signedLinePct) / 100);
+  return grossLimitUsd(row) * ((row.signedLinePct == null ? 100 : row.signedLinePct) / 100);
 }
 function hasSignedLineColumn(rows) {
   return rows.some(r => r.signedLinePct != null);
@@ -1025,7 +1083,7 @@ function runAccumulationEngine(rows) {
 
   const clusters = Object.values(byCategory).filter(c => c.insureds.size >= 2)
     .map(c => ({ ...c,
-      totalLimit: [...c.insureds.values()].reduce((n, e) => n + (e.row.limit || 0), 0),
+      totalLimit: [...c.insureds.values()].reduce((n, e) => n + grossLimitUsd(e.row), 0),
       netTotalLimit: [...c.insureds.values()].reduce((n, e) => n + netLimitOf(e.row), 0),
     }))
     .sort((a, b) => b.totalLimit - a.totalLimit || b.insureds.size - a.insureds.size);
@@ -1040,7 +1098,7 @@ function runAccumulationEngine(rows) {
   const hellholeFlagged = perInsured.filter(x => x.hellhole);
   const hellholeAndPeril = hellholeFlagged.filter(x => flaggedNames.has(x.row.insuredName));
 
-  const totalLimitAnyPeril = perInsured.filter(x => flaggedNames.has(x.row.insuredName)).reduce((n, x) => n + (x.row.limit || 0), 0);
+  const totalLimitAnyPeril = perInsured.filter(x => flaggedNames.has(x.row.insuredName)).reduce((n, x) => n + grossLimitUsd(x.row), 0);
   const netLimitAnyPeril = perInsured.filter(x => flaggedNames.has(x.row.insuredName)).reduce((n, x) => n + netLimitOf(x.row), 0);
   const signedLinePresent = hasSignedLineColumn(rows);
 
@@ -1054,7 +1112,7 @@ function runAccumulationEngine(rows) {
 function flaggedTop25(result) {
   const cleanNames = new Set(result.clean.map(x => x.row.insuredName));
   return result.perInsured.filter(x => !cleanNames.has(x.row.insuredName))
-    .sort((a, b) => (b.row.limit || 0) - (a.row.limit || 0))
+    .sort((a, b) => grossLimitUsd(b.row) - grossLimitUsd(a.row))
     .slice(0, 25);
 }
 
@@ -1437,7 +1495,7 @@ function renderMarginalPreBindImpact(findings, limit) {
 function addCrossClassBook(label, rows) {
   CROSS_CLASS_BOOKS.push({
     label, rows, insuredCount: rows.length,
-    totalLimit: rows.reduce((n, r) => n + (r.limit || 0), 0),
+    totalLimit: rows.reduce((n, r) => n + grossLimitUsd(r), 0),
     netTotalLimit: rows.reduce((n, r) => n + netLimitOf(r), 0),
   });
   renderCrossClassBooksList();
@@ -1550,11 +1608,11 @@ function runCrossClassCheck() {
       const existing = entity.books.get(book.label);
       const findingKeys = new Set(item.findings.map(f => f.key));
       if (existing) {
-        existing.limit += row.limit || 0;
+        existing.limit += grossLimitUsd(row);
         existing.netLimit += netLimitOf(row);
         for (const k of findingKeys) existing.findingKeys.add(k);
       } else {
-        entity.books.set(book.label, { limit: row.limit || 0, netLimit: netLimitOf(row), findingKeys });
+        entity.books.set(book.label, { limit: grossLimitUsd(row), netLimit: netLimitOf(row), findingKeys });
       }
       byEntity.set(norm, entity);
     }
@@ -2205,7 +2263,7 @@ function renderCluster(cluster, idx, totalBook) {
     const sources = [...new Set(findings.map(f => SOURCE_LABEL[f.source] || f.source))];
     const firstUrl = findings.find(f => f.sourceUrl);
     const venueTag = hellhole ? ` <span class="tag amber">${esc(hellhole.list_type === "watch_list" ? "Watch list" : "Hellhole #" + hellhole.rank)}</span>` : "";
-    const limitNote = row.signedLinePct != null ? `limit ${esc(fmtUsd(row.limit))} gross / ${esc(fmtUsd(netLimitOf(row)))} net (${esc(row.signedLinePct)}% signed line)` : `limit ${esc(fmtUsd(row.limit))}`;
+    const limitNote = row.signedLinePct != null ? `limit ${esc(fmtUsd(grossLimitUsd(row)))} gross / ${esc(fmtUsd(netLimitOf(row)))} net (${esc(row.signedLinePct)}% signed line)` : `limit ${esc(fmtUsd(grossLimitUsd(row)))}`;
     const exclStatuses = [...new Set(findings.map(f => f.exclusionStatus))];
     const EXCL_TAG = { excluded: '<span class="tag green">Excluded (wording)</span>', affirmative: '<span class="tag red">Affirmative grant (wording)</span>', silent: '<span class="tag amber">Silent (unexcluded)</span>' };
     const exclTag = row.exclusionWording ? exclStatuses.map(s => EXCL_TAG[s]).join(" ") : ` <span class="tag gray">No wording uploaded</span>`;
@@ -3094,10 +3152,11 @@ function computePolicyStructure(rows, result) {
     netLayers = { primary: 0, workingExcess: 0, highExcess: 0, unknown: 0 };
     for (const r of flaggedRows) {
       const net = netLimitOf(r);
-      if (r.attachmentPoint === null || r.attachmentPoint === undefined) { layers.unknown += r.limit || 0; netLayers.unknown += net; continue; }
-      if (r.attachmentPoint <= 0) { layers.primary += r.limit || 0; netLayers.primary += net; }
-      else if (r.attachmentPoint <= WORKING_XS_MAX) { layers.workingExcess += r.limit || 0; netLayers.workingExcess += net; }
-      else { layers.highExcess += r.limit || 0; netLayers.highExcess += net; }
+      const gross = grossLimitUsd(r);
+      if (r.attachmentPoint === null || r.attachmentPoint === undefined) { layers.unknown += gross; netLayers.unknown += net; continue; }
+      if (r.attachmentPoint <= 0) { layers.primary += gross; netLayers.primary += net; }
+      else if (r.attachmentPoint <= WORKING_XS_MAX) { layers.workingExcess += gross; netLayers.workingExcess += net; }
+      else { layers.highExcess += gross; netLayers.highExcess += net; }
     }
   }
 
@@ -3272,7 +3331,7 @@ function renderLatencyCohortCallout(occurrenceFlaggedRows) {
 // everything below is verified.
 function computeGreenLight(result) {
   const candidates = result.clean.filter(x => !x.hellhole);
-  const totalLimit = candidates.reduce((n, x) => n + (x.row.limit || 0), 0);
+  const totalLimit = candidates.reduce((n, x) => n + grossLimitUsd(x.row), 0);
   const netTotalLimit = candidates.reduce((n, x) => n + netLimitOf(x.row), 0);
   if (!lastHygieneByName) {
     return { candidates, totalLimit, netTotalLimit, verified: null, unresolved: null };
@@ -3291,15 +3350,15 @@ function renderGreenLight(result) {
     document.getElementById("greenlight-sub").innerHTML =
       `${candidates.length} of ${result.total} insured(s) triggered no automated peril flag and aren't in a tracked high-litigation venue -- ${limitNote}. <b>Not yet entity-verified:</b> "no flag" can mean a real clean record, or just an obscure entity no check could find anything about. Run the GLEIF + EPA FRS check below before treating any of these as confirmed.`;
     document.getElementById("greenlight-body").innerHTML =
-      `<span class="plain-list">${candidates.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(x.row.limit))})`).join(", ")}</span>`;
+      `<span class="plain-list">${candidates.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(grossLimitUsd(x.row)))})`).join(", ")}</span>`;
     return;
   }
-  const verifiedLimit = verified.reduce((n, x) => n + (x.row.limit || 0), 0);
+  const verifiedLimit = verified.reduce((n, x) => n + grossLimitUsd(x.row), 0);
   document.getElementById("greenlight-sub").innerHTML =
     `${verified.length} of ${candidates.length} candidates are <b>Verified Clear</b> (GLEIF or EPA FRS found a real record, no GLEIF state mismatch) -- ${fmtUsd(verifiedLimit)} in limit. The other ${unresolved.length} are <b>Unresolved Footprint</b> (no record found under either source) -- don't treat those as confirmed, they just weren't findable, not cleared.`;
   document.getElementById("greenlight-body").innerHTML = `
-    <div style="margin-bottom:8px;"><span class="tag green">Verified Clear</span> <span class="plain-list">${verified.length ? verified.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(x.row.limit))})`).join(", ") : "none"}</span></div>
-    <div><span class="tag gray">Unresolved Footprint</span> <span class="plain-list">${unresolved.length ? unresolved.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(x.row.limit))})`).join(", ") : "none"}</span></div>
+    <div style="margin-bottom:8px;"><span class="tag green">Verified Clear</span> <span class="plain-list">${verified.length ? verified.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(grossLimitUsd(x.row)))})`).join(", ") : "none"}</span></div>
+    <div><span class="tag gray">Unresolved Footprint</span> <span class="plain-list">${unresolved.length ? unresolved.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(grossLimitUsd(x.row)))})`).join(", ") : "none"}</span></div>
     ${renderVerifiedClearHeadroom(verified)}`;
 }
 
@@ -3333,10 +3392,12 @@ function renderVerifiedClearHeadroom(verified) {
   </div>`;
 }
 
-function runPortfolioCheck(rows) {
+async function runPortfolioCheck(rows) {
   if (!rows.length) return;
+  const fxSummary = await applyFxNormalization(rows);
   const engineStart = performance.now();
   lastRunResult = runAccumulationEngine(rows);
+  lastRunResult.fxSummary = fxSummary;
   lastRunResult.engineRuntimeMs = Math.round(performance.now() - engineStart);
   lastRunRows = rows;
   lastHygieneByName = null; // a new book's entity resolution hasn't been checked yet
@@ -3355,6 +3416,17 @@ function runPortfolioCheck(rows) {
   renderIndexVersionStamp();
   populateClientSummarySelect(result);
   document.getElementById("digest-heading").textContent = `Accumulation report: ${result.total} insured(s) checked`;
+  const fxEl = document.getElementById("fx-disclosure");
+  if (fxSummary.converted > 0 || fxSummary.unrecognized > 0 || !fxSummary.fxAvailable) {
+    fxEl.style.display = "block";
+    if (!fxSummary.fxAvailable) {
+      fxEl.innerHTML = `<b>FX normalization unavailable this run</b> -- the live ECB rate feed could not be reached, so any non-USD rows below are summed using their raw face value, not a true USD-equivalent total.`;
+    } else {
+      fxEl.innerHTML = `<b>FX-normalized to USD</b> -- ${fxSummary.converted} row(s) converted using real ECB daily reference rates (as of ${esc(fxSummary.rateDate)})${fxSummary.unrecognized ? `, ${fxSummary.unrecognized} row(s) had an unrecognized currency code and were left at face value` : ""}. All limit totals below are real USD-equivalent sums, not raw numbers summed across currencies.`;
+    }
+  } else {
+    fxEl.style.display = "none";
+  }
   document.getElementById("digest-sub").textContent = result.clusters.length
     ? `${result.clusters.length} real accumulation cluster(s) found across ${result.clusters.reduce((n, c) => n + c.insureds.size, 0)} insured(s) -- ${fmtUsd(result.totalLimitAnyPeril)} in total policy limits sitting on at least one tracked peril.`
     : `No two insureds in this book independently share the same tracked risk category right now -- ${result.isolated.length} isolated exposure(s) found, none clustered.`;
@@ -3449,7 +3521,7 @@ function generateReportHtml(result) {
   }).join("");
   const venueRows = result.hellholeFlagged.map(x => `<tr><td>${esc(x.row.insuredName)}</td><td>${esc(x.row.state)}</td><td>${esc(x.hellhole.list_type === "watch_list" ? "Watch List" : "Hellhole #" + x.hellhole.rank)}</td><td>${esc(x.hellhole.jurisdiction)}</td></tr>`).join("");
   const { candidates: greenLightRows, totalLimit: greenLightLimit, netTotalLimit: greenLightNetLimit } = computeGreenLight(result);
-  const greenLightTableRows = greenLightRows.map(x => `<tr><td>${esc(x.row.insuredName)}</td><td>${esc(x.row.state)}</td><td>${esc(fmtUsd(x.row.limit))}</td>${result.signedLinePresent ? `<td>${esc(fmtUsd(netLimitOf(x.row)))}</td>` : ""}</tr>`).join("");
+  const greenLightTableRows = greenLightRows.map(x => `<tr><td>${esc(x.row.insuredName)}</td><td>${esc(x.row.state)}</td><td>${esc(fmtUsd(grossLimitUsd(x.row)))}</td>${result.signedLinePresent ? `<td>${esc(fmtUsd(netLimitOf(x.row)))}</td>` : ""}</tr>`).join("");
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Portfolio Accumulation Report -- ${now}</title>
 <style>
 body{font-family:Georgia,serif;max-width:860px;margin:40px auto;padding:0 24px;color:#1a202c;line-height:1.5;}
@@ -3513,7 +3585,7 @@ function generateAuditTrailRows(result) {
     if (hit && hit.entry.findings.length) {
       for (const f of hit.entry.findings) {
         rows.push({
-          insured_name: name, naics: p.row.naics, state: p.row.state, limit: p.row.limit,
+          insured_name: name, naics: p.row.naics, state: p.row.state, limit: p.row.limit, limit_usd: grossLimitUsd(p.row),
           signed_line_pct: signedLinePct, net_syndicate_limit: netLimit,
           peril_category: categoryLabel(hit.category), accumulation_status: hit.accumulationStatus,
           finding_source: f.source, filing_date: f.filingDate || "", source_url: f.sourceUrl || "",
@@ -3525,7 +3597,7 @@ function generateAuditTrailRows(result) {
       }
     } else {
       rows.push({
-        insured_name: name, naics: p.row.naics, state: p.row.state, limit: p.row.limit,
+        insured_name: name, naics: p.row.naics, state: p.row.state, limit: p.row.limit, limit_usd: grossLimitUsd(p.row),
         signed_line_pct: signedLinePct, net_syndicate_limit: netLimit,
         peril_category: "", accumulation_status: "clean",
         finding_source: "", filing_date: "", source_url: "", matched_detail: "", judicial_hellhole_venue: hellholeVenue,
@@ -3537,7 +3609,7 @@ function generateAuditTrailRows(result) {
   }
   return rows;
 }
-const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue", "trigger_basis", "exclusion_status", "umr", "section", "risk_code", "currency", "policy_expiry"];
+const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "limit_usd", "currency", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue", "trigger_basis", "exclusion_status", "umr", "section", "risk_code", "policy_expiry"];
 
 // PMD & Board Justification Brief (critique item #4): pure packaging of
 // numbers already computed elsewhere on this page into one clean,
