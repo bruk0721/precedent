@@ -281,11 +281,13 @@
       <button class="secondary" id="run-shadow-clash-btn" style="display:none;">Run Multi-Binder Shadow Clash Matrix</button>
       <button class="secondary" id="run-shadow-clash-gleif-btn" style="display:none;">+ Resolve via GLEIF ultimate parent</button>
       <button class="secondary" id="run-coordinate-map-btn" style="display:none;">Run live Casualty Coordinate Map</button>
+      <button class="secondary" id="run-wording-leakage-binder-btn" style="display:none;">Run Wording Leakage by Coverholder</button>
     </div>
     <div id="cross-class-result" style="margin-top:14px;"></div>
     <div id="shadow-clash-result" style="margin-top:14px;"></div>
     <div id="shadow-clash-gleif-result" style="margin-top:14px;"></div>
     <div id="coordinate-map-result" style="margin-top:14px;"></div>
+    <div id="wording-leakage-binder-result" style="margin-top:14px;"></div>
 
     <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--chip-bg);">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">1-Click Time-Machine Replay</div>
@@ -1574,6 +1576,8 @@ function renderCrossClassBooksList() {
   if (coordMapDomainWrap) coordMapDomainWrap.style.display = CROSS_CLASS_BOOKS.length >= 1 ? "block" : "none";
   const anonExportBtn = document.getElementById("run-anon-export-btn");
   if (anonExportBtn) anonExportBtn.style.display = CROSS_CLASS_BOOKS.length >= 1 ? "inline-block" : "none";
+  const wordingLeakageBtn = document.getElementById("run-wording-leakage-binder-btn");
+  if (wordingLeakageBtn) wordingLeakageBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
   renderReplayPerilQueryRows();
 }
 
@@ -2994,6 +2998,49 @@ function renderContractShieldWaterfall(result) {
   </div>`;
 }
 
+// Wording Leakage Engine, by coverholder (2026-12-15 critique, item #2):
+// runs the SAME real Contract-Shield Waterfall math above -- nothing
+// new, no second scoring system -- independently against each labeled
+// binder in CROSS_CLASS_BOOKS, so an underwriter can see which
+// coverholder's book is actually carrying the open exposure, not just
+// a single blended total. Uses runAccumulationEngine() directly (the
+// pure compute step runPortfolioCheck itself calls) so this never
+// touches lastRunResult or re-renders the primary single-book report.
+function renderWordingLeakageByBinder() {
+  const el = document.getElementById("wording-leakage-binder-result");
+  if (CROSS_CLASS_BOOKS.length < 2) { el.innerHTML = `<p class="empty-note">Add at least 2 labeled bordereaux above to break the open-exposure total down by coverholder.</p>`; return; }
+  const perBinder = CROSS_CLASS_BOOKS.map(book => {
+    const bookResult = runAccumulationEngine(book.rows);
+    const w = computeContractShieldWaterfall(bookResult);
+    return { label: book.label, w };
+  });
+  const totalOpen = perBinder.reduce((n, b) => n + b.w.trueNetClash, 0);
+  const rows = perBinder
+    .slice()
+    .sort((a, b) => b.w.trueNetClash - a.w.trueNetClash)
+    .map(b => {
+      const pct = totalOpen > 0 ? (b.w.trueNetClash / totalOpen * 100) : 0;
+      return `<tr>
+        <td>${esc(b.label)}</td>
+        <td>${fmtUsd(b.w.gross)}</td>
+        <td>${fmtUsd(b.w.slipExcluded)}</td>
+        <td>${b.w.retroShielded === null ? '<span style="color:var(--ink-faint);">not computed</span>' : fmtUsd(b.w.retroShielded)}</td>
+        <td>${b.w.batchCapped === null ? '<span style="color:var(--ink-faint);">not computed</span>' : fmtUsd(b.w.batchCapped)}</td>
+        <td><b>${fmtUsd(b.w.trueNetClash)}</b></td>
+        <td><b>${pct.toFixed(1)}%</b></td>
+      </tr>`;
+    }).join("");
+  el.innerHTML = `
+    <div style="font-weight:700;font-size:13.5px;margin:4px 0 8px;">Wording Leakage by Coverholder -- who is actually carrying the open exposure</div>
+    <p class="card-sub" style="margin-bottom:10px;">Same Contract-Shield Waterfall math as the single-book report above, re-run independently per labeled binder -- not a new score, a breakdown of the same one. ${fetchedWordingMechanics ? "" : "Retro-Date Shielded and Batch-Capped show \"not computed\" for every binder below because no binder wording has been fetched this run (see Binder Wording Mechanics above) -- fetch one to unlock those two columns."}</p>
+    <table class="compare-table">
+      <tr><th>Coverholder / Binder</th><th>100% Limit</th><th>Slip Excluded</th><th>Retro-Shielded</th><th>Batch-Capped</th><th>Wide Open (True Net Clash)</th><th>% of total open limit</th></tr>
+      ${rows}
+    </table>
+    <p class="empty-note" style="margin-top:10px;">Total open limit across all ${perBinder.length} labeled binders: <b>${fmtUsd(totalOpen)}</b>. Each binder's own gross/slip-excluded/open figures are computed independently on that binder's own rows only -- a company appearing in 2 binders is counted once per binder here (see the Multi-Binder Shadow Clash Matrix above for the same-insured-across-binders view instead).</p>
+  `;
+}
+
 // 3-bucket wording-aware underwriting action rollup (2026-12-13
 // critique item 2): the real fix to the 50-72% Emergence Signal FPR
 // optics isn't tuning a threshold -- it's crossing a flagged signal
@@ -4044,6 +4091,7 @@ async function init() {
   });
   document.getElementById("run-cross-class-btn").addEventListener("click", runCrossClassCheck);
   document.getElementById("run-shadow-clash-btn").addEventListener("click", runShadowClashMatrix);
+  document.getElementById("run-wording-leakage-binder-btn")?.addEventListener("click", renderWordingLeakageByBinder);
   document.getElementById("run-shadow-clash-gleif-btn").addEventListener("click", runShadowClashMatrixGleif);
   document.getElementById("run-coordinate-map-btn").addEventListener("click", runCasualtyCoordinateMapLive);
   document.getElementById("run-time-machine-btn").addEventListener("click", runTimeMachineReplay);
