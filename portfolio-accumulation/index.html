@@ -259,6 +259,10 @@
     </div>
     <p class="upload-status" id="cross-class-add-status"></p>
     <div id="cross-class-books-list" style="margin-top:10px;"></div>
+    <div id="coordinate-map-domain-wrap" style="display:none;margin-top:10px;">
+      <p class="card-sub" style="margin-bottom:6px;">Optional, for the vendor coordinate only: your bordereau's own <code>domain</code> column (if it has one) already feeds this. With none, you can manually pair a few real company domains below -- one per line, exactly <code>Company Name, domain.com</code>, matched case-insensitively against names already added above. Never guessed automatically.</p>
+      <textarea id="coordinate-map-manual-domains" rows="3" placeholder="3M Co, 3m.com&#10;Chemours Co, chemours.com" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;"></textarea>
+    </div>
     <div class="upload-row" style="margin-top:4px;">
       <button class="primary" id="run-cross-class-btn" style="display:none;">Run cross-class clash check</button>
       <button class="secondary" id="run-shadow-clash-btn" style="display:none;">Run Multi-Binder Shadow Clash Matrix</button>
@@ -827,8 +831,16 @@ const BORDEREAU_SCHEMA = {
   // spread is reported as not computed, never estimated or assumed equal
   // to the aggregate limit.
   perOccurrenceLimit: ["per occurrence limit", "per-occurrence limit", "per_occurrence_limit", "occurrence limit", "each occurrence limit", "per claim limit"],
+  // Also appended at the end, same reason as the fields above: a real
+  // bordereau rarely carries a company website column, so this is
+  // optional and additive. When present, it is the ONLY way the live
+  // Casualty Coordinate Map (see runCasualtyCoordinateMapLive below) can
+  // compute a vendor:<layer>:<name> coordinate -- no domain is ever
+  // guessed from insuredName, since a wrong guess would silently run a
+  // real DNS lookup against someone else's domain.
+  domain: ["domain", "website", "company domain", "company website", "url", "web domain"],
 };
-const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription", "signedLinePct", "exclusionWording", "umr", "section", "riskCode", "currencyCode", "policyExpiry", "perOccurrenceLimit"];
+const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription", "signedLinePct", "exclusionWording", "umr", "section", "riskCode", "currencyCode", "policyExpiry", "perOccurrenceLimit", "domain"];
 // Signed Line % can be uploaded as a whole-number percentage (15, or
 // "15%") or a decimal fraction (0.15) -- real bordereaux use both
 // conventions. Heuristic: a value <= 1 is treated as a fraction (so "1"
@@ -865,6 +877,7 @@ function cleanRow(r) {
     currencyCode: (r.currencyCode || "").trim().toUpperCase(),
     policyExpiry: (r.policyExpiry || "").trim(),
     perOccurrenceLimit: r.perOccurrenceLimit ? (parseFloat(String(r.perOccurrenceLimit).replace(/[$,]/g, "")) || null) : null,
+    domain: (r.domain || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0],
   };
 }
 
@@ -1461,6 +1474,8 @@ function renderCrossClassBooksList() {
   if (shadowGleifBtn) shadowGleifBtn.style.display = CROSS_CLASS_BOOKS.length >= 2 ? "inline-block" : "none";
   const coordMapBtn = document.getElementById("run-coordinate-map-btn");
   if (coordMapBtn) coordMapBtn.style.display = CROSS_CLASS_BOOKS.length >= 1 ? "inline-block" : "none";
+  const coordMapDomainWrap = document.getElementById("coordinate-map-domain-wrap");
+  if (coordMapDomainWrap) coordMapDomainWrap.style.display = CROSS_CLASS_BOOKS.length >= 1 ? "block" : "none";
   const anonExportBtn = document.getElementById("run-anon-export-btn");
   if (anonExportBtn) anonExportBtn.style.display = CROSS_CLASS_BOOKS.length >= 1 ? "inline-block" : "none";
   renderReplayPerilQueryRows();
@@ -1781,17 +1796,37 @@ async function runShadowClashMatrixGleif() {
 // here carry no domain column, so the vendor:<layer>:<name> coordinate
 // never fires from this page -- disclosed in the result note, not
 // silently attempted with a guessed domain.
+// Manual "Company Name, domain.com" lines, one per line, from the
+// optional textarea -- used ONLY to fill in a domain for a row whose own
+// bordereau carries none. Never overrides a real uploaded domain column,
+// and a line that doesn't parse (no comma, or an empty half) is simply
+// skipped, never partially applied.
+function parseManualDomainOverrides() {
+  const raw = document.getElementById("coordinate-map-manual-domains")?.value || "";
+  const map = new Map();
+  for (const line of raw.split("\n")) {
+    const idx = line.indexOf(",");
+    if (idx === -1) continue;
+    const name = line.slice(0, idx).trim();
+    const domain = line.slice(idx + 1).trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "");
+    if (name && domain) map.set(name.toLowerCase(), domain);
+  }
+  return map;
+}
+
 function buildCoordinateMapInsureds() {
+  const manualDomains = parseManualDomainOverrides();
   const out = [];
   for (const book of CROSS_CLASS_BOOKS) {
     for (const row of book.rows) {
       const item = computeRowFindings(row);
       const cats = new Set(item.findings.map(f => f.key.split(":")[0]));
       if (!cats.size) cats.add(null); // still contributes entity/venue coordinates even with no peril finding
+      const domain = row.domain || manualDomains.get((row.insuredName || "").toLowerCase()) || null;
       for (const cat of cats) {
         out.push({
           company_name: row.insuredName, state: row.state || null,
-          peril_category: cat, limit: row.limit || null,
+          domain, peril_category: cat, limit: row.limit || null,
           signed_line_pct: row.signedLinePct == null ? null : row.signedLinePct,
           source_binder: book.label,
         });
@@ -1814,23 +1849,40 @@ async function runCasualtyCoordinateMapLive() {
     if (!resp.ok) { resultEl.innerHTML = `<p class="empty-note">Live coordinate-map call failed (HTTP ${resp.status}) -- the demo API may be cold-starting, try again in a moment.</p>`; return; }
     const data = await resp.json();
     LAST_COORDINATE_MAP = data;
+    const vendorSingletons = (data.coordinate_singletons || []).filter(n => n.node_type === "vendor");
+    const domainNote = data.domains_checked
+      ? `Checked ${data.domains_checked} real domain(s) for a shared vendor${vendorSingletons.length ? ` -- resolved, but none of them shared one in this set (see the per-domain list below)` : ""}.`
+      : "No domain was supplied for any insured (bordereau column or the manual pairing box above), so no vendor:&lt;name&gt; coordinate was attempted.";
     if (!data.coordinate_clashes.length) {
-      resultEl.innerHTML = `<p class="empty-note">No real coordinate (shared entity, venue, or peril) in this set is touched by 2+ insureds across the labeled bordereaux above.</p>`;
+      resultEl.innerHTML = `<p class="empty-note">No real coordinate (shared entity, venue, peril, or vendor) in this set is touched by 2+ insureds across the labeled bordereaux above. ${domainNote}</p>` + renderVendorSingletonsList(vendorSingletons);
       return;
     }
     let html = `<div style="font-weight:700;font-size:13.5px;margin:4px 0 8px;">Casualty Coordinate Map (live)</div>
-      <p class="result-note" style="margin-bottom:10px;">Real coordinates (entity:&lt;LEI&gt;, venue:&lt;state&gt;, peril:&lt;category&gt;) touched by 2+ insureds across the labeled bordereaux above, ranked by combined real net limit. ${data.insureds_with_no_coordinate} row(s) had no coordinate at all. No vendor:&lt;name&gt; coordinates here -- bordereaux uploaded on this page carry no domain column.</p>`;
+      <p class="result-note" style="margin-bottom:10px;">Real coordinates (entity:&lt;LEI&gt;, venue:&lt;state&gt;, peril:&lt;category&gt;, vendor:&lt;name&gt;) touched by 2+ insureds across the labeled bordereaux above, ranked by combined real net limit. ${data.insureds_with_no_coordinate} row(s) had no coordinate at all. ${domainNote}</p>`;
     html += `<table style="width:100%;border-collapse:collapse;font-size:12.5px;"><tr><th style="text-align:left;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Coordinate</th><th style="text-align:left;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Type</th><th style="text-align:right;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Members</th><th style="text-align:right;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Combined net limit</th><th style="text-align:center;border-bottom:1px solid var(--chip-bg);padding:4px 6px;">Cross-binder</th></tr>`;
     for (const n of data.coordinate_clashes) {
       html += `<tr><td style="padding:4px 6px;font-weight:600;">${esc(n.label)}</td><td style="padding:4px 6px;">${esc(n.node_type)}</td><td style="padding:4px 6px;text-align:right;">${esc(n.member_count)}</td><td style="padding:4px 6px;text-align:right;">${n.combined_net_limit_usd != null ? esc(fmtUsd(n.combined_net_limit_usd)) : "&mdash;"}</td><td style="padding:4px 6px;text-align:center;">${n.cross_binder_clash ? "&#10003;" : ""}</td></tr>`;
     }
-    html += `</table><p class="result-note" style="margin-top:8px;">${esc(data.note)}</p>`;
+    html += `</table><p class="result-note" style="margin-top:8px;">${esc(data.note)}</p>` + renderVendorSingletonsList(vendorSingletons);
     resultEl.innerHTML = html;
   } catch (e) {
     resultEl.innerHTML = `<p class="empty-note">Live coordinate-map call failed: ${esc(e.message)}.</p>`;
   }
 }
 let LAST_COORDINATE_MAP = null;
+
+// A vendor:<layer>:<name> node with exactly 1 member is still a REAL,
+// resolved result (a real live DNS/crt.sh check that found a real
+// vendor) -- it just isn't a clash. Shown separately so checking a
+// domain never looks like it silently did nothing when it found no
+// match with another insured in this set.
+function renderVendorSingletonsList(vendorSingletons) {
+  if (!vendorSingletons.length) return "";
+  return `<div style="margin-top:10px;font-size:12px;color:var(--ink-faint);">
+    <div style="font-weight:700;margin-bottom:4px;">Per-domain vendor resolution (no clash, shown for confirmation):</div>
+    ${vendorSingletons.map(n => `${esc(n.members[0].company_name)}: ${esc(n.label)}`).join("<br>")}
+  </div>`;
+}
 
 async function runTimeMachineReplay() {
   const resultEl = document.getElementById("time-machine-result");
