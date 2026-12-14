@@ -36,4 +36,6 @@ Narration: restate the one-line positioning and the ask (1–2 US E&S casualty d
 
 ---
 
-**Before recording**: re-check every screen capture against the live site at recording time — several referenced features (Clash XoL net-retention, the broker one-pager) may still be mid-build in a parallel session. Cut any segment whose feature isn't actually live yet rather than narrating over a feature that doesn't exist on screen.
+**Before recording (updated 2026-12-15)**: re-checked against the live site. Clash XoL net-retention is confirmed shipped and live — safe to capture on screen as written in the 1:40–2:20 segment. The broker-facing one-pager referenced nowhere explicitly in this script is still not built; if added later, verify it is live before recording over it. Still re-check every screen capture again at actual recording time in case anything drifted since this note.
+
+**Also not in this script, by design**: three other real tools shipped since this outline was drafted (a mechanistic look-alike graph on `mechanism-lookup/`, a Claims Triage verdict on `claim-watchlist/`, and a Cross-Syndicate Market Saturation Radar) are deliberately left out of this under-5-minute video for the same single-wedge reason given in `pitch-deck-outline.md`'s matching note — not because they're unfinished.
