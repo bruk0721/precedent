@@ -313,6 +313,7 @@
     <div id="contract-shield-waterfall"></div>
     <div id="underwriting-action-buckets"></div>
     <div id="historical-replay-widget"></div>
+    <div id="time-machine-primary-widget"></div>
     <div class="digest-summary" id="digest-summary"></div>
     <details style="margin:-4px 0 14px;">
       <summary style="cursor:pointer;font-size:11.5px;color:var(--ink-faint);">Audit &amp; Model Governance</summary>
@@ -1485,29 +1486,54 @@ function renderCrossClassBooksList() {
 // findings (computeRowFindings), not a raw column -- recomputed here
 // so the time-machine section only asks for a substance_query/edgar_term
 // for perils this book has ACTUALLY flagged, never a guessed universe.
-function perilCategoriesInCrossClassBooks() {
+// Shared by both the cross-class (multi-binder) time-machine section and
+// the primary single-book one below -- real peril categories found by
+// this project's OWN already-computed findings over any given row set,
+// never a fixed/guessed universe of perils.
+function perilCategoriesInRows(rows) {
   const cats = new Set();
-  for (const book of CROSS_CLASS_BOOKS) {
-    for (const row of book.rows) {
-      const item = computeRowFindings(row);
-      for (const f of item.findings) cats.add(f.key.split(":")[0]);
-    }
+  for (const row of rows) {
+    const item = computeRowFindings(row);
+    for (const f of item.findings) cats.add(f.key.split(":")[0]);
   }
   return [...cats].sort();
 }
-function renderReplayPerilQueryRows() {
-  const el = document.getElementById("replay-peril-query-rows");
-  const btn = document.getElementById("run-time-machine-btn");
+function perilCategoriesInCrossClassBooks() {
+  return perilCategoriesInRows(CROSS_CLASS_BOOKS.flatMap(b => b.rows));
+}
+// Shared insured-list builder for a real as-of-year replay call -- just
+// company_name/peril_category/limit/signed_line_pct, no entity/venue/
+// vendor fields (those are the coordinate-map's job, not this one's).
+function buildReplayInsuredsFromRows(rows) {
+  const out = [];
+  for (const row of rows) {
+    const item = computeRowFindings(row);
+    const cats = new Set(item.findings.map(f => f.key.split(":")[0]));
+    for (const cat of cats) {
+      out.push({ company_name: row.insuredName, peril_category: cat, limit: row.limit || null, signed_line_pct: row.signedLinePct == null ? null : row.signedLinePct });
+    }
+  }
+  return out;
+}
+// idPrefix lets the SAME rendering logic serve two independent sections
+// (the cross-class/multi-binder one, idPrefix "replay", and the primary
+// single-book one below, idPrefix "primary-replay") without either one's
+// input fields colliding by element id.
+function renderPerilQueryRowsInto(elId, btnId, idPrefix, cats) {
+  const el = document.getElementById(elId);
+  const btn = document.getElementById(btnId);
   if (!el) return;
-  const cats = perilCategoriesInCrossClassBooks();
   if (!cats.length) { el.innerHTML = ""; if (btn) btn.style.display = "none"; return; }
   el.innerHTML = `<p class="card-sub" style="margin-bottom:6px;">Real PubMed query + EDGAR term per peril this book already flagged -- leave blank to skip that peril (reported as not_checked, never guessed):</p>` +
     cats.map(c => `<div class="upload-row" style="margin-top:4px;">
       <span style="min-width:150px;font-size:12.5px;font-weight:600;align-self:center;">${esc(categoryLabel(c))}</span>
-      <input type="text" id="replay-q-${esc(c)}" placeholder="PubMed query, e.g. PFAS[tiab]" style="flex:1;min-width:140px;padding:8px 10px;border-radius:8px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
-      <input type="text" id="replay-e-${esc(c)}" placeholder="EDGAR term, e.g. PFAS" style="flex:1;min-width:120px;padding:8px 10px;border-radius:8px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+      <input type="text" id="${idPrefix}-q-${esc(c)}" placeholder="PubMed query, e.g. PFAS[tiab]" style="flex:1;min-width:140px;padding:8px 10px;border-radius:8px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+      <input type="text" id="${idPrefix}-e-${esc(c)}" placeholder="EDGAR term, e.g. PFAS" style="flex:1;min-width:120px;padding:8px 10px;border-radius:8px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
     </div>`).join("");
   if (btn) btn.style.display = "inline-block";
+}
+function renderReplayPerilQueryRows() {
+  renderPerilQueryRowsInto("replay-peril-query-rows", "run-time-machine-btn", "replay", perilCategoriesInCrossClassBooks());
 }
 function runCrossClassCheck() {
   const resultEl = document.getElementById("cross-class-result");
@@ -1884,15 +1910,19 @@ function renderVendorSingletonsList(vendorSingletons) {
   </div>`;
 }
 
-async function runTimeMachineReplay() {
-  const resultEl = document.getElementById("time-machine-result");
-  const year = parseInt(document.getElementById("replay-year").value, 10);
+// Generic as-of-year replay runner shared by the cross-class (multi-
+// binder) section and the primary single-book section below. rows is
+// whichever real row set this call is for; the element ids must match
+// whatever idPrefix renderPerilQueryRowsInto() used for that same set.
+async function runTimeMachineReplayFor(rows, resultElId, yearInputId, idPrefix) {
+  const resultEl = document.getElementById(resultElId);
+  const year = parseInt(document.getElementById(yearInputId).value, 10);
   if (!year || year < 2013 || year > 2026) { resultEl.innerHTML = `<p class="empty-note">Enter a real as-of year between 2013 and 2026.</p>`; return; }
-  const cats = perilCategoriesInCrossClassBooks();
+  const cats = perilCategoriesInRows(rows);
   const perilQueries = {};
   for (const c of cats) {
-    const q = document.getElementById(`replay-q-${c}`)?.value.trim();
-    const e = document.getElementById(`replay-e-${c}`)?.value.trim();
+    const q = document.getElementById(`${idPrefix}-q-${c}`)?.value.trim();
+    const e = document.getElementById(`${idPrefix}-e-${c}`)?.value.trim();
     if (q && e) perilQueries[c] = { substance_query: q, edgar_term: e };
   }
   if (!Object.keys(perilQueries).length) { resultEl.innerHTML = `<p class="empty-note">Enter at least one real PubMed query + EDGAR term pair above.</p>`; return; }
@@ -1901,7 +1931,7 @@ async function runTimeMachineReplay() {
   try {
     const resp = await fetch(`${apiBase}/v1/historical-replay`, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ insureds: buildCoordinateMapInsureds().filter(i => i.peril_category), peril_queries: perilQueries, as_of_year: year }),
+      body: JSON.stringify({ insureds: buildReplayInsuredsFromRows(rows), peril_queries: perilQueries, as_of_year: year }),
     });
     if (!resp.ok) { resultEl.innerHTML = `<p class="empty-note">Live replay call failed (HTTP ${resp.status}).</p>`; return; }
     const data = await resp.json();
@@ -1913,10 +1943,49 @@ async function runTimeMachineReplay() {
     for (const p of data.perils_flagged_as_of_this_year) {
       html += `<div class="insured-line"><b>${esc(categoryLabel(p.peril_category))}</b> &mdash; ${esc(p.member_count)} insured(s) in this book, ${p.combined_net_limit_usd != null ? esc(fmtUsd(p.combined_net_limit_usd)) : "no limit on file"} net limit. Real score ${esc(p.tier2_detail.filtered_score)}/100, EDGAR-corroborated: ${p.tier2_detail.edgar_corroborated ? "yes" : "no"}.</div>`;
     }
+    if (data.categories_not_checked.length) {
+      html += `<p class="result-note" style="margin-top:6px;">Not checked (no PubMed query/EDGAR term entered): ${esc(data.categories_not_checked.map(categoryLabel).join(", "))}.</p>`;
+    }
     html += `<p class="result-note" style="margin-top:8px;">${esc(data.note)}</p>`;
     resultEl.innerHTML = html;
   } catch (e) {
     resultEl.innerHTML = `<p class="empty-note">Live replay call failed: ${esc(e.message)}.</p>`;
+  }
+}
+function runTimeMachineReplay() {
+  return runTimeMachineReplayFor(CROSS_CLASS_BOOKS.flatMap(b => b.rows), "time-machine-result", "replay-year", "replay");
+}
+function runTimeMachineReplayPrimary() {
+  return runTimeMachineReplayFor(lastRunRows || [], "primary-time-machine-result", "primary-replay-year", "primary-replay");
+}
+// Renders the primary (single-book) Time-Machine section -- the SAME
+// live /v1/historical-replay call as the cross-class section above, but
+// keyed off lastRunRows (whatever bordereau is currently loaded/run),
+// so a visitor sees this immediately after running ANY bordereau, not
+// only after explicitly adding it to the multi-binder comparison below.
+// Distinct from the separate, already-existing "Historical Index
+// Replay" widget just above this one on the page -- that one re-filters
+// THIS book's own already-dated findings by cutoff date with no new API
+// call; this one re-runs a LIVE PubMed/EDGAR query rolled back to a
+// past year.
+function renderTimeMachinePrimaryWidget() {
+  const el = document.getElementById("time-machine-primary-widget");
+  if (!el) return;
+  if (!lastRunRows || !lastRunRows.length) { el.innerHTML = ""; return; }
+  const cats = perilCategoriesInRows(lastRunRows);
+  const today = new Date().toISOString().slice(0, 10);
+  el.innerHTML = `<div style="font-weight:700;font-size:13.5px;margin:14px 0 6px;">${tip("1-Click Time-Machine Replay (live, all perils this book flagged)", "Re-runs the real, live Tier 2 combined PubMed/EDGAR gate -- the same one behind Emergence Signal -- rolled back to a past year, for every peril this SAME uploaded book's own findings flagged. Different from the Historical Index Replay above: that one filters already-dated findings locally; this makes a real live query against a past year.")}</div>
+    ${cats.length ? `
+      <div class="upload-row">
+        <input type="number" id="primary-replay-year" placeholder="As-of year, e.g. 2020" min="2013" max="2026" style="width:160px;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;">
+      </div>
+      <div id="primary-replay-peril-query-rows" style="margin-top:8px;"></div>
+      <button class="secondary" id="run-time-machine-primary-btn" style="margin-top:8px;">Run time-machine replay</button>
+      <div id="primary-time-machine-result" style="margin-top:14px;"></div>
+    ` : `<p class="empty-note">This book triggered no real peril finding to replay.</p>`}`;
+  if (cats.length) {
+    renderPerilQueryRowsInto("primary-replay-peril-query-rows", "run-time-machine-primary-btn", "primary-replay", cats);
+    document.getElementById("run-time-machine-primary-btn").addEventListener("click", runTimeMachineReplayPrimary);
   }
 }
 
@@ -3309,6 +3378,7 @@ function runPortfolioCheck(rows) {
   renderContractShieldWaterfall(result);
   renderUnderwritingActionBuckets(result);
   renderHistoricalReplayWidget();
+  renderTimeMachinePrimaryWidget();
   renderWordingMechanics();
   renderWordingLevers();
 
