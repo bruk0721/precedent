@@ -19,8 +19,8 @@ Narration: walk through what's actually happening — entity resolution via GLEI
 Narration: "100% recall on our real 6-category backtest — we show this number because hiding it would be the real risk. Two of our six tracked categories came back as a real lag, not a lead, and we report that too. 13 of 18 negative controls haven't formed a federal MDL as of this snapshot — not a closed false-positive rate, a point-in-time status that can only improve for us over time, never worsen. That belongs to our upstream scientific watchlist — a deliberately wide net. What actually reaches an underwriter has already been narrowed by entity resolution, wording checks, and limit stacking first." (Visual, if time allows: a quick cut showing the watchlist's wide hit list narrowing down to the one verified cluster on portfolio-accumulation/ — the funnel, not just the number.)
 
 ### 1:40–2:20 — From flag to underwriting action
-*Visual: screen capture of the Green Light card and (once shipped) the Clash XoL net-retention output.*
-Narration: "This isn't just a red flag. It finds where you can confidently deploy more capacity, and it tells you what's actually left on your book after your own reinsurance — not before it."
+*Visual: screen capture of the Green Light card and the Clash XoL net-retention output (confirmed shipped and live) — show real treaty numbers entered on camera.*
+Narration: "This isn't just a red flag. It finds where you can confidently deploy more capacity, and it tells you what's actually left on your book after your own reinsurance — not before it, down to the dollar."
 
 ### 2:20–2:50 — Why this is hard to copy
 *Visual: the caveat list at the bottom of portfolio-accumulation/, scrolled briefly.*
@@ -32,10 +32,8 @@ Narration: state the real 10-week plan, scoped explicitly — a zero-exfiltratio
 
 ### 3:20–3:40 — Close
 *Visual: homepage hero.*
-Narration: restate the one-line positioning and the ask (1–2 US E&S casualty design-partner syndicates for the cohort).
+Narration: restate the one-line positioning and the ask (1–2 US E&S casualty design-partner syndicates for the cohort). Then, in the last ~10 seconds before cutting to the title card: "Already built in R&D for Lab expansion: AOP-Wiki pre-complaint look-alikes, claims triage, and blinded cross-syndicate saturation." One sentence, no cutaway to any of the three — say it and end on the ask, don't let it become a second pitch.
 
 ---
 
-**Before recording (updated 2026-12-15)**: re-checked against the live site. Clash XoL net-retention is confirmed shipped and live — safe to capture on screen as written in the 1:40–2:20 segment. The broker-facing one-pager referenced nowhere explicitly in this script is still not built; if added later, verify it is live before recording over it. Still re-check every screen capture again at actual recording time in case anything drifted since this note.
-
-**Also not in this script, by design**: three other real tools shipped since this outline was drafted (a mechanistic look-alike graph on `mechanism-lookup/`, a Claims Triage verdict on `claim-watchlist/`, and a Cross-Syndicate Market Saturation Radar) are deliberately left out of this under-5-minute video for the same single-wedge reason given in `pitch-deck-outline.md`'s matching note — not because they're unfinished.
+**Before recording (updated 2026-12-15, resolved)**: re-checked against the live site. Clash XoL net-retention is confirmed shipped and live — safe to capture on screen as written in the 1:40–2:20 segment, with real treaty numbers entered on camera. Slide 9's broker-facing one-pager was never referenced in this script, so nothing here needed changing on that point. Three other real tools shipped since this outline was drafted (mechanistic look-alike graph, Claims Triage, Market Saturation Radar) stay out of the main body of this video for the same single-wedge reason as the deck, now folded into one closing-sentence mention at 3:20–3:40 rather than a separate segment — enough to signal range without opening a new narrative thread this late in a 5-minute video. Still re-check every screen capture again at actual recording time in case anything drifted since this note.
