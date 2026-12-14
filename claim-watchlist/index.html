@@ -142,10 +142,12 @@
     <div class="check-row">
       <input type="text" id="mfr-input" placeholder="Manufacturer, e.g. Zuru Inc.">
       <input type="text" id="model-input" placeholder="Model/identifier, e.g. Size 4">
+      <input type="text" id="state-input" placeholder="Claim venue state, e.g. CA (optional)" style="max-width:220px;">
       <button class="primary" id="check-btn">Check</button>
     </div>
+    <p class="card-sub" style="margin-top:6px;font-size:12px;">Add a venue state to also run <strong>"Settle-Before-the-Nuclear-Verdict" Claims Triage</strong>: combines this match with the real <a href="../venue-risk/" style="color:var(--accent-blue);">ATRA Judicial Hellholes</a> list into a FAST_TRACK_SETTLE_NOW / STANDARD_DEFENSE / INSUFFICIENT_INFO verdict.</p>
     <div class="try-examples">
-      Try: <button data-mfr="Zuru Inc." data-model="Size 4">Zuru diapers (CPSC)</button><button data-mfr="Insulet Corporation" data-model="PT-000435" >Insulet pump (MAUDE)</button><button data-mfr="Acme Bakery Co" data-model="">a company with no real hits</button>
+      Try: <button data-mfr="Zuru Inc." data-model="Size 4" data-state="CA">Zuru diapers (CPSC) in a hellhole venue</button><button data-mfr="Insulet Corporation" data-model="PT-000435" data-state="">Insulet pump (MAUDE), no venue</button><button data-mfr="Acme Bakery Co" data-model="" data-state="">a company with no real hits</button>
     </div>
   </div>
 
@@ -231,8 +233,23 @@ function wireMemoToggle(root) {
   });
 }
 
-function runCheck(mfr, model) {
+const TRIAGE_VERDICT_TAG = {
+  FAST_TRACK_SETTLE_NOW: '<span class="tag red">FAST_TRACK_SETTLE_NOW</span>',
+  STANDARD_DEFENSE: '<span class="tag amber">STANDARD_DEFENSE</span>',
+  INSUFFICIENT_INFO: '<span class="tag gray">INSUFFICIENT_INFO</span>',
+};
+function renderTriageCard(triage) {
+  if (!triage) return "";
+  return `<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--chip-bg)">
+    <p class="card-sub" style="margin-top:0;font-weight:600;">Claims triage verdict: ${TRIAGE_VERDICT_TAG[triage.verdict] || esc(triage.verdict)}</p>
+    ${triage.reasons.length ? `<ul class="caveat-list">${triage.reasons.map(r => `<li>${esc(r.detail)}</li>`).join("")}</ul>` : `<p class="empty-note">Neither a real defect-velocity match nor a real high-litigation-venue match -- nothing to triage on yet.</p>`}
+    <p class="empty-note" style="margin-top:6px;">${esc(triage.note)}</p>
+  </div>`;
+}
+
+function runCheck(mfr, model, state) {
   const result = MoatEngine.checkClaimWatchlist(mfr, model);
+  const triage = state ? MoatEngine.triageClaim(mfr, model, state) : null;
   const card = document.getElementById("result-card");
   const heading = document.getElementById("result-heading");
   const body = document.getElementById("result-body");
@@ -243,13 +260,13 @@ function runCheck(mfr, model) {
     : `<span class="tag gray">No active cluster</span> ${esc(result.manufacturer)}${result.modelOrIdentifier ? " / " + esc(result.modelOrIdentifier) : ""}`;
 
   if (!result.matches.length) {
-    body.innerHTML = `<p class="empty-note">${esc(result.note)}</p>${renderMemoToggle(result.fnolEscalationBrief, "cw-memo")}`;
+    body.innerHTML = `<p class="empty-note">${esc(result.note)}</p>${renderMemoToggle(result.fnolEscalationBrief, "cw-memo")}${renderTriageCard(triage)}`;
     wireMemoToggle(body);
     return;
   }
   body.innerHTML = `<p class="card-sub">${result.matches.length} real match(es) found.</p>` +
     result.matches.map(renderMatch).join("") +
-    `<p class="empty-note" style="margin-top:12px;">${esc(result.note)}</p>${renderMemoToggle(result.fnolEscalationBrief, "cw-memo")}`;
+    `<p class="empty-note" style="margin-top:12px;">${esc(result.note)}</p>${renderMemoToggle(result.fnolEscalationBrief, "cw-memo")}${renderTriageCard(triage)}`;
   wireMemoToggle(body);
 }
 
@@ -277,16 +294,18 @@ async function init() {
   document.getElementById("check-btn").addEventListener("click", () => {
     const mfr = document.getElementById("mfr-input").value.trim();
     const model = document.getElementById("model-input").value.trim();
-    if (mfr) runCheck(mfr, model);
+    const state = document.getElementById("state-input").value.trim();
+    if (mfr) runCheck(mfr, model, state);
   });
-  [document.getElementById("mfr-input"), document.getElementById("model-input")].forEach(el => {
+  [document.getElementById("mfr-input"), document.getElementById("model-input"), document.getElementById("state-input")].forEach(el => {
     el.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("check-btn").click(); });
   });
   document.querySelectorAll(".try-examples button").forEach(btn => {
     btn.addEventListener("click", () => {
       document.getElementById("mfr-input").value = btn.dataset.mfr;
       document.getElementById("model-input").value = btn.dataset.model;
-      runCheck(btn.dataset.mfr, btn.dataset.model);
+      document.getElementById("state-input").value = btn.dataset.state || "";
+      runCheck(btn.dataset.mfr, btn.dataset.model, btn.dataset.state || "");
     });
   });
 

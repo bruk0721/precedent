@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precedent — Market Saturation Radar</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="description" content="A real, blinded cross-syndicate exposure-aggregation mechanism for one peril category -- SHA-256 hashed submissions, no real syndicate names ever stored.">
+<meta property="og:title" content="Market Saturation Radar — Precedent">
+<meta property="og:description" content="Blinded, hashed cross-syndicate exposure aggregation by peril category.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-amber: #b8601f; --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9;
+    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --nav-bg: rgba(247, 248, 250, 0.78);
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 16px rgba(14, 17, 22, 0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-amber: #e2974f; --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e;
+    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --nav-bg: rgba(11, 13, 16, 0.78);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px 100px; }
+
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 900px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 19px; font-family: "Newsreader", Georgia, serif; letter-spacing: -0.01em;}
+  .nav-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .theme-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(14, 17, 22, 0.08); }
+  .theme-toggle:hover { background: var(--chip-bg); }
+
+  @media (max-width: 640px) {
+    nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
+    .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; order: 3; }
+  }
+
+  .hero { padding: 44px 24px 30px; text-align: center; position: relative; overflow: hidden; }
+  .hero > * { position: relative; }
+  .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 20px; }
+  .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+  h1 { font-weight: 500; font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 26ch; }
+  .hero p.dek { font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 64ch; margin: 0 auto; }
+  .hero p.dek strong { color: var(--ink); font-weight: 600; }
+
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 26px 28px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+  h2 { font-weight: 600; font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+  .card-sub { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
+
+  .check-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type=text], input[type=number] { flex: 1; min-width: 160px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font); font-size: 14.5px; }
+  input:focus { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+  button.primary { background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 11px 20px; font-family: var(--font); font-weight: 600; font-size: 14px; cursor: pointer; }
+  button.primary:hover { opacity: 0.92; }
+  button.primary:disabled { opacity: 0.6; cursor: wait; }
+  button.secondary { background: var(--chip-bg); color: var(--ink); border: none; border-radius: 10px; padding: 11px 20px; font-family: var(--font); font-weight: 600; font-size: 14px; cursor: pointer; }
+  .try-examples { margin-top: 10px; font-size: 12.5px; color: var(--ink-faint); }
+  .try-examples button { background: none; border: none; color: var(--accent-blue); font-weight: 600; cursor: pointer; font-size: 12.5px; padding: 0; margin: 0 14px 6px 0; font-family: var(--font); }
+
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .tag.red { background: var(--accent-red-bg); color: var(--accent-red); }
+  .tag.green { background: var(--accent-green-bg); color: var(--accent-green); }
+  .tag.gray { background: var(--accent-gray-bg); color: var(--accent-gray); }
+  .tag.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+
+  .empty-note { color: var(--ink-faint); font-size: 13.5px; }
+  .caveat-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 30px; }
+  .stat-box { display: inline-block; background: var(--chip-bg); border-radius: 12px; padding: 14px 18px; margin: 4px 8px 4px 0; }
+  .stat-box .n { font-family: var(--font-mono); font-weight: 600; font-size: 20px; }
+  .stat-box .l { font-size: 11.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.03em; }
+</style>
+</head>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+<nav class="top">
+  <div class="brand">Precedent</div>
+  <div class="nav-links">
+    <a href="../">&larr; Back to overview</a>
+    <a href="../portfolio-accumulation/">Accumulation Engine</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="eyebrow-pill"><span class="dot"></span>Blinded cross-syndicate aggregation</span>
+  <h1>Is the whole market quietly piling onto the same peril?</h1>
+  <p class="dek">Submit your own syndicate's net limit for one peril category, identified only by a one-way SHA-256 hash of your syndicate's name -- never the plaintext name. Query any peril to see the real blinded total <strong>once 3 or more distinct syndicates have contributed to it</strong>, so no single contributor's own figure is ever re-identified.</p>
+</div>
+
+<div class="wrap">
+  <div class="card" style="background:var(--accent-amber-bg);">
+    <p class="card-sub" style="margin:0;color:var(--accent-amber);font-weight:600;">Stated plainly, not buried: this project has zero real participating syndicates today. This is a real, working blinded-aggregation mechanism, not a live market-data feed. Submissions are held in-memory for this one server process's lifetime only (Render's filesystem is ephemeral across restarts) -- try it below, it genuinely computes, but nothing persists long-term yet.</p>
+  </div>
+
+  <div class="card">
+    <h2>Submit a blinded exposure figure</h2>
+    <p class="card-sub">Your syndicate name is hashed client-side-equivalent on the server before anything is stored -- only the hash is kept.</p>
+    <div class="check-row">
+      <input type="text" id="syn-input" placeholder="Your syndicate name, e.g. Syndicate 1234">
+      <input type="text" id="peril-input" placeholder="Peril category, e.g. Silent AI">
+      <input type="number" id="limit-input" placeholder="Net limit USD, e.g. 10000000">
+      <button class="primary" id="submit-btn">Submit</button>
+    </div>
+    <div class="try-examples">
+      Try: <button data-syn="Syndicate Alpha" data-peril="DEMO_PERIL" data-limit="12000000">Submit as Syndicate Alpha</button><button data-syn="Syndicate Beta" data-peril="DEMO_PERIL" data-limit="8000000">Submit as Syndicate Beta</button><button data-syn="Syndicate Gamma" data-peril="DEMO_PERIL" data-limit="15000000">Submit as Syndicate Gamma (reveals at 3)</button>
+    </div>
+    <div id="submit-result" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="card">
+    <h2>Query market saturation for a peril</h2>
+    <div class="check-row">
+      <input type="text" id="query-peril-input" placeholder="Peril category, e.g. DEMO_PERIL" value="DEMO_PERIL">
+      <button class="secondary" id="query-btn">Query</button>
+    </div>
+    <div id="query-result" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="card">
+    <h2>What this actually is, and its real limits</h2>
+    <ul class="caveat-list">
+      <li><strong>Zero real participating syndicates as of this build.</strong> Every example above is clearly a demo, never presented as real market data.</li>
+      <li><strong>In-memory only, for this one server process's lifetime.</strong> A Render redeploy or restart clears all submissions. No persistent database backs this yet -- see <a href="../security/" style="color:var(--accent-blue);">/security/</a> for why this project has deliberately never added one.</li>
+      <li><strong>No aggregate is revealed below 3 distinct hashed contributors</strong> for a peril, specifically to avoid re-identifying a lone contributor's own submission back to it.</li>
+      <li>Your real syndicate name is never stored -- only a one-way SHA-256 hash of it, computed server-side.</li>
+    </ul>
+  </div>
+
+  <p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. API: <code>POST /v1/market-saturation-submit</code>, <code>POST /v1/market-saturation-query</code>.</p>
+</div>
+
+<script src="../shared/api-base.js"></script>
+<script>
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+function setupThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const apply = (dark) => {
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;";
+  };
+  let isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  apply(isDark);
+  btn.addEventListener("click", () => {
+    isDark = !isDark;
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
+    apply(isDark);
+  });
+}
+
+async function doSubmit(syn, peril, limit) {
+  const box = document.getElementById("submit-result");
+  box.innerHTML = `<p class="empty-note">Submitting to the live backend...</p>`;
+  try {
+    const resp = await fetch(`${window.PRECEDENT_API_BASE}/v1/market-saturation-submit`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ syndicate_name: syn, peril_category: peril, net_limit_usd: Number(limit) }),
+    });
+    const d = await resp.json();
+    if (!resp.ok) throw new Error(d.detail ? JSON.stringify(d.detail) : `status ${resp.status}`);
+    box.innerHTML = `<p class="card-sub" style="margin:0;"><span class="tag green">Accepted</span> Your syndicate hash: <code>${esc(d.your_syndicate_hash.slice(0, 16))}...</code></p><p class="empty-note" style="margin-top:6px;">${esc(d.note)}</p>`;
+  } catch (e) {
+    box.innerHTML = `<p class="empty-note">Could not reach the live backend just now (${esc(e.message)}). It may be waking up from idle -- try again in a few seconds.</p>`;
+  }
+}
+
+async function doQuery(peril) {
+  const box = document.getElementById("query-result");
+  box.innerHTML = `<p class="empty-note">Querying the live backend...</p>`;
+  try {
+    const resp = await fetch(`${window.PRECEDENT_API_BASE}/v1/market-saturation-query`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ peril_category: peril }),
+    });
+    const d = await resp.json();
+    if (!resp.ok) throw new Error(d.detail ? JSON.stringify(d.detail) : `status ${resp.status}`);
+    if (!d.revealed) {
+      box.innerHTML = `<div class="stat-box"><div class="n">${d.contributor_count}</div><div class="l">Contributors (need 3+)</div></div>
+        <p class="empty-note" style="margin-top:10px;">${esc(d.note)}</p>`;
+    } else {
+      box.innerHTML = `<div class="stat-box"><div class="n">${d.contributor_count}</div><div class="l">Contributors</div></div>
+        <div class="stat-box"><div class="n">$${(d.total_blinded_net_limit_usd / 1e6).toFixed(1)}M</div><div class="l">Blinded total net limit</div></div>
+        <p class="empty-note" style="margin-top:10px;">${esc(d.note)}</p>`;
+    }
+  } catch (e) {
+    box.innerHTML = `<p class="empty-note">Could not reach the live backend just now (${esc(e.message)}). It may be waking up from idle -- try again in a few seconds.</p>`;
+  }
+}
+
+function init() {
+  setupThemeToggle();
+  document.getElementById("submit-btn").addEventListener("click", () => {
+    const syn = document.getElementById("syn-input").value.trim();
+    const peril = document.getElementById("peril-input").value.trim();
+    const limit = document.getElementById("limit-input").value.trim();
+    if (syn && peril && limit) doSubmit(syn, peril, limit);
+  });
+  document.getElementById("query-btn").addEventListener("click", () => {
+    const peril = document.getElementById("query-peril-input").value.trim();
+    if (peril) doQuery(peril);
+  });
+  document.querySelectorAll(".try-examples button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("syn-input").value = btn.dataset.syn;
+      document.getElementById("peril-input").value = btn.dataset.peril;
+      document.getElementById("limit-input").value = btn.dataset.limit;
+      doSubmit(btn.dataset.syn, btn.dataset.peril, btn.dataset.limit);
+    });
+  });
+}
+init();
+</script>
+</html>

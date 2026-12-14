@@ -511,6 +511,47 @@ const MoatEngine = (() => {
     return cwResult;
   }
 
+  // "Settle-Before-the-Nuclear-Verdict" Claims Triage (2026-12-15 critique,
+  // item #3) -- client-side port of api-backend's claims_triage.py.
+  // Combines the real defect-velocity match above with a state match
+  // against the REAL, already-tracked judicial_hellholes list (same data
+  // venue-risk/ itself renders -- never a second, invented list) into one
+  // FAST_TRACK_SETTLE_NOW / STANDARD_DEFENSE / INSUFFICIENT_INFO verdict.
+  // Never recommends a settlement amount or admits liability -- a triage
+  // queue position only, always reviewed by a human claims handler.
+  function triageClaim(manufacturer, modelOrIdentifier, state) {
+    const watchlistResult = checkClaimWatchlist(manufacturer, modelOrIdentifier);
+    const defectFlagged = watchlistResult.flagged;
+    const normState = (state || "").trim().toUpperCase();
+    const hellholeMatches = normState
+      ? (DB.judicial_hellholes || []).filter(h => (h.states || "").toUpperCase().split(/[,/]/).map(s => s.trim()).includes(normState))
+      : [];
+    const isHellholeVenue = hellholeMatches.length > 0;
+
+    const reasons = [];
+    if (defectFlagged) {
+      reasons.push({ signal: "defect_velocity_match", detail: `${watchlistResult.matches.length} real CPSC/MAUDE/NHTSA defect-velocity cluster match(es) found for this manufacturer+model.` });
+    }
+    if (isHellholeVenue) {
+      reasons.push({ signal: "high_litigation_venue", detail: `${state} matches ${hellholeMatches.length} real ATRA Judicial Hellholes entr${hellholeMatches.length === 1 ? "y" : "ies"} (e.g. "${hellholeMatches[0].jurisdiction}").` });
+    }
+
+    const tooShort = watchlistResult.note === "Manufacturer name too short to check reliably -- provide a fuller legal name.";
+    let verdict;
+    if (tooShort) verdict = "INSUFFICIENT_INFO";
+    else if (defectFlagged && isHellholeVenue) verdict = "FAST_TRACK_SETTLE_NOW";
+    else if (defectFlagged || isHellholeVenue) verdict = "STANDARD_DEFENSE";
+    else verdict = "INSUFFICIENT_INFO";
+
+    return {
+      manufacturer, modelOrIdentifier, state, verdict, reasons, watchlistResult, hellholeMatches,
+      note: "A triage queue position, not a settlement amount or an admission of liability -- always reviewed by a " +
+            "human claims handler. FAST_TRACK_SETTLE_NOW means both a real defect-velocity signal AND a real " +
+            "high-litigation-venue match are present together -- the specific combination this exists to surface " +
+            "early, before an MDL forms and the claim's value multiplies.",
+    };
+  }
+
   // Plaintiff Firm Tracker -- a ranked, real view of which firms are filing
   // against which defendants, in which courts, across every docket this
   // project has actually pulled. Deliberately NOT called a "venue matrix":
@@ -1636,7 +1677,7 @@ const MoatEngine = (() => {
   return {
     load, assess, getDefendantsForNaics, queryPlaintiffRadar, queryLegislativeContagion,
     querySeverityAnchor, parseDollarToMillions, computeThreatLevel, getFilingVelocity,
-    getDownstreamAdjacency, detectVeilPiercing, getDccProxy, getFacilityReports, normalizeForMatch, US_BORDERS, STATE_NAMES, checkSubmission, scanSubmissionDocument, getLeakageModel, generateRdsLiabilityScenario, getReserveDevelopmentAnomaly, checkClaimWatchlist, getOutcomesLedgerSummary, getCoverageRegistry, checkFirefighterPresumption, getHistoricalBacktest, getEntityResolutionExamples, getUkFireAuthorityRiskProfile,
+    getDownstreamAdjacency, detectVeilPiercing, getDccProxy, getFacilityReports, normalizeForMatch, US_BORDERS, STATE_NAMES, checkSubmission, scanSubmissionDocument, getLeakageModel, generateRdsLiabilityScenario, getReserveDevelopmentAnomaly, checkClaimWatchlist, triageClaim, getOutcomesLedgerSummary, getCoverageRegistry, checkFirefighterPresumption, getHistoricalBacktest, getEntityResolutionExamples, getUkFireAuthorityRiskProfile,
     searchEntity, getCrosswalkCoverage, getPlaintiffFirmTracker, getRenewalWindow,
     getComplianceRecords, getRegulatoryFilings, getScientificMomentum, getStateContaminationSites,
     getMaterialEvents, getAdverseEvents, getJpmlStats, getFederalRemediationContracts, getCyberIncidentFilings,

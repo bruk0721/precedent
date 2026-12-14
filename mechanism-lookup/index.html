@@ -254,14 +254,41 @@ async function runSearch(query) {
     matchedKeys.forEach(k => { data.index[k].forEach(entry => { aopsByKey[entry.aop_id] = entry; }); });
     const aopEntries = Object.values(aopsByKey);
 
+    // Mechanistic "Pre-Complaint" Causal Graph (2026-12-15 critique, item #5):
+    // every OTHER real stressor sharing at least one of these matched AOPs --
+    // computed entirely client-side from the same already-loaded static
+    // index, no backend call. See mechanistic_lookalike.py (api-backend) for
+    // the equivalent server-side version used by /v1/mechanistic-lookalike.
+    const lookalikes = {};
+    for (const aopId of Object.keys(aopsByKey)) {
+      for (const [otherKey, entries] of Object.entries(data.index)) {
+        if (matchedKeys.includes(otherKey)) continue;
+        for (const entry of entries) {
+          if (String(entry.aop_id) === String(aopId)) {
+            (lookalikes[entry.stressor_name] = lookalikes[entry.stressor_name] || new Set()).add(aopId);
+          }
+        }
+      }
+    }
+    const lookalikeNames = Object.keys(lookalikes).sort();
+    const lookalikesHtml = lookalikeNames.length
+      ? `<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border-color, #333)">
+          <p class="card-sub" style="margin-top:0">Mechanistic look-alikes: ${lookalikeNames.length} other real stressor${lookalikeNames.length === 1 ? "" : "s"} sharing at least one of these same AOPs with "${esc(query)}" -- a real, peer-reviewed shared mechanism, not an inferred similarity score</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;max-height:160px;overflow-y:auto">
+            ${lookalikeNames.map(n => `<span class="chip-btn" style="cursor:default" title="Shares AOP ${[...lookalikes[n]].join(', ')}">${esc(n)}</span>`).join("")}
+          </div>
+          <p class="empty-note" style="margin-top:8px">A stressor absent from this list may simply not be curated in AOP-Wiki yet -- not confirmed mechanism-free.</p>
+        </div>`
+      : `<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border-color, #333)"><p class="empty-note">No other real stressor in this index shares any of "${esc(query)}"'s matched AOPs.</p></div>`;
+
     heading.innerHTML = `<span class="tag green">${aopEntries.length} real AOP${aopEntries.length === 1 ? "" : "s"} found</span> ${esc(query)}`;
     if (aopEntries.length === 1) {
-      body.innerHTML = `<div id="chain-container"></div>`;
+      body.innerHTML = `<div id="chain-container"></div>${lookalikesHtml}`;
       await renderAop(aopEntries[0].aop_id, aopEntries[0].aop_title, aopEntries[0].stressor_name, document.getElementById("chain-container"));
     } else {
       body.innerHTML = `<p class="card-sub" style="margin-top:0">Multiple real AOPs match -- pick one to see its real pathway:</p>
         <div id="aop-picker">${aopEntries.map(e => `<button class="chip-btn" data-aop-id="${e.aop_id}" data-stressor="${esc(e.stressor_name)}">${esc(e.aop_title.length > 60 ? e.aop_title.slice(0, 57) + "..." : e.aop_title)}</button>`).join("")}</div>
-        <div id="chain-container" style="margin-top:16px"></div>`;
+        <div id="chain-container" style="margin-top:16px"></div>${lookalikesHtml}`;
       document.querySelectorAll("#aop-picker button").forEach(b => {
         b.addEventListener("click", () => renderAop(b.dataset.aopId, b.textContent, b.dataset.stressor, document.getElementById("chain-container")));
       });
