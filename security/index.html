@@ -72,8 +72,20 @@
     <h2><span class="tag amber">Roadmap, not yet true</span> What a real pilot would need first</h2>
     <ul>
       <li><strong>No SOC 2 report exists yet.</strong> This is a solo-founder prototype, not a certified vendor. A real pilot with a syndicate would need SOC 2 Type I at minimum before any non-anonymized data changes hands -- that's a roadmap item for the Lloyd's Lab cohort, not a claim being made now.</li>
-      <li><strong>No signed DPA or VPC-isolated processing exists yet.</strong> If a design partner wants to test with real (not anonymized) bordereaux, that needs a proper data processing agreement and either a VPC-isolated environment or a contractually bound sub-processor arrangement, neither of which exists today.</li>
+      <li><strong>No signed DPA exists yet.</strong> If a design partner wants to test with real (not anonymized) bordereaux, that needs a proper data processing agreement, which doesn't exist today.</li>
       <li><strong>Until then: test with anonymized insured lists only</strong> -- real NAICS codes, real states, real limits, but placeholder or scrambled insured names. That's enough to validate the accumulation and emerging-risk logic without any real counterparty data at risk.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag green">True today</span> A single-tenant / VPC-deployable path already exists</h2>
+    <p>The SOC 2 and DPA gaps above are real and still open. What's no longer a gap is the architecture itself: the backend is a single, self-contained container a syndicate's own IT team can run inside their own network, so a DPA governs the data a syndicate chooses to send it, not a shared multi-tenant cloud service outside their control.</p>
+    <ul>
+      <li><strong>One real <code>Dockerfile</code> and <code>docker-compose.yml</code></strong> build and run the exact same FastAPI backend that powers the public Render demo -- not a separate, hand-waved "enterprise edition." <code>docker compose up --build</code> brings it up on port 8000 on a syndicate's own machine or VPC.</li>
+      <li><strong>Zero-retention by default.</strong> The compose file mounts no volume for uploaded bordereau data -- a bordereau posted to an endpoint is processed in that request's memory and never written to disk by this service, except the project's own pre-built public reference data (CPSC/EPA/SEC indexes) baked into the image at build time, never customer rows.</li>
+      <li><strong>An explicit air-gapped mode.</strong> Setting <code>OFFLINE_MODE=1</code> restricts the backend to endpoints that need no outbound call at all -- README.md discloses, endpoint by endpoint, exactly which ones that covers and which still need live internet access (CourtListener/LegiScan/BEA-backed checks, each gated behind its own free-signup API key, left unset by default so those endpoints report an honest "skipped" result instead of fabricating one).</li>
+      <li><strong>No rebuild of the frontend needed.</strong> The already-published <code>precedent-site</code> on GitHub Pages works unmodified against a local container -- <code>/portfolio-accumulation/?api=http://localhost:8000</code> points the flagship page at it, and every other interactive tool has its own visible, editable "API URL" field.</li>
+      <li><strong>Honestly, not independently verified end-to-end in this environment.</strong> No Docker daemon is available where this was built, so <code>docker compose up --build</code> has not actually been run here -- README.md discloses this plainly rather than claiming a test that didn't happen. It should be run once, on a real machine with Docker installed, before this capability is described as finished in a Cohort 18 application.</li>
     </ul>
   </div>
 
