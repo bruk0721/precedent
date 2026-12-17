@@ -56309,13 +56309,13 @@
       "manufacturer": "FORD MOTOR COMPANY",
       "model_or_identifier": "EXPEDITION",
       "category": "",
-      "count_in_window": 21,
+      "count_in_window": 20,
       "window_days": 45,
       "lifetime_count": 748,
       "most_recent_date": "2026-12-13",
       "window_end_date": "2026-07-31",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.700714+00:00"
+      "extracted_at": "2026-12-17T18:16:05.632948+00:00"
     },
     {
       "id": 237,
@@ -56395,11 +56395,11 @@
       "category": "",
       "count_in_window": 14,
       "window_days": 45,
-      "lifetime_count": 445,
+      "lifetime_count": 444,
       "most_recent_date": "2026-11-19",
       "window_end_date": "2026-10-08",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.706323+00:00"
+      "extracted_at": "2026-12-17T18:16:05.637506+00:00"
     },
     {
       "id": 243,
@@ -56427,7 +56427,7 @@
       "most_recent_date": "2026-12-12",
       "window_end_date": "2026-08-27",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.709423+00:00"
+      "extracted_at": "2026-12-17T18:16:05.640063+00:00"
     },
     {
       "id": 245,
@@ -56465,11 +56465,11 @@
       "category": "",
       "count_in_window": 11,
       "window_days": 45,
-      "lifetime_count": 791,
-      "most_recent_date": "2026-11-29",
+      "lifetime_count": 792,
+      "most_recent_date": "2026-12-15",
       "window_end_date": "2026-10-10",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.713453+00:00"
+      "extracted_at": "2026-12-17T18:16:05.643387+00:00"
     },
     {
       "id": 248,
@@ -56483,7 +56483,7 @@
       "most_recent_date": "2026-12-02",
       "window_end_date": "2026-10-20",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.714396+00:00"
+      "extracted_at": "2026-12-17T18:16:05.644135+00:00"
     },
     {
       "id": 249,
@@ -56511,7 +56511,7 @@
       "most_recent_date": "2026-12-07",
       "window_end_date": "2026-11-09",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.717893+00:00"
+      "extracted_at": "2026-12-17T18:16:05.646596+00:00"
     },
     {
       "id": 251,
@@ -56539,7 +56539,7 @@
       "most_recent_date": "2026-12-04",
       "window_end_date": "2026-10-23",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.719804+00:00"
+      "extracted_at": "2026-12-17T18:16:05.648194+00:00"
     },
     {
       "id": 253,
@@ -56721,7 +56721,7 @@
       "most_recent_date": "2026-12-10",
       "window_end_date": "2026-11-19",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.696403+00:00"
+      "extracted_at": "2026-12-17T18:16:05.629119+00:00"
     },
     {
       "id": 486,
@@ -56749,7 +56749,7 @@
       "most_recent_date": "2026-12-02",
       "window_end_date": "2026-11-14",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.716883+00:00"
+      "extracted_at": "2026-12-17T18:16:05.645828+00:00"
     },
     {
       "id": 543,
@@ -56833,7 +56833,7 @@
       "most_recent_date": "2026-12-09",
       "window_end_date": "2026-11-20",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.705231+00:00"
+      "extracted_at": "2026-12-17T18:16:05.636673+00:00"
     },
     {
       "id": 1257,
@@ -56885,11 +56885,11 @@
       "category": "",
       "count_in_window": 12,
       "window_days": 45,
-      "lifetime_count": 299,
+      "lifetime_count": 300,
       "most_recent_date": "2026-12-08",
       "window_end_date": "2026-08-07",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.711520+00:00"
+      "extracted_at": "2026-12-17T18:16:05.641759+00:00"
     },
     {
       "id": 1505,
@@ -56903,7 +56903,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-09-18",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.718817+00:00"
+      "extracted_at": "2026-12-17T18:16:05.647414+00:00"
     },
     {
       "id": 1735,
@@ -57071,7 +57071,7 @@
       "most_recent_date": "2026-12-14",
       "window_end_date": "2026-08-07",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.699576+00:00"
+      "extracted_at": "2026-12-17T18:16:05.632039+00:00"
     },
     {
       "id": 1949,
@@ -57081,11 +57081,11 @@
       "category": "",
       "count_in_window": 18,
       "window_days": 45,
-      "lifetime_count": 2010,
+      "lifetime_count": 2011,
       "most_recent_date": "2026-12-07",
       "window_end_date": "2026-08-05",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.703000+00:00"
+      "extracted_at": "2026-12-17T18:16:05.634602+00:00"
     },
     {
       "id": 1954,
@@ -57099,7 +57099,7 @@
       "most_recent_date": "2026-12-11",
       "window_end_date": "2026-11-26",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.707253+00:00"
+      "extracted_at": "2026-12-17T18:16:05.638385+00:00"
     },
     {
       "id": 1960,
@@ -57109,11 +57109,11 @@
       "category": "",
       "count_in_window": 10,
       "window_days": 45,
-      "lifetime_count": 2570,
-      "most_recent_date": "2026-12-13",
+      "lifetime_count": 2571,
+      "most_recent_date": "2026-12-15",
       "window_end_date": "2026-09-05",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.715494+00:00"
+      "extracted_at": "2026-12-17T18:16:05.645005+00:00"
     },
     {
       "id": 1964,
@@ -57995,7 +57995,7 @@
       "most_recent_date": "2026-12-09",
       "window_end_date": "2026-12-09",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.701980+00:00"
+      "extracted_at": "2026-12-17T18:16:05.633825+00:00"
     },
     {
       "id": 3248,
@@ -58023,7 +58023,7 @@
       "most_recent_date": "2026-12-11",
       "window_end_date": "2026-10-25",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.712533+00:00"
+      "extracted_at": "2026-12-17T18:16:05.642558+00:00"
     },
     {
       "id": 3466,
@@ -58093,7 +58093,7 @@
       "most_recent_date": "2026-12-08",
       "window_end_date": "2026-12-08",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.708467+00:00"
+      "extracted_at": "2026-12-17T18:16:05.639224+00:00"
     },
     {
       "id": 4564,
@@ -58101,13 +58101,13 @@
       "manufacturer": "FORD MOTOR COMPANY",
       "model_or_identifier": "BRONCO SPORT",
       "category": "",
-      "count_in_window": 48,
+      "count_in_window": 51,
       "window_days": 45,
-      "lifetime_count": 111,
+      "lifetime_count": 114,
       "most_recent_date": "2026-12-14",
       "window_end_date": "2026-12-14",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.698410+00:00"
+      "extracted_at": "2026-12-17T18:16:05.631224+00:00"
     },
     {
       "id": 4569,
@@ -58121,7 +58121,7 @@
       "most_recent_date": "2026-12-11",
       "window_end_date": "2026-12-11",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.704078+00:00"
+      "extracted_at": "2026-12-17T18:16:05.635822+00:00"
     },
     {
       "id": 4575,
@@ -58135,7 +58135,7 @@
       "most_recent_date": "2026-12-14",
       "window_end_date": "2026-12-14",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-16T21:36:21.710428+00:00"
+      "extracted_at": "2026-12-17T18:16:05.640983+00:00"
     }
   ],
   "firefighter_presumption_pricing": [
@@ -472753,7 +472753,7 @@
     }
   ],
   "leakage_model": {
-    "generated_at": "2026-12-16T21:36:22.307041+00:00",
+    "generated_at": "2026-12-17T18:16:06.483457+00:00",
     "scope_note": "This tests whether presumption-law states and PFAS regulatory/exposure signal correlate -- it does NOT test Bob's sharpest question (litigation substitution: does an easy WC claim path reduce PFAS lawsuits against manufacturers), because this project's own AFFF litigation data has no plaintiff-occupation or plaintiff-home-state field. That real test needs AFFF MDL plaintiff fact sheets, which sit behind PACER's per-page fee -- a real, named, one-time cost, not pulled here.",
     "thin_data_caveat": "Only 16 real pfas_regulation legislative rows exist project-wide -- read the regulation-bill averages as a weak, small-N signal, not a confident finding. The exposure-site comparison (480 real sites) is a larger, more defensible sample.",
     "rows": [
@@ -474056,9 +474056,9 @@
     "resolved_cases": [],
     "oldest_open_signal": "2026-11-15T01:13:18.019909+00:00",
     "by_source": {
-      "nhtsa_odi": 23,
+      "maude": 254,
       "cpsc": 3,
-      "maude": 254
+      "nhtsa_odi": 23
     }
   },
   "reserve_development_benchmark": {
@@ -474091,5 +474091,5 @@
       }
     }
   },
-  "generated_at": "2026-12-16T21:36:27.055704+00:00"
+  "generated_at": "2026-12-17T18:16:13.756172+00:00"
 }
