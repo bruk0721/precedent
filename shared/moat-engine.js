@@ -404,6 +404,43 @@ const MoatEngine = (() => {
     nec_infant_formula: { label: "Infant Formula (NEC)", keywords: ["necrotizing enterocolitis", "preterm infant formula", "infant formula", "nec lawsuit"] },
     ecigarette_vaping: { label: "E-Cigarette / Vaping", keywords: ["e-cigarette", "electronic cigarette", "vaping", "vape pod", "nicotine vapor"] },
     lithium_battery_fire: { label: "Lithium-Ion Battery Fire", keywords: ["lithium-ion battery", "lithium ion battery", "thermal runaway", "e-bike battery", "battery fire"] },
+    // 2026-12-18, round 2: 2 more categories, checked directly against
+    // the JPML's OWN live PDFs (Pending_MDL_Dockets_By_MDL_Number and
+    // Pending_MDL_Dockets_By_District, both "As of December 1, 2026",
+    // fetched from jpml.uscourts.gov and parsed locally with pdfplumber
+    // -- not a secondary source, not assumed):
+    //   suboxone_dental: REAL, confirmed MDL-3092, "In re: Suboxone
+    //     (Buprenorphine/Naloxone) Film Products Liability Litigation,"
+    //     N.D. Ohio, Judge J. Philip Calabrese, case 1:24-md-3092. The
+    //     JPML's own by-district report lists two action-count figures
+    //     for it (2,016 / 2,129 as of 2026-12-01) -- disclosed as-is,
+    //     not resolved into one number, since the report doesn't itself
+    //     label which column is which. Real defendants per secondary
+    //     reporting: Indivior Inc. and Aquestive Therapeutics (Indivior
+    //     PLC and Reckitt Benckiser entities were dismissed without
+    //     prejudice in Sept 2024). This is already a large, growing MDL
+    //     (thousands of actions) -- NOT a frontier example, closer to
+    //     opioid/talc maturity. Included for real coverage, not staged
+    //     as "before it's in claims data."
+    //   silica_engineered_stone: checked and NOT found in either JPML
+    //     PDF -- zero SILICA/SILICOSIS/STONE matches in the full text of
+    //     both reports, confirming no federal MDL exists yet for
+    //     engineered-stone/artificial-stone silicosis as of 2026-12-01.
+    //     This is the real "before it's in claims data" profile Lloyd's
+    //     Lab names as its own example: real state-court verdicts already
+    //     exist (a $52M+ Los Angeles jury verdict, Aug 2024; a Colorado
+    //     trial finding Cambria ~30% at fault, ~$5M), real named
+    //     defendants (Caesarstone USA, Cambria Company, Architectural
+    //     Surfaces Group, Dal-Tile, LX Hausys US units), and insurers are
+    //     already filing declaratory-judgment actions over coverage --
+    //     but zero federal MDL actions yet. A secondary-source case-count
+    //     figure ("~500 cases, 25 deaths") was explicitly flagged by that
+    //     source itself as plaintiff-side and unverified, so it is
+    //     deliberately NOT used here. Source: bloomberglaw.com/bgov.com
+    //     reporting (checked live 2026-12-18); JPML PDFs (checked live
+    //     2026-12-18, direct text extraction, not a secondary claim).
+    suboxone_dental: { label: "Suboxone Dental Injury", keywords: ["suboxone", "buprenorphine film", "suboxone film", "buprenorphine/naloxone film"] },
+    silica_engineered_stone: { label: "Engineered Stone Silicosis", keywords: ["engineered stone", "artificial stone", "quartz countertop", "silicosis", "respirable crystalline silica"] },
   };
   // Contract-specific liability language -- deliberately different from
   // the 10-K-style ("charge", "reserve", "settlement") list used

@@ -691,6 +691,7 @@ const CATEGORY_LABELS = {
   biometric_privacy: "Biometric Privacy (BIPA)", ai_chatbot_harm: "AI Chatbot / Companion-AI Harm",
   nec_infant_formula: "Infant Formula (NEC)", ecigarette_vaping: "E-Cigarette / Vaping",
   lithium_battery_fire: "Lithium-Ion Battery Fire",
+  suboxone_dental: "Suboxone Dental Injury", silica_engineered_stone: "Engineered Stone Silicosis",
   uncategorized: "Other tracked exposure",
 };
 function categoryLabel(key) {
@@ -961,6 +962,8 @@ const EXCLUSION_KEYWORDS = {
   nec_infant_formula: ["infant formula", "necrotizing enterocolitis", "nec exclusion"],
   ecigarette_vaping: ["e-cigarette", "electronic cigarette", "vaping", "nicotine"],
   lithium_battery_fire: ["lithium", "battery", "thermal runaway"],
+  suboxone_dental: ["suboxone", "buprenorphine", "opioid use disorder medication"],
+  silica_engineered_stone: ["silica", "silicosis", "engineered stone", "quartz"],
 };
 function classifyExclusionWording(wordingText, categoryKey) {
   if (!wordingText) return "silent";
