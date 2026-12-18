@@ -689,6 +689,8 @@ const CATEGORY_LABELS = {
   ai_dependency: "AI Dependency (Disclosed Third-Party/Embedded AI)",
   microplastics: "Microplastics", ultra_processed_foods: "Ultra-Processed Foods",
   biometric_privacy: "Biometric Privacy (BIPA)", ai_chatbot_harm: "AI Chatbot / Companion-AI Harm",
+  nec_infant_formula: "Infant Formula (NEC)", ecigarette_vaping: "E-Cigarette / Vaping",
+  lithium_battery_fire: "Lithium-Ion Battery Fire",
   uncategorized: "Other tracked exposure",
 };
 function categoryLabel(key) {
@@ -956,6 +958,9 @@ const EXCLUSION_KEYWORDS = {
   ultra_processed_foods: ["ultra-processed", "ultra processed", "food additive exclusion"],
   biometric_privacy: ["biometric", "bipa", "facial recognition"],
   ai_chatbot_harm: ["chatbot", "companion ai", "artificial intelligence"],
+  nec_infant_formula: ["infant formula", "necrotizing enterocolitis", "nec exclusion"],
+  ecigarette_vaping: ["e-cigarette", "electronic cigarette", "vaping", "nicotine"],
+  lithium_battery_fire: ["lithium", "battery", "thermal runaway"],
 };
 function classifyExclusionWording(wordingText, categoryKey) {
   if (!wordingText) return "silent";

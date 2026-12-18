@@ -366,6 +366,44 @@ const MoatEngine = (() => {
     ultra_processed_foods: { label: "Ultra-processed foods", keywords: ["ultra-processed food", "ultra processed food", "ultra-processed", "processed food addiction"] },
     biometric_privacy: { label: "Biometric privacy (BIPA)", keywords: ["biometric identifier", "biometric data", "BIPA", "facial recognition", "fingerprint scan", "voiceprint"] },
     ai_chatbot_harm: { label: "AI chatbot / companion-AI harm", keywords: ["companion ai", "ai chatbot", "companion chatbot", "ai companion app", "chatbot companion"] },
+    // 2026-12-18: 3 brand-new categories, researched live this round (web
+    // search, not assumed), added with the SAME honest limit as the 4
+    // above -- real litigation exists, but there is no per-company
+    // plaintiff_network/severity_anchors dataset built for any of them
+    // yet, so each is keyword-match-only against Risk Description text.
+    // Real, sourced context, not fabricated figures:
+    //   nec_infant_formula: In re Abbott Labs Preterm Infant Nutrition
+    //     Products Liability Litigation, MDL No. 3026 (N.D. Ill.).
+    //     ~800-900 pending federal cases as of late 2026 (sources
+    //     disagree on the exact count: 797-847); the first 3 federal
+    //     bellwethers were defense wins (causation), but STATE court has
+    //     produced large verdicts, incl. a $495M verdict against Abbott
+    //     (Gill case, upheld on appeal) and a $70M Cook County verdict.
+    //     Real defendants: Abbott Laboratories (Similac), Mead Johnson/
+    //     Reckitt (Enfamil). Source: topclassactions.com, drugwatch.com,
+    //     natlawreview.com (checked live 2026-12-18).
+    //   ecigarette_vaping: Juul's mass tort wave is LARGELY SETTLED, not
+    //     a growing/emerging risk -- settlements reported covering 8,500+
+    //     personal injury cases, 1,400+ government-entity cases, and 32
+    //     tribal cases (reported mid-2026, terms undisclosed). Included
+    //     here as a closed/closing-stage category (same idea as this
+    //     project's own settlement-stage classification for opioid/talc),
+    //     not as a frontier risk. Source: AP/local-affiliate wire copy,
+    //     Minnesota and Alaska AG settlement releases (checked live
+    //     2026-12-18).
+    //   lithium_battery_fire: genuinely early-stage, NOT yet consolidated
+    //     into an MDL -- individual suits only so far (e.g. a Rad Power
+    //     Bikes wrongful-death suit, May 2026; an Amazon/Bigniu e-bike
+    //     battery suit, FL, June 2026; an insurer subrogation suit
+    //     against an e-bike maker and Amazon over a $1.6M fire, NJ, June
+    //     2026), alongside real CPSC recalls (Ridstar, ~24,000-unit VIVI
+    //     recall). The most genuinely "frontier" of these 3, and the
+    //     closest fit to Lloyd's own casualty/product-liability interest.
+    //     Source: bicycleretailer.com, aboutlawsuits.com, CPSC recall
+    //     notices (checked live 2026-12-18).
+    nec_infant_formula: { label: "Infant Formula (NEC)", keywords: ["necrotizing enterocolitis", "preterm infant formula", "infant formula", "nec lawsuit"] },
+    ecigarette_vaping: { label: "E-Cigarette / Vaping", keywords: ["e-cigarette", "electronic cigarette", "vaping", "vape pod", "nicotine vapor"] },
+    lithium_battery_fire: { label: "Lithium-Ion Battery Fire", keywords: ["lithium-ion battery", "lithium ion battery", "thermal runaway", "e-bike battery", "battery fire"] },
   };
   // Contract-specific liability language -- deliberately different from
   // the 10-K-style ("charge", "reserve", "settlement") list used
