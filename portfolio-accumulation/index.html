@@ -687,6 +687,8 @@ const CATEGORY_LABELS = {
   opioid: "Opioid", insulin_pbm: "Insulin / PBM Pricing", climate_litigation: "Climate-Attribution Litigation",
   ai_agent_liability: "AI Agent Liability", cyber_incident_8k: "Material Cyber Incident (SEC 8-K Item 1.05)",
   ai_dependency: "AI Dependency (Disclosed Third-Party/Embedded AI)",
+  microplastics: "Microplastics", ultra_processed_foods: "Ultra-Processed Foods",
+  biometric_privacy: "Biometric Privacy (BIPA)", ai_chatbot_harm: "AI Chatbot / Companion-AI Harm",
   uncategorized: "Other tracked exposure",
 };
 function categoryLabel(key) {
@@ -950,6 +952,10 @@ const EXCLUSION_KEYWORDS = {
   hair_relaxer: ["hair relaxer", "hair straightening"],
   social_media_mental_health: ["social media", "algorithmic feed", "addictive design"],
   silent_ai: ["artificial intelligence", "\\bai\\b", "machine learning", "algorithm", "automated decision"],
+  microplastics: ["microplastic", "plastic particle", "nanoplastic"],
+  ultra_processed_foods: ["ultra-processed", "ultra processed", "food additive exclusion"],
+  biometric_privacy: ["biometric", "bipa", "facial recognition"],
+  ai_chatbot_harm: ["chatbot", "companion ai", "artificial intelligence"],
 };
 function classifyExclusionWording(wordingText, categoryKey) {
   if (!wordingText) return "silent";

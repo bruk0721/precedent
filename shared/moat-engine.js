@@ -351,6 +351,21 @@ const MoatEngine = (() => {
     social_media_mental_health: { label: "Social media / mental health", keywords: ["social media", "algorithmic feed", "addictive design", "adolescent mental health"] },
     glyphosate: { label: "Glyphosate / Roundup", keywords: ["glyphosate", "roundup"] },
     turnout_gear: { label: "Turnout gear", keywords: ["turnout gear", "firefighter protective equipment"] },
+    // 2026-12-18: promoted from the Emergence Signal single-query
+    // watchlist (see microplastics_emergence.json etc.) into the main
+    // bordereau scanner. Honest limit, same as every category above that
+    // lacks its own plaintiff_network/severity_anchors rows: there is no
+    // company-level litigation dataset for these 4 yet, so a match here
+    // comes ONLY from the insured's own Risk Description text, never from
+    // a company-name match -- DB.emergence_signal has no row for these 4
+    // (confirmed: only pfas/talc/turnout_gear are in it), so jpmlScale and
+    // emergenceMomentum below will be null for them, same as any other
+    // category with no backtest data on file. That gap is real and
+    // disclosed, not hidden.
+    microplastics: { label: "Microplastics", keywords: ["microplastic", "microplastics", "nanoplastic", "plastic particle contamination"] },
+    ultra_processed_foods: { label: "Ultra-processed foods", keywords: ["ultra-processed food", "ultra processed food", "ultra-processed", "processed food addiction"] },
+    biometric_privacy: { label: "Biometric privacy (BIPA)", keywords: ["biometric identifier", "biometric data", "BIPA", "facial recognition", "fingerprint scan", "voiceprint"] },
+    ai_chatbot_harm: { label: "AI chatbot / companion-AI harm", keywords: ["companion ai", "ai chatbot", "companion chatbot", "ai companion app", "chatbot companion"] },
   };
   // Contract-specific liability language -- deliberately different from
   // the 10-K-style ("charge", "reserve", "settlement") list used
