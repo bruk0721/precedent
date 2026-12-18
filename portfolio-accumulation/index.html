@@ -881,8 +881,18 @@ const BORDEREAU_SCHEMA = {
   // guessed from insuredName, since a wrong guess would silently run a
   // real DNS lookup against someone else's domain.
   domain: ["domain", "website", "company domain", "company website", "url", "web domain"],
+  // Also appended at the end, same reason as every field above: optional,
+  // additive, never inserted mid-order. This insured's real Legal Entity
+  // Identifier (ISO 17442, 20 characters), if GLEIF or this bordereau
+  // already resolved one -- the ONLY thing that lets this engine's own
+  // Syndicate Memory ontology layer (see ontology_store.py's own
+  // docstring, server-side) give this insured a GLOBAL identity shared
+  // across every binder_id instead of one scoped to this binder alone. A
+  // malformed value is ignored server-side, never fabricated into a
+  // plausible-looking one here -- see the caveat list below.
+  lei: ["lei", "legal entity identifier", "legal_entity_identifier", "lei code", "gleif lei"],
 };
-const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription", "signedLinePct", "exclusionWording", "umr", "section", "riskCode", "currencyCode", "policyExpiry", "perOccurrenceLimit", "domain"];
+const BORDEREAU_FIELD_ORDER = ["insuredName", "naics", "revenue", "state", "limit", "attachmentPoint", "lineOfBusiness", "policyInception", "triggerBasis", "riskDescription", "signedLinePct", "exclusionWording", "umr", "section", "riskCode", "currencyCode", "policyExpiry", "perOccurrenceLimit", "domain", "lei"];
 // Signed Line % can be uploaded as a whole-number percentage (15, or
 // "15%") or a decimal fraction (0.15) -- real bordereaux use both
 // conventions. Heuristic: a value <= 1 is treated as a fraction (so "1"
@@ -920,6 +930,7 @@ function cleanRow(r) {
     policyExpiry: (r.policyExpiry || "").trim(),
     perOccurrenceLimit: r.perOccurrenceLimit ? (parseFloat(String(r.perOccurrenceLimit).replace(/[$,]/g, "")) || null) : null,
     domain: (r.domain || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0],
+    lei: (r.lei || "").trim().toUpperCase(),
   };
 }
 
