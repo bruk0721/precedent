@@ -425,6 +425,7 @@
       </label>
     </div>
     <div id="action-queue-wrap" style="display:block;"></div>
+    <div id="civil-unrest-wrap" style="display:none;"></div>
     <div id="digest-clusters"></div>
     <div id="digest-isolated"></div>
     <div id="digest-clean"></div>
@@ -2885,6 +2886,72 @@ function renderActionQueue(result) {
     openSlideOverDrawer(rows[+tr.dataset.aqRow]);
   }));
 }
+
+// Civil Unrest (SRCC) Exposure panel (2026-12-18) -- opt-in, not
+// auto-run, because the live GDELT backend this calls rate-limits
+// unpredictably (confirmed by direct testing while building
+// /v1/civil-unrest-check -- see that endpoint's own docstring). One
+// sequential sweep over this book's distinct states, same shape as the
+// standalone /civil-unrest-check/ tool, spaced ~6s apart per GDELT's own
+// stated policy rather than fired all at once.
+const CIVIL_UNREST_TREND_TAG = {
+  rising: `<span class="tag red">Rising</span>`,
+  falling: `<span class="tag green">Falling</span>`,
+  flat: `<span class="tag gray">Flat</span>`,
+  new_or_accelerating: `<span class="tag red">New or accelerating</span>`,
+  no_activity: `<span class="tag gray">No activity</span>`,
+};
+const CIVIL_UNREST_MAX_STATES = 10;
+
+function renderCivilUnrestPanel(result) {
+  const wrap = document.getElementById("civil-unrest-wrap");
+  if (!wrap) return;
+  const states = [...new Set((result.perInsured || []).map(x => x.row.state).filter(Boolean))];
+  if (!states.length) { wrap.style.display = "none"; wrap.innerHTML = ""; return; }
+  wrap.style.display = "block";
+  const capped = states.slice(0, CIVIL_UNREST_MAX_STATES);
+  const truncatedNote = states.length > capped.length
+    ? `<p class="result-note" style="margin-top:6px;">Only checking the first ${esc(capped.length)} of ${esc(states.length)} distinct states in this book -- GDELT's real rate limit makes a long sequential sweep unreliable; run again to check the rest.</p>`
+    : "";
+  wrap.innerHTML = `<div class="cluster-card">
+    <div class="cluster-head">
+      <span><h3 style="display:inline">${tip("Civil Unrest (SRCC) Exposure", "A real GDELT news-coverage trend check per US state in this book -- a Lloyd's Strikes, Riots & Civil Commotion signal, aggregate and location-only. Opt-in because GDELT's free API rate-limits unpredictably -- see the standalone tool for the full disclosure.")}</h3></span>
+    </div>
+    <p class="card-sub">${esc(capped.length)} distinct state(s) in this book: ${capped.map(esc).join(", ")}. Checks GDELT's real news-event database one state at a time (GDELT's own rate limit requires spacing between calls) -- this can take ${esc(capped.length * 6)}+ seconds, and some states will honestly come back "no result" due to GDELT's own confirmed-unpredictable throttle, not a bug here.</p>
+    ${truncatedNote}
+    <button class="secondary" id="run-civil-unrest-btn">Check civil-unrest exposure for ${esc(capped.length)} state(s)</button>
+    <div id="civil-unrest-results" style="margin-top:10px;"></div>
+  </div>`;
+  document.getElementById("run-civil-unrest-btn").addEventListener("click", () => runCivilUnrestSweep(capped));
+}
+
+async function runCivilUnrestSweep(states) {
+  const btn = document.getElementById("run-civil-unrest-btn");
+  const resultsEl = document.getElementById("civil-unrest-results");
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
+  btn.disabled = true;
+  resultsEl.innerHTML = "";
+  for (let i = 0; i < states.length; i++) {
+    const loc = states[i];
+    resultsEl.innerHTML += `<div class="result-line" id="cu-row-${i}"><span class="tag gray">Checking ${i + 1}/${states.length}...</span> ${esc(loc)}</div>`;
+    try {
+      const resp = await fetch(`${apiBase}/v1/civil-unrest-check?${new URLSearchParams({ location: loc, window_months: "6" })}`);
+      const data = await resp.json();
+      const row = document.getElementById(`cu-row-${i}`);
+      if (!resp.ok || !data.found) {
+        row.innerHTML = `<span class="tag amber">No result</span> <b>${esc(loc)}</b> &mdash; ${esc(data.reason || data.detail || "unknown error")}`;
+      } else {
+        const t = data.trend;
+        row.innerHTML = `${CIVIL_UNREST_TREND_TAG[t.trend] || ""} <b>${esc(loc)}</b> &mdash; ${esc(data.recent_half.article_count)} recent vs. ${esc(data.prior_half.article_count)} prior (${t.ratio != null ? esc(t.ratio) + "x" : "n/a"})${srcLink("../civil-unrest-check/", "full check")}`;
+      }
+    } catch (e) {
+      document.getElementById(`cu-row-${i}`).innerHTML = `<span class="tag amber">Could not reach the API</span> ${esc(loc)} &mdash; ${esc(e.message)}`;
+    }
+    if (i < states.length - 1) await new Promise(r => setTimeout(r, 6000));
+  }
+  btn.disabled = false;
+}
+
 function openSlideOverDrawer(r) {
   const drawer = document.getElementById("slide-over-drawer");
   const backdrop = document.getElementById("slide-over-backdrop");
@@ -3587,6 +3654,7 @@ async function runPortfolioCheck(rows) {
     : "";
   applyDeskClassFilters();
   if (document.getElementById("compact-view-toggle")?.checked) renderActionQueue(result);
+  renderCivilUnrestPanel(result);
 }
 
 // Downloadable Portfolio Accumulation Report -- a self-contained HTML
