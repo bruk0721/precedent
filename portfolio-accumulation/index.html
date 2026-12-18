@@ -2321,6 +2321,7 @@ function renderCluster(cluster, idx, totalBook) {
     </div>
     ${insuredLines}
     ${renderHistoricalScenarioStressTest(cluster.key, cluster)}
+    ${renderHistoricalSeverityBenchmark(cluster.key, cluster)}
     ${renderMemoToggle(generateAccumulationBrief(cluster, totalBook), "cluster-memo-" + idx)}
   </div>`;
 }
@@ -2471,6 +2472,29 @@ function renderHistoricalScenarioStressTest(categoryKey, cluster) {
     <b>Historical-scenario stress test (illustrative, not a forecast)</b> &mdash; if ${esc(st.event)}'s real total (${esc(fmtUsd(st.settlementTotalUsd))}) is scaled down to a stated illustrative erosion %, here is how that scaled figure compares to <b>this cluster's own real net syndicate limit</b> (${esc(fmtUsd(st.netLimit))}), for scale only:
     <table style="margin-top:6px;"><tr><th>Illustrative erosion</th><th>Scaled loss</th><th>Vs. this cluster's net limit</th></tr>${rows}</table>
     <p style="margin-top:6px;font-size:12px;color:var(--text-secondary);">This is <b>not</b> an allocation of ${esc(st.event)} onto this book, not a prediction of this book's own future loss, and not a stochastic loss-exceedance model -- pure arithmetic comparing two real numbers (the real historical settlement total, scaled by a stated illustrative percentage, against this cluster's own real net limit), nothing more.</p>
+  </div>`;
+}
+// Historical Severity Benchmark (2026-12-18) -- distinct from, and a
+// real complement to, the single flagship MDL-wide settlement total in
+// SEVERITY_REFERENCE above. That card shows ONE headline number per
+// category (e.g. 3M's $10.3B nationwide PFAS settlement). This shows the
+// real SPREAD of individual COMPANY-level disclosures from SEC 10-K/8-K
+// filings (severity_anchors) -- 38 different companies' own reported
+// PFAS figures, ranging $16M to $7.7B, a very different scale question
+// ("how does this cluster's net limit compare to what individual
+// companies disclose") than the MDL-wide total answers. Same discipline
+// as every card on this page: no fitted curve, no probability, pure
+// percentiles of real, source-linked numbers.
+function renderHistoricalSeverityBenchmark(categoryKey, cluster) {
+  const netLimitUsd = cluster.netTotalLimit || cluster.totalLimit || 0;
+  if (netLimitUsd <= 0) return "";
+  const b = MoatEngine.getHistoricalSeverityBenchmark(categoryKey, netLimitUsd / 1e6);
+  if (!b.found) return "";
+  const p = b.percentilesUsdMillions;
+  const toUsd = m => fmtUsd(m * 1e6);
+  return `<div class="result-note" style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:6px;">
+    <b>Historical disclosure benchmark (company-level SEC filings, not the MDL-wide total above)</b> &mdash; ${esc(b.nParseable)} real, source-linked ${esc(b.categoryLabel)} dollar figures disclosed by individual companies in their own SEC 10-K/8-K filings range from ${esc(toUsd(p.min))} to ${esc(toUsd(p.max))} (median ${esc(toUsd(p.median))}). This cluster's own real net limit of <b>${esc(toUsd(netLimitUsd / 1e6))}</b> sits <b>${esc(b.comparison.position)}</b>.
+    <p style="margin-top:6px;font-size:12px;color:var(--text-secondary);">${esc(b.note)} Lowest on file: ${esc(b.minSource.companyName)}, ${esc(b.minSource.dollarAmount)} (${esc(b.minSource.liabilityTerm)})${srcLink(b.minSource.sourceUrl, "view source")}. Highest on file: ${esc(b.maxSource.companyName)}, ${esc(b.maxSource.dollarAmount)} (${esc(b.maxSource.liabilityTerm)})${srcLink(b.maxSource.sourceUrl, "view source")}.</p>
   </div>`;
 }
 const NO_SEVERITY_REFERENCE_NOTE = {

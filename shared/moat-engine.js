@@ -94,6 +94,71 @@ const MoatEngine = (() => {
   const LEGISLATIVE_CATEGORIES_RELEVANT_TO_NAICS = ["pfas_regulation"];
   const RISK_CATEGORY_LABELS = { pfas: "PFAS/chemical", talc: "talc litigation" };
 
+  // Historical Severity Benchmark (2026-12-18) -- client-side parity with
+  // the backend's historical_severity_benchmark.py, reusing the SAME
+  // parseDollarToMillions() above on the SAME severity_anchors rows, so
+  // this never silently computes a different percentile than the API
+  // does for the same risk_category. See that Python module's own
+  // docstring for why this is a real percentile spread of ACTUAL
+  // disclosed SEC 10-K/8-K figures -- a scale comparison, never a fitted
+  // loss-severity curve or a probability estimate -- and why only 'pfas'
+  // and 'talc' have real data today.
+  function percentileOf(sortedValues, pct) {
+    if (sortedValues.length === 1) return sortedValues[0];
+    const k = (sortedValues.length - 1) * pct;
+    const f = Math.floor(k);
+    const c = Math.min(f + 1, sortedValues.length - 1);
+    if (f === c) return sortedValues[f];
+    return sortedValues[f] + (sortedValues[c] - sortedValues[f]) * (k - f);
+  }
+
+  function getHistoricalSeverityBenchmark(riskCategory, comparisonUsdMillions) {
+    const rows = (DB.severity_anchors || []).filter(r => r.risk_category === riskCategory);
+    if (!rows.length) {
+      return {
+        found: false, riskCategory,
+        reason: `No historical disclosure data exists for risk_category='${riskCategory}' yet -- severity_anchors currently only has real data for ${Object.keys(RISK_CATEGORY_LABELS).sort()}. Nothing is estimated or guessed for any other category.`,
+      };
+    }
+    const parsed = rows
+      .map(r => ({ valueUsdMillions: parseDollarToMillions(r.dollar_amount), ...r }))
+      .filter(p => p.valueUsdMillions !== null);
+    if (!parsed.length) {
+      return { found: false, riskCategory, reason: "Rows exist for this category but none had a dollar_amount this parser could read." };
+    }
+    const values = parsed.map(p => p.valueUsdMillions).sort((a, b) => a - b);
+    const percentiles = {
+      min: values[0],
+      p25: percentileOf(values, 0.25),
+      median: percentileOf(values, 0.5),
+      p75: percentileOf(values, 0.75),
+      max: values[values.length - 1],
+    };
+    const minRow = parsed.find(p => p.valueUsdMillions === values[0]);
+    const maxRow = parsed.find(p => p.valueUsdMillions === values[values.length - 1]);
+    const result = {
+      found: true, riskCategory,
+      categoryLabel: RISK_CATEGORY_LABELS[riskCategory] || riskCategory,
+      nAnchorsTotal: rows.length, nParseable: parsed.length,
+      percentilesUsdMillions: percentiles,
+      minSource: { companyName: minRow.company_name, dollarAmount: minRow.dollar_amount, liabilityTerm: minRow.liability_term, sourceUrl: minRow.source_url },
+      maxSource: { companyName: maxRow.company_name, dollarAmount: maxRow.dollar_amount, liabilityTerm: maxRow.liability_term, sourceUrl: maxRow.source_url },
+      note: "This is a real spread of ACTUAL disclosed SEC 10-K/8-K dollar figures for this peril category -- not a fitted loss-severity curve, not an OEP/AEP distribution, and not a probability estimate. These are corporate-wide aggregate liabilities across different companies at very different scales, not per-claim severities for any one binder. Use this only as a scale reference (is my binder's flagged exposure inside or outside the real range other companies have disclosed), never as a predicted loss.",
+    };
+    if (comparisonUsdMillions !== undefined && comparisonUsdMillions !== null) {
+      let position;
+      if (comparisonUsdMillions < percentiles.min) position = "below the full historical range";
+      else if (comparisonUsdMillions > percentiles.max) position = "above the full historical range";
+      else if (comparisonUsdMillions <= percentiles.median) position = "in the lower half of the historical range";
+      else position = "in the upper half of the historical range";
+      result.comparison = {
+        comparisonUsdMillions, position,
+        note: "A scale comparison only -- where your own figure sits relative to REAL disclosed amounts for this peril, not a statement about how likely any particular outcome is.",
+      };
+    }
+    return result;
+  }
+
   function computeThreatLevel(plaintiffRows, legResult, severityRows, naicsIsRelevant) {
     const hasPlaintiff = plaintiffRows.length > 0;
     const hasLegislative = naicsIsRelevant && Object.keys(legResult.byCategory)
@@ -1681,7 +1746,7 @@ const MoatEngine = (() => {
     searchEntity, getCrosswalkCoverage, getPlaintiffFirmTracker, getRenewalWindow,
     getComplianceRecords, getRegulatoryFilings, getScientificMomentum, getStateContaminationSites,
     getMaterialEvents, getAdverseEvents, getJpmlStats, getFederalRemediationContracts, getCyberIncidentFilings,
-    getSettlementStage, getHistoricalScaleComparison, getEmergenceSignal,
+    getSettlementStage, getHistoricalScaleComparison, getHistoricalSeverityBenchmark, getEmergenceSignal,
     getMomentumBacktest, getSeverityMomentumComparison, getDiscoveryCandidates, getAggregationMap,
     getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getPfasSiteCountByState, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getPharmacogenomicVariantFrequencies, getGroundwaterMonitoringContext, getAdverseOutcomePathway, getMechanismStrengthDashboard, getPopulationContextCheck, getSystemicClashIndex, getClaimsMaturityCheck, getPharmacogenomicPortfolioMultiplier, getCoverageMatrix,
     getSamhsaTreatmentFacilities, getOshaInspections, getEpaTscaNotices, getSec10kRiskFactorMatches,
