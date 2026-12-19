@@ -419,7 +419,7 @@
     </div>
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;display:none;" id="ontology-sync-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Ontology Graph sync &amp; cross-binder intelligence</div>
-      <p class="card-sub" style="margin-bottom:10px;">Opt-in, explicit action -- nothing in this run leaves your browser until you click this. Sends this run's insureds (company name, matched peril, LEI if resolved) under the binder ID above to this project's persisted ontology graph, the same graph <a href="../ontology-explorer/">Ontology Explorer</a> reads, then asks the graph a question this page alone can't answer: does any insured in THIS run already share 2+ independent real connections (same peril, same named chemical, same court case, same filing law firm) with an insured in a DIFFERENT binder you've synced before? That's the real cross-binder clash Signal Corroboration and a single bordereau can't see on their own.</p>
+      <p class="card-sub" style="margin-bottom:10px;">Opt-in, explicit action -- nothing in this run leaves your browser until you click this. One click now additively syncs THREE real hub types for this book into this project's persisted ontology graph, the same graph <a href="../ontology-explorer/">Ontology Explorer</a> reads: peril category (from this run's own already-computed clusters), shared EPA TRI/CDR chemical (Shadow Supply Chain), and real court case / filing law firm (Plaintiff Network) -- then asks the graph a question this page alone can't answer: does any insured in THIS run already share 2+ independent real connections with an insured in a DIFFERENT binder you've synced before? That's the real cross-binder clash Signal Corroboration and a single bordereau can't see on their own.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
         <button class="btn primary" id="ontology-sync-btn">Sync this run &amp; check for cross-binder connections</button>
       </div>
@@ -2732,14 +2732,34 @@ async function syncRunToOntologyGraph() {
   }));
   statusEl.textContent = `Syncing ${insureds.length} insured(s)${truncated ? ` (capped at 50 of ${lastRunResult.perInsured.length} -- the sync endpoint's own real per-call limit)` : ""}...`;
   resultEl.innerHTML = "";
+  // This binder_id's write access_token is minted ONCE, on its very first sync --
+  // every later write (even from a different endpoint: Shadow Supply Chain,
+  // Plaintiff Network) must present that SAME token or it is correctly refused.
+  // Stored in THIS BROWSER's own localStorage only, never sent anywhere but this
+  // API -- losing it means this binder_id can never be synced again, same real,
+  // disclosed limit /security/ already states for every other binder_id-scoped
+  // write on this site.
+  const tokenKey = `precedent_ontology_token:${binderId}`;
+  let ontologyToken = localStorage.getItem(tokenKey) || null;
   try {
     const apiBase = (window.PRECEDENT_API_BASE || "").replace(/\/$/, "");
     const syncRes = await fetch(`${apiBase}/v1/ontology/sync`, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ binder_id: binderId, insureds }),
+      body: JSON.stringify({ binder_id: binderId, insureds, access_token: ontologyToken }),
     });
     const syncData = await syncRes.json();
-    if (syncData.synced === false) { statusEl.textContent = `Not synced: ${esc(syncData.reason || "unknown reason")}`; return; }
+    if (syncData.synced === false) {
+      statusEl.innerHTML = `Not synced: ${esc(syncData.reason || "unknown reason")}` + (ontologyToken ? "" : ` -- if you've synced this exact binder ID before from a different browser/device, its write token lives only in that browser's storage; use a new binder ID instead, or come back where it was first synced.`);
+      return;
+    }
+    let tokenNotice = "";
+    if (syncData.access_token) {
+      // First-ever sync for this binder_id -- this token is now the ONLY way to
+      // write to it again, ever (lost, not recoverable server-side).
+      ontologyToken = syncData.access_token;
+      localStorage.setItem(tokenKey, ontologyToken);
+      tokenNotice = `<b>First sync for binder <code>${esc(binderId)}</code> -- its write token has been saved in this browser automatically.</b> If you clear this browser's storage or switch browsers/devices, you will not be able to re-sync this exact binder ID again (same real limit as every other binder_id-scoped write on this site).<br><br>`;
+    }
     // Shadow Supply Chain (bulk, no 50-row cap -- up to 5000) additively syncs its
     // own real EPA TRI/CDR chemical-sharing clusters into the SAME graph when given
     // this binder_id, so one click now also gives the graph a hub type the sync
@@ -2751,10 +2771,25 @@ async function syncRunToOntologyGraph() {
     try {
       const shadowRes = await fetch(`${apiBase}/v1/shadow-supply-chain`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ binder_id: binderId, rows: shadowRows }),
+        body: JSON.stringify({ binder_id: binderId, access_token: ontologyToken, rows: shadowRows }),
       });
       const shadowData = await shadowRes.json();
       shadowClusters = shadowData.clusters || [];
+    } catch (e) { /* non-fatal -- the ontology sync above already succeeded */ }
+    // Plaintiff Network (submission_check.py, via the newly-fixed batch
+    // endpoint): a local lookup, no live call per row, same as Shadow
+    // Supply Chain -- additively syncs real court_case/law_firm hubs into
+    // the SAME graph, the one hub type neither call above writes. Capped
+    // at 500/request (the batch endpoint's own real limit), well above
+    // this card's already-lower 50-insured cap.
+    let plaintiffNetworkSynced = 0;
+    try {
+      const pnRes = await fetch(`${apiBase}/v1/submission-check-batch`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ companies: insureds.map(i => ({ company_name: i.company_name, binder_id: binderId, access_token: ontologyToken })) }),
+      });
+      const pnData = await pnRes.json();
+      plaintiffNetworkSynced = pnData.ontology_synced_count || 0;
     } catch (e) { /* non-fatal -- the ontology sync above already succeeded */ }
     const discRes = await fetch(`${apiBase}/v1/ontology/discover-connections?min_shared_hubs=2`);
     const discData = await discRes.json();
@@ -2764,7 +2799,7 @@ async function syncRunToOntologyGraph() {
     for (const i of insureds) if (i.lei) thisRunIds.add(`insured:lei:${String(i.lei).trim().toUpperCase()}`);
     const matches = (discData.pairs || []).filter(c =>
       thisRunIds.has(c.insured_a) || thisRunIds.has(c.insured_b));
-    statusEl.innerHTML = `Synced ${insureds.length} insured(s) to binder <b>${esc(binderId)}</b>. Objects: ${syncData.objects_created || 0} created, ${syncData.objects_updated || 0} updated. Shadow Supply Chain found <b>${shadowClusters.length}</b> real shared-chemical cluster(s) in THIS book (also written into the graph). Graph-wide scan found <b>${matches.length}</b> multi-path connection(s) touching this run's insureds.`;
+    statusEl.innerHTML = tokenNotice + `Synced ${insureds.length} insured(s) to binder <b>${esc(binderId)}</b>. Objects: ${syncData.objects_created || 0} created, ${syncData.objects_updated || 0} updated. Shadow Supply Chain found <b>${shadowClusters.length}</b> real shared-chemical cluster(s) (also written into the graph). Plaintiff Network found real litigation findings for <b>${plaintiffNetworkSynced}</b> insured(s) (court case / law firm hubs, also written into the graph). Graph-wide scan found <b>${matches.length}</b> multi-path connection(s) touching this run's insureds.`;
     let html = "";
     if (shadowClusters.length) {
       html += `<div style="margin-top:10px;"><b>Shared-chemical clusters in this book (EPA TRI/CDR, real facility records):</b><br>` + shadowClusters.map(c =>
