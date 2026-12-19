@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precedent — Model Governance (Accumulation Engine)</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1; --accent-amber: #b8601f;
+    --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df; --accent-gray: #5c6370;
+    --accent-gray-bg: #eef0f3; --accent-green: #1a7a4c; --accent-green-bg: #e3f0e9;
+    --nav-bg: rgba(247, 248, 250, 0.78); --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 16px rgba(14, 17, 22, 0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433; --accent-amber: #e2974f;
+    --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816; --accent-gray: #9aa1ab;
+    --accent-gray-bg: #1e2228; --accent-green: #6fbf96; --accent-green-bg: #163026;
+    --nav-bg: rgba(11, 13, 16, 0.78);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 100px; }
+
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 980px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 19px; font-family: "Newsreader", Georgia, serif; letter-spacing: -0.01em;}
+  .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-blue); }
+  .brand-mark {
+    height: 26px; padding: 0 9px; border-radius: 8px; flex-shrink: 0;
+    background: var(--accent-blue); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "Noto Sans Ethiopic", sans-serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  :root[data-theme="dark"] .brand-mark { background: var(--accent-blue); color: #0b0d10; }
+  .nav-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .theme-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(14, 17, 22, 0.08); }
+  .theme-toggle:hover { background: var(--chip-bg); }
+
+  @media (max-width: 640px) {
+    nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
+    .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; order: 3; }
+  }
+
+  .hero { padding: 44px 24px 30px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+    width: 640px; height: 320px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 16%, transparent) 0%, transparent 70%);
+  }
+  :root[data-theme="dark"] .hero::before { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent-blue) 26%, transparent) 0%, transparent 70%); }
+  .hero > * { position: relative; }
+  .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 20px; }
+  .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-amber); }
+  h1 { font-weight: 500; font-size: clamp(26px, 5.6vw, 38px); line-height: 1.15; margin: 0 auto 16px; letter-spacing: -0.02em; max-width: 26ch; }
+  .hero p.dek { font-size: 15.5px; line-height: 1.65; color: var(--ink-muted); max-width: 64ch; margin: 0 auto; }
+  .hero p.dek strong { color: var(--ink); font-weight: 600; }
+
+  .limit-card { background: var(--card-bg); border-radius: var(--radius-card); padding: 24px 26px; margin-bottom: 14px; box-shadow: var(--shadow-card); }
+  .limit-card .lc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .limit-card .lc-badge { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 10px; border-radius: var(--radius-pill); flex-shrink: 0; }
+  .limit-card h3 { font-size: 16px; font-weight: 600; margin: 0; }
+  .limit-card p { font-size: 13.5px; line-height: 1.65; color: var(--ink-muted); margin: 0; }
+  .limit-card p code { font-family: var(--font-mono); font-size: 12.5px; background: var(--chip-bg); padding: 1px 5px; border-radius: 5px; }
+  .limit-card a { color: var(--accent-blue); font-weight: 600; }
+
+  .section-label { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin: 36px 0 10px; }
+
+  footer { margin-top: 40px; padding: 24px 0 0; font-size: 12.5px; color: var(--ink-faint); line-height: 1.6; text-align: center; }
+</style>
+</head>
+<body>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+<div id="precedent-nav"></div>
+<script src="../shared/nav.js" data-base="../"></script>
+
+<div class="hero">
+  <span class="eyebrow-pill"><span class="dot"></span>Model governance</span>
+  <h1>How the Accumulation Engine is validated, where it can fail, and who signs off</h1>
+  <p class="dek">This page exists because a Chief Actuary, model risk function, or Lloyd's oversight reviewer will ask for this in writing, not take an honest "not computed" UI label as a substitute. Scope: the <a href="../portfolio-accumulation/">Accumulation Engine</a>, <a href="../ontology-explorer/">Ontology Graph</a>, and the bulk-screening/entity-resolution modules underneath them. This page does not cover the earlier, separate PFAS/mass-tort litigation-prediction tools -- see <a href="../model-risk/">Model Risk &amp; Limitations</a> for those.</p>
+</div>
+
+<div class="wrap">
+  <div class="section-label">What "the model" is here</div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-gray-bg);color:var(--accent-gray)">No black box</span><h3>Deterministic rules and real external lookups, not a trained statistical or ML model</h3></div>
+    <p>Every classification here is traceable: a NAICS code matched against a curated keyword/defendant list, a name matched (exactly or fuzzily, see below) against a real public record, a dollar figure summed straight from the uploaded Limit column. There is no opaque scoring function, no neural network, and no hidden weighting a reviewer cannot re-derive by hand from the same inputs. The one place anything resembling a composite score appears (the Emergence Signal's momentum backtest) is disclosed with its own real, tested track record -- see Validation below -- not presented as a black box.</p>
+  </div>
+
+  <div class="section-label">Validation approach</div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-green-bg);color:var(--accent-green)">Automated</span><h3>127 unit/integration tests, run before every deploy</h3></div>
+    <p>Every write path (ontology sync, access-token minting, RBAC role gate, audit logging, bulk screening, entity resolution) has a corresponding test against a hand-built fake database standing in for Postgres -- not a general SQL emulator, built from the literal SQL each function issues, so a changed query that silently drifts from its test is caught. Run via <code>pytest</code> in CI (<code>.github/workflows/test.yml</code>) on every push; a failing suite blocks deployment.</p>
+  </div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-green-bg);color:var(--accent-green)">Live-verified</span><h3>Every feature is tested against the real, deployed API before being called done</h3></div>
+    <p>Not just local tests: every endpoint on this site is exercised live against its production deployment (curl or a real browser session) after every change, polling until the new behavior is actually observed in production -- not assumed from a clean local test run. This is the same discipline that caught, for example, a shared access-token bug where writes were silently failing in production despite correct-looking local tests.</p>
+  </div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-blue-bg);color:var(--accent-blue)">Backtested</span><h3>The one scored signal (Emergence Signal momentum) has a real, published backtest</h3></div>
+    <p>See the <a href="../validation/">Validation page</a>: 6 real historical categories, tested against real dated settlement figures, with the honest result stated plainly where the pattern did <i>not</i> hold (talc's momentum score fell while its real settlement size rose) -- not rounded up into a cleaner story. No other score on this site claims predictive validity beyond "this is a real, cited, traceable fact."</p>
+  </div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-blue-bg);color:var(--accent-blue)">Source-tiered</span><h3>Every figure is tagged VERIFIED or REPORTED, down to the individual number</h3></div>
+    <p>VERIFIED means independently re-checked against the live source at the time of publication (a SEC EDGAR filing URL, a CourtListener docket, an EPA ECHO record). REPORTED means taken from a source without independent re-verification. This tiering is inline on every module, not a blanket disclaimer -- a reviewer can tell, number by number, how much independent checking stands behind it.</p>
+  </div>
+
+  <div class="section-label">Known failure modes</div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-amber-bg);color:var(--accent-amber)">Entity resolution</span><h3>Name matching can produce false positives and false negatives</h3></div>
+    <p>Insured names are matched against external records by exact name, then fuzzy matching and GLEIF LEI cross-reference where available (<code>fuzzy_match.py</code>, <code>gleif_entity_resolution.py</code>). A subsidiary trading under an unlisted name, or two unrelated companies with similar names, are both real, possible failure directions -- stated here, and on the relevant tool pages, rather than implied away by a clean-looking match.</p>
+  </div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-amber-bg);color:var(--accent-amber)">Data freshness</span><h3>The bulk screening index refreshes weekly, not in real time</h3></div>
+    <p>Whole-bordereau screening (<code>/v1/bulk-screen</code>, thousands of rows in one request) reads a pre-built local index (EPA ECHO/TRI/CDR, CPSC, openFDA) refreshed by a scheduled job every Monday at 14:00 UTC (<code>.github/workflows/refresh-bulk-index.yml</code>), not on every request. A real enforcement action or recall filed since the last refresh will not yet appear here. The separate live-call path (<code>/v1/disclosure-schedule-audit</code>) checks current data on demand but is capped at 50 companies per request for that reason.</p>
+  </div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-amber-bg);color:var(--accent-amber)">Coverage gap</span><h3>Keyword/NAICS-based classification can miss or over-match</h3></div>
+    <p>Peril and chemical classification rests on curated NAICS codes and keyword lists, same honest limitation as every text-matching pipeline on this site (see <a href="../model-risk/">Model Risk &amp; Limitations</a>): a real exposure described in unusual language can be missed; a routine keyword mention can, in principle, surface without representing real liability.</p>
+  </div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-amber-bg);color:var(--accent-amber)">Infra limit</span><h3>Free-tier database expiry</h3></div>
+    <p>Persisted state (binder wording libraries, pinned books, the ontology graph, user accounts, the audit log itself) lives in a free-tier Render Postgres database that is deleted 30 days after creation with no backup, by the hosting tier's own terms -- not a bug in this code. See <a href="../security/">/security/</a> and the Infrastructure section below for what this means in practice and what upgrading it would take.</p>
+  </div>
+
+  <div class="section-label">Human sign-off points</div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-green-bg);color:var(--accent-green)">By design</span><h3>Every export is explicitly labeled a draft requiring human sign-off</h3></div>
+    <p>The Accumulation Report, the PMD/Board Evidence Brief, and the Interactive Risk Report export all carry the same stated line: <i>"Draft output -- requires human sign-off before circulating to underwriting, exposure management, or actuarial."</i> Nothing on this site auto-sends a finding anywhere; every output is read by a person before it leaves the browser.</p>
+  </div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-green-bg);color:var(--accent-green)">By design</span><h3>"Clean" is explicitly not a safety verdict</h3></div>
+    <p>An insured that clears every automated check is labeled <code>clean</code>, with the accompanying text <i>"cleared every automated check run, not a safety verdict"</i> shown inline wherever that status appears (the Accumulation Engine digest, the Interactive Risk Report). Absence of a flag is stated as absence of a check having found something, never as a certification of no risk.</p>
+  </div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-green-bg);color:var(--accent-green)">By design</span><h3>Every graph write is an explicit, opt-in click</h3></div>
+    <p>Nothing is written to the ontology graph, the binder wording library, or the prediction ledger automatically. Each is a named button a user clicks after seeing exactly what that click will do -- consistent with the rest of this site's "nothing leaves your browser until you click this" discipline.</p>
+  </div>
+
+  <div class="section-label">Access control &amp; audit trail</div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-blue-bg);color:var(--accent-blue)">New, 2026-12-20</span><h3>Real named accounts, roles, and a per-binder audit log</h3></div>
+    <p>On top of the existing per-binder write token (a shared bearer secret, unchanged), the Accumulation Engine now supports real email/password accounts with a role of <code>viewer</code>, <code>underwriter</code>, or <code>admin</code>. A logged-in <code>viewer</code> is refused on every graph write. Every write -- regardless of whether the writer is logged in -- is appended to a real, per-binder audit log (who, what, when), viewable via the same binder access token every other read for that binder already requires. See the Accumulation Engine's "Ontology Graph sync" card to register, log in, and view a binder's own audit log.</p>
+  </div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-gray-bg);color:var(--accent-gray)">Honest limit</span><h3>Not a full enterprise identity system</h3></div>
+    <p>No password reset flow, no multi-factor authentication, no SSO/SAML. Passwords are hashed with PBKDF2-HMAC-SHA256 (200,000 iterations, NIST SP 800-132-compliant) rather than bcrypt/argon2, a deliberate choice to avoid adding a new dependency for an additive feature, not a weaker standard. A real pilot deployment would pair this with a syndicate's own SSO before handling anything beyond demo data.</p>
+  </div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-gray-bg);color:var(--accent-gray)">Change control</span><h3>Every code change is a public, timestamped git commit</h3></div>
+    <p>This site and its API are both public GitHub repositories (<a href="https://github.com/bruk0721/precedent">precedent</a>, <a href="https://github.com/bruk0721/nubuye-api">nubuye-api</a>) -- every change to scoring logic, data sources, or access control is a reviewable, timestamped commit with a written rationale, not an undocumented deploy.</p>
+  </div>
+
+  <div class="section-label">Infrastructure, stated plainly</div>
+  <div class="limit-card">
+    <div class="lc-top"><span class="lc-badge" style="background:var(--accent-gray-bg);color:var(--accent-gray)">Current state</span><h3>Free-tier demo infrastructure, not production-grade for a real pilot</h3></div>
+    <p>This deployment runs on Render's free web-service and free Postgres tiers: the database is deleted 30 days after creation, and the API instance itself can spin down after inactivity. This is the right tradeoff for a Lloyd's Lab Cohort 18 demo and interview process; it is explicitly not the infrastructure a real syndicate pilot touching real bordereau data should run on. A paid Render plan with a persistent database (no 30-day expiry) is a known, costed next step once a real pilot is agreed -- not something this page pretends is already in place.</p>
+  </div>
+
+  <footer>
+    See <a href="../security/">/security/</a> for the access-token and persistence model in full, <a href="../model-risk/">Model Risk &amp; Limitations</a> for the earlier litigation-prediction tools' own disclosures, and <a href="../validation/">Methodology Validation</a> for the Emergence Signal backtest this page references.
+  </footer>
+</div>
+
+<script>
+function setupThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const apply = (dark) => {
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;";
+  };
+  let isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  apply(isDark);
+  btn.addEventListener("click", () => {
+    isDark = !isDark;
+    try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {}
+    apply(isDark);
+  });
+}
+setupThemeToggle();
+</script>
+</body>
+</html>

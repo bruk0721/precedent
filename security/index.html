@@ -93,6 +93,11 @@
     </ul>
   </div>
 
+  <div class="card">
+    <h2><span class="tag green">New</span> Real user accounts, roles, and a per-binder audit log</h2>
+    <p>Additive to the access-token model above, not a replacement: real email/password accounts (PBKDF2-HMAC-SHA256, 200,000 iterations) with a role of <code>viewer</code>, <code>underwriter</code>, or <code>admin</code>. A logged-in <code>viewer</code> is refused on every ontology-graph write; every write anywhere, logged-in or not, is appended to a real per-binder audit log (who, what, when), viewable with that binder's own access token. No password reset, no MFA, no SSO -- a real pilot would pair this with a syndicate's own identity provider. See <a href="../model-governance/">Model Governance</a> for the full validation/failure-mode writeup this sits alongside.</p>
+  </div>
+
   <p style="font-size:13px;color:var(--ink-faint);">Questions about this before a pilot conversation: <a href="mailto:hello@precedent.com">hello@precedent.com</a>.</p>
 </div>
 </html>
