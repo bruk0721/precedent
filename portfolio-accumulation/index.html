@@ -435,11 +435,35 @@
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;display:none;" id="ontology-sync-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Ontology Graph sync &amp; cross-binder intelligence</div>
       <p class="card-sub" style="margin-bottom:10px;">Opt-in, explicit action -- nothing in this run leaves your browser until you click this. One click now additively syncs THREE real hub types for this book into this project's persisted ontology graph, the same graph <a href="../ontology-explorer/">Ontology Explorer</a> reads: peril category (from this run's own already-computed clusters), shared EPA TRI/CDR chemical (Shadow Supply Chain), and real court case / filing law firm (Plaintiff Network) -- then asks the graph a question this page alone can't answer: does any insured in THIS run already share 2+ independent real connections with an insured in a DIFFERENT binder you've synced before? That's the real cross-binder clash Signal Corroboration and a single bordereau can't see on their own.</p>
+      <details style="margin-bottom:12px;">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:600;" id="account-summary">Not logged in -- writes are attributed to "anonymous (binder-token only)" in this binder's audit log</summary>
+        <div style="margin-top:10px;padding:12px;border-radius:10px;background:var(--page-bg);">
+          <p class="card-sub" style="margin-bottom:8px;">Optional. A real account (email + password, PBKDF2-hashed, 7-day session) additively layers on top of this binder's own write token below -- it does not replace it. Logging in attributes every sync here to your account instead of "anonymous," and a <code>viewer</code>-role account is refused on writes. No password reset, no MFA, no SSO -- see <a href="../security/">/security/</a>.</p>
+          <div id="account-logged-out-ui" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="email" id="account-email" placeholder="Email" style="min-width:160px;padding:7px 9px;border-radius:8px;border:1px solid var(--chip-bg);background:var(--card-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+            <input type="password" id="account-password" placeholder="Password (8+ chars)" style="min-width:160px;padding:7px 9px;border-radius:8px;border:1px solid var(--chip-bg);background:var(--card-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+            <select id="account-role" style="padding:7px 9px;border-radius:8px;border:1px solid var(--chip-bg);background:var(--card-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+              <option value="underwriter">underwriter (can write)</option>
+              <option value="admin">admin (can write)</option>
+              <option value="viewer">viewer (read-only)</option>
+            </select>
+            <button class="secondary" id="account-register-btn">Register</button>
+            <button class="btn primary" id="account-login-btn">Log in</button>
+          </div>
+          <div id="account-logged-in-ui" style="display:none;align-items:center;gap:8px;">
+            <span id="account-logged-in-label"></span>
+            <button class="secondary" id="account-logout-btn">Log out</button>
+          </div>
+          <div id="account-status" class="result-note"></div>
+        </div>
+      </details>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
         <button class="btn primary" id="ontology-sync-btn">Sync this run &amp; check for cross-binder connections</button>
+        <button class="secondary" id="view-audit-log-btn">View this binder's audit log</button>
       </div>
       <div id="ontology-sync-status" class="result-note"></div>
       <div id="ontology-sync-result"></div>
+      <div id="audit-log-result"></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;margin:4px 0 10px;">
       <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-muted);cursor:pointer;">
@@ -2729,6 +2753,69 @@ async function fetchBinderWordingMechanics() {
 function normalizeNameForOntology(name) {
   return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
 }
+const ACCOUNT_SESSION_KEY = "precedent_account_session";
+function getAccountSession() {
+  try { return JSON.parse(localStorage.getItem(ACCOUNT_SESSION_KEY) || "null"); } catch (e) { return null; }
+}
+function renderAccountUi() {
+  const session = getAccountSession();
+  const summary = document.getElementById("account-summary");
+  const loggedOutUi = document.getElementById("account-logged-out-ui");
+  const loggedInUi = document.getElementById("account-logged-in-ui");
+  if (session) {
+    summary.textContent = `Logged in as ${session.email} (${session.role}) -- writes are attributed to your account`;
+    loggedOutUi.style.display = "none";
+    loggedInUi.style.display = "flex";
+    document.getElementById("account-logged-in-label").textContent = `${session.email} -- role: ${session.role}`;
+  } else {
+    summary.textContent = `Not logged in -- writes are attributed to "anonymous (binder-token only)" in this binder's audit log`;
+    loggedOutUi.style.display = "flex";
+    loggedInUi.style.display = "none";
+  }
+}
+async function accountRegister() {
+  const statusEl = document.getElementById("account-status");
+  const email = document.getElementById("account-email").value.trim();
+  const password = document.getElementById("account-password").value;
+  const role = document.getElementById("account-role").value;
+  if (!email || !password) { statusEl.textContent = "Enter an email and password first."; return; }
+  statusEl.textContent = "Registering...";
+  try {
+    const apiBase = (window.PRECEDENT_API_BASE || "").replace(/\/$/, "");
+    const res = await fetch(`${apiBase}/v1/auth/register`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, role }),
+    });
+    const data = await res.json();
+    if (!res.ok) { statusEl.textContent = `Could not register: ${esc(data.detail || "unknown reason")}`; return; }
+    statusEl.textContent = "Account created -- now log in with the same email/password.";
+  } catch (e) { statusEl.textContent = `Could not reach the API: ${esc(String(e))}`; }
+}
+async function accountLogin() {
+  const statusEl = document.getElementById("account-status");
+  const email = document.getElementById("account-email").value.trim();
+  const password = document.getElementById("account-password").value;
+  if (!email || !password) { statusEl.textContent = "Enter an email and password first."; return; }
+  statusEl.textContent = "Logging in...";
+  try {
+    const apiBase = (window.PRECEDENT_API_BASE || "").replace(/\/$/, "");
+    const res = await fetch(`${apiBase}/v1/auth/login`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) { statusEl.textContent = `Could not log in: ${esc(data.detail || "unknown reason")}`; return; }
+    localStorage.setItem(ACCOUNT_SESSION_KEY, JSON.stringify({ session_token: data.session_token, email: data.email, role: data.role }));
+    document.getElementById("account-password").value = "";
+    statusEl.textContent = "";
+    renderAccountUi();
+  } catch (e) { statusEl.textContent = `Could not reach the API: ${esc(String(e))}`; }
+}
+function accountLogout() {
+  localStorage.removeItem(ACCOUNT_SESSION_KEY);
+  document.getElementById("account-status").textContent = "";
+  renderAccountUi();
+}
 async function syncRunToOntologyGraph() {
   if (!lastRunResult) return;
   const statusEl = document.getElementById("ontology-sync-status");
@@ -2754,13 +2841,15 @@ async function syncRunToOntologyGraph() {
   // API -- losing it means this binder_id can never be synced again, same real,
   // disclosed limit /security/ already states for every other binder_id-scoped
   // write on this site.
+  const accountSession = getAccountSession();
+  const accountSessionToken = accountSession ? accountSession.session_token : null;
   const tokenKey = `precedent_ontology_token:${binderId}`;
   let ontologyToken = localStorage.getItem(tokenKey) || null;
   try {
     const apiBase = (window.PRECEDENT_API_BASE || "").replace(/\/$/, "");
     const syncRes = await fetch(`${apiBase}/v1/ontology/sync`, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ binder_id: binderId, insureds, access_token: ontologyToken }),
+      body: JSON.stringify({ binder_id: binderId, insureds, access_token: ontologyToken, session_token: accountSessionToken }),
     });
     const syncData = await syncRes.json();
     if (syncData.synced === false) {
@@ -2786,7 +2875,7 @@ async function syncRunToOntologyGraph() {
     try {
       const shadowRes = await fetch(`${apiBase}/v1/shadow-supply-chain`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ binder_id: binderId, access_token: ontologyToken, rows: shadowRows }),
+        body: JSON.stringify({ binder_id: binderId, access_token: ontologyToken, rows: shadowRows, session_token: accountSessionToken }),
       });
       const shadowData = await shadowRes.json();
       shadowClusters = shadowData.clusters || [];
@@ -2801,7 +2890,7 @@ async function syncRunToOntologyGraph() {
     try {
       const pnRes = await fetch(`${apiBase}/v1/submission-check-batch`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ companies: insureds.map(i => ({ company_name: i.company_name, binder_id: binderId, access_token: ontologyToken })) }),
+        body: JSON.stringify({ companies: insureds.map(i => ({ company_name: i.company_name, binder_id: binderId, access_token: ontologyToken, session_token: accountSessionToken })) }),
       });
       const pnData = await pnRes.json();
       plaintiffNetworkSynced = pnData.ontology_synced_count || 0;
@@ -2835,6 +2924,31 @@ async function syncRunToOntologyGraph() {
     resultEl.innerHTML = html;
   } catch (e) {
     statusEl.textContent = "Could not reach the API (" + esc(String(e.message || e)) + ").";
+  }
+}
+
+async function viewBinderAuditLog() {
+  const binderId = (document.getElementById("wl-binder-id").value || "").trim();
+  const auditEl = document.getElementById("audit-log-result");
+  if (!binderId) { auditEl.innerHTML = `<p class="empty-note">Enter a binder ID above first.</p>`; return; }
+  const tokenKey = `precedent_ontology_token:${binderId}`;
+  const ontologyToken = localStorage.getItem(tokenKey) || null;
+  if (!ontologyToken) { auditEl.innerHTML = `<p class="empty-note">No saved write token for this binder ID in this browser -- sync it at least once first (or view it from the browser it was first synced in).</p>`; return; }
+  auditEl.innerHTML = `<p class="empty-note">Loading audit log...</p>`;
+  try {
+    const apiBase = (window.PRECEDENT_API_BASE || "").replace(/\/$/, "");
+    const res = await fetch(`${apiBase}/v1/audit-log`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ binder_id: binderId, access_token: ontologyToken }),
+    });
+    const data = await res.json();
+    if (!data.ok) { auditEl.innerHTML = `<p class="empty-note">${esc(data.reason || "Could not load the audit log.")}</p>`; return; }
+    if (!data.entries.length) { auditEl.innerHTML = `<p class="empty-note">No writes logged yet for this binder_id.</p>`; return; }
+    auditEl.innerHTML = `<div style="margin-top:10px;"><b>Audit log for binder <code>${esc(binderId)}</code> (most recent first):</b>` +
+      data.entries.map(e => `<div class="insured-line">${esc(e.created_at)} -- <b>${esc(e.user_email)}</b> -- ${esc(e.action)}${e.detail ? ` (${esc(e.detail)})` : ""}</div>`).join("") +
+      `</div>`;
+  } catch (e) {
+    auditEl.innerHTML = `<p class="empty-note">Could not reach the API (${esc(String(e.message || e))}).</p>`;
   }
 }
 
@@ -4642,6 +4756,11 @@ async function init() {
   document.getElementById("vc-run-btn").addEventListener("click", runVerifiedClearRollup);
   document.getElementById("wl-fetch-btn").addEventListener("click", fetchBinderWordingMechanics);
   document.getElementById("ontology-sync-btn").addEventListener("click", syncRunToOntologyGraph);
+  document.getElementById("account-register-btn").addEventListener("click", accountRegister);
+  document.getElementById("account-login-btn").addEventListener("click", accountLogin);
+  document.getElementById("account-logout-btn").addEventListener("click", accountLogout);
+  document.getElementById("view-audit-log-btn").addEventListener("click", viewBinderAuditLog);
+  renderAccountUi();
 }
 init();
 </script>
