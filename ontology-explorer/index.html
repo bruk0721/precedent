@@ -64,11 +64,18 @@
 
   .graph-layout { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
   .graph-canvas-wrap { flex: 1 1 560px; min-width: 300px; border: 1px solid var(--chip-bg); border-radius: 14px; overflow: hidden; background: var(--page-bg); }
-  svg#graph-svg { display: block; width: 100%; height: 480px; cursor: grab; }
+  svg#graph-svg { display: block; width: 100%; height: 480px; cursor: grab; touch-action: none; }
+  svg#graph-svg.panning { cursor: grabbing; }
   .graph-node circle { stroke: var(--card-bg); stroke-width: 2px; cursor: pointer; }
-  .graph-node text { font-size: 10.5px; font-weight: 600; fill: var(--ink); pointer-events: none; }
+  .graph-node text { font-size: 10px; font-weight: 600; fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--card-bg); stroke-width: 3px; }
   .graph-node.root circle { stroke: var(--accent-blue); stroke-width: 3px; }
-  .graph-edge { stroke: var(--ink-faint); stroke-width: 1.2px; opacity: 0.55; }
+  .graph-node text.leaf-label { opacity: 0; transition: opacity 0.12s; }
+  .graph-node:hover text.leaf-label { opacity: 1; }
+  .graph-edge { stroke: var(--ink-faint); stroke-width: 1.2px; opacity: 0.45; }
+  .graph-controls { display: flex; gap: 6px; padding: 8px 10px 0; }
+  .graph-controls button { font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--chip-bg); background: var(--card-bg); color: var(--ink-muted); cursor: pointer; }
+  .graph-controls button:hover { background: var(--chip-bg); color: var(--ink); }
+  .graph-hint { font-size: 11px; color: var(--ink-faint); padding: 2px 10px 0; }
 
   .side-panel { flex: 0 0 300px; min-width: 260px; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11.5px; color: var(--ink-muted); margin-bottom: 12px; }
@@ -133,7 +140,13 @@
   <div class="card">
     <div class="graph-layout">
       <div class="graph-canvas-wrap">
-        <svg id="graph-svg" viewBox="0 0 560 480"></svg>
+        <div class="graph-controls">
+          <button type="button" id="zoom-in-btn" title="Zoom in">+</button>
+          <button type="button" id="zoom-out-btn" title="Zoom out">&minus;</button>
+          <button type="button" id="zoom-reset-btn" title="Reset view">Reset view</button>
+        </div>
+        <div class="graph-hint">Scroll/pinch to zoom, drag to pan. A dim label appears on hover -- the root and the more-connected hub objects stay labeled always.</div>
+        <svg id="graph-svg" viewBox="0 0 560 480"><g id="graph-viewport"></g></svg>
       </div>
       <div class="side-panel">
         <div class="legend" id="legend"></div>
@@ -229,26 +242,70 @@ function renderObjPanel(obj) {
     </div>`;
 }
 
+const HUB_TYPES = new Set(["peril", "chemical", "court_case", "law_firm"]);
+
 function renderGraph(objects, edges, rootId) {
   const svg = document.getElementById("graph-svg");
-  svg.innerHTML = "";
+  const viewport = document.getElementById("graph-viewport");
+  viewport.innerHTML = "";
+  resetZoomState();
   if (!objects.length) return;
 
   const W = 560, H = 480;
-  const nodes = objects.map(o => ({ ...o, x: W / 2 + (Math.random() - 0.5) * 200, y: H / 2 + (Math.random() - 0.5) * 200 }));
-  const byId = Object.fromEntries(nodes.map(n => [n.object_id, n]));
+  const byId = {};
+  objects.forEach(o => { byId[o.object_id] = { ...o, x: 0, y: 0, degree: 0 }; });
   const links = edges.filter(e => byId[e.from] && byId[e.to]);
+  links.forEach(e => { byId[e.from].degree++; byId[e.to].degree++; });
+  const nodes = Object.values(byId);
 
-  // Minimal force simulation (repulsion + spring edges + centering), run
-  // synchronously since these graphs are small -- a static layout, not a
-  // live animation loop.
-  for (let iter = 0; iter < 180; iter++) {
+  // Radial layout BY HOP DISTANCE from the root (a real BFS over this
+  // same edge list, not a second guess at it) -- root at the center, its
+  // direct neighbors on one ring, their own unvisited neighbors on the
+  // next ring out. This alone does most of the work an ego-graph like
+  // this needs: a pure random-start force simulation (the previous
+  // version) left a dense hub's ring structure to chance, which is what
+  // produced the worst label overlap on a busy hub like peril:pfas.
+  const adjacency = {};
+  links.forEach(e => {
+    (adjacency[e.from] ||= []).push(e.to);
+    (adjacency[e.to] ||= []).push(e.from);
+  });
+  const hopOf = { [rootId]: 0 };
+  let frontier = [rootId];
+  while (frontier.length) {
+    const next = [];
+    frontier.forEach(id => (adjacency[id] || []).forEach(nb => {
+      if (!(nb in hopOf)) { hopOf[nb] = hopOf[id] + 1; next.push(nb); }
+    }));
+    frontier = next;
+  }
+  const byHop = {};
+  nodes.forEach(n => { const h = hopOf[n.object_id] ?? 1; (byHop[h] ||= []).push(n); });
+  Object.entries(byHop).forEach(([hop, ring]) => {
+    hop = Number(hop);
+    if (hop === 0) { ring.forEach(n => { n.x = W / 2; n.y = H / 2; }); return; }
+    // Space rings further apart as the graph gets bigger, since a dense
+    // hub has far more nodes to fit on its outer ring than a small one.
+    const radius = 60 + hop * (70 + Math.min(70, nodes.length * 1.5));
+    ring.sort((a, b) => (a.object_type > b.object_type ? 1 : -1)); // same-type nodes cluster together on the ring
+    ring.forEach((n, i) => {
+      const angle = (i / ring.length) * Math.PI * 2 + hop * 0.35; // stagger each ring's start angle so rings don't align into straight spokes
+      n.x = W / 2 + radius * Math.cos(angle);
+      n.y = H / 2 + radius * Math.sin(angle);
+    });
+  });
+
+  // A light force pass refines the radial starting positions (separates
+  // same-ring nodes that still landed too close, straightens edges a
+  // little) without ever letting a node drift far from the ring its hop
+  // distance already earned it.
+  for (let iter = 0; iter < 120; iter++) {
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j];
         let dx = a.x - b.x, dy = a.y - b.y;
         let dist2 = dx * dx + dy * dy || 0.01;
-        let force = 900 / dist2;
+        let force = 700 / dist2;
         let dist = Math.sqrt(dist2);
         dx /= dist; dy /= dist;
         a.x += dx * force; a.y += dy * force;
@@ -259,15 +316,14 @@ function renderGraph(objects, edges, rootId) {
       const a = byId[e.from], b = byId[e.to];
       let dx = b.x - a.x, dy = b.y - a.y;
       let dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
-      const target = 110;
-      const k = (dist - target) * 0.02;
+      const target = 90;
+      const k = (dist - target) * 0.015;
       dx /= dist; dy /= dist;
       a.x += dx * k; a.y += dy * k;
       b.x -= dx * k; b.y -= dy * k;
     });
-    nodes.forEach(n => { n.x += (W / 2 - n.x) * 0.004; n.y += (H / 2 - n.y) * 0.004; });
+    nodes.forEach(n => { n.x += (W / 2 - n.x) * 0.002; n.y += (H / 2 - n.y) * 0.002; });
   }
-  nodes.forEach(n => { n.x = Math.max(24, Math.min(W - 24, n.x)); n.y = Math.max(24, Math.min(H - 24, n.y)); });
 
   const ns = "http://www.w3.org/2000/svg";
   links.forEach(e => {
@@ -276,7 +332,7 @@ function renderGraph(objects, edges, rootId) {
     line.setAttribute("class", "graph-edge");
     line.setAttribute("x1", a.x); line.setAttribute("y1", a.y);
     line.setAttribute("x2", b.x); line.setAttribute("y2", b.y);
-    svg.appendChild(line);
+    viewport.appendChild(line);
   });
   nodes.forEach(n => {
     const g = document.createElementNS(ns, "g");
@@ -291,15 +347,71 @@ function renderGraph(objects, edges, rootId) {
     const text = document.createElementNS(ns, "text");
     text.setAttribute("y", r + 12);
     text.setAttribute("text-anchor", "middle");
+    // Keep a label always visible for the root and for hub-type/high-degree
+    // objects (the ones actually worth reading at a glance); a leaf with
+    // only one connection gets its label on hover instead -- this is what
+    // actually fixes the dense-hub overlap, not just a bigger diagram.
+    const alwaysLabeled = n.object_id === rootId || HUB_TYPES.has(n.object_type) || n.degree > 2;
+    if (!alwaysLabeled) text.setAttribute("class", "leaf-label");
     text.textContent = String(label).length > 22 ? String(label).slice(0, 21) + "…" : label;
     g.appendChild(text);
+    const titleEl = document.createElementNS(ns, "title");
+    titleEl.textContent = `${label} (${n.object_type})`;
+    g.appendChild(titleEl);
     g.addEventListener("click", () => {
       document.getElementById("object-id-input").value = n.object_id;
       explore(n.object_id);
     });
-    svg.appendChild(g);
+    viewport.appendChild(g);
   });
 }
+
+// ---- Zoom / pan: a plain translate+scale on #graph-viewport, driven by
+// wheel (zoom, centered on the canvas) and drag (pan) -- no library, same
+// as the rest of this page's graph rendering.
+let zoomState = { x: 0, y: 0, k: 1 };
+function applyZoomState() {
+  document.getElementById("graph-viewport").setAttribute(
+    "transform", `translate(${zoomState.x},${zoomState.y}) scale(${zoomState.k})`
+  );
+}
+function resetZoomState() { zoomState = { x: 0, y: 0, k: 1 }; applyZoomState(); }
+
+(function setupGraphZoomPan() {
+  const svg = document.getElementById("graph-svg");
+  const W = 560, H = 480;
+  function zoomBy(factor) {
+    const newK = Math.max(0.4, Math.min(3, zoomState.k * factor));
+    // Zoom around the canvas center so zooming in doesn't fling the graph off-screen.
+    zoomState.x = W / 2 - (W / 2 - zoomState.x) * (newK / zoomState.k);
+    zoomState.y = H / 2 - (H / 2 - zoomState.y) * (newK / zoomState.k);
+    zoomState.k = newK;
+    applyZoomState();
+  }
+  svg.addEventListener("wheel", e => {
+    e.preventDefault();
+    zoomBy(e.deltaY < 0 ? 1.12 : 1 / 1.12);
+  }, { passive: false });
+
+  let dragging = false, lastX = 0, lastY = 0;
+  svg.addEventListener("mousedown", e => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    svg.classList.add("panning");
+  });
+  window.addEventListener("mousemove", e => {
+    if (!dragging) return;
+    const scale = W / svg.getBoundingClientRect().width;
+    zoomState.x += (e.clientX - lastX) * scale;
+    zoomState.y += (e.clientY - lastY) * scale;
+    lastX = e.clientX; lastY = e.clientY;
+    applyZoomState();
+  });
+  window.addEventListener("mouseup", () => { dragging = false; svg.classList.remove("panning"); });
+
+  document.getElementById("zoom-in-btn").onclick = () => zoomBy(1.3);
+  document.getElementById("zoom-out-btn").onclick = () => zoomBy(1 / 1.3);
+  document.getElementById("zoom-reset-btn").onclick = resetZoomState;
+})();
 
 document.getElementById("discover-btn").onclick = async () => {
   const el = document.getElementById("discover-results");
