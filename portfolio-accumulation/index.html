@@ -325,6 +325,21 @@
     <div id="historical-replay-widget"></div>
     <div id="time-machine-primary-widget"></div>
     <div class="digest-summary" id="digest-summary"></div>
+    <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="risk-report-card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Interactive risk report</div>
+      <p class="card-sub" style="margin-bottom:10px;">Every insured in this run, one row each -- searchable, sortable, and expandable to the real finding(s) behind its flag. Nothing new is computed here: every row is the same data already in the Audit Trail export below, reshaped so a reviewer can scan and filter it on screen instead of opening a spreadsheet. Expand a row for the real source, filing date, and URL behind that flag.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+        <input type="text" id="rr-search" placeholder="Search insured name, state, peril..." style="flex:1;min-width:220px;padding:8px 10px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+        <select id="rr-status-filter" style="padding:8px 10px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:12.5px;">
+          <option value="all">All statuses</option>
+          <option value="clustered">Clustered (accumulation)</option>
+          <option value="isolated">Isolated (flagged alone)</option>
+          <option value="clean">Clean</option>
+        </select>
+        <button class="secondary" id="download-risk-report-btn">&#128202; Export interactive risk report</button>
+      </div>
+      <div id="risk-report-table"></div>
+    </div>
     <details style="margin:-4px 0 14px;">
       <summary style="cursor:pointer;font-size:11.5px;color:var(--ink-faint);">Audit &amp; Model Governance</summary>
       <p class="card-sub" id="digest-index-version" style="font-family:var(--font-mono);font-size:11px;margin:6px 0 0;"></p>
@@ -3732,6 +3747,10 @@ async function runPortfolioCheck(rows) {
   renderIndexVersionStamp();
   populateClientSummarySelect(result);
   document.getElementById("digest-heading").textContent = `Accumulation report: ${result.total} insured(s) checked`;
+  riskReportSortState = { col: "limit_usd", dir: "desc" };
+  document.getElementById("rr-search").value = "";
+  document.getElementById("rr-status-filter").value = "all";
+  refreshRiskReportView();
   const fxEl = document.getElementById("fx-disclosure");
   if (fxSummary.converted > 0 || fxSummary.unrecognized > 0 || !fxSummary.fxAvailable) {
     fxEl.style.display = "block";
@@ -3928,6 +3947,206 @@ function generateAuditTrailRows(result) {
   return rows;
 }
 const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "limit_usd", "currency", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue", "trigger_basis", "exclusion_status", "umr", "section", "risk_code", "policy_expiry"];
+
+// Interactive Risk Report (2026-12-20, "make it interactive, clear"): one row
+// per INSURED (not one per finding, like the audit trail it reuses), with
+// every finding against that insured folded into an expandable detail panel.
+// Pure reshaping of generateAuditTrailRows()'s already-computed data -- no
+// new sourcing, no new scoring. rr-status-filter values ("clustered",
+// "isolated", "clean") are the same 3 real statuses the engine itself
+// already assigns; nothing here invents a 4th tier.
+let riskReportSortState = { col: "limit_usd", dir: "desc" };
+function buildRiskReportData(result) {
+  const rows = generateAuditTrailRows(result);
+  const byName = new Map();
+  for (const r of rows) {
+    if (!byName.has(r.insured_name)) {
+      byName.set(r.insured_name, {
+        insured_name: r.insured_name, naics: r.naics, state: r.state,
+        limit_usd: r.limit_usd, net_syndicate_limit: r.net_syndicate_limit, currency: r.currency || "USD",
+        accumulation_status: r.accumulation_status, umr: r.umr,
+        judicial_hellhole_venue: r.judicial_hellhole_venue,
+        peril_categories: new Set(), findings: [],
+      });
+    }
+    const ins = byName.get(r.insured_name);
+    if (r.peril_category) ins.peril_categories.add(r.peril_category);
+    if (r.finding_source) {
+      ins.findings.push({ source: r.finding_source, peril_category: r.peril_category, filing_date: r.filing_date, source_url: r.source_url, matched_detail: r.matched_detail, exclusion_status: r.exclusion_status });
+    }
+  }
+  return [...byName.values()].map(ins => ({ ...ins, peril_categories: [...ins.peril_categories] }));
+}
+function filterSortRiskReportData(data, search, statusFilter, sortState) {
+  const q = (search || "").trim().toLowerCase();
+  let rows = data.filter(r => {
+    if (statusFilter !== "all" && r.accumulation_status !== statusFilter) return false;
+    if (!q) return true;
+    return r.insured_name.toLowerCase().includes(q) || (r.state || "").toLowerCase().includes(q) ||
+      r.peril_categories.some(p => p.toLowerCase().includes(q));
+  });
+  const { col, dir } = sortState;
+  rows = rows.slice().sort((a, b) => {
+    let av = a[col], bv = b[col];
+    if (typeof av === "string") { av = av.toLowerCase(); bv = (bv || "").toLowerCase(); }
+    if (av == null) av = dir === "desc" ? -Infinity : Infinity;
+    if (bv == null) bv = dir === "desc" ? -Infinity : Infinity;
+    if (av < bv) return dir === "asc" ? -1 : 1;
+    if (av > bv) return dir === "asc" ? 1 : -1;
+    return 0;
+  });
+  return rows;
+}
+const RISK_REPORT_STATUS_LABEL = { clustered: "Clustered", isolated: "Isolated", clean: "Clean" };
+const RISK_REPORT_STATUS_TAG = { clustered: "red", isolated: "amber", clean: "green" };
+function renderRiskReportRow(r, i) {
+  const statusTag = RISK_REPORT_STATUS_TAG[r.accumulation_status] || "gray";
+  const statusLabel = RISK_REPORT_STATUS_LABEL[r.accumulation_status] || r.accumulation_status;
+  const perilText = r.peril_categories.length ? r.peril_categories.map(p => esc(p)).join(", ") : "&mdash;";
+  const findingsHtml = r.findings.length
+    ? r.findings.map(f => `<div class="insured-line" style="margin:4px 0;">
+        <b>${esc(categoryLabel(f.peril_category) || f.source)}</b> via ${esc(f.source)}${f.filing_date ? ` &middot; filed ${esc(f.filing_date)}` : ""}${f.exclusion_status ? ` &middot; ${esc(f.exclusion_status)}` : ""}<br>
+        ${f.matched_detail ? `<span class="result-note">${esc(f.matched_detail)}</span><br>` : ""}
+        ${f.source_url ? `<a href="${esc(f.source_url)}" target="_blank" rel="noopener">source &#8599;</a>` : `<span class="result-note">no source URL on file for this finding</span>`}
+      </div>`).join("")
+    : `<p class="empty-note">No tracked peril finding against this insured -- cleared every automated check run, not a safety verdict.</p>`;
+  return `<tr class="rr-row" data-idx="${i}" style="cursor:pointer;">
+      <td>${esc(r.insured_name)}</td>
+      <td><span class="tag ${statusTag}">${esc(statusLabel)}</span></td>
+      <td>${perilText}</td>
+      <td>${r.state ? esc(r.state) : "&mdash;"}</td>
+      <td>${esc(fmtUsd(r.limit_usd))}</td>
+      <td>${esc(fmtUsd(r.net_syndicate_limit))}</td>
+      <td>${r.judicial_hellhole_venue ? esc(r.judicial_hellhole_venue) : "&mdash;"}</td>
+      <td style="text-align:center;">&#9662;</td>
+    </tr>
+    <tr class="rr-detail" data-idx="${i}" style="display:none;"><td colspan="8" style="background:var(--page-bg);">${findingsHtml}</td></tr>`;
+}
+function renderRiskReportTable(containerEl, allData, search, statusFilter) {
+  const rows = filterSortRiskReportData(allData, search, statusFilter, riskReportSortState);
+  const sortArrow = col => riskReportSortState.col === col ? (riskReportSortState.dir === "asc" ? " &#9650;" : " &#9660;") : "";
+  const cols = [["insured_name", "Insured"], ["accumulation_status", "Status"], [null, "Peril"], ["state", "State"], ["limit_usd", "Gross Limit"], ["net_syndicate_limit", "Net Limit"], [null, "Venue"], [null, ""]];
+  containerEl.innerHTML = `<p class="empty-note" style="margin-bottom:6px;">${rows.length} of ${allData.length} insured(s) shown. Click a row to expand its real finding(s).</p>
+    <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+    <thead><tr>${cols.map(([key, label]) => key
+      ? `<th class="rr-sort-th" data-col="${key}" style="cursor:pointer;text-align:left;padding:6px 8px;border-bottom:1px solid var(--chip-bg);">${esc(label)}${sortArrow(key)}</th>`
+      : `<th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--chip-bg);">${esc(label)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.length ? rows.map((r, i) => renderRiskReportRow(r, i)).join("") : `<tr><td colspan="8"><p class="empty-note">No insured matches this search/filter.</p></td></tr>`}</tbody>
+    </table></div>`;
+  containerEl.querySelectorAll(".rr-sort-th").forEach(th => th.addEventListener("click", () => {
+    const col = th.dataset.col;
+    if (riskReportSortState.col === col) riskReportSortState.dir = riskReportSortState.dir === "asc" ? "desc" : "asc";
+    else riskReportSortState = { col, dir: col === "insured_name" || col === "accumulation_status" ? "asc" : "desc" };
+    renderRiskReportTable(containerEl, allData, search, statusFilter);
+  }));
+  containerEl.querySelectorAll(".rr-row").forEach(tr => tr.addEventListener("click", () => {
+    const detail = containerEl.querySelector(`.rr-detail[data-idx="${tr.dataset.idx}"]`);
+    if (detail) detail.style.display = detail.style.display === "none" ? "table-row" : "none";
+  }));
+}
+function refreshRiskReportView() {
+  if (!lastRunResult) return;
+  const containerEl = document.getElementById("risk-report-table");
+  const search = document.getElementById("rr-search").value;
+  const statusFilter = document.getElementById("rr-status-filter").value;
+  renderRiskReportTable(containerEl, buildRiskReportData(lastRunResult), search, statusFilter);
+}
+// Standalone, self-contained export: embeds this run's own already-computed
+// risk-report rows as inline JSON plus a copy of the same vanilla-JS search/
+// sort/expand logic above (re-implemented standalone, not shared by
+// reference, since the exported file has no access to this page's app.js) --
+// genuinely interactive offline, not a static printout like the existing
+// Portfolio Accumulation Report download.
+function generateInteractiveRiskReportHtml(result) {
+  const data = buildRiskReportData(result);
+  const now = new Date().toISOString().slice(0, 10);
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Interactive Risk Report -- ${now}</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:1000px;margin:30px auto;padding:0 20px;color:#1a202c;}
+h1{font-size:22px;color:#14213d;} table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th,td{padding:6px 8px;border-bottom:1px solid #d7dbe2;text-align:left;vertical-align:top;}
+th{cursor:pointer;user-select:none;background:#eef0f5;} tr.rr-row{cursor:pointer;} tr.rr-row:hover{background:#f7f8fb;}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;}
+.tag.red{background:#fde2e1;color:#a4231d;} .tag.amber{background:#fdf0d5;color:#8a5a00;} .tag.green{background:#dcf3e3;color:#1c6b3c;}
+.note{color:#5c6370;font-size:12px;} input,select{font-size:13px;padding:7px 9px;border-radius:8px;border:1px solid #c7ccd6;}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;}
+</style></head><body>
+<h1>Interactive Risk Report</h1>
+<p class="note">Generated ${now} by Precedent. Every row below is this run's own data -- the Limit column you uploaded, or a count/finding from a real, cited public source. No fabricated score anywhere. Fully interactive offline: search, sort by column, and click a row to expand its real finding(s) -- all client-side, nothing is sent anywhere by opening this file.</p>
+<div class="controls">
+  <input type="text" id="rr-search" placeholder="Search insured name, state, peril..." style="flex:1;min-width:220px;">
+  <select id="rr-status-filter">
+    <option value="all">All statuses</option>
+    <option value="clustered">Clustered (accumulation)</option>
+    <option value="isolated">Isolated (flagged alone)</option>
+    <option value="clean">Clean</option>
+  </select>
+</div>
+<div id="rr-table"></div>
+<p class="note" style="margin-top:20px;">Draft output -- requires human sign-off before circulating. See the Accumulation Engine page for the live, always-current version of this report.</p>
+<script>
+const DATA = ${JSON.stringify(data)};
+let sortState = { col: "limit_usd", dir: "desc" };
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmtUsd(n){ if(n==null||isNaN(n)) return "&mdash;"; return "$"+Math.round(n).toLocaleString("en-US"); }
+function filterSort(data, search, statusFilter, sortState){
+  const q=(search||"").trim().toLowerCase();
+  let rows=data.filter(r=>{
+    if(statusFilter!=="all"&&r.accumulation_status!==statusFilter) return false;
+    if(!q) return true;
+    return r.insured_name.toLowerCase().includes(q)||(r.state||"").toLowerCase().includes(q)||r.peril_categories.some(p=>p.toLowerCase().includes(q));
+  });
+  const {col,dir}=sortState;
+  rows=rows.slice().sort((a,b)=>{
+    let av=a[col],bv=b[col];
+    if(typeof av==="string"){av=av.toLowerCase();bv=(bv||"").toLowerCase();}
+    if(av==null) av = dir==="desc"?-Infinity:Infinity;
+    if(bv==null) bv = dir==="desc"?-Infinity:Infinity;
+    if(av<bv) return dir==="asc"?-1:1;
+    if(av>bv) return dir==="asc"?1:-1;
+    return 0;
+  });
+  return rows;
+}
+const STATUS_LABEL={clustered:"Clustered",isolated:"Isolated",clean:"Clean"};
+const STATUS_TAG={clustered:"red",isolated:"amber",clean:"green"};
+function renderRow(r,i){
+  const tag=STATUS_TAG[r.accumulation_status]||"";
+  const label=STATUS_LABEL[r.accumulation_status]||r.accumulation_status;
+  const peril=r.peril_categories.length?r.peril_categories.map(p=>esc(p)).join(", "):"&mdash;";
+  const findings=r.findings.length
+    ? r.findings.map(f=>'<div style="margin:4px 0;"><b>'+esc(f.peril_category||f.source)+'</b> via '+esc(f.source)+(f.filing_date?' &middot; filed '+esc(f.filing_date):'')+(f.exclusion_status?' &middot; '+esc(f.exclusion_status):'')+'<br>'+(f.matched_detail?'<span class="note">'+esc(f.matched_detail)+'</span><br>':'')+(f.source_url?'<a href="'+esc(f.source_url)+'" target="_blank" rel="noopener">source &#8599;</a>':'<span class="note">no source URL on file</span>')+'</div>').join("")
+    : '<p class="note">No tracked peril finding -- cleared every automated check, not a safety verdict.</p>';
+  return '<tr class="rr-row" data-idx="'+i+'"><td>'+esc(r.insured_name)+'</td><td><span class="tag '+tag+'">'+esc(label)+'</span></td><td>'+peril+'</td><td>'+(r.state?esc(r.state):"&mdash;")+'</td><td>'+fmtUsd(r.limit_usd)+'</td><td>'+fmtUsd(r.net_syndicate_limit)+'</td><td>'+(r.judicial_hellhole_venue?esc(r.judicial_hellhole_venue):"&mdash;")+'</td><td style="text-align:center;">&#9662;</td></tr>'
+    +'<tr class="rr-detail" data-idx="'+i+'" style="display:none;"><td colspan="8" style="background:#f7f8fb;">'+findings+'</td></tr>';
+}
+function render(){
+  const search=document.getElementById("rr-search").value;
+  const statusFilter=document.getElementById("rr-status-filter").value;
+  const rows=filterSort(DATA, search, statusFilter, sortState);
+  const cols=[["insured_name","Insured"],["accumulation_status","Status"],[null,"Peril"],["state","State"],["limit_usd","Gross Limit"],["net_syndicate_limit","Net Limit"],[null,"Venue"],[null,""]];
+  const arrow=col=>sortState.col===col?(sortState.dir==="asc"?" &#9650;":" &#9660;"):"";
+  const el=document.getElementById("rr-table");
+  el.innerHTML = '<p class="note">'+rows.length+' of '+DATA.length+' insured(s) shown. Click a row to expand.</p><table><thead><tr>'
+    +cols.map(([key,label])=>key?'<th data-col="'+key+'">'+esc(label)+arrow(key)+'</th>':'<th>'+esc(label)+'</th>').join("")
+    +'</tr></thead><tbody>'+(rows.length?rows.map((r,i)=>renderRow(r,i)).join(""):'<tr><td colspan="8">No insured matches this search/filter.</td></tr>')+'</tbody></table>';
+  el.querySelectorAll("th[data-col]").forEach(th=>th.addEventListener("click",()=>{
+    const col=th.dataset.col;
+    if(sortState.col===col) sortState.dir = sortState.dir==="asc"?"desc":"asc";
+    else sortState = {col, dir: (col==="insured_name"||col==="accumulation_status")?"asc":"desc"};
+    render();
+  }));
+  el.querySelectorAll(".rr-row").forEach(tr=>tr.addEventListener("click",()=>{
+    const d=el.querySelector('.rr-detail[data-idx="'+tr.dataset.idx+'"]');
+    if(d) d.style.display = d.style.display==="none"?"table-row":"none";
+  }));
+}
+document.getElementById("rr-search").addEventListener("input", render);
+document.getElementById("rr-status-filter").addEventListener("change", render);
+render();
+<\/script>
+</body></html>`;
+}
 
 // Flagged Bordereau Return (round-trip export): answers "does this
 // integrate without replacing our core system?" directly, rather than
@@ -4322,6 +4541,17 @@ async function init() {
       document.getElementById("csv-input").value = cleaned.map(r => [r.insuredName, r.naics, r.revenue, r.state, r.limit, r.attachmentPoint ?? "", r.lineOfBusiness, r.policyInception, r.triggerBasis, r.riskDescription, r.signedLinePct ?? ""].join(",")).join("\n");
       runPortfolioCheck(cleaned);
     },
+  });
+  document.getElementById("rr-search").addEventListener("input", refreshRiskReportView);
+  document.getElementById("rr-status-filter").addEventListener("change", refreshRiskReportView);
+  document.getElementById("download-risk-report-btn").addEventListener("click", () => {
+    if (!lastRunResult) return;
+    const blob = new Blob([generateInteractiveRiskReportHtml(lastRunResult)], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `interactive_risk_report_${new Date().toISOString().slice(0, 10)}${indexVersionFileSuffix()}.html`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   });
   document.getElementById("download-report-btn").addEventListener("click", () => {
     if (!lastRunResult) return;
