@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precedent — Ontology Explorer</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="description" content="A real, persisted graph of binders, insureds, perils, chemicals, court cases, and law firms -- click through it the way an analyst would, instead of reading JSON.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-amber: #b8601f; --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9; --accent-purple: #5b4b8a; --accent-purple-bg: #ece8f7;
+    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --nav-bg: rgba(247, 248, 250, 0.78);
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 16px rgba(14, 17, 22, 0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-amber: #e2974f; --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e; --accent-purple: #a79bd1; --accent-purple-bg: #211e35;
+    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --nav-bg: rgba(11, 13, 16, 0.78);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 100px; }
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 1080px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  .brand { font-weight: 700; font-size: 19px; font-family: "Newsreader", Georgia, serif; letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .theme-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(14, 17, 22, 0.08); }
+  .theme-toggle:hover { background: var(--chip-bg); }
+  .hero { padding: 40px 24px 26px; }
+  .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 18px; }
+  .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+  h1 { font-weight: 500; font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; max-width: 30ch; }
+  .hero p.dek { font-size: 15.5px; line-height: 1.6; color: var(--ink-muted); max-width: 70ch; margin: 0; }
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+  h2 { font-weight: 600; font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .card-sub { font-size: 13px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
+  .term-tip { border-bottom: 1px dotted var(--ink-faint); cursor: help; }
+
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .preset-btn { font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: var(--radius-pill); border: 1px solid var(--chip-bg); background: var(--chip-bg); color: var(--ink); cursor: pointer; }
+  .preset-btn:hover { background: var(--accent-blue-bg); color: var(--accent-blue); }
+
+  .search-row { display: flex; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+  .search-row input[type=text] { flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font-mono); font-size: 12.5px; }
+  .search-row select { padding: 10px 10px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font); font-size: 13px; }
+  .search-row button { padding: 10px 18px; border-radius: 10px; border: none; background: var(--accent-blue); color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+  .search-row button:hover { opacity: 0.9; }
+  :root[data-theme="dark"] .search-row button { color: #0b0d10; }
+
+  .graph-layout { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .graph-canvas-wrap { flex: 1 1 560px; min-width: 300px; border: 1px solid var(--chip-bg); border-radius: 14px; overflow: hidden; background: var(--page-bg); }
+  svg#graph-svg { display: block; width: 100%; height: 480px; cursor: grab; }
+  .graph-node circle { stroke: var(--card-bg); stroke-width: 2px; cursor: pointer; }
+  .graph-node text { font-size: 10.5px; font-weight: 600; fill: var(--ink); pointer-events: none; }
+  .graph-node.root circle { stroke: var(--accent-blue); stroke-width: 3px; }
+  .graph-edge { stroke: var(--ink-faint); stroke-width: 1.2px; opacity: 0.55; }
+
+  .side-panel { flex: 0 0 300px; min-width: 260px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11.5px; color: var(--ink-muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  .obj-detail { font-size: 13px; line-height: 1.5; }
+  .obj-detail .otype { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; margin-bottom: 8px; }
+  .obj-detail dt { font-size: 11px; color: var(--ink-faint); margin-top: 8px; }
+  .obj-detail dd { margin: 2px 0 0; font-family: var(--font-mono); font-size: 12px; word-break: break-word; }
+  .empty-hint { font-size: 13px; color: var(--ink-faint); padding: 30px 10px; text-align: center; }
+
+  .status-line { font-size: 12.5px; color: var(--ink-faint); margin: 10px 0 0; }
+  .status-line.err { color: var(--accent-red); }
+
+  .pair-row { border: 1px solid var(--chip-bg); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .pair-row .pair-head { font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .pair-row .hub-chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--accent-purple-bg); color: var(--accent-purple); margin: 2px 4px 2px 0; }
+  .pair-row .cross-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-green-bg); color: var(--accent-green); margin-left: 6px; }
+
+  @media (max-width: 640px) {
+    nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
+    .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; order: 3; }
+    svg#graph-svg { height: 360px; }
+  }
+</style>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+</head>
+<body>
+<nav class="top">
+  <a href="../" class="brand">Precedent</a>
+  <div class="nav-links">
+    <a href="../explore/">All tools</a>
+    <a href="../portfolio-accumulation/">Accumulation Engine</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
+  </div>
+</nav>
+
+<div class="hero wrap">
+  <div class="eyebrow-pill"><span class="dot"></span>Real, persisted graph -- not a mockup</div>
+  <h1>Click through the ontology instead of reading its JSON.</h1>
+  <p class="dek">Every bordereau upload this project has ever synced writes into one shared graph of binders, insureds, perils, chemicals, court cases, and law firms -- the same objects <a href="../methodology/" style="color:var(--accent-blue);font-weight:600;">/v1/ontology/traverse</a> and <a href="../methodology/" style="color:var(--accent-blue);font-weight:600;">/v1/ontology/discover-connections</a> already return as JSON. This page is a real frontend for that same live data: pick a starting object, see it and its actual neighbors as a graph, click a neighbor to re-center on it.</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2>Start somewhere</h2>
+    <p class="card-sub">These presets point at real objects in the live graph: a company synced under two different syndicates' binders under the same real-format LEI (resolves to <b>one</b> node, not two), and the shared peril hubs that connect otherwise-unrelated insureds. <span class="term-tip" title="demo-syndicate-alpha/beta/gamma are fictional binder_ids seeded directly through this project's own real /v1/ontology/sync endpoint, specifically so this page has something to show -- disclosed, not pretended to be a real syndicate's submission. Everything else in the graph (the ONTOLOGY-TEST- and other binder_ids you may see after a few clicks) is real residual data from this project's own earlier live API testing, also real syncs, just not curated for this page.">What's seeded here, and why?</span></p>
+    <div class="preset-row" id="preset-row"></div>
+    <div class="search-row">
+      <input type="text" id="object-id-input" placeholder="object_id, e.g. peril:pfas or insured:lei:ACMECHEM000000000001">
+      <select id="hops-select">
+        <option value="1">1 hop</option>
+        <option value="2" selected>2 hops</option>
+        <option value="3">3 hops (max)</option>
+      </select>
+      <button id="go-btn">Explore</button>
+    </div>
+    <div class="status-line" id="status-line"></div>
+  </div>
+
+  <div class="card">
+    <div class="graph-layout">
+      <div class="graph-canvas-wrap">
+        <svg id="graph-svg" viewBox="0 0 560 480"></svg>
+      </div>
+      <div class="side-panel">
+        <div class="legend" id="legend"></div>
+        <div id="obj-panel"><div class="empty-hint">Pick a preset above, or enter an object_id, to see it and its real neighbors.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Scan the whole graph for hidden connections</h2>
+    <p class="card-sub">Not a lookup you had to already know to ask for: this scans every synced object for insured pairs sharing 2+ genuinely independent hubs (a peril <i>and</i> a chemical, or a peril <i>and</i> a shared law firm) -- real synthesis of edges this project's own checks already wrote in, bounded and capped, never an unbounded all-pairs scan. See <a href="../methodology/" style="color:var(--accent-blue);font-weight:600;">/v1/ontology/discover-connections</a>'s own disclosed limits.</p>
+    <button class="preset-btn" id="discover-btn" style="background:var(--accent-blue);color:#fff;">Run the scan</button>
+    <div id="discover-results" style="margin-top:14px;"></div>
+  </div>
+</div>
+
+<script>
+const API = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
+
+const TYPE_COLORS = {
+  binder: "var(--accent-gray)", insured: "var(--accent-blue)", peril: "var(--accent-red)",
+  chemical: "var(--accent-purple)", court_case: "var(--accent-amber)", law_firm: "var(--accent-green)",
+};
+function colorFor(t) { return TYPE_COLORS[t] || "var(--accent-gray)"; }
+
+const PRESETS = [
+  { label: "Acme Chemicals (one entity, 2 syndicates)", id: "insured:lei:ACMECHEM000000000001" },
+  { label: "PFAS peril hub", id: "peril:pfas" },
+  { label: "Silent AI peril hub", id: "peril:silent_ai" },
+  { label: "Demo Syndicate Alpha (binder)", id: "binder:demo-syndicate-alpha" },
+];
+
+const presetRow = document.getElementById("preset-row");
+PRESETS.forEach(p => {
+  const b = document.createElement("button");
+  b.className = "preset-btn"; b.textContent = p.label;
+  b.onclick = () => { document.getElementById("object-id-input").value = p.id; explore(p.id); };
+  presetRow.appendChild(b);
+});
+
+const legend = document.getElementById("legend");
+Object.entries(TYPE_COLORS).forEach(([type, color]) => {
+  const span = document.createElement("span");
+  span.innerHTML = `<i style="background:${color}"></i>${type.replace("_", " ")}`;
+  legend.appendChild(span);
+});
+
+document.getElementById("go-btn").onclick = () => {
+  const v = document.getElementById("object-id-input").value.trim();
+  if (v) explore(v);
+};
+document.getElementById("object-id-input").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("go-btn").click();
+});
+
+function setStatus(msg, isErr) {
+  const el = document.getElementById("status-line");
+  el.textContent = msg || "";
+  el.className = "status-line" + (isErr ? " err" : "");
+}
+
+async function explore(objectId) {
+  const hops = document.getElementById("hops-select").value;
+  setStatus("Loading live graph data...");
+  try {
+    const resp = await fetch(`${API}/v1/ontology/traverse?object_id=${encodeURIComponent(objectId)}&hops=${hops}`);
+    const data = await resp.json();
+    if (!data.found) { setStatus(data.reason || "Nothing found.", true); renderGraph([], [], null); renderObjPanel(null); return; }
+    setStatus(`${data.objects.length} objects, ${data.hops_requested} hop(s) from this root.`);
+    const edges = [];
+    (data.edges_by_hop || []).forEach(hop => hop.forEach(e => {
+      edges.push({ from: e.from, to: e.neighbor_object_id, edge_type: e.edge_type });
+    }));
+    renderGraph(data.objects, edges, objectId);
+    const root = data.objects.find(o => o.object_id === objectId);
+    renderObjPanel(root || null);
+  } catch (e) {
+    setStatus("Could not reach the live API -- it may be waking from idle (Render free tier spins down); try again in a few seconds.", true);
+  }
+}
+
+function renderObjPanel(obj) {
+  const panel = document.getElementById("obj-panel");
+  if (!obj) { panel.innerHTML = '<div class="empty-hint">Click any node to see its real, persisted detail here.</div>'; return; }
+  const propsHtml = Object.entries(obj.properties || {}).filter(([k, v]) => v !== null && v !== undefined && v !== "")
+    .map(([k, v]) => `<dt>${k}</dt><dd>${String(v)}</dd>`).join("");
+  panel.innerHTML = `
+    <div class="obj-detail">
+      <span class="otype" style="background:color-mix(in srgb, ${colorFor(obj.object_type)} 18%, transparent); color:${colorFor(obj.object_type)};">${obj.object_type}</span>
+      <dt>object_id</dt><dd>${obj.object_id}</dd>
+      <dt>distinct binders touched <span class="term-tip" title="How many DIFFERENT binder_ids have ever synced data touching this object -- not how many times, and never inflated by the same binder re-syncing its own data. 1 is the honest ceiling for an object scoped to only one binder (most insureds, and every plain binder object); a GLOBAL object (a peril, a chemical, a court case, or an LEI-resolved insured) can climb past 1 as independent binders corroborate it.">?</span></dt><dd>${obj.distinct_binders_touched}</dd>
+      ${propsHtml}
+    </div>`;
+}
+
+function renderGraph(objects, edges, rootId) {
+  const svg = document.getElementById("graph-svg");
+  svg.innerHTML = "";
+  if (!objects.length) return;
+
+  const W = 560, H = 480;
+  const nodes = objects.map(o => ({ ...o, x: W / 2 + (Math.random() - 0.5) * 200, y: H / 2 + (Math.random() - 0.5) * 200 }));
+  const byId = Object.fromEntries(nodes.map(n => [n.object_id, n]));
+  const links = edges.filter(e => byId[e.from] && byId[e.to]);
+
+  // Minimal force simulation (repulsion + spring edges + centering), run
+  // synchronously since these graphs are small -- a static layout, not a
+  // live animation loop.
+  for (let iter = 0; iter < 180; iter++) {
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        let dx = a.x - b.x, dy = a.y - b.y;
+        let dist2 = dx * dx + dy * dy || 0.01;
+        let force = 900 / dist2;
+        let dist = Math.sqrt(dist2);
+        dx /= dist; dy /= dist;
+        a.x += dx * force; a.y += dy * force;
+        b.x -= dx * force; b.y -= dy * force;
+      }
+    }
+    links.forEach(e => {
+      const a = byId[e.from], b = byId[e.to];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      let dist = Math.sqrt(dx * dx + dy * dy) || 0.01;
+      const target = 110;
+      const k = (dist - target) * 0.02;
+      dx /= dist; dy /= dist;
+      a.x += dx * k; a.y += dy * k;
+      b.x -= dx * k; b.y -= dy * k;
+    });
+    nodes.forEach(n => { n.x += (W / 2 - n.x) * 0.004; n.y += (H / 2 - n.y) * 0.004; });
+  }
+  nodes.forEach(n => { n.x = Math.max(24, Math.min(W - 24, n.x)); n.y = Math.max(24, Math.min(H - 24, n.y)); });
+
+  const ns = "http://www.w3.org/2000/svg";
+  links.forEach(e => {
+    const a = byId[e.from], b = byId[e.to];
+    const line = document.createElementNS(ns, "line");
+    line.setAttribute("class", "graph-edge");
+    line.setAttribute("x1", a.x); line.setAttribute("y1", a.y);
+    line.setAttribute("x2", b.x); line.setAttribute("y2", b.y);
+    svg.appendChild(line);
+  });
+  nodes.forEach(n => {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("class", "graph-node" + (n.object_id === rootId ? " root" : ""));
+    g.setAttribute("transform", `translate(${n.x},${n.y})`);
+    const r = n.object_id === rootId ? 11 : 7 + Math.min(4, n.distinct_binders_touched || 0);
+    const circle = document.createElementNS(ns, "circle");
+    circle.setAttribute("r", r);
+    circle.setAttribute("fill", colorFor(n.object_type));
+    g.appendChild(circle);
+    const label = (n.properties && (n.properties.company_name || n.properties.peril_category || n.properties.chemical || n.properties.case_name || n.properties.firm_name || n.properties.binder_id)) || n.object_type;
+    const text = document.createElementNS(ns, "text");
+    text.setAttribute("y", r + 12);
+    text.setAttribute("text-anchor", "middle");
+    text.textContent = String(label).length > 22 ? String(label).slice(0, 21) + "…" : label;
+    g.appendChild(text);
+    g.addEventListener("click", () => {
+      document.getElementById("object-id-input").value = n.object_id;
+      explore(n.object_id);
+    });
+    svg.appendChild(g);
+  });
+}
+
+document.getElementById("discover-btn").onclick = async () => {
+  const el = document.getElementById("discover-results");
+  el.innerHTML = '<div class="empty-hint">Scanning the live graph...</div>';
+  try {
+    const resp = await fetch(`${API}/v1/ontology/discover-connections?min_shared_hubs=2`);
+    const data = await resp.json();
+    if (!data.found || !data.pairs.length) {
+      el.innerHTML = `<div class="empty-hint">${data.reason || "No pair currently shares 2+ independent hubs in the live graph."}</div>`;
+      return;
+    }
+    el.innerHTML = data.pairs.map(p => `
+      <div class="pair-row">
+        <div class="pair-head">${p.insured_a_company_name || p.insured_a} &harr; ${p.insured_b_company_name || p.insured_b}
+          ${p.cross_binder ? '<span class="cross-badge">cross-binder</span>' : ''}
+        </div>
+        <div>${p.shared_hubs.map(h => `<span class="hub-chip">${(h.properties && (h.properties.peril_category || h.properties.chemical || h.properties.case_name || h.properties.firm_name)) || h.object_type}</span>`).join("")}</div>
+      </div>`).join("");
+  } catch (e) {
+    el.innerHTML = '<div class="empty-hint">Could not reach the live API -- it may be waking from idle; try again in a few seconds.</div>';
+  }
+};
+
+explore("insured:lei:ACMECHEM000000000001");
+
+(function() {
+  const btn = document.getElementById("theme-toggle");
+  const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
+  let isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  apply(isDark);
+  btn.onclick = () => { isDark = !isDark; apply(isDark); try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} };
+})();
+</script>
+</body>
+</html>
