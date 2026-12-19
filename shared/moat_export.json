@@ -48703,6 +48703,17 @@
       "filing_date": "2026-12-17",
       "source_url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
       "extracted_at": "2026-12-18T18:00:33.230207+00:00"
+    },
+    {
+      "id": 16820,
+      "risk_category": "ai_agent_liability",
+      "phrase": "\"agentic AI\"",
+      "accession_number": "0000883241-26-000027:snps-20261031.htm",
+      "company_name": "SYNOPSYS INC  (SNPS)  (CIK 0000883241)",
+      "cik": "0000883241",
+      "filing_date": "2026-12-17",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
+      "extracted_at": "2026-12-19T17:29:44.741614+00:00"
     }
   ],
   "jpml_mdl_statistics": [
@@ -53078,7 +53089,7 @@
       "most_recent_date": "2026-07-17",
       "window_end_date": "2026-07-17",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.112163+00:00"
+      "extracted_at": "2026-12-19T17:30:36.318519+00:00"
     },
     {
       "id": 5,
@@ -53114,13 +53125,13 @@
       "manufacturer": "THORATEC CORPORATION",
       "model_or_identifier": "106524INT",
       "category": "",
-      "count_in_window": 40,
+      "count_in_window": 38,
       "window_days": 45,
       "lifetime_count": 40,
       "most_recent_date": "2026-07-22",
       "window_end_date": "2026-07-22",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.105528+00:00"
+      "extracted_at": "2026-12-19T17:30:36.309594+00:00"
     },
     {
       "id": 8,
@@ -53134,7 +53145,7 @@
       "most_recent_date": "2026-07-10",
       "window_end_date": "2026-07-10",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.116786+00:00"
+      "extracted_at": "2026-12-19T17:30:36.324142+00:00"
     },
     {
       "id": 9,
@@ -53148,7 +53159,7 @@
       "most_recent_date": "2026-11-19",
       "window_end_date": "2026-10-28",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.137006+00:00"
+      "extracted_at": "2026-12-19T17:30:36.348860+00:00"
     },
     {
       "id": 10,
@@ -53190,7 +53201,7 @@
       "most_recent_date": "2026-10-16",
       "window_end_date": "2026-07-07",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.116155+00:00"
+      "extracted_at": "2026-12-19T17:30:36.323409+00:00"
     },
     {
       "id": 13,
@@ -53212,13 +53223,13 @@
       "manufacturer": "ZOLL MANUFACTURING CORPORATION",
       "model_or_identifier": "LIFEVEST WCD 4000 SYSTEM",
       "category": "",
-      "count_in_window": 19,
+      "count_in_window": 18,
       "window_days": 45,
       "lifetime_count": 19,
       "most_recent_date": "2026-07-15",
       "window_end_date": "2026-07-15",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.109069+00:00"
+      "extracted_at": "2026-12-19T17:30:36.314785+00:00"
     },
     {
       "id": 15,
@@ -53246,7 +53257,7 @@
       "most_recent_date": "2026-11-20",
       "window_end_date": "2026-09-28",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.134548+00:00"
+      "extracted_at": "2026-12-19T17:30:36.346675+00:00"
     },
     {
       "id": 17,
@@ -53288,7 +53299,7 @@
       "most_recent_date": "2026-07-13",
       "window_end_date": "2026-07-13",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.118855+00:00"
+      "extracted_at": "2026-12-19T17:30:36.326418+00:00"
     },
     {
       "id": 20,
@@ -53330,7 +53341,7 @@
       "most_recent_date": "2026-11-01",
       "window_end_date": "2026-08-21",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.143140+00:00"
+      "extracted_at": "2026-12-19T17:30:36.356832+00:00"
     },
     {
       "id": 23,
@@ -53394,13 +53405,13 @@
       "manufacturer": "MEDTRONIC, INC.",
       "model_or_identifier": "MDT-LEAD",
       "category": "",
-      "count_in_window": 4,
+      "count_in_window": 3,
       "window_days": 45,
       "lifetime_count": 4,
       "most_recent_date": "2026-07-14",
       "window_end_date": "2026-07-14",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.108464+00:00"
+      "extracted_at": "2026-12-19T17:30:36.313872+00:00"
     },
     {
       "id": 28,
@@ -53596,7 +53607,7 @@
       "most_recent_date": "2026-07-07",
       "window_end_date": "2026-07-07",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.122546+00:00"
+      "extracted_at": "2026-12-19T17:30:36.330772+00:00"
     },
     {
       "id": 42,
@@ -53610,7 +53621,7 @@
       "most_recent_date": "2026-07-16",
       "window_end_date": "2026-07-16",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.124388+00:00"
+      "extracted_at": "2026-12-19T17:30:36.333324+00:00"
     },
     {
       "id": 43,
@@ -53618,13 +53629,13 @@
       "manufacturer": "MEDTRONIC, INC.",
       "model_or_identifier": "383069",
       "category": "",
-      "count_in_window": 5,
+      "count_in_window": 4,
       "window_days": 45,
       "lifetime_count": 5,
       "most_recent_date": "2026-07-21",
       "window_end_date": "2026-07-21",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.107824+00:00"
+      "extracted_at": "2026-12-19T17:30:36.312925+00:00"
     },
     {
       "id": 44,
@@ -53736,7 +53747,7 @@
       "most_recent_date": "2026-11-04",
       "window_end_date": "2026-09-04",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.131458+00:00"
+      "extracted_at": "2026-12-19T17:30:36.342936+00:00"
     },
     {
       "id": 52,
@@ -53778,7 +53789,7 @@
       "most_recent_date": "2026-10-27",
       "window_end_date": "2026-09-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.199099+00:00"
+      "extracted_at": "2026-12-19T17:30:36.423544+00:00"
     },
     {
       "id": 55,
@@ -53862,7 +53873,7 @@
       "most_recent_date": "2026-07-08",
       "window_end_date": "2026-07-08",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.125633+00:00"
+      "extracted_at": "2026-12-19T17:30:36.335201+00:00"
     },
     {
       "id": 61,
@@ -53904,7 +53915,7 @@
       "most_recent_date": "2026-07-15",
       "window_end_date": "2026-07-15",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.133963+00:00"
+      "extracted_at": "2026-12-19T17:30:36.345966+00:00"
     },
     {
       "id": 64,
@@ -53946,7 +53957,7 @@
       "most_recent_date": "2026-07-15",
       "window_end_date": "2026-07-15",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.123153+00:00"
+      "extracted_at": "2026-12-19T17:30:36.331543+00:00"
     },
     {
       "id": 67,
@@ -54072,7 +54083,7 @@
       "most_recent_date": "2026-11-18",
       "window_end_date": "2026-10-15",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.121948+00:00"
+      "extracted_at": "2026-12-19T17:30:36.330093+00:00"
     },
     {
       "id": 76,
@@ -54156,7 +54167,7 @@
       "most_recent_date": "2026-07-06",
       "window_end_date": "2026-07-06",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.129632+00:00"
+      "extracted_at": "2026-12-19T17:30:36.340766+00:00"
     },
     {
       "id": 82,
@@ -54170,7 +54181,7 @@
       "most_recent_date": "2026-07-16",
       "window_end_date": "2026-07-16",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.112801+00:00"
+      "extracted_at": "2026-12-19T17:30:36.319383+00:00"
     },
     {
       "id": 83,
@@ -54198,7 +54209,7 @@
       "most_recent_date": "2026-11-24",
       "window_end_date": "2026-09-10",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.106489+00:00"
+      "extracted_at": "2026-12-19T17:30:36.311139+00:00"
     },
     {
       "id": 85,
@@ -54408,7 +54419,7 @@
       "most_recent_date": "2026-07-15",
       "window_end_date": "2026-07-15",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.115490+00:00"
+      "extracted_at": "2026-12-19T17:30:36.322634+00:00"
     },
     {
       "id": 100,
@@ -54464,7 +54475,7 @@
       "most_recent_date": "2026-11-23",
       "window_end_date": "2026-09-29",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.164077+00:00"
+      "extracted_at": "2026-12-19T17:30:36.379483+00:00"
     },
     {
       "id": 104,
@@ -54478,7 +54489,7 @@
       "most_recent_date": "2026-11-17",
       "window_end_date": "2026-10-06",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.137611+00:00"
+      "extracted_at": "2026-12-19T17:30:36.349616+00:00"
     },
     {
       "id": 105,
@@ -54520,7 +54531,7 @@
       "most_recent_date": "2026-10-23",
       "window_end_date": "2026-10-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.246182+00:00"
+      "extracted_at": "2026-12-19T17:30:36.469465+00:00"
     },
     {
       "id": 108,
@@ -54534,7 +54545,7 @@
       "most_recent_date": "2026-10-29",
       "window_end_date": "2026-10-29",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.193686+00:00"
+      "extracted_at": "2026-12-19T17:30:36.419528+00:00"
     },
     {
       "id": 109,
@@ -54618,7 +54629,7 @@
       "most_recent_date": "2026-11-16",
       "window_end_date": "2026-09-11",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.206177+00:00"
+      "extracted_at": "2026-12-19T17:30:36.431779+00:00"
     },
     {
       "id": 115,
@@ -54632,7 +54643,7 @@
       "most_recent_date": "2026-10-13",
       "window_end_date": "2026-09-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.141269+00:00"
+      "extracted_at": "2026-12-19T17:30:36.353934+00:00"
     },
     {
       "id": 116,
@@ -54646,7 +54657,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-09-03",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.109699+00:00"
+      "extracted_at": "2026-12-19T17:30:36.315615+00:00"
     },
     {
       "id": 117,
@@ -54660,7 +54671,7 @@
       "most_recent_date": "2026-09-29",
       "window_end_date": "2026-09-29",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.120756+00:00"
+      "extracted_at": "2026-12-19T17:30:36.328678+00:00"
     },
     {
       "id": 118,
@@ -54674,7 +54685,7 @@
       "most_recent_date": "2026-09-18",
       "window_end_date": "2026-09-18",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.123745+00:00"
+      "extracted_at": "2026-12-19T17:30:36.332492+00:00"
     },
     {
       "id": 119,
@@ -54688,7 +54699,7 @@
       "most_recent_date": "2026-07-02",
       "window_end_date": "2026-07-02",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.130854+00:00"
+      "extracted_at": "2026-12-19T17:30:36.342194+00:00"
     },
     {
       "id": 120,
@@ -54702,7 +54713,7 @@
       "most_recent_date": "2026-07-02",
       "window_end_date": "2026-07-02",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.132690+00:00"
+      "extracted_at": "2026-12-19T17:30:36.344361+00:00"
     },
     {
       "id": 121,
@@ -54716,7 +54727,7 @@
       "most_recent_date": "2026-07-08",
       "window_end_date": "2026-07-08",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.135880+00:00"
+      "extracted_at": "2026-12-19T17:30:36.348077+00:00"
     },
     {
       "id": 122,
@@ -54730,7 +54741,7 @@
       "most_recent_date": "2026-07-09",
       "window_end_date": "2026-07-09",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.138784+00:00"
+      "extracted_at": "2026-12-19T17:30:36.350333+00:00"
     },
     {
       "id": 123,
@@ -54744,7 +54755,7 @@
       "most_recent_date": "2026-07-14",
       "window_end_date": "2026-07-14",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.140017+00:00"
+      "extracted_at": "2026-12-19T17:30:36.352163+00:00"
     },
     {
       "id": 124,
@@ -54758,7 +54769,7 @@
       "most_recent_date": "2026-10-22",
       "window_end_date": "2026-07-31",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.140610+00:00"
+      "extracted_at": "2026-12-19T17:30:36.353093+00:00"
     },
     {
       "id": 125,
@@ -54772,7 +54783,7 @@
       "most_recent_date": "2026-11-04",
       "window_end_date": "2026-08-28",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.141900+00:00"
+      "extracted_at": "2026-12-19T17:30:36.354875+00:00"
     },
     {
       "id": 126,
@@ -54786,7 +54797,7 @@
       "most_recent_date": "2026-09-24",
       "window_end_date": "2026-08-28",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.142500+00:00"
+      "extracted_at": "2026-12-19T17:30:36.355930+00:00"
     },
     {
       "id": 127,
@@ -54800,7 +54811,7 @@
       "most_recent_date": "2026-11-05",
       "window_end_date": "2026-09-01",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.144427+00:00"
+      "extracted_at": "2026-12-19T17:30:36.358624+00:00"
     },
     {
       "id": 128,
@@ -54814,7 +54825,7 @@
       "most_recent_date": "2026-10-20",
       "window_end_date": "2026-07-31",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.145006+00:00"
+      "extracted_at": "2026-12-19T17:30:36.359643+00:00"
     },
     {
       "id": 129,
@@ -54842,7 +54853,7 @@
       "most_recent_date": "2026-10-22",
       "window_end_date": "2026-08-27",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.146220+00:00"
+      "extracted_at": "2026-12-19T17:30:36.361480+00:00"
     },
     {
       "id": 131,
@@ -54856,7 +54867,7 @@
       "most_recent_date": "2026-10-16",
       "window_end_date": "2026-08-11",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.147250+00:00"
+      "extracted_at": "2026-12-19T17:30:36.362255+00:00"
     },
     {
       "id": 132,
@@ -54870,7 +54881,7 @@
       "most_recent_date": "2026-11-12",
       "window_end_date": "2026-08-24",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.147909+00:00"
+      "extracted_at": "2026-12-19T17:30:36.362989+00:00"
     },
     {
       "id": 133,
@@ -54898,7 +54909,7 @@
       "most_recent_date": "2026-08-31",
       "window_end_date": "2026-08-31",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.149574+00:00"
+      "extracted_at": "2026-12-19T17:30:36.364482+00:00"
     },
     {
       "id": 135,
@@ -54912,7 +54923,7 @@
       "most_recent_date": "2026-11-17",
       "window_end_date": "2026-09-03",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.150185+00:00"
+      "extracted_at": "2026-12-19T17:30:36.365250+00:00"
     },
     {
       "id": 136,
@@ -54926,7 +54937,7 @@
       "most_recent_date": "2026-10-21",
       "window_end_date": "2026-09-21",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.150796+00:00"
+      "extracted_at": "2026-12-19T17:30:36.366023+00:00"
     },
     {
       "id": 137,
@@ -54940,7 +54951,7 @@
       "most_recent_date": "2026-11-17",
       "window_end_date": "2026-09-11",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.151450+00:00"
+      "extracted_at": "2026-12-19T17:30:36.366824+00:00"
     },
     {
       "id": 138,
@@ -54954,7 +54965,7 @@
       "most_recent_date": "2026-11-16",
       "window_end_date": "2026-10-09",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.152046+00:00"
+      "extracted_at": "2026-12-19T17:30:36.367531+00:00"
     },
     {
       "id": 139,
@@ -54968,7 +54979,7 @@
       "most_recent_date": "2026-09-01",
       "window_end_date": "2026-09-01",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.153325+00:00"
+      "extracted_at": "2026-12-19T17:30:36.368983+00:00"
     },
     {
       "id": 140,
@@ -54996,7 +55007,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-10-27",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.154542+00:00"
+      "extracted_at": "2026-12-19T17:30:36.370933+00:00"
     },
     {
       "id": 142,
@@ -55010,7 +55021,7 @@
       "most_recent_date": "2026-11-13",
       "window_end_date": "2026-08-24",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.155168+00:00"
+      "extracted_at": "2026-12-19T17:30:36.371695+00:00"
     },
     {
       "id": 143,
@@ -55024,7 +55035,7 @@
       "most_recent_date": "2026-11-25",
       "window_end_date": "2026-08-07",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.155769+00:00"
+      "extracted_at": "2026-12-19T17:30:36.372394+00:00"
     },
     {
       "id": 144,
@@ -55052,7 +55063,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-09-29",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.157632+00:00"
+      "extracted_at": "2026-12-19T17:30:36.374958+00:00"
     },
     {
       "id": 146,
@@ -55080,7 +55091,7 @@
       "most_recent_date": "2026-11-02",
       "window_end_date": "2026-09-04",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.160595+00:00"
+      "extracted_at": "2026-12-19T17:30:36.376598+00:00"
     },
     {
       "id": 148,
@@ -55108,7 +55119,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-10-19",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.163397+00:00"
+      "extracted_at": "2026-12-19T17:30:36.378488+00:00"
     },
     {
       "id": 150,
@@ -55122,7 +55133,7 @@
       "most_recent_date": "2026-10-28",
       "window_end_date": "2026-10-28",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.164759+00:00"
+      "extracted_at": "2026-12-19T17:30:36.380591+00:00"
     },
     {
       "id": 151,
@@ -55136,7 +55147,7 @@
       "most_recent_date": "2026-11-25",
       "window_end_date": "2026-09-10",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.165377+00:00"
+      "extracted_at": "2026-12-19T17:30:36.381373+00:00"
     },
     {
       "id": 152,
@@ -55150,7 +55161,7 @@
       "most_recent_date": "2026-11-27",
       "window_end_date": "2026-10-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.165983+00:00"
+      "extracted_at": "2026-12-19T17:30:36.382157+00:00"
     },
     {
       "id": 153,
@@ -55164,7 +55175,7 @@
       "most_recent_date": "2026-11-18",
       "window_end_date": "2026-09-11",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.166594+00:00"
+      "extracted_at": "2026-12-19T17:30:36.382945+00:00"
     },
     {
       "id": 154,
@@ -55178,7 +55189,7 @@
       "most_recent_date": "2026-09-15",
       "window_end_date": "2026-08-17",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.167188+00:00"
+      "extracted_at": "2026-12-19T17:30:36.383788+00:00"
     },
     {
       "id": 155,
@@ -55192,7 +55203,7 @@
       "most_recent_date": "2026-11-09",
       "window_end_date": "2026-08-26",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.167823+00:00"
+      "extracted_at": "2026-12-19T17:30:36.384569+00:00"
     },
     {
       "id": 156,
@@ -55206,7 +55217,7 @@
       "most_recent_date": "2026-11-27",
       "window_end_date": "2026-08-30",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.168452+00:00"
+      "extracted_at": "2026-12-19T17:30:36.385586+00:00"
     },
     {
       "id": 157,
@@ -55248,7 +55259,7 @@
       "most_recent_date": "2026-11-25",
       "window_end_date": "2026-09-04",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.170256+00:00"
+      "extracted_at": "2026-12-19T17:30:36.388104+00:00"
     },
     {
       "id": 160,
@@ -55262,7 +55273,7 @@
       "most_recent_date": "2026-10-26",
       "window_end_date": "2026-10-26",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.170834+00:00"
+      "extracted_at": "2026-12-19T17:30:36.388890+00:00"
     },
     {
       "id": 161,
@@ -55276,7 +55287,7 @@
       "most_recent_date": "2026-10-26",
       "window_end_date": "2026-07-29",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.171433+00:00"
+      "extracted_at": "2026-12-19T17:30:36.389778+00:00"
     },
     {
       "id": 162,
@@ -55290,7 +55301,7 @@
       "most_recent_date": "2026-10-26",
       "window_end_date": "2026-10-26",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.172022+00:00"
+      "extracted_at": "2026-12-19T17:30:36.390493+00:00"
     },
     {
       "id": 163,
@@ -55304,7 +55315,7 @@
       "most_recent_date": "2026-11-05",
       "window_end_date": "2026-08-31",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.173288+00:00"
+      "extracted_at": "2026-12-19T17:30:36.392801+00:00"
     },
     {
       "id": 164,
@@ -55318,7 +55329,7 @@
       "most_recent_date": "2026-11-05",
       "window_end_date": "2026-08-26",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.173880+00:00"
+      "extracted_at": "2026-12-19T17:30:36.401236+00:00"
     },
     {
       "id": 165,
@@ -55346,7 +55357,7 @@
       "most_recent_date": "2026-11-13",
       "window_end_date": "2026-09-03",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.175048+00:00"
+      "extracted_at": "2026-12-19T17:30:36.404144+00:00"
     },
     {
       "id": 167,
@@ -55374,7 +55385,7 @@
       "most_recent_date": "2026-10-22",
       "window_end_date": "2026-10-12",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.177453+00:00"
+      "extracted_at": "2026-12-19T17:30:36.405752+00:00"
     },
     {
       "id": 169,
@@ -55388,7 +55399,7 @@
       "most_recent_date": "2026-11-17",
       "window_end_date": "2026-08-28",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.178665+00:00"
+      "extracted_at": "2026-12-19T17:30:36.407212+00:00"
     },
     {
       "id": 170,
@@ -55402,7 +55413,7 @@
       "most_recent_date": "2026-10-23",
       "window_end_date": "2026-10-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.182138+00:00"
+      "extracted_at": "2026-12-19T17:30:36.408036+00:00"
     },
     {
       "id": 171,
@@ -55416,7 +55427,7 @@
       "most_recent_date": "2026-09-23",
       "window_end_date": "2026-09-14",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.185517+00:00"
+      "extracted_at": "2026-12-19T17:30:36.408764+00:00"
     },
     {
       "id": 172,
@@ -55444,7 +55455,7 @@
       "most_recent_date": "2026-11-17",
       "window_end_date": "2026-09-10",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.186946+00:00"
+      "extracted_at": "2026-12-19T17:30:36.410210+00:00"
     },
     {
       "id": 174,
@@ -55458,7 +55469,7 @@
       "most_recent_date": "2026-10-15",
       "window_end_date": "2026-10-15",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.187582+00:00"
+      "extracted_at": "2026-12-19T17:30:36.410927+00:00"
     },
     {
       "id": 175,
@@ -55472,7 +55483,7 @@
       "most_recent_date": "2026-11-09",
       "window_end_date": "2026-09-25",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.188211+00:00"
+      "extracted_at": "2026-12-19T17:30:36.411696+00:00"
     },
     {
       "id": 176,
@@ -55486,7 +55497,7 @@
       "most_recent_date": "2026-07-31",
       "window_end_date": "2026-07-31",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.188839+00:00"
+      "extracted_at": "2026-12-19T17:30:36.412406+00:00"
     },
     {
       "id": 177,
@@ -55500,7 +55511,7 @@
       "most_recent_date": "2026-11-23",
       "window_end_date": "2026-09-02",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.189434+00:00"
+      "extracted_at": "2026-12-19T17:30:36.413150+00:00"
     },
     {
       "id": 178,
@@ -55514,7 +55525,7 @@
       "most_recent_date": "2026-11-25",
       "window_end_date": "2026-10-16",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.190093+00:00"
+      "extracted_at": "2026-12-19T17:30:36.413928+00:00"
     },
     {
       "id": 179,
@@ -55528,7 +55539,7 @@
       "most_recent_date": "2026-11-04",
       "window_end_date": "2026-09-14",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.190724+00:00"
+      "extracted_at": "2026-12-19T17:30:36.414892+00:00"
     },
     {
       "id": 180,
@@ -55542,7 +55553,7 @@
       "most_recent_date": "2026-10-26",
       "window_end_date": "2026-08-07",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.191325+00:00"
+      "extracted_at": "2026-12-19T17:30:36.415595+00:00"
     },
     {
       "id": 181,
@@ -55570,7 +55581,7 @@
       "most_recent_date": "2026-11-24",
       "window_end_date": "2026-10-13",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.193085+00:00"
+      "extracted_at": "2026-12-19T17:30:36.418556+00:00"
     },
     {
       "id": 183,
@@ -55584,7 +55595,7 @@
       "most_recent_date": "2026-11-24",
       "window_end_date": "2026-10-30",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.194327+00:00"
+      "extracted_at": "2026-12-19T17:30:36.420415+00:00"
     },
     {
       "id": 184,
@@ -55598,7 +55609,7 @@
       "most_recent_date": "2026-11-18",
       "window_end_date": "2026-09-17",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.195007+00:00"
+      "extracted_at": "2026-12-19T17:30:36.421251+00:00"
     },
     {
       "id": 185,
@@ -55626,7 +55637,7 @@
       "most_recent_date": "2026-11-11",
       "window_end_date": "2026-09-24",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.197167+00:00"
+      "extracted_at": "2026-12-19T17:30:36.422734+00:00"
     },
     {
       "id": 187,
@@ -55640,7 +55651,7 @@
       "most_recent_date": "2026-11-06",
       "window_end_date": "2026-08-31",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.199766+00:00"
+      "extracted_at": "2026-12-19T17:30:36.424259+00:00"
     },
     {
       "id": 188,
@@ -55654,7 +55665,7 @@
       "most_recent_date": "2026-11-23",
       "window_end_date": "2026-09-10",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.201698+00:00"
+      "extracted_at": "2026-12-19T17:30:36.426580+00:00"
     },
     {
       "id": 189,
@@ -55682,7 +55693,7 @@
       "most_recent_date": "2026-09-01",
       "window_end_date": "2026-09-01",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.203065+00:00"
+      "extracted_at": "2026-12-19T17:30:36.428135+00:00"
     },
     {
       "id": 191,
@@ -55724,7 +55735,7 @@
       "most_recent_date": "2026-09-08",
       "window_end_date": "2026-09-08",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.204916+00:00"
+      "extracted_at": "2026-12-19T17:30:36.430367+00:00"
     },
     {
       "id": 194,
@@ -55738,7 +55749,7 @@
       "most_recent_date": "2026-11-17",
       "window_end_date": "2026-10-08",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.205552+00:00"
+      "extracted_at": "2026-12-19T17:30:36.431056+00:00"
     },
     {
       "id": 195,
@@ -55752,7 +55763,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-09-24",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.206760+00:00"
+      "extracted_at": "2026-12-19T17:30:36.432618+00:00"
     },
     {
       "id": 196,
@@ -55766,7 +55777,7 @@
       "most_recent_date": "2026-09-29",
       "window_end_date": "2026-09-11",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.207421+00:00"
+      "extracted_at": "2026-12-19T17:30:36.433608+00:00"
     },
     {
       "id": 197,
@@ -55780,7 +55791,7 @@
       "most_recent_date": "2026-11-10",
       "window_end_date": "2026-09-26",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.208850+00:00"
+      "extracted_at": "2026-12-19T17:30:36.434566+00:00"
     },
     {
       "id": 198,
@@ -55794,7 +55805,7 @@
       "most_recent_date": "2026-11-10",
       "window_end_date": "2026-08-27",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.209430+00:00"
+      "extracted_at": "2026-12-19T17:30:36.435397+00:00"
     },
     {
       "id": 199,
@@ -55808,7 +55819,7 @@
       "most_recent_date": "2026-11-23",
       "window_end_date": "2026-09-11",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.209988+00:00"
+      "extracted_at": "2026-12-19T17:30:36.436276+00:00"
     },
     {
       "id": 200,
@@ -55822,7 +55833,7 @@
       "most_recent_date": "2026-10-07",
       "window_end_date": "2026-09-25",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.210702+00:00"
+      "extracted_at": "2026-12-19T17:30:36.437249+00:00"
     },
     {
       "id": 201,
@@ -55850,7 +55861,7 @@
       "most_recent_date": "2026-11-16",
       "window_end_date": "2026-09-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.212019+00:00"
+      "extracted_at": "2026-12-19T17:30:36.439172+00:00"
     },
     {
       "id": 203,
@@ -55864,7 +55875,7 @@
       "most_recent_date": "2026-09-01",
       "window_end_date": "2026-09-01",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.212627+00:00"
+      "extracted_at": "2026-12-19T17:30:36.439903+00:00"
     },
     {
       "id": 204,
@@ -55878,7 +55889,7 @@
       "most_recent_date": "2026-09-02",
       "window_end_date": "2026-09-02",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.213272+00:00"
+      "extracted_at": "2026-12-19T17:30:36.440619+00:00"
     },
     {
       "id": 205,
@@ -55892,7 +55903,7 @@
       "most_recent_date": "2026-10-09",
       "window_end_date": "2026-10-09",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.214563+00:00"
+      "extracted_at": "2026-12-19T17:30:36.442132+00:00"
     },
     {
       "id": 206,
@@ -55906,7 +55917,7 @@
       "most_recent_date": "2026-11-13",
       "window_end_date": "2026-09-18",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.215157+00:00"
+      "extracted_at": "2026-12-19T17:30:36.442835+00:00"
     },
     {
       "id": 207,
@@ -55920,7 +55931,7 @@
       "most_recent_date": "2026-11-06",
       "window_end_date": "2026-09-24",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.215762+00:00"
+      "extracted_at": "2026-12-19T17:30:36.443641+00:00"
     },
     {
       "id": 208,
@@ -55934,7 +55945,7 @@
       "most_recent_date": "2026-11-23",
       "window_end_date": "2026-09-22",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.216377+00:00"
+      "extracted_at": "2026-12-19T17:30:36.444377+00:00"
     },
     {
       "id": 209,
@@ -55948,7 +55959,7 @@
       "most_recent_date": "2026-11-16",
       "window_end_date": "2026-10-01",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.218775+00:00"
+      "extracted_at": "2026-12-19T17:30:36.446717+00:00"
     },
     {
       "id": 210,
@@ -55990,7 +56001,7 @@
       "most_recent_date": "2026-11-10",
       "window_end_date": "2026-09-22",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.220587+00:00"
+      "extracted_at": "2026-12-19T17:30:36.449160+00:00"
     },
     {
       "id": 213,
@@ -56004,7 +56015,7 @@
       "most_recent_date": "2026-09-23",
       "window_end_date": "2026-09-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.221180+00:00"
+      "extracted_at": "2026-12-19T17:30:36.449909+00:00"
     },
     {
       "id": 214,
@@ -56032,7 +56043,7 @@
       "most_recent_date": "2026-09-22",
       "window_end_date": "2026-09-22",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.223599+00:00"
+      "extracted_at": "2026-12-19T17:30:36.453203+00:00"
     },
     {
       "id": 216,
@@ -56046,7 +56057,7 @@
       "most_recent_date": "2026-11-13",
       "window_end_date": "2026-10-14",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.224167+00:00"
+      "extracted_at": "2026-12-19T17:30:36.454102+00:00"
     },
     {
       "id": 217,
@@ -56060,7 +56071,7 @@
       "most_recent_date": "2026-10-13",
       "window_end_date": "2026-10-13",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.224791+00:00"
+      "extracted_at": "2026-12-19T17:30:36.454822+00:00"
     },
     {
       "id": 218,
@@ -56074,7 +56085,7 @@
       "most_recent_date": "2026-10-16",
       "window_end_date": "2026-10-16",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.226390+00:00"
+      "extracted_at": "2026-12-19T17:30:36.455686+00:00"
     },
     {
       "id": 219,
@@ -56088,7 +56099,7 @@
       "most_recent_date": "2026-10-28",
       "window_end_date": "2026-10-13",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.227091+00:00"
+      "extracted_at": "2026-12-19T17:30:36.456619+00:00"
     },
     {
       "id": 220,
@@ -56102,7 +56113,7 @@
       "most_recent_date": "2026-10-14",
       "window_end_date": "2026-10-14",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.237401+00:00"
+      "extracted_at": "2026-12-19T17:30:36.457608+00:00"
     },
     {
       "id": 221,
@@ -56130,7 +56141,7 @@
       "most_recent_date": "2026-11-13",
       "window_end_date": "2026-09-08",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.238710+00:00"
+      "extracted_at": "2026-12-19T17:30:36.459131+00:00"
     },
     {
       "id": 223,
@@ -56144,7 +56155,7 @@
       "most_recent_date": "2026-11-25",
       "window_end_date": "2026-10-13",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.239348+00:00"
+      "extracted_at": "2026-12-19T17:30:36.459920+00:00"
     },
     {
       "id": 224,
@@ -56158,7 +56169,7 @@
       "most_recent_date": "2026-11-23",
       "window_end_date": "2026-10-22",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.241105+00:00"
+      "extracted_at": "2026-12-19T17:30:36.462653+00:00"
     },
     {
       "id": 225,
@@ -56172,7 +56183,7 @@
       "most_recent_date": "2026-10-07",
       "window_end_date": "2026-10-07",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.241760+00:00"
+      "extracted_at": "2026-12-19T17:30:36.463392+00:00"
     },
     {
       "id": 226,
@@ -56186,7 +56197,7 @@
       "most_recent_date": "2026-10-06",
       "window_end_date": "2026-10-06",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.242416+00:00"
+      "extracted_at": "2026-12-19T17:30:36.464154+00:00"
     },
     {
       "id": 227,
@@ -56200,7 +56211,7 @@
       "most_recent_date": "2026-11-17",
       "window_end_date": "2026-10-06",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.243050+00:00"
+      "extracted_at": "2026-12-19T17:30:36.465491+00:00"
     },
     {
       "id": 228,
@@ -56214,7 +56225,7 @@
       "most_recent_date": "2026-10-22",
       "window_end_date": "2026-10-22",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.243740+00:00"
+      "extracted_at": "2026-12-19T17:30:36.466349+00:00"
     },
     {
       "id": 229,
@@ -56228,7 +56239,7 @@
       "most_recent_date": "2026-10-23",
       "window_end_date": "2026-10-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.244346+00:00"
+      "extracted_at": "2026-12-19T17:30:36.467101+00:00"
     },
     {
       "id": 230,
@@ -56242,7 +56253,7 @@
       "most_recent_date": "2026-11-12",
       "window_end_date": "2026-10-21",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.244985+00:00"
+      "extracted_at": "2026-12-19T17:30:36.467916+00:00"
     },
     {
       "id": 231,
@@ -56256,7 +56267,7 @@
       "most_recent_date": "2026-10-14",
       "window_end_date": "2026-10-14",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.249568+00:00"
+      "extracted_at": "2026-12-19T17:30:36.473164+00:00"
     },
     {
       "id": 232,
@@ -56270,7 +56281,7 @@
       "most_recent_date": "2026-10-14",
       "window_end_date": "2026-10-14",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.250830+00:00"
+      "extracted_at": "2026-12-19T17:30:36.475108+00:00"
     },
     {
       "id": 233,
@@ -56284,7 +56295,7 @@
       "most_recent_date": "2026-10-19",
       "window_end_date": "2026-10-19",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.252607+00:00"
+      "extracted_at": "2026-12-19T17:30:36.478228+00:00"
     },
     {
       "id": 234,
@@ -56320,13 +56331,13 @@
       "manufacturer": "FORD MOTOR COMPANY",
       "model_or_identifier": "EXPEDITION",
       "category": "",
-      "count_in_window": 20,
+      "count_in_window": 19,
       "window_days": 45,
-      "lifetime_count": 749,
-      "most_recent_date": "2026-12-16",
+      "lifetime_count": 750,
+      "most_recent_date": "2026-12-17",
       "window_end_date": "2026-07-31",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.449333+00:00"
+      "extracted_at": "2026-12-19T17:31:06.433218+00:00"
     },
     {
       "id": 237,
@@ -56410,7 +56421,7 @@
       "most_recent_date": "2026-11-19",
       "window_end_date": "2026-10-08",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.453057+00:00"
+      "extracted_at": "2026-12-19T17:31:06.436786+00:00"
     },
     {
       "id": 243,
@@ -56438,7 +56449,7 @@
       "most_recent_date": "2026-12-12",
       "window_end_date": "2026-08-27",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.454986+00:00"
+      "extracted_at": "2026-12-19T17:31:06.439739+00:00"
     },
     {
       "id": 245,
@@ -56480,7 +56491,7 @@
       "most_recent_date": "2026-12-15",
       "window_end_date": "2026-10-10",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.457487+00:00"
+      "extracted_at": "2026-12-19T17:31:06.443465+00:00"
     },
     {
       "id": 248,
@@ -56494,7 +56505,7 @@
       "most_recent_date": "2026-12-02",
       "window_end_date": "2026-10-20",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.458081+00:00"
+      "extracted_at": "2026-12-19T17:31:06.444380+00:00"
     },
     {
       "id": 249,
@@ -56522,7 +56533,7 @@
       "most_recent_date": "2026-12-07",
       "window_end_date": "2026-11-09",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.459893+00:00"
+      "extracted_at": "2026-12-19T17:31:06.447181+00:00"
     },
     {
       "id": 251,
@@ -56550,7 +56561,7 @@
       "most_recent_date": "2026-12-16",
       "window_end_date": "2026-10-23",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.461729+00:00"
+      "extracted_at": "2026-12-19T17:31:06.448922+00:00"
     },
     {
       "id": 253,
@@ -56620,7 +56631,7 @@
       "most_recent_date": "2026-10-22",
       "window_end_date": "2026-07-21",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.119499+00:00"
+      "extracted_at": "2026-12-19T17:30:36.327166+00:00"
     },
     {
       "id": 305,
@@ -56634,7 +56645,7 @@
       "most_recent_date": "2026-07-10",
       "window_end_date": "2026-07-10",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.127045+00:00"
+      "extracted_at": "2026-12-19T17:30:36.336141+00:00"
     },
     {
       "id": 311,
@@ -56648,7 +56659,7 @@
       "most_recent_date": "2026-11-23",
       "window_end_date": "2026-08-11",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.133358+00:00"
+      "extracted_at": "2026-12-19T17:30:36.345175+00:00"
     },
     {
       "id": 317,
@@ -56690,7 +56701,7 @@
       "most_recent_date": "2026-11-16",
       "window_end_date": "2026-07-09",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.120152+00:00"
+      "extracted_at": "2026-12-19T17:30:36.327903+00:00"
     },
     {
       "id": 356,
@@ -56704,7 +56715,7 @@
       "most_recent_date": "2026-07-09",
       "window_end_date": "2026-07-09",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.111556+00:00"
+      "extracted_at": "2026-12-19T17:30:36.317473+00:00"
     },
     {
       "id": 362,
@@ -56718,7 +56729,7 @@
       "most_recent_date": "2026-07-20",
       "window_end_date": "2026-07-20",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.125023+00:00"
+      "extracted_at": "2026-12-19T17:30:36.334252+00:00"
     },
     {
       "id": 478,
@@ -56732,7 +56743,7 @@
       "most_recent_date": "2026-12-10",
       "window_end_date": "2026-11-19",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.445840+00:00"
+      "extracted_at": "2026-12-19T17:31:06.428424+00:00"
     },
     {
       "id": 486,
@@ -56760,7 +56771,7 @@
       "most_recent_date": "2026-12-16",
       "window_end_date": "2026-11-14",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.459286+00:00"
+      "extracted_at": "2026-12-19T17:31:06.446210+00:00"
     },
     {
       "id": 543,
@@ -56774,7 +56785,7 @@
       "most_recent_date": "2026-07-20",
       "window_end_date": "2026-07-20",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.128298+00:00"
+      "extracted_at": "2026-12-19T17:30:36.338364+00:00"
     },
     {
       "id": 545,
@@ -56830,7 +56841,7 @@
       "most_recent_date": "2026-07-16",
       "window_end_date": "2026-07-16",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.117986+00:00"
+      "extracted_at": "2026-12-19T17:30:36.325713+00:00"
     },
     {
       "id": 1251,
@@ -56844,7 +56855,7 @@
       "most_recent_date": "2026-12-09",
       "window_end_date": "2026-11-20",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.452405+00:00"
+      "extracted_at": "2026-12-19T17:31:06.435940+00:00"
     },
     {
       "id": 1257,
@@ -56872,7 +56883,7 @@
       "most_recent_date": "2026-11-18",
       "window_end_date": "2026-10-09",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.110916+00:00"
+      "extracted_at": "2026-12-19T17:30:36.316509+00:00"
     },
     {
       "id": 1496,
@@ -56900,7 +56911,7 @@
       "most_recent_date": "2026-12-16",
       "window_end_date": "2026-08-07",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.456193+00:00"
+      "extracted_at": "2026-12-19T17:31:06.441706+00:00"
     },
     {
       "id": 1505,
@@ -56914,7 +56925,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-09-18",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.460483+00:00"
+      "extracted_at": "2026-12-19T17:31:06.448013+00:00"
     },
     {
       "id": 1735,
@@ -56950,13 +56961,13 @@
       "manufacturer": "THORATEC CORPORATION",
       "model_or_identifier": "106524US",
       "category": "",
-      "count_in_window": 65,
+      "count_in_window": 60,
       "window_days": 45,
       "lifetime_count": 65,
       "most_recent_date": "2026-07-22",
       "window_end_date": "2026-07-22",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.107201+00:00"
+      "extracted_at": "2026-12-19T17:30:36.312034+00:00"
     },
     {
       "id": 1763,
@@ -56970,7 +56981,7 @@
       "most_recent_date": "2026-07-21",
       "window_end_date": "2026-07-21",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.121349+00:00"
+      "extracted_at": "2026-12-19T17:30:36.329350+00:00"
     },
     {
       "id": 1764,
@@ -56984,7 +56995,7 @@
       "most_recent_date": "2026-07-17",
       "window_end_date": "2026-07-17",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.114018+00:00"
+      "extracted_at": "2026-12-19T17:30:36.320934+00:00"
     },
     {
       "id": 1766,
@@ -56998,7 +57009,7 @@
       "most_recent_date": "2026-07-22",
       "window_end_date": "2026-07-22",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.113394+00:00"
+      "extracted_at": "2026-12-19T17:30:36.320123+00:00"
     },
     {
       "id": 1770,
@@ -57012,7 +57023,7 @@
       "most_recent_date": "2026-07-20",
       "window_end_date": "2026-07-20",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.130250+00:00"
+      "extracted_at": "2026-12-19T17:30:36.341489+00:00"
     },
     {
       "id": 1775,
@@ -57022,11 +57033,11 @@
       "category": "",
       "count_in_window": 12,
       "window_days": 45,
-      "lifetime_count": 13,
+      "lifetime_count": 12,
       "most_recent_date": "2026-07-17",
       "window_end_date": "2026-07-17",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.104250+00:00"
+      "extracted_at": "2026-12-19T17:30:36.339228+00:00"
     },
     {
       "id": 1778,
@@ -57040,7 +57051,7 @@
       "most_recent_date": "2026-07-21",
       "window_end_date": "2026-07-21",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.139415+00:00"
+      "extracted_at": "2026-12-19T17:30:36.351272+00:00"
     },
     {
       "id": 1784,
@@ -57068,7 +57079,7 @@
       "most_recent_date": "2026-07-21",
       "window_end_date": "2026-07-21",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.117381+00:00"
+      "extracted_at": "2026-12-19T17:30:36.324922+00:00"
     },
     {
       "id": 1947,
@@ -57082,7 +57093,7 @@
       "most_recent_date": "2026-12-16",
       "window_end_date": "2026-08-07",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.448577+00:00"
+      "extracted_at": "2026-12-19T17:31:06.431254+00:00"
     },
     {
       "id": 1949,
@@ -57096,7 +57107,7 @@
       "most_recent_date": "2026-12-07",
       "window_end_date": "2026-08-05",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.450801+00:00"
+      "extracted_at": "2026-12-19T17:31:06.435063+00:00"
     },
     {
       "id": 1954,
@@ -57110,7 +57121,7 @@
       "most_recent_date": "2026-12-16",
       "window_end_date": "2026-11-26",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.453738+00:00"
+      "extracted_at": "2026-12-19T17:31:06.437759+00:00"
     },
     {
       "id": 1960,
@@ -57124,7 +57135,7 @@
       "most_recent_date": "2026-12-16",
       "window_end_date": "2026-09-05",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.458691+00:00"
+      "extracted_at": "2026-12-19T17:31:06.445303+00:00"
     },
     {
       "id": 1964,
@@ -57180,7 +57191,7 @@
       "most_recent_date": "2026-11-01",
       "window_end_date": "2026-10-06",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.135197+00:00"
+      "extracted_at": "2026-12-19T17:30:36.347346+00:00"
     },
     {
       "id": 2591,
@@ -57208,7 +57219,7 @@
       "most_recent_date": "2026-10-07",
       "window_end_date": "2026-10-07",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.156425+00:00"
+      "extracted_at": "2026-12-19T17:30:36.373156+00:00"
     },
     {
       "id": 2673,
@@ -57222,7 +57233,7 @@
       "most_recent_date": "2026-09-22",
       "window_end_date": "2026-08-04",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.129044+00:00"
+      "extracted_at": "2026-12-19T17:30:36.340011+00:00"
     },
     {
       "id": 2687,
@@ -57236,7 +57247,7 @@
       "most_recent_date": "2026-08-04",
       "window_end_date": "2026-08-04",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.143801+00:00"
+      "extracted_at": "2026-12-19T17:30:36.357877+00:00"
     },
     {
       "id": 2700,
@@ -57250,7 +57261,7 @@
       "most_recent_date": "2026-08-04",
       "window_end_date": "2026-08-04",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.152671+00:00"
+      "extracted_at": "2026-12-19T17:30:36.368228+00:00"
     },
     {
       "id": 2810,
@@ -57334,7 +57345,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-11-20",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.127689+00:00"
+      "extracted_at": "2026-12-19T17:30:36.337077+00:00"
     },
     {
       "id": 3079,
@@ -57348,7 +57359,7 @@
       "most_recent_date": "2026-11-20",
       "window_end_date": "2026-11-20",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.114617+00:00"
+      "extracted_at": "2026-12-19T17:30:36.321800+00:00"
     },
     {
       "id": 3106,
@@ -57362,7 +57373,7 @@
       "most_recent_date": "2026-11-24",
       "window_end_date": "2026-11-05",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.145593+00:00"
+      "extracted_at": "2026-12-19T17:30:36.360578+00:00"
     },
     {
       "id": 3110,
@@ -57376,7 +57387,7 @@
       "most_recent_date": "2026-11-26",
       "window_end_date": "2026-11-16",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.148962+00:00"
+      "extracted_at": "2026-12-19T17:30:36.363694+00:00"
     },
     {
       "id": 3118,
@@ -57390,7 +57401,7 @@
       "most_recent_date": "2026-11-01",
       "window_end_date": "2026-11-01",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.153935+00:00"
+      "extracted_at": "2026-12-19T17:30:36.370138+00:00"
     },
     {
       "id": 3122,
@@ -57404,7 +57415,7 @@
       "most_recent_date": "2026-11-23",
       "window_end_date": "2026-11-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.157028+00:00"
+      "extracted_at": "2026-12-19T17:30:36.373988+00:00"
     },
     {
       "id": 3124,
@@ -57418,7 +57429,7 @@
       "most_recent_date": "2026-11-26",
       "window_end_date": "2026-11-26",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.159137+00:00"
+      "extracted_at": "2026-12-19T17:30:36.375804+00:00"
     },
     {
       "id": 3126,
@@ -57432,7 +57443,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-11-30",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.161256+00:00"
+      "extracted_at": "2026-12-19T17:30:36.377465+00:00"
     },
     {
       "id": 3136,
@@ -57446,7 +57457,7 @@
       "most_recent_date": "2026-11-04",
       "window_end_date": "2026-11-04",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.169052+00:00"
+      "extracted_at": "2026-12-19T17:30:36.386379+00:00"
     },
     {
       "id": 3137,
@@ -57460,7 +57471,7 @@
       "most_recent_date": "2026-11-16",
       "window_end_date": "2026-11-16",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.169656+00:00"
+      "extracted_at": "2026-12-19T17:30:36.387311+00:00"
     },
     {
       "id": 3142,
@@ -57474,7 +57485,7 @@
       "most_recent_date": "2026-10-16",
       "window_end_date": "2026-08-24",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.172669+00:00"
+      "extracted_at": "2026-12-19T17:30:36.391190+00:00"
     },
     {
       "id": 3145,
@@ -57488,7 +57499,7 @@
       "most_recent_date": "2026-11-19",
       "window_end_date": "2026-11-19",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.174470+00:00"
+      "extracted_at": "2026-12-19T17:30:36.403360+00:00"
     },
     {
       "id": 3147,
@@ -57502,7 +57513,7 @@
       "most_recent_date": "2026-11-17",
       "window_end_date": "2026-11-04",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.176849+00:00"
+      "extracted_at": "2026-12-19T17:30:36.404903+00:00"
     },
     {
       "id": 3149,
@@ -57516,7 +57527,7 @@
       "most_recent_date": "2026-11-24",
       "window_end_date": "2026-11-24",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.178046+00:00"
+      "extracted_at": "2026-12-19T17:30:36.406496+00:00"
     },
     {
       "id": 3153,
@@ -57530,7 +57541,7 @@
       "most_recent_date": "2026-11-21",
       "window_end_date": "2026-11-21",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.186178+00:00"
+      "extracted_at": "2026-12-19T17:30:36.409508+00:00"
     },
     {
       "id": 3162,
@@ -57544,7 +57555,7 @@
       "most_recent_date": "2026-11-24",
       "window_end_date": "2026-11-04",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.191890+00:00"
+      "extracted_at": "2026-12-19T17:30:36.416673+00:00"
     },
     {
       "id": 3163,
@@ -57558,7 +57569,7 @@
       "most_recent_date": "2026-11-27",
       "window_end_date": "2026-11-27",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.192498+00:00"
+      "extracted_at": "2026-12-19T17:30:36.417593+00:00"
     },
     {
       "id": 3167,
@@ -57572,7 +57583,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-11-30",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.195691+00:00"
+      "extracted_at": "2026-12-19T17:30:36.421964+00:00"
     },
     {
       "id": 3171,
@@ -57586,7 +57597,7 @@
       "most_recent_date": "2026-11-25",
       "window_end_date": "2026-11-25",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.200416+00:00"
+      "extracted_at": "2026-12-19T17:30:36.424994+00:00"
     },
     {
       "id": 3172,
@@ -57600,7 +57611,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-11-30",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.201066+00:00"
+      "extracted_at": "2026-12-19T17:30:36.425803+00:00"
     },
     {
       "id": 3174,
@@ -57614,7 +57625,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-11-30",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.202378+00:00"
+      "extracted_at": "2026-12-19T17:30:36.427320+00:00"
     },
     {
       "id": 3176,
@@ -57628,7 +57639,7 @@
       "most_recent_date": "2026-11-20",
       "window_end_date": "2026-11-20",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.203705+00:00"
+      "extracted_at": "2026-12-19T17:30:36.428887+00:00"
     },
     {
       "id": 3177,
@@ -57642,7 +57653,7 @@
       "most_recent_date": "2026-11-24",
       "window_end_date": "2026-11-24",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.204290+00:00"
+      "extracted_at": "2026-12-19T17:30:36.429586+00:00"
     },
     {
       "id": 3186,
@@ -57656,7 +57667,7 @@
       "most_recent_date": "2026-11-09",
       "window_end_date": "2026-11-09",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.211365+00:00"
+      "extracted_at": "2026-12-19T17:30:36.438243+00:00"
     },
     {
       "id": 3190,
@@ -57670,7 +57681,7 @@
       "most_recent_date": "2026-11-17",
       "window_end_date": "2026-11-17",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.213953+00:00"
+      "extracted_at": "2026-12-19T17:30:36.441394+00:00"
     },
     {
       "id": 3195,
@@ -57684,7 +57695,7 @@
       "most_recent_date": "2026-11-25",
       "window_end_date": "2026-11-25",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.216980+00:00"
+      "extracted_at": "2026-12-19T17:30:36.445257+00:00"
     },
     {
       "id": 3196,
@@ -57698,7 +57709,7 @@
       "most_recent_date": "2026-11-24",
       "window_end_date": "2026-11-24",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.217613+00:00"
+      "extracted_at": "2026-12-19T17:30:36.446020+00:00"
     },
     {
       "id": 3198,
@@ -57712,7 +57723,7 @@
       "most_recent_date": "2026-11-27",
       "window_end_date": "2026-11-27",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.219373+00:00"
+      "extracted_at": "2026-12-19T17:30:36.447446+00:00"
     },
     {
       "id": 3199,
@@ -57726,7 +57737,7 @@
       "most_recent_date": "2026-11-25",
       "window_end_date": "2026-11-13",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.220009+00:00"
+      "extracted_at": "2026-12-19T17:30:36.448230+00:00"
     },
     {
       "id": 3202,
@@ -57740,7 +57751,7 @@
       "most_recent_date": "2026-11-25",
       "window_end_date": "2026-11-25",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.221786+00:00"
+      "extracted_at": "2026-12-19T17:30:36.450600+00:00"
     },
     {
       "id": 3203,
@@ -57754,7 +57765,7 @@
       "most_recent_date": "2026-11-24",
       "window_end_date": "2026-11-24",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.222390+00:00"
+      "extracted_at": "2026-12-19T17:30:36.451287+00:00"
     },
     {
       "id": 3204,
@@ -57768,7 +57779,7 @@
       "most_recent_date": "2026-09-25",
       "window_end_date": "2026-09-25",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.223013+00:00"
+      "extracted_at": "2026-12-19T17:30:36.452258+00:00"
     },
     {
       "id": 3211,
@@ -57782,7 +57793,7 @@
       "most_recent_date": "2026-11-04",
       "window_end_date": "2026-11-04",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.238059+00:00"
+      "extracted_at": "2026-12-19T17:30:36.458362+00:00"
     },
     {
       "id": 3214,
@@ -57796,7 +57807,7 @@
       "most_recent_date": "2026-11-23",
       "window_end_date": "2026-11-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.239965+00:00"
+      "extracted_at": "2026-12-19T17:30:36.460982+00:00"
     },
     {
       "id": 3215,
@@ -57810,7 +57821,7 @@
       "most_recent_date": "2026-11-17",
       "window_end_date": "2026-11-17",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.240536+00:00"
+      "extracted_at": "2026-12-19T17:30:36.461848+00:00"
     },
     {
       "id": 3223,
@@ -57824,7 +57835,7 @@
       "most_recent_date": "2026-11-16",
       "window_end_date": "2026-11-16",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.245575+00:00"
+      "extracted_at": "2026-12-19T17:30:36.468694+00:00"
     },
     {
       "id": 3224,
@@ -57838,7 +57849,7 @@
       "most_recent_date": "2026-11-25",
       "window_end_date": "2026-11-25",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.246793+00:00"
+      "extracted_at": "2026-12-19T17:30:36.470478+00:00"
     },
     {
       "id": 3225,
@@ -57852,7 +57863,7 @@
       "most_recent_date": "2026-11-09",
       "window_end_date": "2026-11-09",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.247393+00:00"
+      "extracted_at": "2026-12-19T17:30:36.471416+00:00"
     },
     {
       "id": 3226,
@@ -57866,7 +57877,7 @@
       "most_recent_date": "2026-10-15",
       "window_end_date": "2026-10-15",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.248962+00:00"
+      "extracted_at": "2026-12-19T17:30:36.472233+00:00"
     },
     {
       "id": 3228,
@@ -57880,7 +57891,7 @@
       "most_recent_date": "2026-11-06",
       "window_end_date": "2026-11-06",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.250206+00:00"
+      "extracted_at": "2026-12-19T17:30:36.474102+00:00"
     },
     {
       "id": 3230,
@@ -57894,7 +57905,7 @@
       "most_recent_date": "2026-11-19",
       "window_end_date": "2026-11-19",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.251427+00:00"
+      "extracted_at": "2026-12-19T17:30:36.476121+00:00"
     },
     {
       "id": 3231,
@@ -57908,7 +57919,7 @@
       "most_recent_date": "2026-11-13",
       "window_end_date": "2026-11-13",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.252017+00:00"
+      "extracted_at": "2026-12-19T17:30:36.477123+00:00"
     },
     {
       "id": 3233,
@@ -57922,7 +57933,7 @@
       "most_recent_date": "2026-11-23",
       "window_end_date": "2026-11-23",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.253189+00:00"
+      "extracted_at": "2026-12-19T17:30:36.478940+00:00"
     },
     {
       "id": 3234,
@@ -57936,7 +57947,7 @@
       "most_recent_date": "2026-11-19",
       "window_end_date": "2026-11-19",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.253781+00:00"
+      "extracted_at": "2026-12-19T17:30:36.479908+00:00"
     },
     {
       "id": 3235,
@@ -57950,7 +57961,7 @@
       "most_recent_date": "2026-11-30",
       "window_end_date": "2026-11-30",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.254408+00:00"
+      "extracted_at": "2026-12-19T17:30:36.481138+00:00"
     },
     {
       "id": 3236,
@@ -57964,7 +57975,7 @@
       "most_recent_date": "2026-11-19",
       "window_end_date": "2026-11-19",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.255028+00:00"
+      "extracted_at": "2026-12-19T17:30:36.481911+00:00"
     },
     {
       "id": 3237,
@@ -57978,7 +57989,7 @@
       "most_recent_date": "2026-11-26",
       "window_end_date": "2026-11-26",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.255633+00:00"
+      "extracted_at": "2026-12-19T17:30:36.482717+00:00"
     },
     {
       "id": 3239,
@@ -58006,7 +58017,7 @@
       "most_recent_date": "2026-12-09",
       "window_end_date": "2026-12-09",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.450079+00:00"
+      "extracted_at": "2026-12-19T17:31:06.434184+00:00"
     },
     {
       "id": 3248,
@@ -58034,7 +58045,7 @@
       "most_recent_date": "2026-12-11",
       "window_end_date": "2026-10-25",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.456840+00:00"
+      "extracted_at": "2026-12-19T17:31:06.442543+00:00"
     },
     {
       "id": 3466,
@@ -58076,7 +58087,7 @@
       "most_recent_date": "2026-11-13",
       "window_end_date": "2026-11-13",
       "source_url": "https://api.fda.gov/device/event.json",
-      "extracted_at": "2026-12-18T18:01:28.132064+00:00"
+      "extracted_at": "2026-12-19T17:30:36.343663+00:00"
     },
     {
       "id": 4126,
@@ -58104,7 +58115,7 @@
       "most_recent_date": "2026-12-08",
       "window_end_date": "2026-12-08",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.454377+00:00"
+      "extracted_at": "2026-12-19T17:31:06.438930+00:00"
     },
     {
       "id": 4564,
@@ -58146,7 +58157,7 @@
       "most_recent_date": "2026-12-14",
       "window_end_date": "2026-12-14",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.455596+00:00"
+      "extracted_at": "2026-12-19T17:31:06.440672+00:00"
     },
     {
       "id": 4805,
@@ -58160,7 +58171,7 @@
       "most_recent_date": "2026-12-15",
       "window_end_date": "2026-12-15",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-      "extracted_at": "2026-12-18T18:02:59.447725+00:00"
+      "extracted_at": "2026-12-19T17:31:06.430282+00:00"
     },
     {
       "id": 4810,
@@ -58175,6 +58186,20 @@
       "window_end_date": "2026-12-15",
       "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
       "extracted_at": "2026-12-18T18:02:59.451697+00:00"
+    },
+    {
+      "id": 5025,
+      "source": "nhtsa_odi",
+      "manufacturer": "FORD MOTOR COMPANY",
+      "model_or_identifier": "ESCAPE",
+      "category": "",
+      "count_in_window": 20,
+      "window_days": 45,
+      "lifetime_count": 961,
+      "most_recent_date": "2026-12-16",
+      "window_end_date": "2026-12-16",
+      "source_url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
+      "extracted_at": "2026-12-19T17:31:06.432136+00:00"
     }
   ],
   "firefighter_presumption_pricing": [
@@ -472792,7 +472817,7 @@
     }
   ],
   "leakage_model": {
-    "generated_at": "2026-12-18T18:03:00.116526+00:00",
+    "generated_at": "2026-12-19T17:31:07.248714+00:00",
     "scope_note": "This tests whether presumption-law states and PFAS regulatory/exposure signal correlate -- it does NOT test Bob's sharpest question (litigation substitution: does an easy WC claim path reduce PFAS lawsuits against manufacturers), because this project's own AFFF litigation data has no plaintiff-occupation or plaintiff-home-state field. That real test needs AFFF MDL plaintiff fact sheets, which sit behind PACER's per-page fee -- a real, named, one-time cost, not pulled here.",
     "thin_data_caveat": "Only 16 real pfas_regulation legislative rows exist project-wide -- read the regulation-bill averages as a weak, small-N signal, not a confident finding. The exposure-site comparison (480 real sites) is a larger, more defensible sample.",
     "rows": [
@@ -474096,8 +474121,8 @@
     "oldest_open_signal": "2026-11-15T01:13:18.019909+00:00",
     "by_source": {
       "nhtsa_odi": 23,
-      "cpsc": 3,
-      "maude": 254
+      "maude": 254,
+      "cpsc": 3
     }
   },
   "reserve_development_benchmark": {
@@ -474130,5 +474155,5 @@
       }
     }
   },
-  "generated_at": "2026-12-18T18:03:04.420149+00:00"
+  "generated_at": "2026-12-19T17:31:13.639477+00:00"
 }
