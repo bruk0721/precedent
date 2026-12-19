@@ -417,6 +417,15 @@
         <div id="wl-lever-simulator" style="flex:1;min-width:260px;"></div>
       </div>
     </div>
+    <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;display:none;" id="ontology-sync-card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Ontology Graph sync &amp; cross-binder intelligence</div>
+      <p class="card-sub" style="margin-bottom:10px;">Opt-in, explicit action -- nothing in this run leaves your browser until you click this. Sends this run's insureds (company name, matched peril, LEI if resolved) under the binder ID above to this project's persisted ontology graph, the same graph <a href="../ontology-explorer/">Ontology Explorer</a> reads, then asks the graph a question this page alone can't answer: does any insured in THIS run already share 2+ independent real connections (same peril, same named chemical, same court case, same filing law firm) with an insured in a DIFFERENT binder you've synced before? That's the real cross-binder clash Signal Corroboration and a single bordereau can't see on their own.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+        <button class="btn primary" id="ontology-sync-btn">Sync this run &amp; check for cross-binder connections</button>
+      </div>
+      <div id="ontology-sync-status" class="result-note"></div>
+      <div id="ontology-sync-result"></div>
+    </div>
     <div style="display:flex;align-items:center;gap:8px;margin:4px 0 10px;">
       <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-muted);cursor:pointer;">
         <input type="checkbox" id="compact-view-toggle" checked> Compact view (3-KPI strip + Action Queue) -- on by default; uncheck for the full long-form detail below instead
@@ -586,6 +595,7 @@ const DESK_SECTION_MAP = {
   prequote: ["underwriter"],
   "greenlight-card": ["underwriter"],
   "wording-levers-card": ["underwriter", "pmd"],
+  "ontology-sync-card": ["underwriter", "pmd"],
   "cross-class-card": ["da"],
   "hygiene-card": ["da"],
   "treaty-card": ["pmd"],
@@ -614,6 +624,7 @@ const WORKFLOW_SECTION_MAP = {
   "binder-drift-card": ["binder"],
   "verified-clear-pct-card": ["binder"],
   "wording-levers-card": ["evidence"],
+  "ontology-sync-card": ["evidence"],
   "treaty-card": ["evidence"],
   "policy-structure-card": ["evidence"],
   "pmd-analytics-wrapper": ["evidence"],
@@ -2688,6 +2699,71 @@ async function fetchBinderWordingMechanics() {
   renderWordingLevers();
 }
 
+// Ontology Graph sync & cross-binder intelligence (2026-12-20, "seamless
+// equivalent to Palantir" discussion). The real gap this closes: the
+// ontology graph (ontology_store.py, /v1/ontology/sync,
+// /v1/ontology/discover-connections) has existed for a while, but ONLY
+// as a separate tool (Ontology Explorer) -- nothing on this page, the
+// one underwriters actually run, ever wrote to it or read from it. This
+// wires the two together: an explicit, opt-in sync of this run's own
+// insureds, then a real graph-wide query asking whether any of them
+// already shares 2+ independent connections with an insured in a
+// DIFFERENT binder synced before. Nothing is sent until the button is
+// clicked -- the upload/analysis above stays entirely client-side, same
+// as always.
+function normalizeNameForOntology(name) {
+  return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+}
+async function syncRunToOntologyGraph() {
+  if (!lastRunResult) return;
+  const statusEl = document.getElementById("ontology-sync-status");
+  const resultEl = document.getElementById("ontology-sync-result");
+  const binderId = (document.getElementById("wl-binder-id").value || "").trim();
+  if (!binderId) { statusEl.textContent = "Enter a binder ID above first (same field the Binder Wording Library uses)."; return; }
+  const byName = new Map();
+  for (const c of lastRunResult.clusters) for (const [name, entry] of c.insureds) byName.set(name, c.key);
+  for (const iso of lastRunResult.isolated) byName.set(iso.entry.row.insuredName, iso.key);
+  const capped = lastRunResult.perInsured.slice(0, 50);
+  const truncated = lastRunResult.perInsured.length > 50;
+  const insureds = capped.map(p => ({
+    company_name: p.row.insuredName,
+    peril_category: byName.get(p.row.insuredName) || null,
+    lei: p.row.lei || null,
+  }));
+  statusEl.textContent = `Syncing ${insureds.length} insured(s)${truncated ? ` (capped at 50 of ${lastRunResult.perInsured.length} -- the sync endpoint's own real per-call limit)` : ""}...`;
+  resultEl.innerHTML = "";
+  try {
+    const apiBase = (window.PRECEDENT_API_BASE || "").replace(/\/$/, "");
+    const syncRes = await fetch(`${apiBase}/v1/ontology/sync`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ binder_id: binderId, insureds }),
+    });
+    const syncData = await syncRes.json();
+    if (syncData.synced === false) { statusEl.textContent = `Not synced: ${esc(syncData.reason || "unknown reason")}`; return; }
+    const discRes = await fetch(`${apiBase}/v1/ontology/discover-connections?min_shared_hubs=2`);
+    const discData = await discRes.json();
+    const thisRunIds = new Set(insureds.map(i => `insured:${binderId}:${normalizeNameForOntology(i.company_name)}`));
+    // LEI-keyed insureds get a global id instead -- same scheme as insured_object_id's
+    // own fallback logic, so a well-formed LEI is checked under its global form too.
+    for (const i of insureds) if (i.lei) thisRunIds.add(`insured:lei:${String(i.lei).trim().toUpperCase()}`);
+    const matches = (discData.pairs || []).filter(c =>
+      thisRunIds.has(c.insured_a) || thisRunIds.has(c.insured_b));
+    statusEl.innerHTML = `Synced ${insureds.length} insured(s) to binder <b>${esc(binderId)}</b>. Objects: ${syncData.objects_created || 0} created, ${syncData.objects_updated || 0} updated. Graph-wide scan found <b>${matches.length}</b> multi-path connection(s) touching this run's insureds.`;
+    if (matches.length) {
+      resultEl.innerHTML = `<div style="margin-top:10px;"><b>Cross-binder connections involving this run:</b><br>` + matches.map(m => {
+        const mine = thisRunIds.has(m.insured_a) ? m.insured_a_company_name : m.insured_b_company_name;
+        const other = thisRunIds.has(m.insured_a) ? m.insured_b_company_name : m.insured_a_company_name;
+        const otherBinders = thisRunIds.has(m.insured_a) ? m.insured_b_binders : m.insured_a_binders;
+        return `<div class="insured-line">${esc(mine)} shares <b>${m.shared_hub_count} independent connection(s)</b> with ${esc(other || "an insured")}${otherBinders && otherBinders.length ? ` (binder(s): ${otherBinders.map(esc).join(", ")})` : ""}${m.cross_binder ? " -- <b>cross-binder</b>" : ""}</div>`;
+      }).join("") + `<p class="empty-note" style="margin-top:8px;">Real graph-wide scan (bounded, not exhaustive -- see <a href="../ontology-explorer/">Ontology Explorer</a> for the full methodology and per-object detail), not a new classification: a shared peril, chemical, court case, or filing law firm already in this project's data.</p></div>`;
+    } else {
+      resultEl.innerHTML = `<p class="empty-note" style="margin-top:8px;">No multi-path connection found touching this run's insureds yet -- either genuinely none exist, or the other side hasn't been synced to the graph. This is a real "not found," not "confirmed clean."</p>`;
+    }
+  } catch (e) {
+    statusEl.textContent = "Could not reach the API (" + esc(String(e.message || e)) + ").";
+  }
+}
+
 function renderBatchClauseStress(result) {
   if (!fetchedWordingMechanics) return "";
   const ce = fetchedWordingMechanics.clause_extraction || {};
@@ -3629,6 +3705,7 @@ async function runPortfolioCheck(rows) {
   document.getElementById("wording-reference-callout").innerHTML = renderWordingReferenceCards(result);
   document.getElementById("liability-rds-callout").innerHTML = renderLiabilityRdsPackager(result);
   document.getElementById("wording-levers-card").style.display = result.clusters.length ? "block" : "none";
+  document.getElementById("ontology-sync-card").style.display = result.perInsured.length ? "block" : "none";
   renderContractShieldWaterfall(result);
   renderUnderwritingActionBuckets(result);
   renderHistoricalReplayWidget();
@@ -4275,6 +4352,7 @@ async function init() {
   document.getElementById("bd-run-btn").addEventListener("click", runBinderDrift);
   document.getElementById("vc-run-btn").addEventListener("click", runVerifiedClearRollup);
   document.getElementById("wl-fetch-btn").addEventListener("click", fetchBinderWordingMechanics);
+  document.getElementById("ontology-sync-btn").addEventListener("click", syncRunToOntologyGraph);
 }
 init();
 </script>
