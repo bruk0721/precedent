@@ -94,6 +94,31 @@ const MoatEngine = (() => {
   const LEGISLATIVE_CATEGORIES_RELEVANT_TO_NAICS = ["pfas_regulation"];
   const RISK_CATEGORY_LABELS = { pfas: "PFAS/chemical", talc: "talc litigation" };
 
+  // Signal Value Score (2026-12-20) -- "weigh the value of the data, don't
+  // just gather it." This invents no new classification and runs no new
+  // model: it is the real, already-published per-category verdict from
+  // this project's own 6-category momentum backtest (see /methodology/'s
+  // "Case 1 of 6" through "Case 6 of 6"), surfaced at the point a live
+  // momentum score actually renders instead of staying buried in a
+  // separate whitepaper page. Every detail string below is a restatement
+  // of what /methodology/ already discloses, not a new claim -- tier is
+  // "green" only for the 2 of 6 cases with a real, clean pre-formation
+  // lead time; "amber" for a real but noisy/diverged result; "red" for a
+  // real backtest miss (no pre-formation lead at all); a category absent
+  // from this table has never been run through the backtest and says so,
+  // rather than defaulting to any tier.
+  const SIGNAL_BACKTEST_VALUE = {
+    pfas: { tier: "green", label: "Backtested: real lead time", detail: "Crossed threshold ~1yr before AFFF MDL-2873 (2018) and ~6yr before 3M's $10.3B settlement (2023)." },
+    talc: { tier: "amber", label: "Backtested: diverged (disclosed miss)", detail: "Momentum score declined 2019\u2192today while real settlement magnitude kept rising ($2B\u2192$9B) -- shown as-is, not smoothed." },
+    social_media_mental_health: { tier: "green", label: "Backtested: real lead time", detail: "Above threshold at every as-of-year this backtest covers, at least 7yr before MDL-3047 formed (Oct 2022)." },
+    hair_relaxer: { tier: "amber", label: "Backtested: noisy result", detail: "Score spiked to 100 (2015), fell to 27.8 (2016-18), re-crossed in 2020, stayed elevated through MDL-3060's 2023 formation -- real but not clean." },
+    glyphosate: { tier: "red", label: "Backtested: no pre-formation lead", detail: "As-of-2015 score (62.6) was still below threshold; first crossing (2016) is the same year MDL-2741 formed -- this backtest shows no real lead time on glyphosate." },
+    opioid: { tier: "red", label: "Backtested: signal lagged, not led", detail: "Checked against its real MDL-2804 formation milestone, the real backtest shows this score followed the litigation rather than preceding it." },
+  };
+  function getSignalBacktestValue(riskCategory) {
+    return SIGNAL_BACKTEST_VALUE[riskCategory] || { tier: "gray", label: "Not yet backtested", detail: "This category has not been run through this project's own 6-category momentum backtest against a real litigation-formation milestone -- its live momentum score carries no disclosed lead-time track record yet." };
+  }
+
   // Historical Severity Benchmark (2026-12-18) -- client-side parity with
   // the backend's historical_severity_benchmark.py, reusing the SAME
   // parseDollarToMillions() above on the SAME severity_anchors rows, so
@@ -1836,7 +1861,7 @@ const MoatEngine = (() => {
     searchEntity, getCrosswalkCoverage, getPlaintiffFirmTracker, getRenewalWindow,
     getComplianceRecords, getRegulatoryFilings, getScientificMomentum, getStateContaminationSites,
     getMaterialEvents, getAdverseEvents, getJpmlStats, getFederalRemediationContracts, getCyberIncidentFilings,
-    getSettlementStage, getHistoricalScaleComparison, getHistoricalSeverityBenchmark, getEmergenceSignal,
+    getSettlementStage, getHistoricalScaleComparison, getHistoricalSeverityBenchmark, getEmergenceSignal, getSignalBacktestValue,
     getMomentumBacktest, getSeverityMomentumComparison, getDiscoveryCandidates, getAggregationMap,
     getClinicalTrials, getPharmaRecalls, getContaminationCancerCorrelation, getPfasSiteCountByState, getCancerIncidenceByRaceForState, getCompositionSkewByState, getClinicalTrialMomentum, getHereditaryCancerVariantFrequencies, getPharmacogenomicVariantFrequencies, getGroundwaterMonitoringContext, getAdverseOutcomePathway, getMechanismStrengthDashboard, getPopulationContextCheck, getSystemicClashIndex, getClaimsMaturityCheck, getPharmacogenomicPortfolioMultiplier, getCoverageMatrix,
     getSamhsaTreatmentFacilities, getOshaInspections, getEpaTscaNotices, getSec10kRiskFactorMatches,

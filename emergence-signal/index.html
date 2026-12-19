@@ -179,6 +179,7 @@ function renderCategories(rows) {
       `<span class="component-chip">${esc(k.replace(/_/g, " "))}: ${esc(v.detail)}</span>`).join("");
     const missing = (r.missing_components || []).map(m =>
       `<span class="component-chip missing">${esc(m.component.replace(/_/g, " "))}: ${esc(m.reason)}</span>`).join("");
+    const sv = MoatEngine.getSignalBacktestValue(r.risk_category);
     return `
       <div class="category-card">
         <div class="category-head">
@@ -189,6 +190,7 @@ function renderCategories(rows) {
           </span>
         </div>
         <div class="component-row">${comps}${missing}</div>
+        <p class="empty-note" style="margin-top:10px;" title="${esc(sv.detail)}"><span class="tag ${sv.tier}">${esc(sv.label)}</span> &mdash; this category's real backtest status (see <a href="../methodology/">/methodology/</a>), not a new score.</p>
       </div>
     `;
   }).join("");
