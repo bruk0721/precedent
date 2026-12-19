@@ -68,24 +68,25 @@
   .custom-row button { padding: 9px 16px; border-radius: 10px; border: none; background: var(--chip-bg); color: var(--ink); font-weight: 600; font-size: 12.5px; cursor: pointer; }
   .custom-row button:hover { background: var(--accent-blue-bg); color: var(--accent-blue); }
 
-  .tree-wrap { position: relative; padding-top: 6px; }
-  #tree-lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .tree-row { position: relative; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 36px; z-index: 1; }
-  .tree-source { font-family: var(--font-mono); font-size: 11px; font-weight: 500; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink-faint); }
-  .tree-source.active { border-color: var(--accent-blue); color: var(--accent-blue); background: var(--accent-blue-bg); font-weight: 700; }
-  .tree-source.identity { border-style: dashed; }
-  .fam-pill { font-size: 12.5px; font-weight: 600; padding: 9px 16px; border-radius: 12px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink-faint); min-width: 120px; text-align: center; }
-  .fam-pill.active { border-color: var(--accent-green); color: var(--accent-green); background: var(--accent-green-bg); }
-  .tree-decision { position: relative; z-index: 1; text-align: center; padding: 22px; border-radius: 16px; border: 2px solid var(--chip-bg); background: var(--page-bg); transition: background 0.15s, border-color 0.15s; }
-  .tree-decision .tier-label { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
-  .tree-decision .tier-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 6px; }
-  .tree-decision .track-record { font-size: 12px; color: var(--ink-faint); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--chip-bg); line-height: 1.6; }
-  .tree-decision .track-record b { color: var(--ink-muted); }
-  .tree-decision .track-record .fragile { display: block; margin-top: 4px; font-style: italic; }
-  .tree-decision.tier-none { border-color: var(--ink-faint); }
-  .tree-decision.tier-single { border-color: var(--accent-amber); background: var(--accent-amber-bg); }
-  .tree-decision.tier-corroborated { border-color: var(--accent-blue); background: var(--accent-blue-bg); }
-  .tree-decision.tier-multiply { border-color: var(--accent-green); background: var(--accent-green-bg); }
+  .sankey-wrap { margin: 4px 0 4px; }
+  svg#sankey-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .sankey-lane-label { font-size: 10px; font-family: var(--font-mono); fill: var(--ink-faint); }
+  .sankey-lane-label.active { fill: var(--accent-green); font-weight: 600; }
+  .sankey-source-label { font-size: 10px; font-family: var(--font-mono); fill: var(--ink-muted); text-anchor: end; }
+  .sankey-source-label.excluded { fill: var(--ink-faint); }
+  .sankey-node-in { opacity: 0; transition: opacity 0.22s ease; }
+  .sankey-node-in.sankey-in-active { opacity: 1; }
+  .sankey-decision-label { font-size: 13.5px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+  .sankey-decision-sub { font-size: 10.5px; fill: var(--ink-muted); text-anchor: middle; }
+
+  .decision-panel { text-align: center; padding: 18px 22px; border-radius: 16px; border: 2px solid var(--chip-bg); background: var(--page-bg); transition: background 0.15s, border-color 0.15s; margin-top: 10px; }
+  .decision-panel .track-record { font-size: 12px; color: var(--ink-faint); line-height: 1.6; }
+  .decision-panel .track-record b { color: var(--ink-muted); }
+  .decision-panel .track-record .fragile { display: block; margin-top: 4px; font-style: italic; }
+  .decision-panel.tier-none { border-color: var(--ink-faint); }
+  .decision-panel.tier-single { border-color: var(--accent-amber); background: var(--accent-amber-bg); }
+  .decision-panel.tier-corroborated { border-color: var(--accent-blue); background: var(--accent-blue-bg); }
+  .decision-panel.tier-multiply { border-color: var(--accent-green); background: var(--accent-green-bg); }
 
   .excluded-note { font-size: 12px; color: var(--ink-faint); margin-top: 10px; text-align: center; }
   .excluded-note b { color: var(--ink-muted); }
@@ -143,15 +144,14 @@
 
   <div class="card">
     <h2>How Precedent reaches a decision</h2>
-    <p class="card-sub">Bottom row: the raw sources you selected. Middle row: the genuinely independent families the live API actually grouped them into. Top: the resulting tier -- computed by <span class="term-tip" title="This page never recomputes the grouping or tier itself -- it posts your selection to the real, live /v1/signal-corroboration endpoint on every change and renders exactly what it returns.">the real backend function</span>, not reimplemented here.</p>
-    <div class="tree-wrap">
-      <svg id="tree-lines"></svg>
-      <div class="tree-row" id="tree-sources-row"></div>
-      <div class="tree-row" id="tree-families-row"></div>
-      <div class="tree-decision" id="tree-decision">
-        <div class="tier-label">No corroborating signal</div>
-        <div class="tier-sub">0 independent families</div>
-      </div>
+    <p class="card-sub">Left: the sources you selected, flowing into their lane. Middle: all <span class="term-tip" title="Every one of this module's currently-known independent families is always shown, lit or not -- not just the ones you happened to select -- so the diagram also doubles as the real roster of what Precedent can corroborate against today.">18 genuinely independent families this module currently recognizes</span>, lit when the live API actually grouped a source into them -- plus the two lanes evidence can fall into without ever reaching the decision. Right: the resulting tier, computed by <span class="term-tip" title="This page never recomputes the grouping or tier itself -- it posts your selection to the real, live /v1/signal-corroboration endpoint on every change and renders exactly what it returns.">the real backend function</span>, not reimplemented here.</p>
+    <div class="sankey-wrap">
+      <svg id="sankey-svg" viewBox="0 0 900 400"></svg>
+    </div>
+    <div class="decision-panel tier-none" id="decision-panel">
+      <div class="tier-label" style="font-size:19px;font-weight:700;letter-spacing:-0.01em;">No corroborating signal</div>
+      <div class="tier-sub" style="font-size:12.5px;color:var(--ink-muted);margin-top:6px;">0 independent families</div>
+      <div class="track-record" id="track-record" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--chip-bg);">Checking this tier's real track record...</div>
     </div>
     <div class="status-line" id="status-line"></div>
   </div>
@@ -310,64 +310,111 @@ async function callAndRender() {
     const data = await resp.json();
     lastResult = data;
     setStatus(`${findings.length} finding(s) submitted -- live response below.`);
-    renderTree(data);
+    renderSankey(data);
     renderReadout(data);
+    document.getElementById("track-record").textContent = "Checking this tier's real track record...";
+    fetchTrackRecord(data.tier);
   } catch (e) {
     setStatus("Could not reach the live API -- it may be waking from idle (Render free tier spins down); try again in a few seconds.", true);
   }
 }
 
-function renderTree(data) {
-  const sourcesRow = document.getElementById("tree-sources-row");
-  const familiesRow = document.getElementById("tree-families-row");
-  const decisionEl = document.getElementById("tree-decision");
-  sourcesRow.innerHTML = "";
-  familiesRow.innerHTML = "";
+// Fixed lane order: the 18 real, audited families (same order as FAMILIES,
+// so toggling a source never reshuffles the diagram), plus two special
+// lanes for evidence that is routed somewhere but never reaches the
+// decision. Every lane is ALWAYS drawn, lit or not -- a real Sankey's
+// nodes don't appear and disappear, only their flow does.
+const LANES = [...FAMILIES, { key: "__identity__", label: "excluded (identity-only)", special: true }, { key: "__unmapped__", label: "unmapped (ignored)", special: true }];
+const SANKEY = { w: 900, h: 400, laneTop: 20, laneBottom: 380, srcX: 190, laneX1: 430, laneX2: 470, decX1: 700, decX2: 860, decYc: 200, decH: 140 };
+const TIER_SHORT = { no_corroborating_signal: "No signal", single_source_uncorroborated: "Single source", corroborated_by_one_independent_source: "Corroborated", multiply_corroborated: "Multiply corroborated" };
+
+function laneKeyFor(src, data) {
+  if ((data.identity_resolution_sources_excluded || []).includes(src)) return "__identity__";
+  if ((data.unmapped_sources || []).includes(src)) return "__unmapped__";
+  const fam = FAMILIES.find(f => f.sources.includes(src));
+  return fam ? fam.key : "__unmapped__";
+}
+
+function renderSankey(data) {
+  const svg = document.getElementById("sankey-svg");
+  svg.innerHTML = "";
+  const ns = "http://www.w3.org/2000/svg";
+  const { w, h, laneTop, laneBottom, srcX, laneX1, laneX2, decX1, decX2, decYc, decH } = SANKEY;
+  const laneSlot = (laneBottom - laneTop) / LANES.length;
+  const laneY = {};
+  LANES.forEach((l, i) => { laneY[l.key] = laneTop + i * laneSlot + laneSlot / 2; });
+
+  const faint = getComputedStyle(document.documentElement).getPropertyValue("--ink-faint").trim() || "#9aa1ab";
+  const green = getComputedStyle(document.documentElement).getPropertyValue("--accent-green").trim() || "#2f6f4f";
+  const chipBg = getComputedStyle(document.documentElement).getPropertyValue("--chip-bg").trim() || "#eef0f3";
 
   const activeFamilyKeys = new Set(Object.keys(data.families || {}));
   const allSelectedSources = [...selected, ...selectedIdentity, ...customSources];
+  const sourcesByLane = {};
+  allSelectedSources.forEach(src => { const lk = laneKeyFor(src, data); (sourcesByLane[lk] ||= []).push(src); });
 
-  if (!allSelectedSources.length) {
-    sourcesRow.innerHTML = '<div style="font-size:12.5px;color:var(--ink-faint);">No sources selected yet -- pick a preset or toggle one above.</div>';
-  }
-  allSelectedSources.forEach(src => {
-    const el = document.createElement("div");
-    const isIdentity = selectedIdentity.has(src);
-    const isUnmapped = (data.unmapped_sources || []).includes(src);
-    el.className = "tree-source" + (isIdentity ? " identity" : "") + ((!isIdentity && !isUnmapped) ? " active" : "");
-    el.textContent = src;
-    el.dataset.src = src;
-    sourcesRow.appendChild(el);
+  const el = (tag, attrs, cls) => {
+    const n = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    if (cls) n.setAttribute("class", cls + " sankey-node-in");
+    svg.appendChild(n);
+    return n;
+  };
+  const bezier = (x1, y1, x2, y2) => { const mx = (x1 + x2) / 2; return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; };
+
+  // Lanes: always drawn, in fixed order -- only color/weight react to data.
+  LANES.forEach(lane => {
+    const active = lane.special ? false : activeFamilyKeys.has(lane.key);
+    const y = laneY[lane.key];
+    el("rect", { x: laneX1, y: y - 5, width: laneX2 - laneX1, height: 10, rx: 3, fill: active ? green : chipBg, stroke: active ? green : "none" });
+    const t = el("text", { x: laneX2 + 10, y: y + 3 }, "sankey-lane-label" + (active ? " active" : ""));
+    t.textContent = lane.label;
   });
 
-  FAMILIES.filter(f => f.sources.some(s => selected.has(s)) || activeFamilyKeys.has(f.key)).forEach(fam => {
-    const el = document.createElement("div");
-    el.className = "fam-pill" + (activeFamilyKeys.has(fam.key) ? " active" : "");
-    el.textContent = fam.label;
-    el.dataset.fam = fam.key;
-    familiesRow.appendChild(el);
+  // Sources: only the ones actually selected, stacked around their lane's y
+  // when more than one shares a lane, each a short flow into that lane.
+  Object.entries(sourcesByLane).forEach(([laneKey, srcs]) => {
+    const baseY = laneY[laneKey];
+    const laneActive = !LANES.find(l => l.key === laneKey).special && activeFamilyKeys.has(laneKey);
+    srcs.forEach((src, i) => {
+      const y = baseY + (i - (srcs.length - 1) / 2) * 7;
+      const color = laneActive ? green : faint;
+      el("circle", { cx: srcX, cy: y, r: 3.5, fill: color });
+      const t = el("text", { x: srcX - 10, y: y + 3 }, "sankey-source-label" + (laneActive ? "" : " excluded"));
+      t.textContent = src;
+      el("path", { d: bezier(srcX + 4, y, laneX1, baseY), fill: "none", stroke: color, "stroke-width": 1.8, opacity: 0.6 });
+    });
   });
-  if (selectedIdentity.size) {
-    const el = document.createElement("div");
-    el.className = "fam-pill";
-    el.textContent = "excluded (identity-only)";
-    el.dataset.fam = "__identity_excluded__";
-    familiesRow.appendChild(el);
-  }
-  if ((data.unmapped_sources || []).length) {
-    const el = document.createElement("div");
-    el.className = "fam-pill";
-    el.textContent = "unmapped (ignored)";
-    el.dataset.fam = "__unmapped__";
-    familiesRow.appendChild(el);
-  }
+
+  // Active families -> decision, width growing with how many sources corroborate it.
+  FAMILIES.forEach(fam => {
+    if (!activeFamilyKeys.has(fam.key)) return;
+    const count = (data.families[fam.key] || []).length;
+    const width = Math.min(14, 3 + count * 2.5);
+    el("path", { d: bezier(laneX2, laneY[fam.key], decX1, decYc), fill: "none", stroke: green, "stroke-width": width, opacity: 0.55, "stroke-linecap": "round" });
+  });
 
   const meta = TIER_META[data.tier] || TIER_META.no_corroborating_signal;
-  decisionEl.className = "tree-decision " + meta.cls;
-  decisionEl.innerHTML = `<div class="tier-label">${meta.label}</div><div class="tier-sub">${data.distinct_corroborating_families} of ${data.total_known_independent_families} known independent families</div><div class="track-record" id="track-record">Checking this tier's real track record...</div>`;
+  const decColor = { "tier-none": faint, "tier-single": "var(--accent-amber)", "tier-corroborated": "var(--accent-blue)", "tier-multiply": green }[meta.cls];
+  el("rect", { x: decX1, y: decYc - decH / 2, width: decX2 - decX1, height: decH, rx: 14, fill: chipBg, stroke: decColor, "stroke-width": 2.5 });
+  const label = el("text", { x: (decX1 + decX2) / 2, y: decYc - 4 }, "sankey-decision-label");
+  label.textContent = TIER_SHORT[data.tier] || meta.label;
+  const sub = el("text", { x: (decX1 + decX2) / 2, y: decYc + 16 }, "sankey-decision-sub");
+  sub.textContent = `${data.distinct_corroborating_families} / ${data.total_known_independent_families} families`;
 
-  requestAnimationFrame(drawTreeLines);
-  fetchTrackRecord(data.tier);
+  requestAnimationFrame(() => {
+    svg.querySelectorAll(".sankey-node-in").forEach(n => n.classList.add("sankey-in-active"));
+  });
+
+  updateDecisionPanel(data);
+}
+
+function updateDecisionPanel(data) {
+  const meta = TIER_META[data.tier] || TIER_META.no_corroborating_signal;
+  const panel = document.getElementById("decision-panel");
+  panel.className = "decision-panel " + meta.cls;
+  panel.querySelector(".tier-label").textContent = meta.label;
+  panel.querySelector(".tier-sub").textContent = `${data.distinct_corroborating_families} of ${data.total_known_independent_families} known independent families`;
 }
 
 // Closes the loop this page would otherwise leave open: a tier says how
@@ -411,57 +458,6 @@ async function fetchTrackRecord(tier) {
   }
 }
 
-function drawTreeLines() {
-  const svg = document.getElementById("tree-lines");
-  const wrap = document.querySelector(".tree-wrap");
-  const wrapRect = wrap.getBoundingClientRect();
-  svg.setAttribute("width", wrapRect.width);
-  svg.setAttribute("height", wrapRect.height);
-  svg.innerHTML = "";
-  const ns = "http://www.w3.org/2000/svg";
-
-  function center(el) {
-    const r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2 - wrapRect.left, y: r.top + r.height / 2 - wrapRect.top, top: r.top - wrapRect.top, bottom: r.bottom - wrapRect.top };
-  }
-  function line(x1, y1, x2, y2, color) {
-    const l = document.createElementNS(ns, "line");
-    l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2);
-    l.setAttribute("stroke", color); l.setAttribute("stroke-width", "1.5");
-    svg.appendChild(l);
-  }
-
-  const faint = getComputedStyle(document.documentElement).getPropertyValue("--ink-faint").trim() || "#9aa1ab";
-  const green = getComputedStyle(document.documentElement).getPropertyValue("--accent-green").trim() || "#2f6f4f";
-
-  // source -> its family (or its excluded/unmapped pill)
-  document.querySelectorAll(".tree-source").forEach(srcEl => {
-    const src = srcEl.dataset.src;
-    const isIdentity = srcEl.classList.contains("identity");
-    const isActive = srcEl.classList.contains("active");
-    let targetFamKey = null;
-    if (isIdentity) targetFamKey = "__identity_excluded__";
-    else if (!isActive) targetFamKey = "__unmapped__";
-    else {
-      const fam = FAMILIES.find(f => f.sources.includes(src));
-      if (fam) targetFamKey = fam.key;
-    }
-    if (!targetFamKey) return;
-    const famEl = document.querySelector(`.fam-pill[data-fam="${CSS.escape(targetFamKey)}"]`);
-    if (!famEl) return;
-    const a = center(srcEl), b = center(famEl);
-    line(a.x, a.bottom, b.x, b.top, isActive ? green : faint);
-  });
-
-  // active family -> decision box
-  const decisionEl = document.getElementById("tree-decision");
-  const dTop = center(decisionEl);
-  document.querySelectorAll(".fam-pill.active").forEach(famEl => {
-    const a = center(famEl);
-    line(a.x, a.bottom, dTop.x, dTop.top, green);
-  });
-}
-
 function renderReadout(data) {
   const el = document.getElementById("readout");
   const meta = TIER_META[data.tier] || TIER_META.no_corroborating_signal;
@@ -479,7 +475,6 @@ function renderAll() {
   syncChipStates();
   callAndRender();
 }
-window.addEventListener("resize", () => { if (lastResult) requestAnimationFrame(drawTreeLines); });
 
 renderAll();
 
@@ -488,7 +483,11 @@ renderAll();
   const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
   let isDark = document.documentElement.getAttribute("data-theme") === "dark";
   apply(isDark);
-  btn.onclick = () => { isDark = !isDark; apply(isDark); try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} setTimeout(drawTreeLines, 50); };
+  // The Sankey reads colors via getComputedStyle, which only reflects the
+  // new theme after this attribute change -- redraw it from the last real
+  // API response rather than re-fetching, so a theme toggle never refires
+  // the network call.
+  btn.onclick = () => { isDark = !isDark; apply(isDark); try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} setTimeout(() => { if (lastResult) renderSankey(lastResult); }, 30); };
 })();
 </script>
 </body>
