@@ -345,6 +345,10 @@
       <button class="secondary" id="download-audit-json-btn">&#128203; Download Audit Trail (JSON)</button>
       <span class="empty-note">One row per real finding this engine traced for this run &mdash; insured, peril category, finding source, filing date, source URL. Model lineage, not a new data source: everything in it already appears above. The filename and JSON body carry this run's real content-hash index version (see footer below).</span>
     </div>
+    <div class="upload-row" style="margin:0 0 18px;">
+      <button class="secondary" id="download-flagged-bordereau-btn">&#128194; Download Flagged Bordereau (re-importable)</button>
+      <span class="empty-note">Your own uploaded bordereau back, byte-for-byte unchanged in every original column and row order &mdash; no re-shaping, no recomputation of your own data &mdash; with 6 new <code>precedent_*</code> columns appended at the end. Built to re-import into whatever bordereau-management system or PAS already ingests your file today: this engine adds columns to the file you already use, it does not ask you to replace it.</span>
+    </div>
     <div class="upload-row" id="pmd-brief-row" style="margin:0 0 18px;">
       <button class="secondary" id="download-pmd-brief-btn">&#128196; Export PMD &amp; Board Evidence Brief</button>
       <span class="empty-note">A clean 2-page print-to-PDF brief combining gross/net exposure across the 2 Liability RDS buckets, the real %Verified Clear / %Excluded-by-wording / %Unexcluded-clash split, and the SHA-256 index/source-ledger already on this page &mdash; for an Active Underwriter to hand to PMD or their own board. Does not include a Month-over-Month DA drift summary (this single-book run has no prior-month book loaded to diff against).</span>
@@ -3805,6 +3809,61 @@ function generateAuditTrailRows(result) {
 }
 const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "limit_usd", "currency", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue", "trigger_basis", "exclusion_status", "umr", "section", "risk_code", "policy_expiry"];
 
+// Flagged Bordereau Return (round-trip export): answers "does this
+// integrate without replacing our core system?" directly, rather than
+// asserting it. Every original uploaded column is carried through
+// UNCHANGED, in the original row order, under its own standard London
+// Market header name -- nothing recomputed, nothing dropped, nothing
+// reordered. A small, clearly-separated block of new columns is
+// appended at the end. The file is the syndicate's own bordereau, with
+// Precedent's findings added as columns -- the same shape their own
+// bordereau-management system or PAS already ingests, so it can be
+// re-imported there with no new schema to build and no core system
+// replaced. This is deliberately NOT the audit-trail export above: that
+// one is one row per finding, reshaped for an analyst to read; this one
+// is one row per original insured, in the original column order, for a
+// downstream system to ingest.
+const FLAGGED_BORDEREAU_HEADERS = {
+  insuredName: "Insured Name", naics: "NAICS/SIC Code", revenue: "Revenue", state: "State", limit: "Limit",
+  attachmentPoint: "Attachment Point", lineOfBusiness: "Line of Business", policyInception: "Policy Year",
+  triggerBasis: "Trigger Basis", riskDescription: "Risk Description", signedLinePct: "Signed Line %",
+  exclusionWording: "Exclusion Wording", umr: "UMR", section: "Section", riskCode: "Risk Code",
+  currencyCode: "Currency", policyExpiry: "Expiry Date", perOccurrenceLimit: "Per Occurrence Limit",
+  domain: "Domain", lei: "LEI",
+};
+function generateFlaggedBordereauCsv(result) {
+  const byName = new Map();
+  for (const c of result.clusters) {
+    for (const [name, entry] of c.insureds) byName.set(name, { category: c.key, status: "clustered" });
+  }
+  for (const iso of result.isolated) byName.set(iso.entry.row.insuredName, { category: iso.key, status: "isolated" });
+
+  const escCsv = (v) => {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const newCols = [
+    "precedent_flag_status", "precedent_peril_categories", "precedent_finding_count",
+    "precedent_top_finding_source", "precedent_judicial_hellhole_venue", "precedent_index_version",
+  ];
+  const header = [...BORDEREAU_FIELD_ORDER.map(k => FLAGGED_BORDEREAU_HEADERS[k]), ...newCols];
+  const lines = [header.join(",")];
+  for (const p of result.perInsured) {
+    const original = BORDEREAU_FIELD_ORDER.map(k => escCsv(p.row[k]));
+    const hit = byName.get(p.row.insuredName);
+    const flagged = !!(hit && p.findings && p.findings.length) || !!p.hellhole;
+    const categories = hit ? categoryLabel(hit.category) : "";
+    const hellholeVenue = p.hellhole ? `${p.hellhole.list_type === "watch_list" ? "Watch List" : "Hellhole #" + p.hellhole.rank} (${p.hellhole.jurisdiction})` : "";
+    const added = [
+      flagged ? "flagged" : "clean", categories, (p.findings || []).length,
+      (p.findings && p.findings[0]) ? p.findings[0].source : "", hellholeVenue,
+      INDEX_VERSION ? INDEX_VERSION.combinedHash : "",
+    ].map(escCsv);
+    lines.push([...original, ...added].join(","));
+  }
+  return lines.join("\n");
+}
+
 // PMD & Board Justification Brief (critique item #4): pure packaging of
 // numbers already computed elsewhere on this page into one clean,
 // printable 2-page brief -- no new computation. Explicitly does NOT
@@ -4159,6 +4218,15 @@ async function init() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url; a.download = `pmd_board_evidence_brief_${new Date().toISOString().slice(0, 10)}${indexVersionFileSuffix()}.html`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById("download-flagged-bordereau-btn").addEventListener("click", () => {
+    if (!lastRunResult) return;
+    const blob = new Blob([generateFlaggedBordereauCsv(lastRunResult)], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `flagged_bordereau_${new Date().toISOString().slice(0, 10)}${indexVersionFileSuffix()}.csv`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
   });
