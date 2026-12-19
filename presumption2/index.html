@@ -360,21 +360,8 @@
 <script>(function(){try{var t=localStorage.getItem("presumptionTracker:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <div class="nav-outer">
-<nav class="top">
-  <div class="brand"><span class="dot"></span> Presumption Tracker</div>
-  <div class="nav-links" id="nav-links">
-    <a href="#map-section" data-section="map-section">Expansion Map</a>
-    <a href="#precedents" data-section="precedents">Precedents</a>
-    <a href="#carveouts" data-section="carveouts">Carve-outs</a>
-    <a href="#claims-denial" data-section="claims-denial">Claims Reality</a>
-    <a href="#expansion-signal" data-section="expansion-signal">Expansion Signal</a>
-    <a href="#portfolio" data-section="portfolio">Your Exposure</a>
-    <a href="#global" data-section="global">Global</a>
-    <a href="../presumption-expansion/">Liability Cross-Reference</a>
-  </div>
-  <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#9680;</button>
-  <a class="nav-cta" href="#map-section">See the map</a>
-</nav>
+<div id="precedent-nav"></div>
+<script src="../shared/nav.js" data-base="../"></script>
 </div>
 
 <div class="hero">

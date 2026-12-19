@@ -153,15 +153,8 @@
 <script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <div class="rail-tooltip" id="rail-tooltip"></div>
 
-<nav class="top">
-  <div class="brand">Precedent</div>
-  <div class="nav-links">
-    <a href="../">&larr; Back to overview</a>
-    <a href="../console/">Underwriter Console</a>
-    <a href="../xray/">PFAS X-Ray</a>
-    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
-  </div>
-</nav>
+<div id="precedent-nav"></div>
+<script src="../shared/nav.js" data-base="../"></script>
 
 <div class="hero">
   <span class="eyebrow-pill"><span class="dot"></span>Real, cited history</span>

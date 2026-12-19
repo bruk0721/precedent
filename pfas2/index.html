@@ -905,20 +905,8 @@
 <script>(function(){try{var t=localStorage.getItem("pfasTracker:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 
 <div class="nav-outer">
-<nav class="top">
-  <div class="brand"><span class="dot"></span> PFAS Tracker</div>
-  <div class="nav-links" id="nav-links">
-    <a href="#map-section" data-section="map-section">Map</a>
-    <a href="#actions" data-section="actions">Actions</a>
-    <a href="#mdl" data-section="mdl">MDL</a>
-    <a href="#prediction" data-section="prediction">Prediction</a>
-    <a href="#entities" data-section="entities">Entities</a>
-    <a href="#portfolio" data-section="portfolio">Your Exposure</a>
-    <a href="#global" data-section="global">Global</a>
-  </div>
-  <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#9680;</button>
-  <a class="nav-cta" href="#prediction">See prediction</a>
-</nav>
+<div id="precedent-nav"></div>
+<script src="../shared/nav.js" data-base="../"></script>
 </div>
 
 <div class="hero">

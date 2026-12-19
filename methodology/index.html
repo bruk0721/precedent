@@ -46,11 +46,13 @@
   th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--chip-bg); }
   th { color: var(--ink-faint); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; font-family: var(--font); }
   .print-btn { background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 600; font-size: 13.5px; cursor: pointer; font-family: var(--font); }
-  @media print { .no-print { display: none; } }
+  @media print { .no-print { display: none; } nav.top { display: none; } }
 </style>
 </head>
 <script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
-<nav class="top no-print"><a href="../" class="brand">Precedent</a><button class="print-btn" onclick="window.print()">Save as PDF</button></nav>
+<div id="precedent-nav"></div>
+<script src="../shared/nav.js" data-base="../"></script>
+<script>document.querySelector(".nav-links").insertAdjacentHTML("beforeend", '<button class="print-btn no-print" onclick="window.print()">Save as PDF</button>');</script>
 <div class="wrap">
   <h1>Methodology &amp; backtest whitepaper</h1>
   <p class="dek">How Emergence Signal's scientific-momentum score is computed, and what happens when you run it backward through real history using only the data that existed at each point in time -- not a single retrospective number computed with hindsight. Full interactive version: <a href="../validation/">Methodology Validation</a>. This page is the condensed, print-to-PDF summary. Every one of the 6 tracked categories below is now checked against a real, independently-dated litigation-formation milestone (an MDL transfer order in every case) that already occurred, so a "this would have given you N years of lead time" claim can be independently verified against public JPML records rather than just asserted -- <strong>and the results are honestly mixed, not 6 wins</strong>: 2 clean leads, 1 real divergence, 1 noisy case, and 2 where the backtest shows no pre-formation lead time at all.</p>

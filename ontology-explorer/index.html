@@ -105,15 +105,8 @@
 <script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 </head>
 <body>
-<nav class="top">
-  <a href="../" class="brand">Precedent</a>
-  <div class="nav-links">
-    <a href="../explore/">All tools</a>
-    <a href="../consensus-explorer/">Consensus Explorer</a>
-    <a href="../portfolio-accumulation/">Accumulation Engine</a>
-    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
-  </div>
-</nav>
+<div id="precedent-nav"></div>
+<script src="../shared/nav.js" data-base="../"></script>
 
 <div class="hero wrap">
   <div class="eyebrow-pill"><span class="dot"></span>Real, persisted graph -- not a mockup</div>
