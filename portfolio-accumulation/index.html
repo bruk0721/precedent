@@ -2740,6 +2740,22 @@ async function syncRunToOntologyGraph() {
     });
     const syncData = await syncRes.json();
     if (syncData.synced === false) { statusEl.textContent = `Not synced: ${esc(syncData.reason || "unknown reason")}`; return; }
+    // Shadow Supply Chain (bulk, no 50-row cap -- up to 5000) additively syncs its
+    // own real EPA TRI/CDR chemical-sharing clusters into the SAME graph when given
+    // this binder_id, so one click now also gives the graph a hub type the sync
+    // above alone never writes: a shared chemical, not just a shared peril category.
+    const shadowRows = lastRunResult.perInsured.slice(0, 5000).map(p => ({
+      insured_name: p.row.insuredName, naics: p.row.naics || "", state: p.row.state || "",
+    }));
+    let shadowClusters = [];
+    try {
+      const shadowRes = await fetch(`${apiBase}/v1/shadow-supply-chain`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ binder_id: binderId, rows: shadowRows }),
+      });
+      const shadowData = await shadowRes.json();
+      shadowClusters = shadowData.clusters || [];
+    } catch (e) { /* non-fatal -- the ontology sync above already succeeded */ }
     const discRes = await fetch(`${apiBase}/v1/ontology/discover-connections?min_shared_hubs=2`);
     const discData = await discRes.json();
     const thisRunIds = new Set(insureds.map(i => `insured:${binderId}:${normalizeNameForOntology(i.company_name)}`));
@@ -2748,17 +2764,25 @@ async function syncRunToOntologyGraph() {
     for (const i of insureds) if (i.lei) thisRunIds.add(`insured:lei:${String(i.lei).trim().toUpperCase()}`);
     const matches = (discData.pairs || []).filter(c =>
       thisRunIds.has(c.insured_a) || thisRunIds.has(c.insured_b));
-    statusEl.innerHTML = `Synced ${insureds.length} insured(s) to binder <b>${esc(binderId)}</b>. Objects: ${syncData.objects_created || 0} created, ${syncData.objects_updated || 0} updated. Graph-wide scan found <b>${matches.length}</b> multi-path connection(s) touching this run's insureds.`;
+    statusEl.innerHTML = `Synced ${insureds.length} insured(s) to binder <b>${esc(binderId)}</b>. Objects: ${syncData.objects_created || 0} created, ${syncData.objects_updated || 0} updated. Shadow Supply Chain found <b>${shadowClusters.length}</b> real shared-chemical cluster(s) in THIS book (also written into the graph). Graph-wide scan found <b>${matches.length}</b> multi-path connection(s) touching this run's insureds.`;
+    let html = "";
+    if (shadowClusters.length) {
+      html += `<div style="margin-top:10px;"><b>Shared-chemical clusters in this book (EPA TRI/CDR, real facility records):</b><br>` + shadowClusters.map(c =>
+        `<div class="insured-line">${esc(c.chemical)} -- ${c.insured_count} insured(s): ${c.insureds.map(i => esc(i.insured_name)).join(", ")}</div>`
+      ).join("") + `<p class="empty-note" style="margin-top:4px;">Real EPA TRI/CDR facility-level records only, literal chemical-name match (no synonym/CAS merging) -- see <a href="../explore/">the Shadow Supply Chain tool</a> for the real, disclosed scope.</p></div>`;
+    }
     if (matches.length) {
-      resultEl.innerHTML = `<div style="margin-top:10px;"><b>Cross-binder connections involving this run:</b><br>` + matches.map(m => {
+      html += `<div style="margin-top:10px;"><b>Cross-binder connections involving this run:</b><br>` + matches.map(m => {
         const mine = thisRunIds.has(m.insured_a) ? m.insured_a_company_name : m.insured_b_company_name;
         const other = thisRunIds.has(m.insured_a) ? m.insured_b_company_name : m.insured_a_company_name;
         const otherBinders = thisRunIds.has(m.insured_a) ? m.insured_b_binders : m.insured_a_binders;
         return `<div class="insured-line">${esc(mine)} shares <b>${m.shared_hub_count} independent connection(s)</b> with ${esc(other || "an insured")}${otherBinders && otherBinders.length ? ` (binder(s): ${otherBinders.map(esc).join(", ")})` : ""}${m.cross_binder ? " -- <b>cross-binder</b>" : ""}</div>`;
       }).join("") + `<p class="empty-note" style="margin-top:8px;">Real graph-wide scan (bounded, not exhaustive -- see <a href="../ontology-explorer/">Ontology Explorer</a> for the full methodology and per-object detail), not a new classification: a shared peril, chemical, court case, or filing law firm already in this project's data.</p></div>`;
-    } else {
-      resultEl.innerHTML = `<p class="empty-note" style="margin-top:8px;">No multi-path connection found touching this run's insureds yet -- either genuinely none exist, or the other side hasn't been synced to the graph. This is a real "not found," not "confirmed clean."</p>`;
     }
+    if (!shadowClusters.length && !matches.length) {
+      html = `<p class="empty-note" style="margin-top:8px;">No shared-chemical cluster and no multi-path connection found touching this run's insureds yet -- either genuinely none exist, or the other side hasn't been synced to the graph. This is a real "not found," not "confirmed clean."</p>`;
+    }
+    resultEl.innerHTML = html;
   } catch (e) {
     statusEl.textContent = "Could not reach the API (" + esc(String(e.message || e)) + ").";
   }
