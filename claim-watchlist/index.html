@@ -148,13 +148,13 @@
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>CPSC</strong> (SaferProducts.gov): a real 2023 investigation found this database can undercount real complaint volume heavily -- a useful leading indicator, not a complete one.</li>
       <li><strong>openFDA MAUDE</strong>: restricted to Death-only reports to avoid the real "denominator problem" (high-volume device categories like insulin pumps generate hundreds of thousands of routine malfunction reports/year). FDA itself disclaims this data for rate/trend comparison, and the same death can be double-reported by both a manufacturer and a facility.</li>
       <li><strong>NHTSA ODI</strong>: not yet normalized by registered-fleet size -- the rawest version of this feed is dominated by simply the best-selling vehicles, not necessarily genuine emerging defects. Disclosed, not hidden.</li>
       <li>A match is a real, currently-tracked federal complaint-velocity cluster, not a legal finding that this specific claim is part of it.</li>
       <li>This checks a named manufacturer/model you already have in hand. To instead watch a whole product <em>category</em> (e.g. "lithium battery", "hoverboard") for a real CPSC recall rate that's accelerating, see the <a href="../cpsc-recall-velocity/" style="color:var(--accent-blue);text-decoration:underline;font-weight:600;">CPSC Recall Velocity</a> feed.</li>
-    </ul>
+    </ul></details>
   </div>
 
   <div class="card">
@@ -231,7 +231,7 @@ function renderTriageCard(triage) {
   if (!triage) return "";
   return `<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--chip-bg)">
     <p class="card-sub" style="margin-top:0;font-weight:600;">Claims triage verdict: ${TRIAGE_VERDICT_TAG[triage.verdict] || esc(triage.verdict)}</p>
-    ${triage.reasons.length ? `<ul class="caveat-list">${triage.reasons.map(r => `<li>${esc(r.detail)}</li>`).join("")}</ul>` : `<p class="empty-note">Neither a real defect-velocity match nor a real high-litigation-venue match -- nothing to triage on yet.</p>`}
+    ${triage.reasons.length ? `<details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">${triage.reasons.map(r => `<li>${esc(r.detail)}</li>`).join("")}</ul></details>` : `<p class="empty-note">Neither a real defect-velocity match nor a real high-litigation-venue match -- nothing to triage on yet.</p>`}
     <p class="empty-note" style="margin-top:6px;">${esc(triage.note)}</p>
   </div>`;
 }

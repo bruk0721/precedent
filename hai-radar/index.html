@@ -163,12 +163,12 @@ uvicorn main:app --reload --port 8000</code></pre>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>CMS Health Deficiencies field correction, found live before building this</strong>: CMS's own <code>infection_control_inspection_deficiency</code> flag does NOT mean "this citation is about infection control" -- a real F0880 infection-control citation at Immediate-Jeopardy severity had that flag set to "N". This tool filters on the real, meaningful fields (<code>deficiency_tag_number == "0880"</code> and <code>scope_severity_code</code>) instead.</li>
       <li><strong>CMS HAI SIR</strong>: only surfaces measures explicitly flagged "Worse than the National Benchmark" -- a real, CMS-computed comparison, not a threshold we invented.</li>
       <li>Matching is name-based -- a facility operating under a different DBA than the one on your submission will not match.</li>
       <li>A finding is a real federal citation or infection-rate measure under this exact name, not a legal conclusion about the standard of care.</li>
-    </ul>
+    </ul></details>
   </div>
 </div>
 

@@ -159,14 +159,14 @@ uvicorn main:app --reload --port 8000</code></pre>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>Not a litigation-risk score.</strong> This does not compete with scientific-literature-mining emerging-risk scores (the kind Praedicat/Moody's builds) -- it answers a narrower, complementary question: where does this specific corporate family have real, <em>reported</em> PFAS manufacture, import, or release today, by named facility.</li>
       <li><strong>TRI reporting has real thresholds.</strong> Only facilities above chemical-specific volume thresholds, in covered NAICS sectors, have to report at all -- a real PFAS user below that threshold, or outside a covered sector, won't show up here even if it genuinely uses or discharges PFAS.</li>
       <li><strong>TSCA Chemical Data Reporting only covers manufacturers and importers</strong>, not downstream formulators or users of PFAS-containing inputs bought from someone else.</li>
       <li><strong>Matching is name-based</strong> against each subsidiary's own Exhibit-21 legal name -- a subsidiary trading under a different DBA/trade name will not match, in either direction.</li>
       <li><strong>Not yet built, disclosed rather than hidden:</strong> EPA CompTox/CTX's chemical-hazard scoring and UCMR 5's drinking-water occurrence data were both named in the research behind this tool, but need separate join logic this first build doesn't have yet.</li>
       <li>SEC Exhibit 21 only covers SEC filers -- a privately held insured's corporate family is out of scope entirely, same as the Accumulation Screen.</li>
-    </ul>
+    </ul></details>
   </div>
 </div>
 

@@ -93,12 +93,12 @@
 
   <div class="card">
     <h2>What this actually is, and isn't</h2>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><b>Real, live UK government data</b> &mdash; OPSS's own published alert/report/recall taxonomy (risk level, product category), fetched from <code>gov.uk</code>'s public search API, the same way Claim Watchlist reads CPSC for the US.</li>
       <li><b>Not yet wired into the Accumulation Engine's entity matching.</b> OPSS alert titles name the retailer/brand in free text ("Product Recall: X sold via Amazon"), not a clean manufacturer field the way SEC filings do &mdash; matching this automatically against a bordereau's insured names risks false positives, so it's kept as a separate manual check for now, same honesty rule as Claim Watchlist and Disclosure Auditor on the <a href="../portfolio-accumulation/">Accumulation Engine</a> page.</li>
       <li><b>ECHA's SVHC/REACH candidate list was evaluated and dropped</b>, not silently skipped: it sits behind an Azure bot-detection wall that blocks automated access, and ECHA's own terms of use prohibit systematic copying of the database. No live EU chemical-regulation feed exists on this site as a result &mdash; stated plainly rather than faked.</li>
       <li>This is a snapshot of the 150 most recent alerts at fetch time, not a live per-query call to <code>gov.uk</code> &mdash; refresh cadence matches this site's other static-export checks.</li>
-    </ul>
+    </ul></details>
   </div>
 </div>
 

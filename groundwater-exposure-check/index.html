@@ -164,13 +164,13 @@ uvicorn main:app --reload --port 8000</code></pre>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>Not an exposure-pathway or plume-migration model.</strong> It does not predict where contamination travels, or whether this address has ever been exposed to anything -- only whether real USGS monitoring infrastructure already exists nearby.</li>
       <li><strong>A national "Principal Aquifers" polygon approach was tried first and abandoned.</strong> Two different hosted copies of USGS's own national aquifer-type dataset were tested live -- one timed out entirely, the other returned zero matches even for the Ogallala Aquifer, confirmed broken via its own data's vertex coordinates vs. nearby interior points. This tool uses USGS's real well-monitoring network (NWIS) instead, which is reliable but answers a narrower question: "is there a monitoring well nearby," not "what kind of aquifer is this."</li>
       <li><strong>Absence of a nearby well is not absence of risk.</strong> Many real, legitimately low-risk areas also have no dense well network; a zero result here means no real monitoring data exists to check against, not that the location is clean.</li>
       <li>Geocoding accuracy depends on the Census Bureau's own address-matching -- a partial or ambiguous address may geocode to the wrong point, or fail to match at all.</li>
       <li>2km is a fixed, disclosed radius choice, not a scientifically derived exposure boundary.</li>
-    </ul>
+    </ul></details>
   </div>
 </div>
 

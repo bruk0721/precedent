@@ -123,12 +123,12 @@
   <div class="card">
     <h2>What this is, and what it is not</h2>
     <p class="card-sub" style="margin-bottom:10px;">This is a demo asset built for Lloyd's Lab Cohort 18 — not a real client submission.</p>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><b>Tier A rows (real company names):</b> drawn directly from this project's own already-sourced, independently re-fetchable public data (SEC EDGAR 10-K risk-factor language, SEC 8-K filings, CourtListener dockets, CPSC/openFDA MAUDE/NHTSA ODI complaint clusters). The fact that each of these real companies shows up in one of those real datasets is a real, verified exposure flag — that is the entire reason this demo uses them.</li>
       <li><b>Every policy-level number is invented, for every row, real company or not:</b> limit, attachment point, state, line of business, trigger basis, policy inception, and (for Tier A) revenue. None of it describes a real insurance contract, a real policy, or a real financial exposure for any company named in this file. See <code>policy_terms_synthetic: true</code> on every row in the underlying JSON.</li>
       <li><b>Tier B rows (the other ~98% of the book) are entirely fictional companies</b> with invented names, generated and checked so that none of them collides with a real company name anywhere in this project's data. Their NAICS codes are drawn from an illustrative, not independently re-verified, sector distribution — see the Methodology card below.</li>
       <li>The clash-detection logic itself is <b>not</b> reimplemented for this demo — it is the exact same <code>runAccumulationEngine()</code> / <code>MoatEngine</code> code that runs on <a href="../portfolio-accumulation/">/portfolio-accumulation/</a> for a real uploaded bordereau, pointed at this synthetic book instead.</li>
-    </ul>
+    </ul></details>
   </div>
 
   <div class="card" id="run-status-card">
@@ -172,7 +172,7 @@
 
   <div class="card">
     <h2>Methodology &amp; real limits of this demo</h2>
-    <ul class="caveat-list" id="methodology-list"></ul>
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list" id="methodology-list"></ul></details>
   </div>
 
   <p class="footer-note" id="snapshot-date"></p>

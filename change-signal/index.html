@@ -192,7 +192,7 @@
   </div>
   <details class="methodology" id="own-warnings-card" style="display:none;">
     <summary>Rows it had to guess on &mdash; check these</summary>
-    <div class="body"><ul class="caveat-list" id="own-warnings-list"></ul></div>
+    <div class="body"><details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list" id="own-warnings-list"></ul></details></div>
   </details>
 </div>
 
@@ -205,7 +205,7 @@
   <details class="methodology">
     <summary>What this actually is, and its real limits</summary>
     <div class="body">
-      <ul class="caveat-list">
+      <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
         <li><strong>Not a clinical-NLP engine.</strong> This does not read raw, unstructured medical report text. It compares STRUCTURED fields (diagnosis, treatment plan, prognosis, recovery estimate, permanent impairment, work capacity) with a deterministic rule set -- stated plainly, not dressed up as an AI extraction capability that isn't built.</li>
         <li><strong>A real bug was found and fixed building this</strong>: an early version flagged any change in the diagnosis text as material, which fired on purely benign restatements ("ankle sprain, grade 2" &rarr; "...resolved"). Fixed by making diagnosis-text-change informational only -- it's reported, but only counts toward "material" alongside a real objective severity signal (escalated treatment, worsened prognosis, or downgraded work capacity). See <code>change_signal_engine.py</code> for the full before/after.</li>
         <li><strong>Competitive check, done live before building</strong>: Wisedocs documents real within-record inconsistency detection; EvolutionIQ's MedHub (a real $730M CCC Intelligent Solutions acquisition) documents real point-in-time medical synthesis and "next best action" guidance. Neither vendor's own public material documents comparing <em>successive</em> assessments over time and tying a specific detected change to a specific generated action -- the best available public evidence, not proof they don't do this privately.</li>
@@ -214,7 +214,7 @@
         <li><strong>The real-claims upload's work-capacity matching is keyword-based, not a controlled vocabulary.</strong> It maps free text like "modified duty" or "unable to return to previous job" onto the engine's 4 severity buckets; anything it doesn't recognize defaults to the lowest-severity bucket ("Full duty") rather than guessing upward, and is listed in a visible warning so it's never a silent miscategorization. Same honesty rule for ambiguous yes/no fields.</li>
         <li>Every generated action requires human approval. This never independently changes a reserve or makes a medical/legal determination.</li>
         <li><strong>The memo is a draft, not a dollar recommendation.</strong> It names the direction of reserve pressure (escalated/worsened) with its cited evidence; it never invents a reserve figure, which would be a real actuarial/legal claim Precedent has no basis for. A human still reviews and signs it before it goes in the file.</li>
-      </ul>
+      </ul></details>
       <p style="font-size:13px;color:var(--ink-muted);line-height:1.6;margin-top:16px;"><strong>How the 7 real cases were found:</strong> Real managing-agent claims data is only available DURING Lloyd's 10-week Accelerator, after a mutual NDA -- checked live, no pre-application path exists. A genuine free alternative does: California's WCAB publishes every panel decision as a real PDF, no login or fee -- 5,884 for 2026 alone. Asked to scale this to 25-50, we read 196 real decisions and landed at 6, not 25-50 (~5-15% hit rate -- most are legal/procedural disputes, not clinical trajectories). Then asked whether LLM extraction could unlock the rest: no API key is set in this environment for a standalone script, but that was never the real bottleneck -- Claude reads and extracts these directly, no separate API call needed, which is how every case here was actually produced. Tested this concretely on a fresh, non-overlapping batch of 59 more decisions using a faster digest-based triage: same ~5-15% hit rate. That confirms corpus composition, not extraction technology, is the real ceiling -- one more real case (O'Brien, a genuine apportionment-shift boundary case) came out of it.</p>
     </div>
   </details>

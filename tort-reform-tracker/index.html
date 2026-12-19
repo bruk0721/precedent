@@ -168,12 +168,12 @@ uvicorn main:app --reload --port 8000</code></pre>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site -- more so here, since this one is unverified:</p>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>Activity, not enactment.</strong> This counts any dated legislative action (introduced, amended, passed) on a keyword, not just bills already signed into law -- a momentum signal, not a "this is now the law" signal. For enacted bills specifically, see the Console's own legislative_timeline data, a separate dataset from the same real API.</li>
       <li><strong>Capped at 15 bills per check.</strong> A broad keyword can return more real search candidates than this request looks up in detail -- see the response's own <code>total_candidates_found</code> vs. <code>candidates_checked</code> fields.</li>
       <li><strong>Keyword matching is full-text relevance, not a controlled vocabulary.</strong> Search a specific phrase, not a broad topic -- same over/under-match caveat as every other keyword check on this site, confirmed the hard way on an earlier, unrelated query in this exact project.</li>
       <li><strong>Rate limits not independently re-confirmed.</strong> LegiScan's own API manual PDF couldn't be reached while building this. A real limit will surface as an upstream error here, not a silently wrong count.</li>
-    </ul>
+    </ul></details>
   </div>
 </div>
 

@@ -130,13 +130,13 @@ uvicorn main:app --reload --port 8000</code></pre>
 
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>Not "nothing leaves your browser"</strong>: unlike a page that only renders a pre-computed export, this one POSTs your uploaded names to whatever API base URL is set above (your own local API by default). Said plainly, not hidden behind the phrasing used elsewhere on this site.</li>
       <li><strong>Batching</strong>: <code>/v1/submission-check-batch</code> is capped at 500 names per call (it's reading a fast, pre-computed snapshot, not a live external call) -- a 5,000-row bordereau is automatically split into 10 sequential requests, shown in the progress bar.</li>
       <li><strong>Name-based matching only</strong>: exact substring match on a normalized legal name, same real limitation as every single-name tool here. A zero-match row means nothing was found under that exact name, not "cleared."</li>
       <li><strong>Why not the Disclosure Auditor's live checks here too</strong>: EPA ECHO/OSHA/USAspending/GLEIF are LIVE external calls per name, already capped at 50 per batch specifically because of that cost (see <a href="../api/" style="color:var(--accent-blue);font-weight:600;">/api/</a>). Running that across a 5,000-row bordereau in a browser tab isn't realistic -- the honest path for that scale is the batch endpoint directly from a server-side job, not this page.</li>
       <li>CSV parsing here is intentionally simple (comma-split with basic quote handling) -- a field containing a literal comma inside unescaped quotes can misparse. Re-export from Excel/Sheets as standard CSV if a row looks wrong.</li>
-    </ul>
+    </ul></details>
   </div>
   <p class="footer-note" id="snapshot-date"></p>
 </div>

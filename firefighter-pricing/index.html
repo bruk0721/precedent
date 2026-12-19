@@ -136,7 +136,7 @@
 
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>Scope</strong>: 2012-2024 (13 real years), not the full 20-year cumulative-dose window the biological-latency argument ideally wants, and missing 2006-2011 after finding those years use a genuinely different file format (raw CSV/DBF, not the caret-delimited .txt layout 2012-2024 share) -- a real, disclosed scope boundary, not a silent one.</li>
       <li><strong>Data source</strong>: basicincident.txt only, not fireincident.txt's combustion-material detail &mdash; the toxicity weighting is a documented, defensible simplification (property-use category + hazmat flag), not a full chemistry model.</li>
       <li><strong>Access</strong>: FEMA's own CDN blocked Precedent's automated download (a real Akamai "Access Denied," confirmed with both a script and a real browser engine) &mdash; these 5 files were downloaded manually and supplied directly, not auto-refreshed. A production version needs an allowlisted feed or a scheduled manual pull, stated plainly.</li>
@@ -144,7 +144,7 @@
       <li><strong>Small-department variance</strong>: a department with only a handful of real firefighters can swing to an extreme per-firefighter rate from a single severe incident (confirmed on a real example: an 8-firefighter Oregon district in a county with real severe 2020 wildfire activity) -- real, not a bug, but noisier than a large department's rate. We excluded departments reporting fewer than 5 real firefighters entirely (an earlier pass found several 1-firefighter departments producing absurd outliers from incomplete self-reporting) -- disclosed and fixed, not hidden.</li>
       <li>A high percentile is a real, computed exposure-intensity ranking, not a medical or legal causation finding for any individual claim.</li>
       <li><strong>US-only, and why</strong>: this engine prices against US state presumption statutes specifically. The UK has no equivalent law &mdash; the Industrial Injuries Advisory Council has declined to add firefighter cancer (other than mesothelioma) to the prescribed-disease list &mdash; so there's nothing to price there. We built a different, honest <a href="../uk-fire-risk/">UK Fire &amp; Rescue Authority injury-rate benchmark</a> on real MHCLG data instead of forcing this product into a market where its legal premise doesn't exist.</li>
-    </ul>
+    </ul></details>
   </div>
 
   <p class="footer-note" id="snapshot-date"></p>

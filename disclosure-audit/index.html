@@ -168,7 +168,7 @@ uvicorn main:app --reload --port 8000</code></pre>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>EPA ECHO</strong>: real, free, keyless live search. Covers Clean Air/Water/RCRA/SDWA facility compliance.</li>
       <li><strong>OSHA</strong> (DOL Open Data Portal V4): requires a free <code>DOL_API_KEY</code> on the server running this check -- without one, this check is skipped cleanly and disclosed, not silently dropped.</li>
       <li><strong>USAspending</strong>: real, free, keyless. Only surfaces awards where the target is the actual federal contract recipient, not just mentioned in a product description.</li>
@@ -177,7 +177,7 @@ uvicorn main:app --reload --port 8000</code></pre>
       <li><strong>Entity resolution (GLEIF, not DUNS)</strong>: Dun &amp; Bradstreet's DUNS lookup has no free API -- checked live before ruling it out. GLEIF's Legal Entity Identifier registry does, and it carries real parent/subsidiary relationship data, not just a name match. Confirmed live on this exact "Janssen Pharmaceuticals vs. Johnson &amp; Johnson" scenario -- try the third example button above. LEI coverage skews toward financial-market participants, so a facility-level DBA with no LEI on file is a real, common "not found," not a bug.</li>
       <li>A match is a real federal enforcement record under this name -- not a legal finding that the seller breached a specific warranty.</li>
       <li><strong>Point-in-time replay</strong>: set an as-of date to see what this would have shown on a past bind date, not just right now. OSHA and USAspending use real, exact dated fields (inspection-open date, award-start date). EPA ECHO uses its own rolling quarterly compliance-history strings, with quarter boundaries estimated by counting backward from today rather than read from ECHO's own boundary metadata -- disclosed as quarter-resolution, not exact, every time it's used.</li>
-    </ul>
+    </ul></details>
   </div>
 </div>
 

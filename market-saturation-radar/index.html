@@ -129,12 +129,12 @@
 
   <div class="card">
     <h2>What this actually is, and its real limits</h2>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>Zero real participating syndicates as of this build.</strong> Every example above is clearly a demo, never presented as real market data.</li>
       <li><strong>In-memory only, for this one server process's lifetime.</strong> A Render redeploy or restart clears all submissions. No persistent database backs this yet -- see <a href="../security/" style="color:var(--accent-blue);">/security/</a> for why this project has deliberately never added one.</li>
       <li><strong>No aggregate is revealed below 3 distinct hashed contributors</strong> for a peril, specifically to avoid re-identifying a lone contributor's own submission back to it.</li>
       <li>Your real syndicate name is never stored -- only a one-way SHA-256 hash of it, computed server-side.</li>
-    </ul>
+    </ul></details>
   </div>
 
   <p class="footer-note">Part of <a href="../" style="color:var(--accent-blue);">Precedent</a>. API: <code>POST /v1/market-saturation-submit</code>, <code>POST /v1/market-saturation-query</code>.</p>

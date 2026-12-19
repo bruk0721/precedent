@@ -150,14 +150,14 @@ uvicorn main:app --reload --port 8000</code></pre>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>Why GDELT, not ACLED.</strong> ACLED is the more specialized protest/conflict-event dataset, but its own terms require a separate commercial license for anything beyond non-commercial/academic use, and separately restrict feeding its data into AI/ML systems &mdash; neither fits this product. GDELT's published terms explicitly permit commercial use with no fee, confirmed by reading its terms directly.</li>
       <li><strong>This is a news-coverage volume trend, not an incident count.</strong> GDELT indexes news articles, not verified events &mdash; one real event can generate many articles or very few, depending on press coverage. A rising count means "rising coverage," not confirmed rising unrest.</li>
       <li><strong>Location matching is a plain keyword search, not a geofence.</strong> GDELT's DOC API has no confirmed state/county-level location operator, so this matches a quoted location name as plain text against article content &mdash; it can both over-match (the name appears for an unrelated reason) and under-match (a real local story that never names the state explicitly).</li>
       <li><strong>GDELT's real-world rate limit is unpredictable, confirmed by direct testing.</strong> One live test got a clean response; three more spaced 10&ndash;60+ seconds apart right after it all hit a real HTTP 429. Expect intermittent "no data" results here for real infrastructure reasons, not a bug in this tool.</li>
       <li>This is a brand-new, unvalidated signal with no historical backtest &mdash; unlike the PFAS/talc Emergence Signal checks elsewhere in this project, there is no real past MDL-formation date to check this trend's lead time against yet.</li>
       <li><strong>Deliberately out of scope, regardless of the SRCC framing:</strong> no tracking of named individuals, organizers, or specific gatherings, no real-time event feed, no prediction of where unrest will happen next.</li>
-    </ul>
+    </ul></details>
   </div>
 </div>
 

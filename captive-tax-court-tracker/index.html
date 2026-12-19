@@ -168,13 +168,13 @@ uvicorn main:app --reload --port 8000</code></pre>
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site -- more so here, since this one is unverified:</p>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>U.S. Tax Court dockets only.</strong> A micro-captive arrangement the IRS is still auditing, or one resolved through a closing agreement rather than a Tax Court petition, is invisible to this check entirely -- most of the IRS's own compliance-campaign activity never reaches a public docket.</li>
       <li><strong>Search a name, not a theory.</strong> Tax Court case names are almost always just "&lt;Taxpayer&gt; v. Commissioner" -- a keyword like "831(b)" will mostly only match if it happens to appear in a party's own name. This is realistically a named-taxpayer lookup, not a topical sweep, stated plainly rather than oversold.</li>
       <li><strong>Schema not individually confirmed live.</strong> That <code>court=tax</code> is a real filter value is confirmed (CourtListener's own court record reports <code>has_opinion_scraper: true</code>); whether docket-level coverage and the <code>date_filed</code> range filter behave the same way on this court as on the JPML court was not confirmed against a real authenticated response before shipping.</li>
       <li><strong>Rate limit is real and tight.</strong> CourtListener's free tier caps at 5 requests/minute, 50/hour, 125/day. This check alone uses 3 calls.</li>
       <li>No "MDL status" field exists here on purpose -- the Tax Court has no multidistrict-litigation consolidation mechanism at all, so this tool doesn't carry that field over from the MDL tracker's schema.</li>
-    </ul>
+    </ul></details>
   </div>
 </div>
 

@@ -142,13 +142,13 @@
   <div class="card">
     <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.3c0 5-3.4 8.8-8 10.2-4.6-1.4-8-5.2-8-10.2V5.5L12 2z"/></svg></span>What this actually is, and its real limits</h2>
     <p class="card-sub">Stated honestly, same discipline as every other tool on this site:</p>
-    <ul class="caveat-list">
+    <details class="caveat-details" style="margin:0;"><summary style="cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-muted);padding:4px 0;">Known limits &amp; caveats (click to expand)</summary><ul class="caveat-list">
       <li><strong>Only 525 distinct real stressor names are indexed</strong>, out of AOP-Wiki's full 598 real AOPs (29 real AOPs failed to fetch when this index was built and are excluded, not silently treated as a non-match). A chemical not found here may simply not be curated in AOP-Wiki yet -- not evidence it's safe.</li>
       <li><strong>The match list is static (built once); the pathway content shown for a match is always live</strong> -- fetched directly from aopwiki.org at the moment you search, not from this site's own data.</li>
       <li>An AOP documents a real, peer-reviewed toxicological MECHANISM -- it is not itself a severity, frequency, or litigation-risk score, and finding one does not mean every real-world exposure follows it.</li>
       <li>Matching is substring-based against AOP-Wiki's own real stressor names -- it will not catch a brand name, synonym, or misspelling AOP-Wiki itself doesn't use.</li>
       <li>AOP-Wiki's community REST API (a different, separate service) was found dead during this project's build -- confirmed via two real hosts, one 404, one with an expired TLS certificate -- so this uses aopwiki.org's own direct JSON endpoints instead.</li>
-    </ul>
+    </ul></details>
   </div>
 </div>
 
