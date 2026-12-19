@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precedent — Consensus Explorer</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="description" content="Toggle real data sources on and off and watch Precedent's actual, live corroboration logic decide -- in real time -- whether independent evidence has reached consensus on a risk, or is just one regulator's record reported twice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #f7f8fa; --card-bg: #ffffff; --ink: #0e1116; --ink-muted: #5c6370; --ink-faint: #9aa1ab;
+    --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
+    --accent-amber: #b8601f; --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df;
+    --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9; --accent-purple: #5b4b8a; --accent-purple-bg: #ece8f7;
+    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --nav-bg: rgba(247, 248, 250, 0.78);
+    --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius-card: 20px; --radius-pill: 999px;
+    --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 16px rgba(14, 17, 22, 0.06);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-bg: #0b0d10; --card-bg: #15181d; --ink: #eef0f3; --ink-muted: #9aa1ab; --ink-faint: #6a7079;
+    --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
+    --accent-amber: #e2974f; --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816;
+    --accent-green: #6fae8c; --accent-green-bg: #16271e; --accent-purple: #a79bd1; --accent-purple-bg: #211e35;
+    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --nav-bg: rgba(11, 13, 16, 0.78);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 100px; }
+  nav.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; max-width: 1080px; margin: 0 auto; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--chip-bg); }
+  .brand { font-weight: 700; font-size: 19px; font-family: "Newsreader", Georgia, serif; letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a { font-size: 13.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .theme-toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(14, 17, 22, 0.14); background: var(--card-bg); color: var(--ink); font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(14, 17, 22, 0.08); }
+  .theme-toggle:hover { background: var(--chip-bg); }
+  .hero { padding: 40px 24px 26px; }
+  .eyebrow-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--chip-bg); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: var(--radius-pill); margin-bottom: 18px; }
+  .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+  h1 { font-weight: 500; font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; max-width: 32ch; }
+  .hero p.dek { font-size: 15.5px; line-height: 1.6; color: var(--ink-muted); max-width: 72ch; margin: 0; }
+  .card { background: var(--card-bg); border-radius: var(--radius-card); padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow-card); }
+  h2 { font-weight: 600; font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .card-sub { font-size: 13px; color: var(--ink-faint); margin: 0 0 16px; line-height: 1.6; }
+  .term-tip { border-bottom: 1px dotted var(--ink-faint); cursor: help; }
+
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .preset-btn { font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: var(--radius-pill); border: 1px solid var(--chip-bg); background: var(--chip-bg); color: var(--ink); cursor: pointer; }
+  .preset-btn:hover { background: var(--accent-blue-bg); color: var(--accent-blue); }
+
+  .family-group { margin-bottom: 14px; }
+  .family-group .fam-label { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .src-chip { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink-muted); cursor: pointer; user-select: none; }
+  .src-chip.on { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+  :root[data-theme="dark"] .src-chip.on { color: #0b0d10; }
+  .src-chip.identity { border-style: dashed; }
+
+  .custom-row { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+  .custom-row input[type=text] { flex: 1; min-width: 220px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink); font-family: var(--font-mono); font-size: 12px; }
+  .custom-row button { padding: 9px 16px; border-radius: 10px; border: none; background: var(--chip-bg); color: var(--ink); font-weight: 600; font-size: 12.5px; cursor: pointer; }
+  .custom-row button:hover { background: var(--accent-blue-bg); color: var(--accent-blue); }
+
+  .tree-wrap { position: relative; padding-top: 6px; }
+  #tree-lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .tree-row { position: relative; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 36px; z-index: 1; }
+  .tree-source { font-family: var(--font-mono); font-size: 11px; font-weight: 500; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink-faint); }
+  .tree-source.active { border-color: var(--accent-blue); color: var(--accent-blue); background: var(--accent-blue-bg); font-weight: 700; }
+  .tree-source.identity { border-style: dashed; }
+  .fam-pill { font-size: 12.5px; font-weight: 600; padding: 9px 16px; border-radius: 12px; border: 1px solid var(--chip-bg); background: var(--page-bg); color: var(--ink-faint); min-width: 120px; text-align: center; }
+  .fam-pill.active { border-color: var(--accent-green); color: var(--accent-green); background: var(--accent-green-bg); }
+  .tree-decision { position: relative; z-index: 1; text-align: center; padding: 22px; border-radius: 16px; border: 2px solid var(--chip-bg); background: var(--page-bg); transition: background 0.15s, border-color 0.15s; }
+  .tree-decision .tier-label { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .tree-decision .tier-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 6px; }
+  .tree-decision.tier-none { border-color: var(--ink-faint); }
+  .tree-decision.tier-single { border-color: var(--accent-amber); background: var(--accent-amber-bg); }
+  .tree-decision.tier-corroborated { border-color: var(--accent-blue); background: var(--accent-blue-bg); }
+  .tree-decision.tier-multiply { border-color: var(--accent-green); background: var(--accent-green-bg); }
+
+  .excluded-note { font-size: 12px; color: var(--ink-faint); margin-top: 10px; text-align: center; }
+  .excluded-note b { color: var(--ink-muted); }
+  .status-line { font-size: 12.5px; color: var(--ink-faint); margin: 12px 0 0; text-align: center; }
+  .status-line.err { color: var(--accent-red); }
+
+  .readout dt { font-size: 11px; color: var(--ink-faint); margin-top: 10px; }
+  .readout dd { margin: 2px 0 0; font-size: 13px; line-height: 1.5; }
+  .readout .mono { font-family: var(--font-mono); font-size: 12px; }
+  .limits-list { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.6; }
+
+  @media (max-width: 640px) {
+    nav.top { flex-wrap: wrap; row-gap: 10px; padding: 14px 16px; }
+    .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; order: 3; }
+  }
+</style>
+<script>(function(){try{var t=localStorage.getItem("precedent:theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+</head>
+<body>
+<nav class="top">
+  <a href="../" class="brand">Precedent</a>
+  <div class="nav-links">
+    <a href="../explore/">All tools</a>
+    <a href="../ontology-explorer/">Ontology Explorer</a>
+    <a href="../portfolio-accumulation/">Accumulation Engine</a>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">&#127769;</button>
+  </div>
+</nav>
+
+<div class="hero wrap">
+  <div class="eyebrow-pill"><span class="dot"></span>Live decision, not a mockup</div>
+  <h1>Watch Precedent decide whether independent sources actually agree.</h1>
+  <p class="dek">An insured that trips four separate checks elsewhere on this site doesn't automatically mean four confirmations -- two EPA endpoints agreeing is one regulator's record viewed twice, not two independent facts. Toggle real source identifiers below and this page calls the live <a href="../methodology/" style="color:var(--accent-blue);font-weight:600;">/v1/signal-corroboration</a> endpoint on every change -- the actual grouping and tier logic, not a client-side guess at it -- so you can watch genuinely independent families reach (or fail to reach) consensus in real time.</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h2>Build a scenario</h2>
+    <p class="card-sub">Pick a preset, or toggle individual source identifiers yourself -- these are the real <span class="term-tip" title="Every string here is grepped directly from this codebase's own checked_sources usage, not invented for this page -- see signal_corroboration.py's module docstring for the full audit.">checked_sources strings</span> this project already uses elsewhere on the site.</p>
+    <div class="preset-row" id="preset-row"></div>
+    <div id="family-groups"></div>
+    <div class="family-group">
+      <div class="fam-label">identity resolution <span class="term-tip" title="These confirm WHICH company a row is (GLEIF, fuzzy name matching, state registries) -- never scored as evidence a risk is real, however many of them agree. Toggle one on to see it excluded, not silently dropped.">-- never corroborates risk, why?</span></div>
+      <div class="chip-row" id="identity-chips"></div>
+    </div>
+    <div class="family-group">
+      <div class="fam-label">custom / unrecognized source <span class="term-tip" title="Type anything not in the real _SOURCE_FAMILY table and this page calls the live API with it exactly as typed -- it comes back in unmapped_sources, refused rather than silently guessed at, same honesty the real endpoint gives any caller.">-- what happens to a source this module doesn't recognize?</span></div>
+      <div class="custom-row">
+        <input type="text" id="custom-source-input" placeholder="e.g. my_new_feed">
+        <button id="custom-add-btn">Add as a finding</button>
+      </div>
+      <div class="chip-row" id="custom-chips" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How Precedent reaches a decision</h2>
+    <p class="card-sub">Bottom row: the raw sources you selected. Middle row: the genuinely independent families the live API actually grouped them into. Top: the resulting tier -- computed by <span class="term-tip" title="This page never recomputes the grouping or tier itself -- it posts your selection to the real, live /v1/signal-corroboration endpoint on every change and renders exactly what it returns.">the real backend function</span>, not reimplemented here.</p>
+    <div class="tree-wrap">
+      <svg id="tree-lines"></svg>
+      <div class="tree-row" id="tree-sources-row"></div>
+      <div class="tree-row" id="tree-families-row"></div>
+      <div class="tree-decision" id="tree-decision">
+        <div class="tier-label">No corroborating signal</div>
+        <div class="tier-sub">0 independent families</div>
+      </div>
+    </div>
+    <div class="status-line" id="status-line"></div>
+  </div>
+
+  <div class="card">
+    <h2>What the live API actually returned</h2>
+    <dl class="readout" id="readout"></dl>
+  </div>
+</div>
+
+<script>
+const API = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
+
+// Real, audited family groupings -- copied verbatim from signal_corroboration.py's
+// own _SOURCE_FAMILY table (see that module's docstring for the independence
+// reasoning behind each grouping). Never re-derived or guessed at: if that table
+// changes, this list needs the same edit, or a source will correctly show up as
+// "unmapped" here rather than silently misgrouped.
+const FAMILIES = [
+  { key: "epa", label: "EPA (environmental)", sources: ["epa_echo", "epa_frs", "epa_pfas_cdr", "epa_pfas_tri_releases", "epa_comptox_ctx", "ucmr5"] },
+  { key: "cpsc", label: "CPSC (product safety)", sources: ["cpsc", "cpsc_recalls", "cpsc_saferproducts_odata"] },
+  { key: "sec_edgar", label: "SEC EDGAR (filings)", sources: ["sec_10k_risk_factor_matches", "sec_edgar", "cyber_incident_filings", "material_event_filings", "severity_anchors"] },
+  { key: "federal_judiciary", label: "Federal courts (PACER/RECAP)", sources: ["courtlistener_recap", "courtlistener_recap_search", "courtlistener_opinions", "courtlistener_tax_court", "fjc_integrated_database", "plaintiff_network"] },
+  { key: "fda", label: "FDA", sources: ["fda_device_registration", "maude", "fda_oai"] },
+  { key: "cms", label: "CMS (Medicare/Medicaid)", sources: ["cms_hai_sir", "cms_health_deficiencies"] },
+  { key: "curated_litigation_reporting", label: "Curated litigation reporting", sources: ["ai_agent_liability_cases"] },
+  { key: "osha", label: "OSHA", sources: ["osha"] },
+  { key: "nhtsa", label: "NHTSA", sources: ["nhtsa_odi"] },
+  { key: "gdelt", label: "GDELT (global news)", sources: ["gdelt_doc_api"] },
+  { key: "legiscan", label: "LegiScan (state legislation)", sources: ["legiscan_search", "state_presumption_sol_changes"] },
+  { key: "usaspending", label: "USAspending", sources: ["usaspending"] },
+  { key: "fred", label: "FRED (Fed economic data)", sources: ["fred_ppi"] },
+  { key: "pubmed", label: "PubMed", sources: ["pubmed", "pubmed_counts_by_year"] },
+  { key: "uk_companies_house", label: "UK Companies House", sources: ["uk_companies_house_confirmed", "uk_companies_house_reason"] },
+  { key: "uk_environment_agency", label: "UK Environment Agency", sources: ["uk_ea_permit_confirmed"] },
+  { key: "uk_mhra", label: "UK MHRA", sources: ["uk_mhra_alerts"] },
+  { key: "irs", label: "IRS", sources: ["irs_audit_pipeline"] },
+];
+const IDENTITY_SOURCES = ["gleif", "exact_lei", "fuzzy_name", "match_confidence_tiers", "ny_corporate_registry", "delaware_business_license", "duns"];
+
+const PRESETS = [
+  { label: "No signal", sources: [], identity: [], custom: [] },
+  { label: "Single, uncorroborated", sources: ["epa_echo"], identity: [], custom: [] },
+  { label: "Same regulator twice (still 1 family)", sources: ["epa_echo", "epa_frs"], identity: [], custom: [] },
+  { label: "Corroborated by 1 independent source", sources: ["epa_echo", "cpsc_recalls"], identity: [], custom: [] },
+  { label: "Multiply corroborated (4 families)", sources: ["epa_echo", "cpsc_recalls", "courtlistener_recap", "gdelt_doc_api"], identity: [], custom: [] },
+  { label: "Identity sources don't count", sources: ["epa_echo"], identity: ["gleif"], custom: [] },
+];
+
+let selected = new Set();
+let selectedIdentity = new Set();
+let customSources = [];
+
+function chip(text, cls, onClick) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = cls; b.textContent = text;
+  b.onclick = onClick;
+  return b;
+}
+
+const familyGroupsEl = document.getElementById("family-groups");
+FAMILIES.forEach(fam => {
+  const group = document.createElement("div");
+  group.className = "family-group";
+  const label = document.createElement("div");
+  label.className = "fam-label";
+  label.textContent = fam.label;
+  group.appendChild(label);
+  const row = document.createElement("div");
+  row.className = "chip-row";
+  fam.sources.forEach(src => {
+    row.appendChild(chip(src, "src-chip", (e) => {
+      if (selected.has(src)) selected.delete(src); else selected.add(src);
+      renderAll();
+    }));
+  });
+  group.appendChild(row);
+  familyGroupsEl.appendChild(group);
+});
+
+const identityChipsEl = document.getElementById("identity-chips");
+IDENTITY_SOURCES.forEach(src => {
+  identityChipsEl.appendChild(chip(src, "src-chip identity", () => {
+    if (selectedIdentity.has(src)) selectedIdentity.delete(src); else selectedIdentity.add(src);
+    renderAll();
+  }));
+});
+
+const customChipsEl = document.getElementById("custom-chips");
+function renderCustomChips() {
+  customChipsEl.innerHTML = "";
+  customSources.forEach((src, i) => {
+    customChipsEl.appendChild(chip(`${src} ✕`, "src-chip", () => {
+      customSources.splice(i, 1);
+      renderAll();
+    }));
+  });
+}
+document.getElementById("custom-add-btn").onclick = () => {
+  const input = document.getElementById("custom-source-input");
+  const v = input.value.trim();
+  if (v && !customSources.includes(v)) { customSources.push(v); input.value = ""; renderAll(); }
+};
+document.getElementById("custom-source-input").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("custom-add-btn").click();
+});
+
+const presetRow = document.getElementById("preset-row");
+PRESETS.forEach(p => {
+  presetRow.appendChild(chip(p.label, "preset-btn", () => {
+    selected = new Set(p.sources);
+    selectedIdentity = new Set(p.identity);
+    customSources = [...p.custom];
+    renderAll();
+  }));
+});
+
+function syncChipStates() {
+  document.querySelectorAll("#family-groups .src-chip").forEach(el => {
+    el.classList.toggle("on", selected.has(el.textContent));
+  });
+  document.querySelectorAll("#identity-chips .src-chip").forEach(el => {
+    el.classList.toggle("on", selectedIdentity.has(el.textContent));
+  });
+  renderCustomChips();
+}
+
+function setStatus(msg, isErr) {
+  const el = document.getElementById("status-line");
+  el.textContent = msg || "";
+  el.className = "status-line" + (isErr ? " err" : "");
+}
+
+const TIER_META = {
+  no_corroborating_signal: { cls: "tier-none", label: "No corroborating signal" },
+  single_source_uncorroborated: { cls: "tier-single", label: "Single source, uncorroborated" },
+  corroborated_by_one_independent_source: { cls: "tier-corroborated", label: "Corroborated by 1 independent source" },
+  multiply_corroborated: { cls: "tier-multiply", label: "Multiply corroborated" },
+};
+
+let lastResult = null;
+
+async function callAndRender() {
+  const findings = [
+    ...[...selected].map(s => ({ source: s })),
+    ...[...selectedIdentity].map(s => ({ source: s })),
+    ...customSources.map(s => ({ source: s })),
+  ];
+  setStatus("Calling the live /v1/signal-corroboration endpoint...");
+  try {
+    const resp = await fetch(`${API}/v1/signal-corroboration`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ findings }),
+    });
+    const data = await resp.json();
+    lastResult = data;
+    setStatus(`${findings.length} finding(s) submitted -- live response below.`);
+    renderTree(data);
+    renderReadout(data);
+  } catch (e) {
+    setStatus("Could not reach the live API -- it may be waking from idle (Render free tier spins down); try again in a few seconds.", true);
+  }
+}
+
+function renderTree(data) {
+  const sourcesRow = document.getElementById("tree-sources-row");
+  const familiesRow = document.getElementById("tree-families-row");
+  const decisionEl = document.getElementById("tree-decision");
+  sourcesRow.innerHTML = "";
+  familiesRow.innerHTML = "";
+
+  const activeFamilyKeys = new Set(Object.keys(data.families || {}));
+  const allSelectedSources = [...selected, ...selectedIdentity, ...customSources];
+
+  if (!allSelectedSources.length) {
+    sourcesRow.innerHTML = '<div style="font-size:12.5px;color:var(--ink-faint);">No sources selected yet -- pick a preset or toggle one above.</div>';
+  }
+  allSelectedSources.forEach(src => {
+    const el = document.createElement("div");
+    const isIdentity = selectedIdentity.has(src);
+    const isUnmapped = (data.unmapped_sources || []).includes(src);
+    el.className = "tree-source" + (isIdentity ? " identity" : "") + ((!isIdentity && !isUnmapped) ? " active" : "");
+    el.textContent = src;
+    el.dataset.src = src;
+    sourcesRow.appendChild(el);
+  });
+
+  FAMILIES.filter(f => f.sources.some(s => selected.has(s)) || activeFamilyKeys.has(f.key)).forEach(fam => {
+    const el = document.createElement("div");
+    el.className = "fam-pill" + (activeFamilyKeys.has(fam.key) ? " active" : "");
+    el.textContent = fam.label;
+    el.dataset.fam = fam.key;
+    familiesRow.appendChild(el);
+  });
+  if (selectedIdentity.size) {
+    const el = document.createElement("div");
+    el.className = "fam-pill";
+    el.textContent = "excluded (identity-only)";
+    el.dataset.fam = "__identity_excluded__";
+    familiesRow.appendChild(el);
+  }
+  if ((data.unmapped_sources || []).length) {
+    const el = document.createElement("div");
+    el.className = "fam-pill";
+    el.textContent = "unmapped (ignored)";
+    el.dataset.fam = "__unmapped__";
+    familiesRow.appendChild(el);
+  }
+
+  const meta = TIER_META[data.tier] || TIER_META.no_corroborating_signal;
+  decisionEl.className = "tree-decision " + meta.cls;
+  decisionEl.innerHTML = `<div class="tier-label">${meta.label}</div><div class="tier-sub">${data.distinct_corroborating_families} of ${data.total_known_independent_families} known independent families</div>`;
+
+  requestAnimationFrame(drawTreeLines);
+}
+
+function drawTreeLines() {
+  const svg = document.getElementById("tree-lines");
+  const wrap = document.querySelector(".tree-wrap");
+  const wrapRect = wrap.getBoundingClientRect();
+  svg.setAttribute("width", wrapRect.width);
+  svg.setAttribute("height", wrapRect.height);
+  svg.innerHTML = "";
+  const ns = "http://www.w3.org/2000/svg";
+
+  function center(el) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - wrapRect.left, y: r.top + r.height / 2 - wrapRect.top, top: r.top - wrapRect.top, bottom: r.bottom - wrapRect.top };
+  }
+  function line(x1, y1, x2, y2, color) {
+    const l = document.createElementNS(ns, "line");
+    l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+    l.setAttribute("stroke", color); l.setAttribute("stroke-width", "1.5");
+    svg.appendChild(l);
+  }
+
+  const faint = getComputedStyle(document.documentElement).getPropertyValue("--ink-faint").trim() || "#9aa1ab";
+  const green = getComputedStyle(document.documentElement).getPropertyValue("--accent-green").trim() || "#2f6f4f";
+
+  // source -> its family (or its excluded/unmapped pill)
+  document.querySelectorAll(".tree-source").forEach(srcEl => {
+    const src = srcEl.dataset.src;
+    const isIdentity = srcEl.classList.contains("identity");
+    const isActive = srcEl.classList.contains("active");
+    let targetFamKey = null;
+    if (isIdentity) targetFamKey = "__identity_excluded__";
+    else if (!isActive) targetFamKey = "__unmapped__";
+    else {
+      const fam = FAMILIES.find(f => f.sources.includes(src));
+      if (fam) targetFamKey = fam.key;
+    }
+    if (!targetFamKey) return;
+    const famEl = document.querySelector(`.fam-pill[data-fam="${CSS.escape(targetFamKey)}"]`);
+    if (!famEl) return;
+    const a = center(srcEl), b = center(famEl);
+    line(a.x, a.bottom, b.x, b.top, isActive ? green : faint);
+  });
+
+  // active family -> decision box
+  const decisionEl = document.getElementById("tree-decision");
+  const dTop = center(decisionEl);
+  document.querySelectorAll(".fam-pill.active").forEach(famEl => {
+    const a = center(famEl);
+    line(a.x, a.bottom, dTop.x, dTop.top, green);
+  });
+}
+
+function renderReadout(data) {
+  const el = document.getElementById("readout");
+  const meta = TIER_META[data.tier] || TIER_META.no_corroborating_signal;
+  el.innerHTML = `
+    <dt>tier</dt><dd class="mono">${data.tier}</dd>
+    <dt>distinct_corroborating_families</dt><dd class="mono">${data.distinct_corroborating_families} / ${data.total_known_independent_families}</dd>
+    <dt>families</dt><dd>${Object.keys(data.families || {}).length ? Object.entries(data.families).map(([k, v]) => `<span class="mono">${k}</span> (${v.length} finding${v.length === 1 ? "" : "s"})`).join(", ") : "<i>none</i>"}</dd>
+    <dt>identity_resolution_sources_excluded</dt><dd class="mono">${(data.identity_resolution_sources_excluded || []).join(", ") || "<i>none</i>"}</dd>
+    <dt>unmapped_sources</dt><dd class="mono">${(data.unmapped_sources || []).join(", ") || "<i>none</i>"}</dd>
+    <dt>limits (disclosed by the endpoint itself)</dt><dd><ul class="limits-list">${(data.limits || []).map(l => `<li>${l}</li>`).join("")}</ul></dd>
+  `;
+}
+
+function renderAll() {
+  syncChipStates();
+  callAndRender();
+}
+window.addEventListener("resize", () => { if (lastResult) requestAnimationFrame(drawTreeLines); });
+
+renderAll();
+
+(function() {
+  const btn = document.getElementById("theme-toggle");
+  const apply = (dark) => { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); btn.innerHTML = dark ? "&#9728;&#65039;" : "&#127769;"; };
+  let isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  apply(isDark);
+  btn.onclick = () => { isDark = !isDark; apply(isDark); try { localStorage.setItem("precedent:theme", isDark ? "dark" : "light"); } catch (e) {} setTimeout(drawTreeLines, 50); };
+})();
+</script>
+</body>
+</html>
