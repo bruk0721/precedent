@@ -191,6 +191,7 @@ function renderCategories(rows) {
         </div>
         <div class="component-row">${comps}${missing}</div>
         <p class="empty-note" style="margin-top:10px;" title="${esc(sv.detail)}"><span class="tag ${sv.tier}">${esc(sv.label)}</span> &mdash; this category's real backtest status (see <a href="../methodology/">/methodology/</a>), not a new score.</p>
+        ${sv.sourceCompare ? `<p class="empty-note" style="margin-top:6px;"><strong>Science vs. disclosure:</strong> ${esc(sv.sourceCompare)}</p>` : ""}
       </div>
     `;
   }).join("");

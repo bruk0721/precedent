@@ -108,12 +108,12 @@ const MoatEngine = (() => {
   // from this table has never been run through the backtest and says so,
   // rather than defaulting to any tier.
   const SIGNAL_BACKTEST_VALUE = {
-    pfas: { tier: "green", label: "Backtested: real lead time", detail: "Crossed threshold ~1yr before AFFF MDL-2873 (2018) and ~6yr before 3M's $10.3B settlement (2023)." },
-    talc: { tier: "amber", label: "Backtested: diverged (disclosed miss)", detail: "Momentum score declined 2019\u2192today while real settlement magnitude kept rising ($2B\u2192$9B) -- shown as-is, not smoothed." },
+    pfas: { tier: "green", label: "Backtested: real lead time", detail: "Crossed threshold ~1yr before AFFF MDL-2873 (2018) and ~6yr before 3M's $10.3B settlement (2023).", sourceCompare: "Science led disclosure here: PubMed crossed 2017, real SEC \"AFFF litigation\" 10-K/8-K mentions only start 2018." },
+    talc: { tier: "amber", label: "Backtested: diverged (disclosed miss)", detail: "Momentum score declined 2019\u2192today while real settlement magnitude kept rising ($2B\u2192$9B) -- shown as-is, not smoothed.", sourceCompare: "Opposite direction from PFAS: real SEC \"talcum powder litigation\" mentions start 2017, a year before PubMed crossed (2018)." },
     social_media_mental_health: { tier: "green", label: "Backtested: real lead time", detail: "Above threshold at every as-of-year this backtest covers, at least 7yr before MDL-3047 formed (Oct 2022)." },
     hair_relaxer: { tier: "amber", label: "Backtested: noisy result", detail: "Score spiked to 100 (2015), fell to 27.8 (2016-18), re-crossed in 2020, stayed elevated through MDL-3060's 2023 formation -- real but not clean." },
     glyphosate: { tier: "red", label: "Backtested: no pre-formation lead", detail: "As-of-2015 score (62.6) was still below threshold; first crossing (2016) is the same year MDL-2741 formed -- this backtest shows no real lead time on glyphosate." },
-    opioid: { tier: "red", label: "Backtested: signal lagged, not led", detail: "Checked against its real MDL-2804 formation milestone, the real backtest shows this score followed the litigation rather than preceding it." },
+    opioid: { tier: "red", label: "Backtested: signal lagged, not led", detail: "Checked against its real MDL-2804 formation milestone, the real backtest shows this score followed the litigation rather than preceding it.", sourceCompare: "But real SEC \"opioid litigation\" mentions start 2016 -- 2yr before PubMed crossed and ~1yr before the real MDL formed. SEC disclosure alone would have caught this where PubMed-only momentum missed it." },
   };
   function getSignalBacktestValue(riskCategory) {
     return SIGNAL_BACKTEST_VALUE[riskCategory] || { tier: "gray", label: "Not yet backtested", detail: "This category has not been run through this project's own 6-category momentum backtest against a real litigation-formation milestone -- its live momentum score carries no disclosed lead-time track record yet." };

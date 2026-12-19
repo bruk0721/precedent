@@ -158,6 +158,20 @@
   </div>
 
   <div class="card">
+    <span class="tag green">Source-type lead time -- does science or disclosure come first?</span>
+    <h2>Which signal actually led: PubMed, or SEC EDGAR?</h2>
+    <p>Everything above treats "momentum" as one thing: PubMed publication growth. A separate, genuinely new question -- not a restatement of the backtest above -- is whether a <em>different</em> real source, SEC 10-K/8-K risk-factor disclosure, would have given earlier or later warning than the science did, on the same real categories. This was run live against SEC EDGAR's own full-text search (<code>efts.sec.gov</code>, the same endpoint this project's live Tier 2 gate already calls), sweeping year-by-year for the first year with a real, on-record 10-K/8-K filing mentioning that category's own already-used search phrase (the same phrase strings already matched in <code>sec_10k_risk_factor_matches</code> where one exists).</p>
+    <table>
+      <tr><th>Category</th><th>PubMed first crossed 65/100</th><th>Earliest real SEC 10-K/8-K mention found</th><th>Which led</th></tr>
+      <tr><td>PFAS (AFFF)</td><td>2017</td><td>2018 ("AFFF litigation")</td><td><strong>Science led</strong> by ~1yr -- SEC mentions only start the same year AFFF MDL-2873 formed.</td></tr>
+      <tr><td>Talc</td><td>2018</td><td>2017 ("talcum powder litigation")</td><td><strong>Disclosure led</strong> by ~1yr -- the opposite direction from PFAS.</td></tr>
+      <tr><td>Opioid</td><td>2018 (a year <em>after</em> MDL-2804 formed Dec 2017 -- this project's one real "miss," per Case 6 above)</td><td>2016 ("opioid litigation")</td><td><strong>Disclosure led by ~2 years</strong>, and by ~1yr ahead of the real MDL formation itself -- SEC filings alone would have given real lead time on exactly the category where PubMed-only momentum missed it.</td></tr>
+      <tr><td>Social media, glyphosate, hair relaxer</td><td>see Cases 3, 5, 6 above</td><td>No real hit found (2010-2023, phrases: "social media litigation," "glyphosate litigation," "hair relaxer litigation")</td><td>Not found in this sweep -- stated as that, not as "never disclosed."</td></tr>
+    </table>
+    <p>Stated plainly rather than oversold: this is 3 real comparisons, not a validated rule that "disclosure always leads" or "science always leads" -- it goes both directions depending on the category, which is itself the honest finding. The real, disclosed limit: SEC full-text search only indexes filings from 2001 forward, a real hit confirms a filing exists that year (not that it's the first-ever mention anywhere), and a "no hit found" result means exactly that -- not found in this specific phrase and 2010-2023 window -- never "never existed." No category's result here was cherry-picked after the fact; all 6 tracked categories are reported, including the 3 with no SEC hit at all.</p>
+  </div>
+
+  <div class="card">
     <span class="tag amber">A second, separate signal</span>
     <h2>OpenAlex citation velocity</h2>
     <p>Publication <em>count</em> (the formula above) says nothing about whether the existing literature is actually being picked up and built on. <code>openalex_citation_velocity_pipeline.py</code> adds that as a second number: for each category, it takes the top 50 most relevant OpenAlex works (same causation-scoped search terms, relevance-ranked) and sums their real, per-work <code>counts_by_year</code> citation data, then applies the identical growth formula. As of 2026: PFAS 97.1, talc 40.6, social media/mental health 100.0, glyphosate 48.8, opioid 43.0, hair relaxer 77.5 -- shown here as its own clearly-labeled number, never blended into the momentum score above or any other composite.</p>
