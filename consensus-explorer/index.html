@@ -79,6 +79,9 @@
   .tree-decision { position: relative; z-index: 1; text-align: center; padding: 22px; border-radius: 16px; border: 2px solid var(--chip-bg); background: var(--page-bg); transition: background 0.15s, border-color 0.15s; }
   .tree-decision .tier-label { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
   .tree-decision .tier-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 6px; }
+  .tree-decision .track-record { font-size: 12px; color: var(--ink-faint); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--chip-bg); line-height: 1.6; }
+  .tree-decision .track-record b { color: var(--ink-muted); }
+  .tree-decision .track-record .fragile { display: block; margin-top: 4px; font-style: italic; }
   .tree-decision.tier-none { border-color: var(--ink-faint); }
   .tree-decision.tier-single { border-color: var(--accent-amber); background: var(--accent-amber-bg); }
   .tree-decision.tier-corroborated { border-color: var(--accent-blue); background: var(--accent-blue-bg); }
@@ -361,9 +364,51 @@ function renderTree(data) {
 
   const meta = TIER_META[data.tier] || TIER_META.no_corroborating_signal;
   decisionEl.className = "tree-decision " + meta.cls;
-  decisionEl.innerHTML = `<div class="tier-label">${meta.label}</div><div class="tier-sub">${data.distinct_corroborating_families} of ${data.total_known_independent_families} known independent families</div>`;
+  decisionEl.innerHTML = `<div class="tier-label">${meta.label}</div><div class="tier-sub">${data.distinct_corroborating_families} of ${data.total_known_independent_families} known independent families</div><div class="track-record" id="track-record">Checking this tier's real track record...</div>`;
 
   requestAnimationFrame(drawTreeLines);
+  fetchTrackRecord(data.tier);
+}
+
+// Closes the loop this page would otherwise leave open: a tier says how
+// INDEPENDENTLY corroborated a signal is, not how often a signal at that
+// tier has actually turned out to be right. prediction_ledger.py has been
+// recording real, resolved outcomes against a real corroboration_tier
+// since 2026-12-19 -- this calls that same live, aggregate endpoint
+// (counts and rates only, never a specific binder's data) every time the
+// tier changes, and shows exactly what it has, however thin that is today.
+let trackRecordSeq = 0;
+async function fetchTrackRecord(tier) {
+  const seq = ++trackRecordSeq;
+  const el = document.getElementById("track-record");
+  try {
+    const resp = await fetch(`${API}/v1/prediction-ledger/track-record`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ corroboration_tier: tier }),
+    });
+    const tr = await resp.json();
+    if (seq !== trackRecordSeq) return; // a newer tier superseded this call before it returned
+    const target = document.getElementById("track-record");
+    if (!target) return;
+    if (tr.found === false) {
+      target.innerHTML = `This project's prediction ledger isn't reachable right now: ${tr.reason || "unknown reason"}.`;
+      return;
+    }
+    if (!tr.total_flags_ever_raised) {
+      target.innerHTML = `<b>Real track record:</b> no flags have been recorded at this tier yet in this project's own prediction ledger -- not simulated, just not enough history yet.`;
+      return;
+    }
+    const resolved = tr.materialized + tr.did_not_materialize;
+    const pct = tr.hit_rate_of_resolved_flags === null ? null : Math.round(tr.hit_rate_of_resolved_flags * 100);
+    target.innerHTML = `<b>Real track record at this tier:</b> ${tr.total_flags_ever_raised} flag(s) ever raised, ${resolved} resolved (${tr.materialized} materialized, ${tr.did_not_materialize} did not), ${tr.still_pending} still pending.`
+      + (pct === null ? "" : ` Hit rate of resolved flags: ${pct}%.`)
+      + (resolved > 0 && resolved < 20 ? `<span class="fragile">Sample size ${resolved} -- too small to read as a calibrated rate, same honesty standard as this project's other early backtests.</span>` : "");
+  } catch (e) {
+    if (seq !== trackRecordSeq) return;
+    const target = document.getElementById("track-record");
+    if (target) target.innerHTML = "Could not reach the live prediction ledger just now.";
+  }
 }
 
 function drawTreeLines() {
