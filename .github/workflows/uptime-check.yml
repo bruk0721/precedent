@@ -1,0 +1,60 @@
+name: Uptime check
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check API health and public site
+        id: probe
+        run: |
+          set +e
+          api_code=$(curl -s -o /tmp/api_body.txt -w "%{http_code}" --max-time 20 https://precedent-demo-api.onrender.com/health)
+          site_code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 https://bruk0721.github.io/precedent/)
+          echo "api_code=$api_code" >> "$GITHUB_OUTPUT"
+          echo "site_code=$site_code" >> "$GITHUB_OUTPUT"
+          failed=0
+          if [ "$api_code" != "200" ]; then failed=1; fi
+          if [ "$site_code" != "200" ]; then failed=1; fi
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+          echo "API /health -> $api_code ($(cat /tmp/api_body.txt))"
+          echo "Site / -> $site_code"
+
+      - name: Open an issue if something failed (skip if one is already open)
+        if: steps.probe.outputs.failed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create uptime-alert --repo "$GITHUB_REPOSITORY" --color d93f0b --description "Automated uptime check failure" 2>/dev/null || true
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label uptime-alert --state open --json number --jq 'length')
+          if [ "$existing" != "0" ]; then
+            echo "An uptime-alert issue is already open -- not creating a duplicate."
+            exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Uptime check failed: API=${{ steps.probe.outputs.api_code }} site=${{ steps.probe.outputs.site_code }}" \
+            --label uptime-alert \
+            --body "Automated uptime check failed at $(date -u +%Y-%m-%dT%H:%M:%SZ).
+
+- API \`/health\` (https://precedent-demo-api.onrender.com/health): HTTP ${{ steps.probe.outputs.api_code }}
+- Public site (https://bruk0721.github.io/precedent/): HTTP ${{ steps.probe.outputs.site_code }}
+
+A 000/timeout on the API alone, with the free Render instance, can just mean it's spinning back up after inactivity (can take 50s+) -- check the workflow run log and re-run once if so. This issue closes itself automatically once a later check passes."
+
+      - name: Close any open uptime-alert issue now that things are healthy
+        if: steps.probe.outputs.failed == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open_issues=$(gh issue list --repo "$GITHUB_REPOSITORY" --label uptime-alert --state open --json number --jq '.[].number')
+          for n in $open_issues; do
+            gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "Both checks passed on a later run (API ${{ steps.probe.outputs.api_code }}, site ${{ steps.probe.outputs.site_code }}) -- closing."
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY"
+          done
