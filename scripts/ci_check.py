@@ -94,8 +94,6 @@ def check_placeholders(html_files):
         text = path.read_text(encoding="utf-8", errors="replace")
         for m in PLACEHOLDER_RE.finditer(text):
             snippet = text[max(0, m.start() - 40):m.end() + 40].replace("\n", " ")
-            if any(bad in snippet for bad in PLACEHOLDER_ALLOWLIST_SUBSTRINGS):
-                continue
             rel = path.relative_to(REPO_ROOT)
             errors.append(f"{rel}: placeholder-looking text near \"{snippet.strip()}\"")
     return errors

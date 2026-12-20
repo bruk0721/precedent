@@ -98,6 +98,17 @@
     <p>Additive to the access-token model above, not a replacement: real email/password accounts (PBKDF2-HMAC-SHA256, 200,000 iterations) with a role of <code>viewer</code>, <code>underwriter</code>, or <code>admin</code>. A logged-in <code>viewer</code> is refused on every ontology-graph write; every write anywhere, logged-in or not, is appended to a real per-binder audit log (who, what, when), viewable with that binder's own access token. No password reset, no MFA, no SSO -- a real pilot would pair this with a syndicate's own identity provider. See <a href="../model-governance/">Model Governance</a> for the full validation/failure-mode writeup this sits alongside.</p>
   </div>
 
+  <div class="card">
+    <h2><span class="tag green">New</span> Reliability: a reproducible seed, CI, uptime monitoring, and a staging environment</h2>
+    <p>Added 2026-12-20, directly in response to a real break: the Ontology Explorer's four demo presets went down when the free-tier Postgres database was recreated, because the demo graph data had only ever been seeded by hand, once, via one-off API calls -- nowhere in either repo. Four changes close that class of gap:</p>
+    <ul style="margin-top:8px;">
+      <li><strong>A reproducible seed script.</strong> <code>seed_demo_graph.py</code> re-creates the exact same demo graph through the real <code>/v1/ontology/sync</code> endpoint, with a manual-dispatch GitHub Actions workflow to run it on demand -- so a future database recreation is a one-click fix, not a memory-reconstruction exercise.</li>
+      <li><strong>CI on the site repo.</strong> Until now, <code>precedent-site</code> (the public static site) had zero automated checks -- every change was verified by manually loading it in a browser. It now runs on every push: inline JS syntax (<code>node --check</code> on every <code>&lt;script&gt;</code> block), every internal link resolved against the filesystem, and a check for leftover to-do markers or placeholder text.</li>
+      <li><strong>Uptime monitoring.</strong> A scheduled check every 30 minutes against the API's <code>/health</code> and the public site; a failure opens a GitHub issue (closed automatically once a later check passes), so an outage is caught by a page, not by someone happening to test the live site -- which is exactly how the Ontology Explorer break above was found.</li>
+      <li><strong>A staging environment, with an honest limit.</strong> A second, free-tier Render web service (<code>precedent-demo-api-staging</code>) deploys from a separate <code>staging</code> branch, so a risky backend change can be checked before it reaches the live demo. It intentionally has <strong>no database of its own</strong>: Render's free tier allows only one free Postgres instance per account, and a second, paid instance is a real recurring cost that hasn't been approved. Concretely, that means staging can verify the great majority of the API's logic and every endpoint that doesn't touch Postgres, but <strong>not</strong> the write paths added this session -- account registration/login, the audit log, or ontology-graph syncs -- which report "not configured" there rather than running against a real database. Closing that specific gap is a cost decision, not a code change, and is still open.</li>
+    </ul>
+  </div>
+
   <p style="font-size:13px;color:var(--ink-faint);">Questions about this before a pilot conversation: <a href="mailto:hello@precedent.com">hello@precedent.com</a>.</p>
 </div>
 </html>
