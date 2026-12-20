@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Precedent — Ontology Explorer</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<meta name="description" content="A real, persisted graph of binders, insureds, perils, chemicals, court cases, and law firms -- click through it the way an analyst would, instead of reading JSON.">
+<meta name="description" content="A real, persisted graph of binders, insureds, perils, chemicals, court cases, law firms, and court venues -- click through it the way an analyst would, instead of reading JSON.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,8 @@
     --chip-bg: #eef0f3; --accent-blue: #14213d; --accent-blue-bg: #e7eaf1;
     --accent-amber: #b8601f; --accent-amber-bg: #f5e8da; --accent-red: #b33c30; --accent-red-bg: #f7e2df;
     --accent-green: #2f6f4f; --accent-green-bg: #e4f0e9; --accent-purple: #5b4b8a; --accent-purple-bg: #ece8f7;
-    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --nav-bg: rgba(247, 248, 250, 0.78);
+    --accent-gray: #5c6370; --accent-gray-bg: #eef0f3; --accent-teal: #1b6f73; --accent-teal-bg: #e2f0f1;
+    --nav-bg: rgba(247, 248, 250, 0.78);
     --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --radius-card: 20px; --radius-pill: 999px;
@@ -27,7 +28,8 @@
     --chip-bg: #1e2228; --accent-blue: #7f94c2; --accent-blue-bg: #1c2433;
     --accent-amber: #e2974f; --accent-amber-bg: #2b2114; --accent-red: #e2766a; --accent-red-bg: #2e1816;
     --accent-green: #6fae8c; --accent-green-bg: #16271e; --accent-purple: #a79bd1; --accent-purple-bg: #211e35;
-    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --nav-bg: rgba(11, 13, 16, 0.78);
+    --accent-gray: #9aa1ab; --accent-gray-bg: #1e2228; --accent-teal: #5fb0b4; --accent-teal-bg: #16282a;
+    --nav-bg: rgba(11, 13, 16, 0.78);
     --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.3);
     color-scheme: dark;
   }
@@ -111,7 +113,7 @@
 <div class="hero wrap">
   <div class="eyebrow-pill"><span class="dot"></span>Real, persisted graph -- not a mockup</div>
   <h1>Click through the ontology instead of reading its JSON.</h1>
-  <p class="dek">Every bordereau upload this project has ever synced writes into one shared graph of binders, insureds, perils, chemicals, court cases, and law firms -- the same objects <a href="../methodology/" style="color:var(--accent-blue);font-weight:600;">/v1/ontology/traverse</a> and <a href="../methodology/" style="color:var(--accent-blue);font-weight:600;">/v1/ontology/discover-connections</a> already return as JSON. This page is a real frontend for that same live data: pick a starting object, see it and its actual neighbors as a graph, click a neighbor to re-center on it.</p>
+  <p class="dek">Every bordereau upload this project has ever synced writes into one shared graph of binders, insureds, perils, chemicals, court cases, law firms, and court venues -- the same objects <a href="../methodology/" style="color:var(--accent-blue);font-weight:600;">/v1/ontology/traverse</a> and <a href="../methodology/" style="color:var(--accent-blue);font-weight:600;">/v1/ontology/discover-connections</a> already return as JSON. This page is a real frontend for that same live data: pick a starting object, see it and its actual neighbors as a graph, click a neighbor to re-center on it.</p>
 </div>
 
 <div class="wrap">
@@ -163,6 +165,7 @@ const API = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.co
 const TYPE_COLORS = {
   binder: "var(--accent-gray)", insured: "var(--accent-blue)", peril: "var(--accent-red)",
   chemical: "var(--accent-purple)", court_case: "var(--accent-amber)", law_firm: "var(--accent-green)",
+  venue: "var(--accent-teal)",
 };
 function colorFor(t) { return TYPE_COLORS[t] || "var(--accent-gray)"; }
 
@@ -212,7 +215,7 @@ async function explore(objectId) {
     setStatus(`${data.objects.length} objects, ${data.hops_requested} hop(s) from this root.`);
     const edges = [];
     (data.edges_by_hop || []).forEach(hop => hop.forEach(e => {
-      edges.push({ from: e.from, to: e.neighbor_object_id, edge_type: e.edge_type });
+      edges.push({ from: e.from, to: e.neighbor_object_id, edge_type: e.edge_type, properties: e.properties });
     }));
     renderGraph(data.objects, edges, objectId);
     const root = data.objects.find(o => o.object_id === objectId);
@@ -231,12 +234,22 @@ function renderObjPanel(obj) {
     <div class="obj-detail">
       <span class="otype" style="background:color-mix(in srgb, ${colorFor(obj.object_type)} 18%, transparent); color:${colorFor(obj.object_type)};">${obj.object_type}</span>
       <dt>object_id</dt><dd>${obj.object_id}</dd>
-      <dt>distinct binders touched <span class="term-tip" title="How many DIFFERENT binder_ids have ever synced data touching this object -- not how many times, and never inflated by the same binder re-syncing its own data. 1 is the honest ceiling for an object scoped to only one binder (most insureds, and every plain binder object); a GLOBAL object (a peril, a chemical, a court case, or an LEI-resolved insured) can climb past 1 as independent binders corroborate it.">?</span></dt><dd>${obj.distinct_binders_touched}</dd>
+      <dt>distinct binders touched <span class="term-tip" title="How many DIFFERENT binder_ids have ever synced data touching this object -- not how many times, and never inflated by the same binder re-syncing its own data. 1 is the honest ceiling for an object scoped to only one binder (most insureds, and every plain binder object); a GLOBAL object (a peril, a chemical, a court case, a law firm, a court venue, or an LEI-resolved insured) can climb past 1 as independent binders corroborate it.">?</span></dt><dd>${obj.distinct_binders_touched}</dd>
+      ${momentumHtml(obj.momentum)}
       ${propsHtml}
     </div>`;
 }
 
-const HUB_TYPES = new Set(["peril", "chemical", "court_case", "law_firm"]);
+function momentumHtml(m) {
+  if (!m) return "";
+  const color = MOMENTUM_COLOR[m.trend] || "var(--accent-gray)";
+  return `<dt>momentum (last ${m.window_days}d vs. prior ${m.window_days}d) <span class="term-tip" title="${m.note}">?</span></dt>
+    <dd><span style="color:${color};font-weight:700;text-transform:capitalize;">${m.trend.replace("_", " ")}</span> -- ${m.new_edges_last_window} new edge(s) vs. ${m.new_edges_prior_window} before</dd>`;
+}
+
+const HUB_TYPES = new Set(["peril", "chemical", "court_case", "law_firm", "venue"]);
+
+const MOMENTUM_COLOR = { accelerating: "var(--accent-red)", cooling: "var(--accent-green)", steady: "var(--accent-gray)", no_data: "var(--accent-gray)" };
 
 function renderGraph(objects, edges, rootId) {
   const svg = document.getElementById("graph-svg");
@@ -320,12 +333,19 @@ function renderGraph(objects, edges, rootId) {
   }
 
   const ns = "http://www.w3.org/2000/svg";
+  const CONFIDENCE_OPACITY = { court_filing: 0.9, regulatory_filing: 0.75, self_reported: 0.5, unknown: 0.35 };
   links.forEach(e => {
     const a = byId[e.from], b = byId[e.to];
     const line = document.createElementNS(ns, "line");
     line.setAttribute("class", "graph-edge");
     line.setAttribute("x1", a.x); line.setAttribute("y1", a.y);
     line.setAttribute("x2", b.x); line.setAttribute("y2", b.y);
+    const confidence = e.properties && e.properties.confidence;
+    if (confidence) line.setAttribute("opacity", CONFIDENCE_OPACITY[confidence] ?? 0.5);
+    const corroboration = e.properties && e.properties.corroborating_source_count;
+    const edgeTitle = document.createElementNS(ns, "title");
+    edgeTitle.textContent = `${e.edge_type}${confidence ? ` -- confidence: ${confidence}` : ""}${corroboration ? `, ${corroboration} corroborating source type(s)` : ""}`;
+    line.appendChild(edgeTitle);
     viewport.appendChild(line);
   });
   nodes.forEach(n => {
@@ -337,7 +357,7 @@ function renderGraph(objects, edges, rootId) {
     circle.setAttribute("r", r);
     circle.setAttribute("fill", colorFor(n.object_type));
     g.appendChild(circle);
-    const label = (n.properties && (n.properties.company_name || n.properties.peril_category || n.properties.chemical || n.properties.case_name || n.properties.firm_name || n.properties.binder_id)) || n.object_type;
+    const label = (n.properties && (n.properties.company_name || n.properties.peril_category || n.properties.chemical || n.properties.case_name || n.properties.firm_name || n.properties.court_name || n.properties.binder_id)) || n.object_type;
     const text = document.createElementNS(ns, "text");
     text.setAttribute("y", r + 12);
     text.setAttribute("text-anchor", "middle");
@@ -422,7 +442,12 @@ document.getElementById("discover-btn").onclick = async () => {
         <div class="pair-head">${p.insured_a_company_name || p.insured_a} &harr; ${p.insured_b_company_name || p.insured_b}
           ${p.cross_binder ? '<span class="cross-badge">cross-binder</span>' : ''}
         </div>
-        <div>${p.shared_hubs.map(h => `<span class="hub-chip">${(h.properties && (h.properties.peril_category || h.properties.chemical || h.properties.case_name || h.properties.firm_name)) || h.object_type}</span>`).join("")}</div>
+        <div>${p.shared_hubs.map(h => {
+          const label = (h.properties && (h.properties.peril_category || h.properties.chemical || h.properties.case_name || h.properties.firm_name || h.properties.court_name)) || h.object_type;
+          const trend = h.momentum && h.momentum.trend;
+          const dot = trend && trend !== "no_data" ? `<i style="display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;background:${MOMENTUM_COLOR[trend]};" title="${trend.replace('_',' ')}"></i>` : "";
+          return `<span class="hub-chip">${dot}${label}</span>`;
+        }).join("")}</div>
       </div>`).join("");
   } catch (e) {
     el.innerHTML = '<div class="empty-hint">Could not reach the live API -- it may be waking from idle; try again in a few seconds.</div>';
