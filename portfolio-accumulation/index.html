@@ -4104,6 +4104,10 @@ const PLAIN_LANGUAGE_GLOSSARY = {
   silica_engineered_stone: "engineered (manufactured) stone countertop material, cutting and installing which has been linked to a severe lung disease in workers",
   uncategorized: "a tracked exposure category that doesn't fit one of our other named categories",
 };
+function truncatedNameList(names, max) {
+  if (names.length <= max) return names.map(n => esc(n)).join(", ");
+  return names.slice(0, max).map(n => esc(n)).join(", ") + `, and ${esc(names.length - max)} more (see the full list in the technical report below)`;
+}
 function plainLanguagePeril(key) {
   if (key.startsWith("vendor:")) return `a shared dependency on the same cloud vendor (${key.slice(7)}) as other insureds in this book -- if that vendor has an outage or breach, every company that depends on it could be affected at once`;
   return PLAIN_LANGUAGE_GLOSSARY[key] || `a tracked exposure category ("${key}") not yet covered in this plain-English glossary`;
@@ -4117,13 +4121,14 @@ function buildPlainEnglishSummary(result) {
       const entries = [...c.insureds.values()];
       const names = entries.map(e => e.row.insuredName);
       const inHellhole = entries.filter(e => e.hellhole).length;
-      p.push(`&bull; <b>${esc(entries.length)} companies</b> -- ${names.map(n => esc(n)).join(", ")} -- are all linked to <b>${esc(categoryLabel(c.key))}</b>: ${plainLanguagePeril(c.key)}. Together they carry ${esc(fmtUsd(c.totalLimit))} in policy limits on this one category.${inHellhole ? ` ${esc(inHellhole)} of them are also located in a venue known for being especially favorable to plaintiffs in lawsuits (see "high-litigation venue" below), which can mean larger payouts if a case is filed there.` : ""}`);
+      p.push(`&bull; <b>${esc(entries.length)} companies</b> -- ${truncatedNameList(names, 10)} -- are all linked to <b>${esc(categoryLabel(c.key))}</b>: ${plainLanguagePeril(c.key)}. Together they carry ${esc(fmtUsd(c.totalLimit))} in policy limits on this one category.${inHellhole ? ` ${esc(inHellhole)} of them are also located in a venue known for being especially favorable to plaintiffs in lawsuits (see "high-litigation venue" below), which can mean larger payouts if a case is filed there.` : ""}`);
     }
   } else {
     p.push(`<b>The main thing to know:</b> no two companies in this book currently share the same tracked risk category, so there's no sign of several insureds being exposed to the same single event or lawsuit at once.`);
   }
   if (result.isolated.length) {
-    p.push(`${esc(result.isolated.length)} compan${result.isolated.length === 1 ? "y has" : "ies have"} a real finding against ${result.isolated.length === 1 ? "it" : "them"}, but each is the only one in your book in its category, so it's a single, isolated exposure rather than something that could multiply across your book: ${result.isolated.map(x => `${esc(x.entry.row.insuredName)} (${esc(categoryLabel(x.key))})`).join(", ")}.`);
+    const isolatedNames = result.isolated.map(x => `${x.entry.row.insuredName} (${categoryLabel(x.key)})`);
+    p.push(`${esc(result.isolated.length)} compan${result.isolated.length === 1 ? "y has" : "ies have"} a real finding against ${result.isolated.length === 1 ? "it" : "them"}, but each is the only one in your book in its category, so it's a single, isolated exposure rather than something that could multiply across your book: ${truncatedNameList(isolatedNames, 10)}.`);
   }
   if (result.hellholeFlagged.length) {
     p.push(`<b>High-litigation venues:</b> ${esc(result.hellholeFlagged.length)} of your insureds are based in a state or county that an independent legal-reform group (the American Tort Reform Association) has named a "judicial hellhole" or put on its watch list -- places where courts have a track record of ruling for plaintiffs more often, or awarding unusually large verdicts. Being in one of these places doesn't mean a company did anything wrong; it means that if it is sued, the odds and dollar amounts tend to run less favorably there.`);
