@@ -325,6 +325,12 @@
     <div id="historical-replay-widget"></div>
     <div id="time-machine-primary-widget"></div>
     <div class="digest-summary" id="digest-summary"></div>
+    <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="plain-english-card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Plain-English summary</div>
+      <p class="card-sub" style="margin-bottom:10px;">The same findings as the technical report below, written for a reader who isn't an actuary or underwriter -- no NAICS codes, no jargon. Every fact here is the same real, already-computed data; nothing is reworded into a stronger or cleaner story than the numbers support.</p>
+      <div id="plain-english-summary"></div>
+      <button class="secondary" id="download-plain-english-btn" style="margin-top:10px;">&#128196; Download plain-English report</button>
+    </div>
     <div class="card" style="background:var(--chip-bg);box-shadow:none;padding:16px 18px;margin-bottom:18px;" id="risk-report-card">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">Interactive risk report</div>
       <p class="card-sub" style="margin-bottom:10px;">Every insured in this run, one row each -- searchable, sortable, and expandable to the real finding(s) behind its flag. Nothing new is computed here: every row is the same data already in the Audit Trail export below, reshaped so a reviewer can scan and filter it on screen instead of opening a spreadsheet. Expand a row for the real source, filing date, and URL behind that flag.</p>
@@ -3865,6 +3871,7 @@ async function runPortfolioCheck(rows) {
   document.getElementById("rr-search").value = "";
   document.getElementById("rr-status-filter").value = "all";
   refreshRiskReportView();
+  document.getElementById("plain-english-summary").innerHTML = renderPlainEnglishSummary(result);
   const fxEl = document.getElementById("fx-disclosure");
   if (fxSummary.converted > 0 || fxSummary.unrecognized > 0 || !fxSummary.fxAvailable) {
     fxEl.style.display = "block";
@@ -4062,6 +4069,88 @@ function generateAuditTrailRows(result) {
 }
 const AUDIT_TRAIL_COLUMNS = ["insured_name", "naics", "state", "limit", "limit_usd", "currency", "signed_line_pct", "net_syndicate_limit", "peril_category", "accumulation_status", "finding_source", "filing_date", "source_url", "matched_detail", "judicial_hellhole_venue", "trigger_basis", "exclusion_status", "umr", "section", "risk_code", "policy_expiry"];
 
+// Plain-English Summary (2026-12-20, "detailed yet informative understanding
+// for everyday user"): a narrative rendering of the exact same already-computed
+// `result` object the technical report below uses -- no new sourcing, no new
+// scoring, no softened or sharpened claims. Only the wording changes: NAICS
+// codes, peril-category keys, and underwriting jargon are translated into a
+// short, factual, non-alarmist explanation of what was found and why it may
+// matter, for a reader who isn't an actuary or underwriter.
+const PLAIN_LANGUAGE_GLOSSARY = {
+  pfas: "a group of man-made chemicals (sometimes called \"forever chemicals\") used in things like firefighting foam and nonstick coatings, which don't break down in the environment and have led to a large wave of lawsuits over contamination and health effects",
+  talc: "talcum powder products, the subject of a long-running set of lawsuits alleging a link to cancer",
+  turnout_gear: "the protective clothing firefighters wear, which has drawn lawsuits over chemical coatings used to make it water- and heat-resistant",
+  hair_relaxer: "chemical hair-straightening products, which are the subject of lawsuits alleging a link to certain cancers and reproductive harm",
+  social_media_mental_health: "social media platforms, which school districts and individuals have sued over alleged harm to young people's mental health",
+  glyphosate: "a widely used weedkiller (sold as Roundup), the subject of a large wave of lawsuits alleging a link to cancer",
+  glp1_weight_loss: "a newer class of weight-loss and diabetes drugs, which has begun drawing lawsuits over side effects",
+  paraquat: "a herbicide that has been linked in lawsuits to Parkinson's disease",
+  cpap: "a brand of breathing-assistance machines (made by Philips) that were recalled over a foam component alleged to release harmful particles",
+  earplugs: "a brand of military earplugs (made by 3M) that were the subject of one of the largest product-liability settlements in U.S. history, over alleged hearing damage",
+  opioid: "prescription painkillers at the center of the opioid crisis litigation, which has produced some of the largest settlements in U.S. corporate history",
+  insulin_pbm: "insulin pricing practices involving drug makers and the middlemen (pharmacy benefit managers) who negotiate those prices, now the subject of lawsuits",
+  climate_litigation: "lawsuits that try to hold a company financially responsible for its alleged contribution to climate change -- a newer, still-developing area of litigation",
+  ai_agent_liability: "harm allegedly caused by an autonomous AI system acting on its own, a new and still-developing area of litigation",
+  cyber_incident_8k: "a cybersecurity incident serious enough that the company had to formally disclose it to U.S. regulators (SEC) as a material event",
+  ai_dependency: "a company's own disclosure that it depends heavily on third-party or embedded AI systems, which carries its own set of emerging risks",
+  microplastics: "tiny plastic particles found in food, water and the environment, an emerging area of litigation and regulatory concern",
+  ultra_processed_foods: "heavily processed packaged foods, which have begun drawing lawsuits alleging long-term health harm",
+  biometric_privacy: "the collection of fingerprints, facial scans or other biometric data without proper consent, which is illegal under some state laws (like Illinois's BIPA) and has produced large class-action settlements",
+  ai_chatbot_harm: "harm allegedly caused by an AI chatbot or \"companion AI\" product, a new and still-developing area of litigation",
+  nec_infant_formula: "infant formula products linked in lawsuits to a serious intestinal disease (necrotizing enterocolitis) in premature babies",
+  ecigarette_vaping: "e-cigarette and vaping products, the subject of lawsuits over health effects and marketing to minors",
+  lithium_battery_fire: "lithium-ion batteries (in phones, e-bikes, scooters, etc.) that have caused fires, leading to product-liability claims",
+  suboxone_dental: "an opioid-addiction treatment drug (Suboxone) linked in lawsuits to serious dental and tooth damage",
+  silica_engineered_stone: "engineered (manufactured) stone countertop material, cutting and installing which has been linked to a severe lung disease in workers",
+  uncategorized: "a tracked exposure category that doesn't fit one of our other named categories",
+};
+function plainLanguagePeril(key) {
+  if (key.startsWith("vendor:")) return `a shared dependency on the same cloud vendor (${key.slice(7)}) as other insureds in this book -- if that vendor has an outage or breach, every company that depends on it could be affected at once`;
+  return PLAIN_LANGUAGE_GLOSSARY[key] || `a tracked exposure category ("${key}") not yet covered in this plain-English glossary`;
+}
+function buildPlainEnglishSummary(result) {
+  const p = [];
+  p.push(`You uploaded a book of <b>${esc(result.total)} insured ${result.total === 1 ? "company" : "companies"}</b>, worth <b>${esc(fmtUsd(result.totalLimitAnyPeril))}</b> in total policy limits on at least one tracked risk category${result.signedLinePresent ? ` (${esc(fmtUsd(result.netLimitAnyPeril))} of that is your syndicate's own net share, after your signed line)` : ""}. Here is what we found, in plain terms.`);
+  if (result.clusters.length) {
+    p.push(`<b>The main thing to know:</b> ${esc(result.clusters.length)} group${result.clusters.length === 1 ? "" : "s"} of companies in your book share the same real risk category. That matters because if a lawsuit or regulatory action hits that category, it could hit several of your insureds at the same time, not just one -- which is a very different financial exposure than one isolated claim.`);
+    for (const c of result.clusters) {
+      const entries = [...c.insureds.values()];
+      const names = entries.map(e => e.row.insuredName);
+      const inHellhole = entries.filter(e => e.hellhole).length;
+      p.push(`&bull; <b>${esc(entries.length)} companies</b> -- ${names.map(n => esc(n)).join(", ")} -- are all linked to <b>${esc(categoryLabel(c.key))}</b>: ${plainLanguagePeril(c.key)}. Together they carry ${esc(fmtUsd(c.totalLimit))} in policy limits on this one category.${inHellhole ? ` ${esc(inHellhole)} of them are also located in a venue known for being especially favorable to plaintiffs in lawsuits (see "high-litigation venue" below), which can mean larger payouts if a case is filed there.` : ""}`);
+    }
+  } else {
+    p.push(`<b>The main thing to know:</b> no two companies in this book currently share the same tracked risk category, so there's no sign of several insureds being exposed to the same single event or lawsuit at once.`);
+  }
+  if (result.isolated.length) {
+    p.push(`${esc(result.isolated.length)} compan${result.isolated.length === 1 ? "y has" : "ies have"} a real finding against ${result.isolated.length === 1 ? "it" : "them"}, but each is the only one in your book in its category, so it's a single, isolated exposure rather than something that could multiply across your book: ${result.isolated.map(x => `${esc(x.entry.row.insuredName)} (${esc(categoryLabel(x.key))})`).join(", ")}.`);
+  }
+  if (result.hellholeFlagged.length) {
+    p.push(`<b>High-litigation venues:</b> ${esc(result.hellholeFlagged.length)} of your insureds are based in a state or county that an independent legal-reform group (the American Tort Reform Association) has named a "judicial hellhole" or put on its watch list -- places where courts have a track record of ruling for plaintiffs more often, or awarding unusually large verdicts. Being in one of these places doesn't mean a company did anything wrong; it means that if it is sued, the odds and dollar amounts tend to run less favorably there.`);
+  }
+  if (result.clean.length) {
+    p.push(`<b>${esc(result.clean.length)} compan${result.clean.length === 1 ? "y" : "ies"}</b> in your book showed no red flags in any of our automated checks. That's a good sign, but it isn't a guarantee of safety -- it only means nothing turned up in the public records, lawsuits, and regulatory filings we checked against. A company can still carry risk that hasn't shown up in those sources yet.`);
+  }
+  p.push(`<b>What this means for you:</b> this report is a starting point for a conversation with an underwriter or risk manager, not a final verdict on any company. Every fact above traces back to a real source -- a court filing, a government database, or your own uploaded numbers -- which you (or they) can look up directly in the full technical report below.`);
+  return p;
+}
+function renderPlainEnglishSummary(result) {
+  return buildPlainEnglishSummary(result).map(t => `<p style="font-size:13px;line-height:1.7;margin:0 0 10px;">${t}</p>`).join("");
+}
+function generatePlainEnglishReportHtml(result) {
+  const now = new Date().toISOString().slice(0, 10);
+  const body = buildPlainEnglishSummary(result).map(t => `<p>${t}</p>`).join("\n");
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Plain-English Summary -- ${now}</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:30px auto;padding:0 20px;color:#1a202c;line-height:1.7;font-size:14.5px;}
+h1{font-size:22px;color:#14213d;} .note{color:#5c6370;font-size:12px;}
+</style></head><body>
+<h1>Plain-English Summary</h1>
+<p class="note">Generated ${now} by Precedent, from the same real data as the technical Accumulation Report -- nothing here is a separate, re-interpreted analysis.</p>
+${body}
+<p class="note" style="margin-top:20px;">Draft output -- requires human sign-off before circulating. See Precedent's Accumulation Engine for the full technical report this summary is drawn from.</p>
+</body></html>`;
+}
 // Interactive Risk Report (2026-12-20, "make it interactive, clear"): one row
 // per INSURED (not one per finding, like the audit trail it reuses), with
 // every finding against that insured folded into an expandable detail panel.
@@ -4658,6 +4747,15 @@ async function init() {
   });
   document.getElementById("rr-search").addEventListener("input", refreshRiskReportView);
   document.getElementById("rr-status-filter").addEventListener("change", refreshRiskReportView);
+  document.getElementById("download-plain-english-btn").addEventListener("click", () => {
+    if (!lastRunResult) return;
+    const blob = new Blob([generatePlainEnglishReportHtml(lastRunResult)], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `plain_english_summary_${new Date().toISOString().slice(0, 10)}${indexVersionFileSuffix()}.html`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
   document.getElementById("download-risk-report-btn").addEventListener("click", () => {
     if (!lastRunResult) return;
     const blob = new Blob([generateInteractiveRiskReportHtml(lastRunResult)], { type: "text/html" });
