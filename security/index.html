@@ -109,6 +109,13 @@
     </ul>
   </div>
 
+  <div class="card">
+    <h2><span class="tag green">New</span> A short-TTL cache on live external-API calls</h2>
+    <p>Added 2026-12-21, directly in response to a real gap: most of this site's live checks (GDELT civil-unrest, CourtListener's MDL Docket Tracker/Captive Tax Court Tracker/Plaintiff-Bar Velocity/Tort-Viability Signal, CPSC, UK Companies House, UK MHRA, US Census geocoding, FRED reconstruction cost, CMS HAI, LegiScan tort-reform) hit the real external API fresh on every single call, with no caching -- so the same query run twice in a row (a reviewer clicking the same demo button twice, or two rows in a bordereau sharing a company name) burned the same external rate-limit budget twice for an answer that hadn't changed.</p>
+    <p><code>live_cache.py</code> is a plain in-process dict: identical calls to the same check function with the same arguments reuse the real prior result for 20 minutes before being refetched, and every response now carries a <code>_cache</code> field (<code>hit</code>, <code>fetched_at</code>, <code>ttl_seconds</code>) so nothing downstream can present a reused answer as freshly fetched without saying so. A result that looks like a transient failure (a rate-limit, a timeout, a 5xx) or that the check function itself marked <code>skipped</code> (no API token configured) is never cached -- the next real call always gets a fresh attempt rather than a stuck error or a dishonestly timestamped skip. Three modules that already had their own bulk-fetch cache for a different reason (UK Environment Agency's quarterly snapshot, ECB FX rates, BEA's annual input-output table) were left alone rather than double-wrapped.</p>
+    <p>Disclosed limit, the same shape as every other in-memory state on this deployment: the cache lives in one process's memory only, so a restart or Render free-tier spin-down clears it -- this buys relief within a session, not a real-time guarantee across one. Current cache state (how many distinct queries are cached right now, by check) is itself real and readable at <a href="../methodology/">/v1/source-health</a>'s <code>live_call_response_cache</code> field, never a claimed hit-rate this module doesn't track.</p>
+  </div>
+
   <p style="font-size:13px;color:var(--ink-faint);">Questions about this before a pilot conversation: <a href="mailto:hello@precedent.com">hello@precedent.com</a>.</p>
 </div>
 </html>
