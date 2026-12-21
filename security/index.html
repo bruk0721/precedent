@@ -116,6 +116,12 @@
     <p>Disclosed limit, the same shape as every other in-memory state on this deployment: the cache lives in one process's memory only, so a restart or Render free-tier spin-down clears it -- this buys relief within a session, not a real-time guarantee across one. Current cache state (how many distinct queries are cached right now, by check) is itself real and readable at <a href="../methodology/">/v1/source-health</a>'s <code>live_call_response_cache</code> field, never a claimed hit-rate this module doesn't track.</p>
   </div>
 
+  <div class="card">
+    <h2><span class="tag green">Fixed</span> The FRED Reconstruction Cost tracker's keyless path was being live-blocked, and the result hid it</h2>
+    <p>Found while verifying the cache above against the live deployment: FRED's keyless CSV export (<code>fred.stlouisfed.org/graph/fredgraph.csv</code>), the only data path the Reconstruction Cost Index originally used, returns a real HTTP 403 "Access Denied" from this project's own Render deployment's network -- confirmed with a bare, unauthenticated request, not a bug in how this site called it. Worse, the function was still reporting <code>"found": true</code> with the real 403 buried inside each series' own <code>error</code> field, so the top-level result read as a success.</p>
+    <p>Two fixes, 2026-12-21: FRED's <em>official</em> REST API (<code>api.stlouisfed.org/fred/series/observations</code>) is a different endpoint, confirmed live and not blocked the same way, used automatically once a free, user-registered <code>FRED_API_KEY</code> is set -- the same honest "needs a free token" pattern already used for CourtListener and LegiScan on this site, not yet set in this deployment's environment. And <code>reconstruction_cost_index()</code> now reports <code>"found": false</code> (with <code>"skipped": true</code> when no key is configured) whenever every series genuinely failed, instead of a blanket <code>true</code> that hid it.</p>
+  </div>
+
   <p style="font-size:13px;color:var(--ink-faint);">Questions about this before a pilot conversation: <a href="mailto:hello@precedent.com">hello@precedent.com</a>.</p>
 </div>
 </html>
