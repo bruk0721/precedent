@@ -372,7 +372,7 @@
     </div>
     <div class="upload-row" id="pmd-brief-row" style="margin:0 0 18px;">
       <button class="secondary" id="download-pmd-brief-btn">&#128196; Export PMD &amp; Board Evidence Brief</button>
-      <span class="empty-note">A clean 2-page print-to-PDF brief combining gross/net exposure across the 2 Liability RDS buckets, the real %Verified Clear / %Excluded-by-wording / %Unexcluded-clash split, and the SHA-256 index/source-ledger already on this page &mdash; for an Active Underwriter to hand to PMD or their own board. Does not include a Month-over-Month DA drift summary (this single-book run has no prior-month book loaded to diff against).</span>
+      <span class="empty-note">A clean 2-page print-to-PDF brief combining gross/net exposure across the 2 Liability RDS buckets, the real %Clean &amp; Resolved / %Excluded-by-wording / %Unexcluded-clash split, and the SHA-256 index/source-ledger already on this page &mdash; for an Active Underwriter to hand to PMD or their own board. Does not include a Month-over-Month DA drift summary (this single-book run has no prior-month book loaded to diff against).</span>
     </div>
     <div class="upload-row" id="client-summary-row" style="margin:0 0 18px;display:none;">
       <select id="client-summary-select" style="padding:9px 10px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font);font-size:13px;max-width:280px;"></select>
@@ -515,9 +515,35 @@ Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-he
     <p class="card-sub" style="margin-top:14px;margin-bottom:0;">Every breach is a deterministic check against the rules above or a real external source, never an inference. The CPSC recall check is a real, live, substring match of each company name against recall title/description text &mdash; not a certified manufacturer-identity join, same caveat as <a href="../claim-watchlist/">Claim Watchlist</a>. Checks up to 50 insureds per run.</p>
   </div>
 
+  <div class="card" id="hidden-gl-card" style="display:none;">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></span>Hidden GL Flag</h2>
+    <p class="card-sub">Cross-references this book's own declared <b>Class of business</b> (above) against the bodily-injury/product-liability-type findings this run already computed -- flags liability exposure sitting in a book labeled as something else (e.g. a D&amp;O or Tech E&amp;O book whose rows still trigger a PFAS, talc, or opioid-type finding). This is a cross-reference of this run's own real findings, not a coverage determination -- it needs the insured's own policy/exclusion wording to say whether that exposure is actually covered under this specific form, and says so plainly below when that wording wasn't provided.</p>
+    <div id="hidden-gl-body"></div>
+  </div>
+
+  <div class="card" id="mom-diff-card">
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 4 4 5-6"/></svg></span>Month-over-Month Change Report</h2>
+    <p class="card-sub">A Managing Agent receives a coverholder's bordereau every month, after the risks are already bound. Paste last month's and this month's insureds in the same format as Binder Drift above (<code>company name, NAICS code, state, trigger basis, UMR, section, limit</code> &mdash; only company name is required; UMR+section key the diff, falling back to company name when either is missing) to get a deterministic diff: what's new this month and flagged, venue creep into any states you watch, and cross-binder clash within this month's list alone. This is not a new data source &mdash; it diffs two already-real Binder Drift runs.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div>
+        <label style="display:block;font-size:12px;color:var(--ink-muted);margin-bottom:4px;">Prior month's insureds</label>
+        <textarea id="mom-prior-input" placeholder="Midwest Polymer Components LLC, 325211, OH, occurrence, UMR-001, SEC-A, 5000000" style="width:100%;min-height:80px;padding:11px 14px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;resize:vertical;"></textarea>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;color:var(--ink-muted);margin-bottom:4px;">This month's insureds</label>
+        <textarea id="mom-current-input" placeholder="Midwest Polymer Components LLC, 325211, OH, occurrence, UMR-001, SEC-A, 5000000
+Peloton, 339920, TX, claims-made, UMR-002, SEC-B, 3000000" style="width:100%;min-height:80px;padding:11px 14px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;resize:vertical;"></textarea>
+      </div>
+    </div>
+    <input type="text" id="mom-watched-states" placeholder="Watched states for venue creep, comma-separated (optional -- reported as not computed if left blank)" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;margin-bottom:10px;">
+    <button class="btn primary" id="mom-run-btn">Run month-over-month diff</button>
+    <div id="mom-result" style="margin-top:14px;"></div>
+    <p class="card-sub" style="margin-top:14px;margin-bottom:0;">An insured that changed its own reported name/UMR/section between months will look like a brand-new account, not a renamed one -- this check can only compare what both months' bordereaux actually report. Cross-binder clash only checks within the current month's list, and needs both company_name and UMR populated to mean anything. Capped at 50 insureds per month, same reason as Binder Drift (the live CPSC recall check, if either month's rules enable it, is one external call per insured per month).</p>
+  </div>
+
   <div class="card" id="verified-clear-pct-card">
-    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M2 12a10 10 0 1 0 20 0 10 10 0 0 0-20 0z"/></svg></span>Verified Clear %</h2>
-    <p class="card-sub">The same paste below runs both real checks above &mdash; entity resolution and Binder Drift &mdash; and rolls them into one number: what share of this submission is <b>Verified Clear</b> (a real record resolved it, AND it triggered zero binder-rule breaches). This is aggregation of the two checks above, not a new data source or a new score.</p>
+    <h2><span class="h2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M2 12a10 10 0 1 0 20 0 10 10 0 0 0-20 0z"/></svg></span>Clean &amp; Resolved %</h2>
+    <p class="card-sub">The same paste below runs both real checks above &mdash; entity resolution and Binder Drift &mdash; and rolls them into one number: what share of this submission is <b>Clean &amp; Resolved</b> (a real record resolved it, AND it triggered zero binder-rule breaches). This is aggregation of the two checks above, not a new data source or a new score.</p>
     <textarea id="vc-insureds-input" placeholder="3M, 325211, MN, occurrence
 Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-height:90px;padding:11px 14px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13.5px;resize:vertical;margin-bottom:10px;"></textarea>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
@@ -526,9 +552,9 @@ Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-he
       <input type="text" id="vc-required-trigger" placeholder="Required trigger basis, e.g. occurrence" style="padding:10px 12px;border-radius:10px;border:1px solid var(--chip-bg);background:var(--page-bg);color:var(--ink);font-family:var(--font-mono);font-size:13px;">
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted);"><input type="checkbox" id="vc-check-recalls"> Check each insured for a real, live CPSC recall match</label>
     </div>
-    <button class="btn primary" id="vc-run-btn">Compute Verified Clear %</button>
+    <button class="btn primary" id="vc-run-btn">Compute Clean &amp; Resolved %</button>
     <div id="vc-result" style="margin-top:14px;"></div>
-    <p class="card-sub" style="margin-top:14px;margin-bottom:0;"><b>Verified Clear means two real things happened, nothing inferred</b>: a live entity-resolution source found a record, AND zero Binder Drift breaches triggered. It is not a loss-ratio prediction or a bind/decline recommendation &mdash; an insured that is NOT Verified Clear may simply be unresolved (no record found under any source), not confirmed risky. <b>On real measured speed, not a marketing number</b>: with the live CPSC recall check off, this ran 3.6&ndash;21s per insured in direct testing depending on which entity-resolution source (if any) matched; with it on, add another 20&ndash;33s per insured for that one live external call &mdash; a realistic single-submission total is roughly 24&ndash;54s with recall-checking on, not a flat "10 seconds." That faster figure describes the separate, narrower <a href="#prequote">10-second pre-quote check</a> above (GLEIF/EPA FRS entity resolution + Claim Watchlist only, no Binder Drift, no live recall check) &mdash; a different tool, not this one. Checks up to 50 insureds per run, same live-call bottleneck as Binder Drift above.</p>
+    <p class="card-sub" style="margin-top:14px;margin-bottom:0;"><b>Clean &amp; Resolved means two real things happened, nothing inferred</b>: a live entity-resolution source found a record, AND zero Binder Drift breaches triggered. It is not a loss-ratio prediction or a bind/decline recommendation &mdash; an insured that is NOT Clean &amp; Resolved may simply be unresolved (no record found under any source), not confirmed risky. <b>On real measured speed, not a marketing number</b>: with the live CPSC recall check off, this ran 3.6&ndash;21s per insured in direct testing depending on which entity-resolution source (if any) matched; with it on, add another 20&ndash;33s per insured for that one live external call &mdash; a realistic single-submission total is roughly 24&ndash;54s with recall-checking on, not a flat "10 seconds." That faster figure describes the separate, narrower <a href="#prequote">10-second pre-quote check</a> above (GLEIF/EPA FRS entity resolution + Claim Watchlist only, no Binder Drift, no live recall check) &mdash; a different tool, not this one. Checks up to 50 insureds per run, same live-call bottleneck as Binder Drift above.</p>
   </div>
 
   <div class="card">
@@ -538,7 +564,7 @@ Midwest Polymer Components LLC, 325211, OH, occurrence" style="width:100%;min-he
       <li><b>No fabricated scores.</b> Every number is a real sum of your Limit column or a count/rank from a cited public source -- no blended "risk score" anywhere.</li>
       <li><b>A cluster needs 2+ independently matching insureds</b> in this book. Matching is substring-based on legal name, same limit as every check on this site -- a DBA or subsidiary can miss, and "no match" means not found, not "cleared."</li>
       <li><b>Geographic severity, exclusion wording, and risk-description matching are plain keyword heuristics</b>, not a verdict model, legal read, or NLP -- always worth a human check against the real wording or venue.</li>
-      <li><b>"Green light" means our checks found nothing</b> -- never a safety score, and not the same as "confirmed clean." Run GLEIF/EPA FRS resolution to split Verified Clear from merely Unresolved before deploying capacity on either basis.</li>
+      <li><b>"Green light" means our checks found nothing</b> -- never a safety score, and not the same as "confirmed clean." Run GLEIF/EPA FRS resolution to split Clean &amp; Resolved from merely Unresolved before deploying capacity on either basis.</li>
       <li><b>Signed Line % computes a real Net Syndicate Limit alongside the gross limit</b>, shown everywhere a total appears; defaults to 100% when a row doesn't carry one.</li>
       <li><b>This engine never estimates IBNR, a loss-development factor, a reserve dollar amount, or a severity/payout prediction</b> -- that needs calibrated loss-development data this project doesn't have, the same fabrication line refused everywhere else on this site. The occurrence-basis and cross-bordereau flags name real open questions; they size nothing.</li>
       <li><b>The 600-insured benchmark book is synthetic</b> -- built to prove this page has no row cap and to exercise entity resolution at scale, not a real client submission.</li>
@@ -753,6 +779,56 @@ const SOURCE_LABEL = {
 };
 function findingDate(f) { return f.filingDate || f.date || ""; }
 
+// Hidden GL Flag: cross-references the page's own Class-of-business selector
+// against this run's own already-computed findings -- never a new data
+// source. Bodily-injury/product-liability-type categories only (not cyber,
+// AI-agent, or financial-lines categories, which belong under D&O/Tech E&O,
+// not GL).
+const GL_BODILY_INJURY_CATEGORIES = new Set([
+  "pfas", "talc", "turnout_gear", "hair_relaxer", "social_media_mental_health", "glyphosate",
+  "glp1_weight_loss", "paraquat", "cpap", "earplugs", "opioid", "microplastics",
+  "ultra_processed_foods", "nec_infant_formula", "ecigarette_vaping", "lithium_battery_fire",
+  "suboxone_dental", "silica_engineered_stone", "ai_chatbot_harm", "biometric_privacy",
+]);
+const EXCLUSION_STATUS_LABEL = {
+  excluded: "excluded by this insured's own submitted wording",
+  affirmative: "affirmatively covered per this insured's own submitted wording",
+  silent: "wording provided, but no matching exclusion/carve-in language found for this peril",
+};
+function computeHiddenGlFlags(result) {
+  const selectedClass = document.getElementById("class-of-business-select")?.value || "all";
+  if (selectedClass === "all" || selectedClass === "gl") return null;
+  const classLabelMap = { dando: "D&O / Financial Lines", techeo: "Tech E&O / Silent AI" };
+  const hits = [];
+  for (const item of result.perInsured) {
+    const glFindingsRaw = item.findings.filter(f => GL_BODILY_INJURY_CATEGORIES.has(f.key));
+    const glFindings = [...new Map(glFindingsRaw.map(f => [f.key, f])).values()];
+    if (glFindings.length) hits.push({ row: item.row, glFindings, findingCount: glFindingsRaw.length });
+  }
+  return { selectedClass, classLabel: classLabelMap[selectedClass] || selectedClass, hits };
+}
+function renderHiddenGlFlag(result) {
+  const card = document.getElementById("hidden-gl-card");
+  const body = document.getElementById("hidden-gl-body");
+  const flag = computeHiddenGlFlags(result);
+  if (!flag) { card.style.display = "none"; return; }
+  card.style.display = "block";
+  if (!flag.hits.length) {
+    body.innerHTML = `<p class="empty-note">No bodily-injury/product-liability-type finding triggered on this book, labeled ${esc(flag.classLabel)}.</p>`;
+    return;
+  }
+  body.innerHTML = `<p class="card-sub">This book is labeled <b>${esc(flag.classLabel)}</b> above, but ${flag.hits.length} insured(s) triggered a real finding in a GL-type bodily-injury/product-liability category -- the kind of exposure a GL or Umbrella treaty would ask about, not a D&amp;O or Tech E&amp;O one.</p>` +
+    flag.hits.map(h => `<div class="insured-line"><b>${esc(h.row.insuredName)}</b> <span class="insured-meta">${esc(h.findingCount)} real finding(s) across ${esc(h.glFindings.length)} GL-type categor${h.glFindings.length === 1 ? "y" : "ies"}</span><br>` +
+      h.glFindings.map(f => {
+        let label = "";
+        if (f.exclusionStatus === "silent") label = h.row.exclusionWording ? "wording provided, but no matching exclusion/carve-in language found for this peril" : "no policy/exclusion wording provided";
+        else label = EXCLUSION_STATUS_LABEL[f.exclusionStatus] || f.exclusionStatus;
+        return `<span class="result-note">&bull; ${esc(categoryLabel(f.key))} -- ${esc(label)}</span>`;
+      }).join("<br>") +
+      (h.row.exclusionWording ? "" : `<br><span class="result-note">No policy/exclusion wording was provided for this insured -- this flag is based on the finding category alone, not confirmed against actual coverage language.</span>`) +
+      `</div>`).join("");
+}
+
 function formatMemo(md) {
   const escaped = esc(md);
   const lines = escaped.split("\n");
@@ -770,8 +846,10 @@ function formatMemo(md) {
   html = html.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   return html.replace(/\*(.+?)\*/g, "<i>$1</i>");
 }
-function renderMemoToggle(memo, idPrefix) {
-  return `<button class="memo-toggle" data-memo-id="${idPrefix}">&#128196; View generated accumulation brief</button>
+function renderMemoToggle(memo, idPrefix, label) {
+  const openLabel = "&#128196; " + (label || "View generated accumulation brief");
+  const closedLabel = openLabel.replace("View", "Hide");
+  return `<button class="memo-toggle" data-memo-id="${idPrefix}" data-open-label="${openLabel.replace(/"/g, "&quot;")}" data-closed-label="${closedLabel.replace(/"/g, "&quot;")}">${openLabel}</button>
     <div class="memo-box" id="${idPrefix}" style="display:none;">${formatMemo(memo)}</div>`;
 }
 function wireMemoToggle(root) {
@@ -780,7 +858,7 @@ function wireMemoToggle(root) {
       const box = document.getElementById(btn.dataset.memoId);
       const open = box.style.display !== "none";
       box.style.display = open ? "none" : "block";
-      btn.innerHTML = open ? "&#128196; View generated accumulation brief" : "&#128196; Hide accumulation brief";
+      btn.innerHTML = open ? btn.dataset.openLabel : btn.dataset.closedLabel;
     });
   });
 }
@@ -1322,7 +1400,80 @@ async function runBinderDrift() {
   btn.disabled = false;
 }
 
-// Verified Clear % (api-backend's verified_clear_rollup.py): pure
+// Month-over-Month Change Report (api-backend's binder_month_over_month.py):
+// diffs two already-real Binder Drift runs, one per month. Reuses the same
+// "name, naics, state, trigger[, umr, section, limit]" paste convention as
+// Binder Drift above, parsed the same way, extended with three optional
+// trailing fields this diff actually keys on.
+function parseMomInsureds(text) {
+  return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+    const [name, naics, state, trigger, umr, section, limit] = line.split(",").map(s => (s || "").trim());
+    return {
+      company_name: name, naics_code: naics || null, state: state || null, trigger_basis: trigger || null,
+      umr: umr || null, section: section || null, limit: limit ? parseFloat(limit) : null,
+    };
+  }).filter(i => i.company_name);
+}
+
+async function runMonthOverMonthDiff() {
+  const resultEl = document.getElementById("mom-result");
+  const btn = document.getElementById("mom-run-btn");
+  const priorInsureds = parseMomInsureds(document.getElementById("mom-prior-input").value);
+  const currentInsureds = parseMomInsureds(document.getElementById("mom-current-input").value);
+  if (!priorInsureds.length || !currentInsureds.length) { resultEl.innerHTML = `<p class="empty-note">Paste at least one insured in both boxes.</p>`; return; }
+  if (priorInsureds.length > 50 || currentInsureds.length > 50) { resultEl.innerHTML = `<p class="empty-note">Up to 50 insureds per month.</p>`; return; }
+  const watchedStates = document.getElementById("mom-watched-states").value.split(",").map(s => s.trim()).filter(Boolean);
+
+  btn.disabled = true;
+  resultEl.innerHTML = `<p class="result-note">Diffing ${priorInsureds.length} prior-month vs. ${currentInsureds.length} current-month insured(s)&hellip;</p>`;
+  const apiBase = window.PRECEDENT_API_BASE || "https://precedent-demo-api.onrender.com";
+  try {
+    const resp = await fetch(`${apiBase}/v1/binder-month-over-month-diff`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prior_insureds: priorInsureds, prior_rules: {},
+        current_insureds: currentInsureds, current_rules: {},
+        watched_states: watchedStates, clash_appetite_usd: {},
+      }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || `API returned ${resp.status}`);
+
+    const newFlagged = data.new_accounts_this_month_flagged || [];
+    const clashMatches = (data.cross_binder_clash && data.cross_binder_clash.matches) || [];
+    let html = `<div class="digest-summary" style="padding:4px 0 10px;">
+      <div class="digest-stat"><div class="n ${newFlagged.length ? "red" : "gray"}">${esc(newFlagged.length)}</div><div class="label">New this month, flagged</div></div>
+      <div class="digest-stat"><div class="n ${clashMatches.length ? "amber" : "gray"}">${esc(clashMatches.length)}</div><div class="label">Cross-binder clash (this month)</div></div>
+    </div>`;
+    if (newFlagged.length) {
+      html += `<div style="margin-bottom:8px;"><b>New this month, flagged:</b></div>` +
+        newFlagged.map(r => `<div class="insured-line"><b>${esc(r.company_name)}</b>${r.umr ? ` &middot; UMR ${esc(r.umr)}` : ""}${r.section ? ` &middot; ${esc(r.section)}` : ""}<br>` +
+          (r.breaches || []).map(b => `<span class="result-note">&bull; ${esc(b.detail)}</span>`).join("<br>") + `</div>`).join("");
+    } else {
+      html += `<p class="empty-note">No new-this-month account triggered a Binder Drift flag.</p>`;
+    }
+    if (clashMatches.length) {
+      html += `<div style="margin:10px 0 8px;"><b>Cross-binder clash this month (same company, &gt;1 UMR):</b></div>` +
+        clashMatches.map(r => `<div class="insured-line">${esc(r.company_name)} &mdash; UMRs: ${esc((r.distinct_umrs || []).join(", "))}</div>`).join("");
+    }
+    const priorShare = data.venue_creep && data.venue_creep.prior && data.venue_creep.prior.share_in_watched_states_by_count;
+    const currentShare = data.venue_creep && data.venue_creep.current && data.venue_creep.current.share_in_watched_states_by_count;
+    if (priorShare != null && currentShare != null) {
+      html += `<p class="result-note" style="margin-top:8px;">Venue creep (watched states, by count): prior month ${esc((priorShare * 100).toFixed(1))}% &rarr; current month ${esc((currentShare * 100).toFixed(1))}%.</p>`;
+    } else {
+      html += `<p class="result-note" style="margin-top:8px;">Venue creep: not computed (no watched states entered, or no insured in either month reports a state).</p>`;
+    }
+    if (data.cross_binder_clash && data.cross_binder_clash.excluded_insureds_missing_umr) {
+      html += `<p class="result-note">${esc(data.cross_binder_clash.excluded_insureds_missing_umr)} insured(s) excluded from the cross-binder clash check (missing company name or UMR).</p>`;
+    }
+    resultEl.innerHTML = html;
+  } catch (e) {
+    resultEl.innerHTML = `<p class="result-note">Could not reach the live API (${esc(e.message)}).</p>`;
+  }
+  btn.disabled = false;
+}
+
+// Clean & Resolved % (api-backend's verified_clear_rollup.py): pure
 // aggregation of entity resolution + Binder Drift, same insured-paste
 // format as Binder Drift above, reused verbatim rather than re-parsed
 // differently. Real measured latency with the live CPSC recall check
@@ -1360,11 +1511,11 @@ async function runVerifiedClearRollup() {
     if (!resp.ok) throw new Error(data.detail || `API returned ${resp.status}`);
 
     let html = `<div class="digest-summary" style="padding:4px 0 10px;">
-      <div class="digest-stat"><div class="n ${data.verified_clear_pct >= 50 ? "green" : "gray"}">${esc(data.verified_clear_pct)}%</div><div class="label">Verified Clear</div></div>
+      <div class="digest-stat"><div class="n ${data.verified_clear_pct >= 50 ? "green" : "gray"}">${esc(data.verified_clear_pct)}%</div><div class="label">Clean &amp; Resolved</div></div>
       <div class="digest-stat"><div class="n">${esc(data.verified_clear_count)}</div><div class="label">of ${esc(data.insureds_checked)} insureds</div></div>
     </div>`;
     html += data.results.map(r => {
-      const tag = r.verified_clear ? '<span class="tag green">Verified Clear</span>'
+      const tag = r.verified_clear ? '<span class="tag green">Clean &amp; Resolved</span>'
         : (r.binder_drift_flagged ? '<span class="tag red">Binder Drift breach</span>' : '<span class="tag gray">Unresolved</span>');
       return `<div class="insured-line">${tag} <b>${esc(r.insured_name)}</b>${r.entity_resolved_via ? ` &middot; resolved via ${esc(r.entity_resolved_via)}` : ""}` +
         (r.binder_drift_breaches.length ? "<br>" + r.binder_drift_breaches.map(b => `<span class="result-note">&bull; ${esc(b.detail)}</span>`).join("<br>") : "") + `</div>`;
@@ -2358,6 +2509,59 @@ function generateAccumulationBrief(cluster, totalBook) {
   return lines.join("\n");
 }
 
+// One-page referral: exposure, evidence, match confidence, and a suggested
+// coverholder question, per insured in a flagged cluster -- compiled
+// entirely from findings this run already computed, nothing new fetched.
+// "Match confidence" here means the count of DISTINCT real source families
+// backing the finding (SEC filing, litigation docket, vendor dependency,
+// etc.) -- stated plainly as a count, never as a modeled probability.
+const CONFIDENCE_TIER_LABEL = { 1: "Single source", 2: "Corroborated (2 sources)", 3: "Multiply corroborated (3+ sources)" };
+function suggestedCoverholderQuestion(label, sources, exclStatuses) {
+  const srcText = sources.join(" and/or ");
+  if (exclStatuses.includes("excluded")) {
+    return `This insured's own submitted wording appears to exclude ${label} exposure -- can the coverholder confirm that exclusion language actually applies to the activity described in ${srcText}, rather than a narrower or differently-worded risk?`;
+  }
+  if (exclStatuses.includes("affirmative")) {
+    return `This insured's own submitted wording appears to affirmatively grant ${label} coverage -- given the real exposure flagged via ${srcText}, does the coverholder have a sublimit or additional underwriting information on this specific risk?`;
+  }
+  return `No exclusion or carve-in wording was provided (or none was found) for ${label} on this insured -- given the real exposure flagged via ${srcText}, can the coverholder confirm whether the binder's own form excludes, is silent on, or affirmatively covers this risk?`;
+}
+function generateOnePageReferral(cluster, totalBook) {
+  const label = categoryLabel(cluster.key);
+  const now = new Date().toISOString().slice(0, 10);
+  const entries = [...cluster.insureds.values()];
+  const hasSignedLine = hasSignedLineColumn(entries.map(e => e.row));
+  let lines = [
+    `# One-Page Referral -- ${label}`,
+    `**Generated:** ${now} (draft -- for a human underwriter/referral desk to review, not a bind/decline recommendation)`,
+    "",
+    `**Cluster exposure:** ${fmtUsd(cluster.totalLimit)} gross${hasSignedLine ? ` / ${fmtUsd(cluster.netTotalLimit)} net syndicate` : ""} limit across ${entries.length} of ${totalBook} insured(s) in this book.`,
+    "",
+  ];
+  for (const { row, findings } of entries) {
+    const sources = [...new Set(findings.map(f => SOURCE_LABEL[f.source] || f.source))];
+    const urls = [...new Set(findings.map(f => f.sourceUrl).filter(Boolean))];
+    const exclStatuses = [...new Set(findings.map(f => f.exclusionStatus))];
+    const confidenceTier = CONFIDENCE_TIER_LABEL[Math.min(sources.length, 3)] || CONFIDENCE_TIER_LABEL[1];
+    lines.push(
+      `## ${row.insuredName}`,
+      `- **Exposure (limits potentially exposed, not an expected-loss figure):** ${fmtUsd(grossLimitUsd(row))} gross${row.signedLinePct != null ? ` / ${fmtUsd(netLimitOf(row))} net (${row.signedLinePct}% signed line)` : ""}`,
+      `- **Evidence:** ${findings.length} real finding(s) from ${sources.join("; ")}${urls.length ? `. Source link(s): ${urls.join(", ")}` : " (no public URL on record for this finding)"}`,
+      `- **Match confidence:** ${confidenceTier} -- a count of distinct real source families, not a statistical probability`,
+      `- **Exclusion wording status:** ${row.exclusionWording ? (exclStatuses.map(s => EXCLUSION_STATUS_LABEL[s] || s).join("; ")) : "No policy/exclusion wording was provided for this insured"}`,
+      `- **Suggested question for the coverholder:** ${suggestedCoverholderQuestion(label, sources, exclStatuses)}`,
+      "",
+    );
+  }
+  lines.push(
+    "## Caveats",
+    "- This is a referral starting point for a human to act on, not a bind/decline recommendation or a legal determination.",
+    "- Matching is substring-based on each insured's normalized legal name -- an unlisted subsidiary, a DBA, or a materially different legal name would not be caught here.",
+    "- Match confidence is a source-diversity count computed from this run's own findings, never a fitted or modeled probability.",
+  );
+  return lines.join("\n");
+}
+
 function renderCluster(cluster, idx, totalBook) {
   const label = categoryLabel(cluster.key);
   const entries = [...cluster.insureds.values()];
@@ -2387,6 +2591,7 @@ function renderCluster(cluster, idx, totalBook) {
     ${renderHistoricalScenarioStressTest(cluster.key, cluster)}
     ${renderHistoricalSeverityBenchmark(cluster.key, cluster)}
     ${renderMemoToggle(generateAccumulationBrief(cluster, totalBook), "cluster-memo-" + idx)}
+    ${renderMemoToggle(generateOnePageReferral(cluster, totalBook), "cluster-referral-" + idx, "View one-page referral")}
   </div>`;
 }
 
@@ -3130,7 +3335,7 @@ function renderActionQueue(result) {
         <div style="font-size:18px;font-weight:700;">${fmtUsd(w.trueNetClash)}</div>
       </div>
       <div style="flex:1;min-width:160px;background:var(--chip-bg);border-radius:12px;padding:12px 14px;">
-        <div style="font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em;">Verified Clear Headroom</div>
+        <div style="font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em;">Clean &amp; Resolved Headroom</div>
         <div style="font-size:14px;font-weight:700;">${esc(headroomNote)}</div>
       </div>
     </div>
@@ -3574,11 +3779,11 @@ function renderTreatyApplication(result) {
   });
   let html = `<div class="digest-summary" style="padding:4px 0 10px;">
     <div class="digest-stat"><div class="n">${esc(fmtUsd(totalClash))}</div><div class="label">Computed clash total, all clusters${result.signedLinePresent ? " (net syndicate)" : ""}</div></div>
-    <div class="digest-stat"><div class="n red">${esc(fmtUsd(totalRetained))}</div><div class="label">Net retained tail loss, based on the treaty terms you entered</div></div>
+    <div class="digest-stat"><div class="n red">${esc(fmtUsd(totalRetained))}</div><div class="label">Net retained limit exposed (not a loss estimate), based on the treaty terms you entered</div></div>
     <div class="digest-stat"><div class="n green">${esc(fmtUsd(totalCeded))}</div><div class="label">Ceded to this Clash XoL treaty</div></div>
   </div>`;
   html += rows.map(r => `<div class="insured-line"><b>${esc(r.label)}</b> <span class="insured-meta">${esc(fmtUsd(r.clashTotal))} clash total &rarr; ${esc(fmtUsd(r.retained))} retained / ${esc(fmtUsd(r.ceded))} ceded</span></div>`).join("");
-  html += `<p class="result-note" style="margin-top:8px;">Net Retained Tail Loss = min(clash total, your attachment) + max(0, clash total &minus; your attachment &minus; your limit), applied per category to the real clash totals this engine already computed &mdash; <b>based on the treaty terms you entered</b>, never an assumed or defaulted market term. Does not model multi-year tort aggregation or "hours clause" wording &mdash; that requires reading your actual treaty's text, out of scope here.</p>`;
+  html += `<p class="result-note" style="margin-top:8px;">Net Retained Limit Exposed = min(clash total, your attachment) + max(0, clash total &minus; your attachment &minus; your limit) -- a deterministic limit calculation, not a probability-weighted loss estimate -- applied per category to the real clash totals this engine already computed &mdash; <b>based on the treaty terms you entered</b>, never an assumed or defaulted market term. Does not model multi-year tort aggregation or "hours clause" wording &mdash; that requires reading your actual treaty's text, out of scope here.</p>`;
   resultEl.innerHTML = html;
 }
 
@@ -3771,7 +3976,7 @@ function renderLatencyCohortCallout(occurrenceFlaggedRows) {
 // every check for the same reason a genuinely clean public company
 // does (nothing to find vs. nothing found). Absence of evidence is
 // not evidence of absence. If the hygiene/entity-resolution check has
-// actually been run, split candidates into Verified Clear (GLEIF OR
+// actually been run, split candidates into Clean &amp; Resolved (GLEIF OR
 // EPA FRS found a real record, and no GLEIF state mismatch) vs.
 // Unresolved Footprint (neither source found a record at all -- don't
 // recommend aggressive capacity here). The EPA FRS fallback exists
@@ -3806,16 +4011,16 @@ function renderGreenLight(result) {
   }
   const verifiedLimit = verified.reduce((n, x) => n + grossLimitUsd(x.row), 0);
   document.getElementById("greenlight-sub").innerHTML =
-    `All ${result.total} rows in this book were already screened for every tracked peril above, regardless of what's below -- this card is a second, separate confidence check layered only on top of the ${candidates.length} rows that triggered no peril flag. ${verified.length} of those are <b>Verified Clear</b> (GLEIF, EPA FRS, openFDA, NY State, or Delaware found a real record, no GLEIF state mismatch) -- ${fmtUsd(verifiedLimit)} in limit. The other ${unresolved.length} are <b>Unresolved Footprint</b> (none of those five sources found a record under this exact legal name) -- don't treat those as confirmed OR as risky; they simply weren't findable under this name, most often because it's a DBA or a private entity none of these five registries cover.`;
+    `All ${result.total} rows in this book were already screened for every tracked peril above, regardless of what's below -- this card is a second, separate confidence check layered only on top of the ${candidates.length} rows that triggered no peril flag. ${verified.length} of those are <b>Clean &amp; Resolved</b> (GLEIF, EPA FRS, openFDA, NY State, or Delaware found a real record, no GLEIF state mismatch) -- ${fmtUsd(verifiedLimit)} in limit. The other ${unresolved.length} are <b>Unresolved Footprint</b> (none of those five sources found a record under this exact legal name) -- don't treat those as confirmed OR as risky; they simply weren't findable under this name, most often because it's a DBA or a private entity none of these five registries cover.`;
   document.getElementById("greenlight-body").innerHTML = `
-    <div style="margin-bottom:8px;"><span class="tag green">Verified Clear</span> <span class="plain-list">${verified.length ? verified.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(grossLimitUsd(x.row)))})`).join(", ") : "none"}</span></div>
+    <div style="margin-bottom:8px;"><span class="tag green">Clean &amp; Resolved</span> <span class="plain-list">${verified.length ? verified.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(grossLimitUsd(x.row)))})`).join(", ") : "none"}</span></div>
     <div><span class="tag gray">Unresolved Footprint</span> <span class="plain-list">${unresolved.length ? unresolved.map(x => `${esc(x.row.insuredName)} (${esc(x.row.state || "")}, limit ${esc(fmtUsd(grossLimitUsd(x.row)))})`).join(", ") : "none"}</span></div>
     ${renderVerifiedClearHeadroom(verified)}`;
 }
 
-// Green-Light Growth / Verified Clear Headroom (2026-12-12 critique):
+// Green-Light Growth / Clean & Resolved Headroom (2026-12-12 critique):
 // most risk tools only highlight red flags. This promotes the SAME
-// Verified Clear accounts already computed above into a growth-facing
+// Clean & Resolved accounts already computed above into a growth-facing
 // view -- grouped by their own real NAICS code (not an invented
 // segment), with each account's own real, already-uploaded Signed
 // Line % shown next to the real headroom to 100% that already exists
@@ -3835,9 +4040,9 @@ function renderVerifiedClearHeadroom(verified) {
     const withLine = accounts.filter(x => x.row.signedLinePct != null);
     const avgLine = withLine.length ? (withLine.reduce((n, x) => n + x.row.signedLinePct, 0) / withLine.length) : null;
     const headroomNote = avgLine != null ? `avg. signed line ${avgLine.toFixed(1)}% today, ${(100 - avgLine).toFixed(1)} points of real headroom to a full line on this segment` : "no Signed Line % on file for this segment -- headroom not computed";
-    return `<div class="insured-line"><b>NAICS ${esc(seg)}</b> &mdash; ${accounts.length} Verified Clear account(s), zero cluster overlap today. ${esc(headroomNote)}.</div>`;
+    return `<div class="insured-line"><b>NAICS ${esc(seg)}</b> &mdash; ${accounts.length} Clean &amp; Resolved account(s), zero cluster overlap today. ${esc(headroomNote)}.</div>`;
   }).join("");
-  return `<div style="margin-top:10px;"><b>Green-Light Growth: Verified Clear headroom by segment</b>
+  return `<div style="margin-top:10px;"><b>Green-Light Growth: Clean &amp; Resolved headroom by segment</b>
     <p class="result-note" style="margin:4px 0 8px;">The real, already-uploaded Signed Line % these accounts carry today vs. full capacity -- not a recommended target, since this project has no actuarial basis for one. An active underwriter deciding whether to grow a segment safely can start from this real gap, not a guess.</p>
     ${rows}
   </div>`;
@@ -3928,6 +4133,7 @@ async function runPortfolioCheck(rows) {
   if (policyStructure) document.getElementById("policy-structure-body").innerHTML = renderPolicyStructure(policyStructure);
 
   renderGreenLight(result);
+  renderHiddenGlFlag(result);
 
   document.getElementById("digest-isolated").innerHTML = result.isolated.length
     ? `<p class="card-sub" style="margin-top:4px;">Isolated (real finding, but only one insured in this book is in that category, so it's not accumulation): <span class="plain-list">${result.isolated.map(x => esc(x.entry.row.insuredName) + " (" + esc(categoryLabel(x.key)) + ")").join(", ")}</span></p>`
@@ -4469,7 +4675,7 @@ function generatePmdBoardBriefHtml(result) {
   <p class="note">"No wording uploaded" is a real gap in what was provided, never counted as excluded or as a clash -- this project does not guess at wording it was never given.</p>
 
   <h2>3. Month-over-Month DA binder drift</h2>
-  <p>Not included in this brief. This run checked a single book with no prior month's bordereau loaded to diff against -- see the Month-over-Month Bordereau Diff Engine (/v1/binder-month-over-month-diff) for that check once two months of the same binder are available.</p>
+  <p>Not included in this brief. This run checked a single book with no prior month's bordereau loaded to diff against -- see the <a href="#mom-diff-card">Month-over-Month Change Report</a> above for that check once two months of the same binder are available.</p>
 
   <h2>4. Source ledger &amp; provenance</h2>
   <p>${INDEX_VERSION ? `Index version <b>${esc(INDEX_VERSION.combinedHash)}</b>, real SHA-256 of: ${INDEX_VERSION.files.map(f => esc(f.name)).join(", ")}${INDEX_VERSION.generatedAt ? `, data generated ${esc(new Date(INDEX_VERSION.generatedAt).toISOString().slice(0,10))}` : ""}.` : "Index version not computed for this run."} Every finding this brief's numbers are built from carries its own real source URL and filing date in the full Audit Trail export alongside this brief -- this document summarizes, it does not replace, that trail.</p>
@@ -4668,7 +4874,7 @@ async function init() {
     runPortfolioCheck(parseBordereauText(document.getElementById("csv-input").value));
   });
   document.getElementById("desk-mode-select").addEventListener("change", applyDeskClassFilters);
-  document.getElementById("class-of-business-select").addEventListener("change", applyDeskClassFilters);
+  document.getElementById("class-of-business-select").addEventListener("change", () => { applyDeskClassFilters(); if (lastRunResult) renderHiddenGlFlag(lastRunResult); });
   document.querySelectorAll("#workflow-tab-bar .workflow-tab").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#workflow-tab-bar .workflow-tab").forEach(b => b.classList.remove("active"));
@@ -4856,6 +5062,7 @@ async function init() {
     if (lastRunRows) runStage15(lastRunRows);
   });
   document.getElementById("bd-run-btn").addEventListener("click", runBinderDrift);
+  document.getElementById("mom-run-btn").addEventListener("click", runMonthOverMonthDiff);
   document.getElementById("vc-run-btn").addEventListener("click", runVerifiedClearRollup);
   document.getElementById("wl-fetch-btn").addEventListener("click", fetchBinderWordingMechanics);
   document.getElementById("ontology-sync-btn").addEventListener("click", syncRunToOntologyGraph);
